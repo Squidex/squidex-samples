@@ -5,6 +5,7 @@
 //  All rights reserved. Licensed under the MIT license.
 // ==========================================================================
 
+using System.Text;
 using Squidex.ClientLibrary.Utils;
 
 namespace Squidex.ClientLibrary;
@@ -18,6 +19,8 @@ namespace Squidex.ClientLibrary;
 /// </remarks>
 public sealed class QueryContext
 {
+    private const string Wildcard = "*";
+
     /// <summary>
     /// The default behavior.
     /// </summary>
@@ -38,6 +41,14 @@ public sealed class QueryContext
     /// The languages to deliver.
     /// </value>
     public IEnumerable<string> Languages { get; private set; }
+
+    /// <summary>
+    /// Gets the dimension values to resolve custom partitions.
+    /// </summary>
+    /// <value>
+    /// The dimension values to resolve custom partitions.
+    /// </value>
+    public IReadOnlyDictionary<string, string> Partitions { get; private set; }
 
     /// <summary>
     /// Gets the content fields.
@@ -228,6 +239,57 @@ public sealed class QueryContext
     }
 
     /// <summary>
+    /// Creates a new copy of the context object with the dimension values to resolve custom partitions.
+    /// </summary>
+    /// <param name="partitions">The values by dimension key, e.g. <c>market</c> to <c>ch</c>.</param>
+    /// <returns>
+    /// The new query context.
+    /// </returns>
+    public QueryContext WithPartitions(IReadOnlyDictionary<string, string> partitions)
+    {
+        Guard.NotNull(partitions, nameof(partitions));
+
+        return Clone(c => c.Partitions = partitions);
+    }
+
+    /// <summary>
+    /// Creates a new copy of the context object with the value of a single dimension to resolve custom partitions.
+    /// </summary>
+    /// <param name="key">The key of the dimension, e.g. <c>market</c>.</param>
+    /// <param name="value">The value of the dimension, e.g. <c>ch</c>.</param>
+    /// <param name="replace">If set to <c>true</c>, the values of all other dimensions are removed.</param>
+    /// <returns>
+    /// The new query context.
+    /// </returns>
+    public QueryContext WithPartition(string key, string value, bool replace = false)
+    {
+        Guard.NotNullOrEmpty(key, nameof(key));
+        Guard.NotNullOrEmpty(value, nameof(value));
+
+        var partitions = new Dictionary<string, string>();
+
+        if (!replace && Partitions != null)
+        {
+            foreach (var partition in Partitions)
+            {
+                partitions[partition.Key] = partition.Value;
+            }
+        }
+
+        // The wildcard is the same as a dimension without a value.
+        if (IsWildcard(value))
+        {
+            partitions.Remove(key);
+        }
+        else
+        {
+            partitions[key] = value;
+        }
+
+        return Clone(c => c.Partitions = partitions);
+    }
+
+    /// <summary>
     /// Creates a new copy of the context object with the content fields.
     /// </summary>
     /// <param name="fields">The content fields.</param>
@@ -294,6 +356,36 @@ public sealed class QueryContext
             }
         }
 
+        if (Partitions != null)
+        {
+            var partitions = new StringBuilder();
+
+            foreach (var partition in Partitions)
+            {
+                if (string.IsNullOrWhiteSpace(partition.Key) || IsWildcard(partition.Value))
+                {
+                    continue;
+                }
+
+                if (partitions.Length > 0)
+                {
+                    partitions.Append(',');
+                }
+
+                partitions.Append(partition.Key);
+                partitions.Append('=');
+                partitions.Append(partition.Value);
+            }
+
+            // Without any dimension value only the wildcards are resolved.
+            if (partitions.Length == 0)
+            {
+                partitions.Append(Wildcard);
+            }
+
+            headers.TryAddWithoutValidation("X-Partitions", partitions.ToString());
+        }
+
         if (Fields != null)
         {
             var fields = string.Join(", ", Fields.Where(x => !string.IsNullOrWhiteSpace(x)));
@@ -329,5 +421,10 @@ public sealed class QueryContext
         updater(result);
 
         return result;
+    }
+
+    private static bool IsWildcard(string? value)
+    {
+        return string.IsNullOrWhiteSpace(value) || value!.Trim() == Wildcard;
     }
 }
