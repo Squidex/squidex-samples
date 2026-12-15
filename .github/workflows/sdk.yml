@@ -9,7 +9,11 @@ jobs:
   build:
 
     runs-on: ubuntu-latest
-        
+
+    permissions:
+      contents: read
+      id-token: write
+
     steps:
     - uses: actions/checkout@v5
  
@@ -18,12 +22,18 @@ jobs:
       with:
         dotnet-version: 10.0.x
 
-    - name: publish
+    - name: pack
       run: |
         cd csharp/Squidex.ClientLibrary
         dotnet pack -c Release
 
-    - name: pack
+    - name: publish_login
+      id: publish_login
+      uses: NuGet/login@v1
+      with:
+        user: ${{ secrets.NUGET_USER }}
+
+    - name: push to nuget.org
       run: |
         cd csharp/Squidex.ClientLibrary
-        dotnet nuget push **/*.nupkg --source 'https://api.nuget.org/v3/index.json' --skip-duplicate -k ${{ secrets.nuget }}
+        dotnet nuget push **/*.nupkg --source 'https://api.nuget.org/v3/index.json' --skip-duplicate -k ${{ steps.publish_login.outputs.NUGET_API_KEY }}
