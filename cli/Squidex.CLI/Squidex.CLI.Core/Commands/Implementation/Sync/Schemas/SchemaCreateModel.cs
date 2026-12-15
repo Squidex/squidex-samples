@@ -9,7 +9,7 @@ using Squidex.ClientLibrary;
 
 namespace Squidex.CLI.Commands.Implementation.Sync.Schemas;
 
-internal class SchemaCreateModel
+public class SchemaCreateModel
 {
     public string Name { get; set; }
 

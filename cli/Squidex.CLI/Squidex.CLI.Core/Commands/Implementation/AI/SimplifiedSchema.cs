@@ -40,7 +40,7 @@ public sealed class SimplifiedField
 
     public int? MaxValue { get; set; }
 
-    internal UpsertSchemaFieldDto ToField()
+    public UpsertSchemaFieldDto ToField()
     {
         UpsertSchemaFieldDto ToStringField(StringFieldEditor editor)
         {

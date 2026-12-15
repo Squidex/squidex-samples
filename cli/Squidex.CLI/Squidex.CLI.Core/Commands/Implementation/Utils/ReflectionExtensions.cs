@@ -9,7 +9,7 @@ using System.Reflection;
 
 namespace Squidex.CLI.Commands.Implementation.Utils;
 
-internal static class ReflectionExtensions
+public static class ReflectionExtensions
 {
     public static PropertyInfo[] GetPublicProperties(this Type type)
     {

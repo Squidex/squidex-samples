@@ -9,7 +9,7 @@ using System.Reflection;
 
 namespace Squidex.CLI.Commands.Implementation.Utils;
 
-internal sealed class PropertyAccessor
+public sealed class PropertyAccessor
 {
     private interface IPropertyAccessor
     {

@@ -12,7 +12,7 @@ using System.Globalization;
 
 namespace Squidex.CLI.Commands.Implementation.Utils;
 
-internal static class SimpleMapper
+public static class SimpleMapper
 {
     private sealed class StringConversionPropertyMapper(
         PropertyAccessor sourceAccessor,

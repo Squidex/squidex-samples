@@ -12,7 +12,7 @@ using Squidex.ClientLibrary;
 
 namespace Squidex.CLI.Commands.Implementation.Sync.Assets;
 
-internal sealed class UploadPipeline
+public sealed class UploadPipeline
 {
     private readonly ITargetBlock<AssetModel> pipelineStart;
     private readonly IDataflowBlock pipelineEnd;

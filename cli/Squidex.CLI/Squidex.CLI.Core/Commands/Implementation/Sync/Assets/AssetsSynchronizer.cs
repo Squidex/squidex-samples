@@ -115,10 +115,16 @@ public sealed class AssetsSynchronizer(ILogger log) : ISynchronizer
 
         var batchIndex = 0;
 
+        var assetIds = new HashSet<string>();
+        var assetPaths = new HashSet<string?>();
+
         foreach (var (_, model) in models)
         {
             if (model?.Assets?.Count > 0)
             {
+                assetIds.UnionWith(model.Assets.Select(x => x.Id));
+                assetPaths.UnionWith(model.Assets.Select(x => x.FolderPath));
+
                 var uploader = new UploadPipeline(session, log, sync.FileSystem)
                 {
                     FilePathProvider = asset => asset.Id.GetBlobPath(),
@@ -165,6 +171,15 @@ public sealed class AssetsSynchronizer(ILogger log) : ISynchronizer
             }
 
             batchIndex++;
+        }
+
+        // Do not delete everything if the assets have not been exported.
+        if (options.DeleteAssets && assetIds.Count > 0)
+        {
+            var cleaner = new AssetsCleaner(session, log);
+
+            await cleaner.DeleteAssetsAsync(assetIds);
+            await cleaner.DeleteFoldersAsync(sync, assetPaths);
         }
     }
 

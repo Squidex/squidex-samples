@@ -11,7 +11,7 @@ using Newtonsoft.Json.Serialization;
 
 namespace Squidex.CLI;
 
-internal static class Helper
+public static class Helper
 {
     private static readonly JsonSerializerSettings SerializerSettings = new JsonSerializerSettings();
     private static readonly JsonSerializer Serializer;

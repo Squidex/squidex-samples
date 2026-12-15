@@ -38,7 +38,6 @@ public sealed class RulesSynchronizer(ILogger log) : ISynchronizer
         await current.Items.OrderBy(x => x.Created).Foreach(async (rule, i) =>
         {
             var ruleName = rule.Name;
-
             if (string.IsNullOrWhiteSpace(ruleName))
             {
                 ruleName = "<Unnammed>";
@@ -90,7 +89,6 @@ public sealed class RulesSynchronizer(ILogger log) : ISynchronizer
         }
 
         var current = await session.Client.ExtendableRules.GetRulesAsync();
-
         if (!current.Items.HasDistinctNames(x => x.Name))
         {
             log.WriteLine("ERROR: Can only sync rules when all current rules have distinct names.");
@@ -142,10 +140,9 @@ public sealed class RulesSynchronizer(ILogger log) : ISynchronizer
         foreach (var newRule in models)
         {
             var rule = rulesByName.GetValueOrDefault(newRule.Name);
-
             if (rule == null)
             {
-                return;
+                continue;
             }
 
             await log.DoVersionedAsync($"Rule '{newRule.Name}' updating", rule.Version, async () =>

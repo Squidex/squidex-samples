@@ -11,7 +11,7 @@ using Squidex.ClientLibrary;
 
 namespace Squidex.CLI.Commands.Implementation.Sync.Schemas;
 
-internal static class Extensions
+public static class Extensions
 {
     public static CreateSchemaDto ToCreate(this SchemaCreateModel model)
     {

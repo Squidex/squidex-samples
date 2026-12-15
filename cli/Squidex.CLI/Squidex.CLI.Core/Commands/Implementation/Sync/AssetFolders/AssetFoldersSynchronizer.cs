@@ -88,7 +88,7 @@ public sealed class AssetFoldersSynchronizer(ILogger log) : ISynchronizer
         }
     }
 
-    private static IEnumerable<IFile> GetFiles(IFileSystem fs)
+    public static IEnumerable<IFile> GetFiles(IFileSystem fs)
     {
         foreach (var file in fs.GetFiles(new FilePath("assetFolders"), ".json"))
         {

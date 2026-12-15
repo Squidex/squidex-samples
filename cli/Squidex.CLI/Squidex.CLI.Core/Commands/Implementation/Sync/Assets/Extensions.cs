@@ -12,7 +12,7 @@ using Squidex.ClientLibrary;
 
 namespace Squidex.CLI.Commands.Implementation.Sync.Assets;
 
-internal static class Extensions
+public static class Extensions
 {
     public static IFile GetBlobFile(this IFileSystem fs, string id)
     {

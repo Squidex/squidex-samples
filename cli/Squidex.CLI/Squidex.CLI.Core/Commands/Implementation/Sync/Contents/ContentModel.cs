@@ -10,7 +10,7 @@ using Squidex.ClientLibrary;
 
 namespace Squidex.CLI.Commands.Implementation.Sync.Contents;
 
-internal sealed class ContentModel
+public sealed class ContentModel
 {
     [Required]
     public string Schema { get; set; }
@@ -21,4 +21,8 @@ internal sealed class ContentModel
     public string? Id { get; set; }
 
     public string? Status { get; set; }
+
+    public ContentDraftModel? Draft { get; set; }
+
+    public ContentScheduleModel? Schedule { get; set; }
 }

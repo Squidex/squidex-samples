@@ -5,8 +5,15 @@
 //  All rights reserved. Licensed under the MIT license.
 // ==========================================================================
 
-using System.Runtime.CompilerServices;
+using System.ComponentModel.DataAnnotations;
 
-[assembly: InternalsVisibleTo("sq")]
-[assembly: InternalsVisibleTo("Squidex.CLI")]
-[assembly: InternalsVisibleTo("Squidex.CLI.Tests")]
+namespace Squidex.CLI.Commands.Implementation.Sync.Contents;
+
+public sealed class ContentScheduleModel
+{
+    [Required]
+    public string Status { get; set; }
+
+    [Required]
+    public DateTimeOffset DueTime { get; set; }
+}

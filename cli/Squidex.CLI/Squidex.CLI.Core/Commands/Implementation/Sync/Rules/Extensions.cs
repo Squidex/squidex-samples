@@ -12,7 +12,7 @@ using Squidex.ClientLibrary;
 
 namespace Squidex.CLI.Commands.Implementation.Sync.Rules;
 
-internal static class Extensions
+public static class Extensions
 {
     public static UpdateExtendableRuleDto ToUpdate(this RuleModel model)
     {
@@ -37,7 +37,6 @@ internal static class Extensions
         const string Suffix = "RuleTriggerDto";
 
         var name = trigger.GetType().Name;
-
         if (name.EndsWith(Suffix, StringComparison.OrdinalIgnoreCase))
         {
             name = name[..^Suffix.Length];

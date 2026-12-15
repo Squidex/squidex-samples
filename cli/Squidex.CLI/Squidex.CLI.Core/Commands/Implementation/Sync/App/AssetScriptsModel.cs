@@ -7,7 +7,7 @@
 
 namespace Squidex.CLI.Commands.Implementation.Sync.App;
 
-internal sealed class AssetScriptsModel
+public sealed class AssetScriptsModel
 {
     public string? Query { get; set; }
 

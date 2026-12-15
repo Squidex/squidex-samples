@@ -82,7 +82,7 @@ public sealed class AuthorImporter(ISession session, ILogger log)
                 logLine.WriteLine("Importing (success/failed)...");
             }
 
-            var lockObject = new object();
+            var lockObject = new Lock();
 
             var importBlock = new ActionBlock<AuthorRecord[]>(async authors =>
             {

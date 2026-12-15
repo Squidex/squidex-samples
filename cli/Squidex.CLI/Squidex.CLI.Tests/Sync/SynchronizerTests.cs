@@ -7,8 +7,6 @@
 
 using FakeItEasy;
 using Newtonsoft.Json.Linq;
-using Squidex.CLI.Commands.Implementation;
-using Squidex.CLI.Commands.Implementation.FileSystem;
 using Squidex.CLI.Commands.Implementation.Sync;
 using Squidex.CLI.Commands.Implementation.Sync.App;
 using Squidex.CLI.Commands.Implementation.Sync.Assets;
@@ -16,52 +14,19 @@ using Squidex.CLI.Commands.Implementation.Sync.Contents;
 using Squidex.CLI.Commands.Implementation.Sync.Rules;
 using Squidex.CLI.Commands.Implementation.Sync.Schemas;
 using Squidex.CLI.Commands.Implementation.Sync.Workflows;
-using Squidex.CLI.Configuration;
 using Squidex.ClientLibrary;
 using Xunit;
 
 namespace Squidex.CLI.Sync;
 
-public sealed class SynchronizerTests : IDisposable
+public sealed class SynchronizerTests : SynchronizerTestBase
 {
-    private const string Empty = "{ 'items': [], '_links': {} }";
-    private readonly DirectoryInfo folder = Directory.CreateTempSubdirectory("squidex-sync");
-    private readonly ILogger log = A.Fake<ILogger>();
-    private readonly StubServer server = new StubServer();
-    private readonly Session session;
-
-    public SynchronizerTests()
-    {
-        var options = new SquidexOptions
-        {
-            AppName = "my-app",
-            ClientId = "my-app:default",
-            ClientSecret = "secret",
-            ClientProvider = server,
-            Url = "https://squidex.test",
-        };
-
-        session = new Session(folder, new SquidexClient(options));
-
-        server.Setup("clients", Empty);
-        server.Setup("languages", Empty);
-        server.Setup("roles", Empty);
-        server.Setup("rules", Empty);
-        server.Setup("schemas", Empty);
-    }
-
-    public void Dispose()
-    {
-        folder.Delete(true);
-    }
-
     [Fact]
     public async Task Should_export_client_by_id()
     {
-        server.Setup("clients", "{ 'items': [{ 'id': 'mobile', 'name': 'Mobile App', 'role': 'Reader', '_links': {} }], '_links': {} }");
-        server.Setup("assets/scripts", "{ '_links': {} }");
+        Setup("clients", Items(new { id = "mobile", name = "Mobile App", role = "Reader" }));
 
-        await ExportAsync(new AppSynchronizer(log));
+        await ExportAsync(new AppSynchronizer(Log));
 
         Assert.Equal("Mobile App", ReadJson("app.json").SelectToken("clients.mobile.name")?.ToString());
     }
@@ -69,12 +34,14 @@ public sealed class SynchronizerTests : IDisposable
     [Fact]
     public async Task Should_sync_all_asset_scripts()
     {
-        server.Setup("assets/scripts", "{ 'query': 'script1', 'queryPre': 'script2', '_links': {} }");
+        var scripts = new { query = "script1", queryPre = "script2" };
 
-        await ExportAsync(new AppSynchronizer(log));
-        await ImportAsync(new AppSynchronizer(log));
+        Setup("assets/scripts", scripts);
 
-        Assert.Equal(["PUT assets/scripts {\"query\":\"script1\",\"queryPre\":\"script2\"}"], server.Changes);
+        await ExportAsync(new AppSynchronizer(Log));
+        await ImportAsync(new AppSynchronizer(Log));
+
+        AssertJson(scripts, GetChange("PUT assets/scripts"));
     }
 
     [Theory]
@@ -82,78 +49,110 @@ public sealed class SynchronizerTests : IDisposable
     [InlineData(true, 1)]
     public async Task Should_only_update_current_client_if_configured(bool update, int expectedChanges)
     {
-        var clients = "{ 'items': [{ 'id': 'default', 'name': 'default', 'role': 'Owner', '_links': {} }], '_links': {} }";
+        var clients = Items(new { id = "default", name = "default", role = "Owner" });
 
-        server.Setup("clients", clients);
-        server.Setup("clients/default", clients);
+        Setup("clients", clients);
+        Setup("clients/default", clients);
 
-        WriteFile("app.json", "{ 'clients': { 'default': { 'role': 'Reader' } }, 'roles': {}, 'languages': {}, 'contributors': {} }");
+        WriteApp(clients: new { @default = new { role = "Reader" } });
 
-        await ImportAsync(new AppSynchronizer(log), new SyncOptions { UpdateCurrentClient = update });
+        await ImportAsync(new AppSynchronizer(Log), new SyncOptions { UpdateCurrentClient = update });
 
-        Assert.Equal(expectedChanges, server.Changes.Count);
+        Assert.Equal(expectedChanges, GetChanges().Count);
     }
 
     [Fact]
     public async Task Should_create_roles_before_clients_and_delete_roles_afterwards()
     {
-        var roles = "{ 'items': [{ 'name': 'old', '_links': {} }, { 'name': 'new', '_links': {} }], '_links': {} }";
+        Setup("roles", Items(new { name = "old" }));
+        Setup("roles/new", Items());
+        Setup("roles/old", Items());
+        Setup("clients", Items(new { id = "mobile", role = "old" }));
+        Setup("clients/mobile", Items());
 
-        server.Setup("roles", "{ 'items': [{ 'name': 'old', '_links': {} }], '_links': {} }");
-        server.Setup("roles/new", roles);
-        server.Setup("roles/old", roles);
-        server.Setup("clients", "{ 'items': [{ 'id': 'mobile', 'role': 'old', '_links': {} }], '_links': {} }");
-        server.Setup("clients/mobile", Empty);
+        WriteApp(
+            clients: new { mobile = new { role = "new" } },
+            roles: new { @new = new { permissions = Array.Empty<string>() } });
 
-        WriteFile("app.json", "{ 'clients': { 'mobile': { 'role': 'new' } }, 'roles': { 'new': { 'permissions': [] } }, 'languages': {}, 'contributors': {} }");
+        await ImportAsync(new AppSynchronizer(Log), new SyncOptions { Delete = true });
 
-        await ImportAsync(new AppSynchronizer(log), new SyncOptions { Delete = true });
-
-        Assert.Equal(["POST roles", "PUT clients/mobile", "DELETE roles/old"], server.Changes.Select(WithoutBody));
+        Assert.Equal(["POST roles", "PUT clients/mobile", "DELETE roles/old"], GetChanges().Select(x => x.Request));
     }
 
     [Fact]
     public async Task Should_only_delete_workflows_that_are_not_in_folder()
     {
-        server.Setup("workflows", "{ 'items': [{ 'id': '1', 'name': 'keep', 'steps': {}, 'schemaIds': [], '_links': {} }, { 'id': '2', 'name': 'obsolete', 'steps': {}, 'schemaIds': [], '_links': {} }], '_links': {} }");
-        server.Setup("workflows/1", Empty);
-        server.Setup("workflows/2", Empty);
+        Setup("workflows", Items(
+            new { id = "1", name = "keep", steps = new { }, schemaIds = Array.Empty<string>() },
+            new { id = "2", name = "obsolete", steps = new { }, schemaIds = Array.Empty<string>() }));
+        Setup("workflows/1", Items());
+        Setup("workflows/2", Items());
 
-        WriteFile("workflows/workflow0.json", "{ 'name': 'keep', 'steps': { 'Draft': {} }, 'schemaIds': [], 'initial': 'Draft' }");
+        WriteJson("workflows/workflow0.json", new
+        {
+            name = "keep",
+            initial = "Draft",
+            schemaIds = Array.Empty<string>(),
+            steps = new { Draft = new { } },
+        });
 
-        await ImportAsync(new WorkflowsSynchronizer(log), new SyncOptions { Delete = true });
+        await ImportAsync(new WorkflowsSynchronizer(Log), new SyncOptions { Delete = true });
 
-        Assert.Equal(["DELETE workflows/2", "PUT workflows/1"], server.Changes.Select(WithoutBody));
+        Assert.Equal(["DELETE workflows/2", "PUT workflows/1"], GetChanges().Select(x => x.Request));
     }
 
     [Fact]
     public async Task Should_sync_rule_with_flow()
     {
-        var flow = "{ 'initialStepId': 'a', 'steps': { 'a': { 'step': { 'stepType': 'Script', 'script': 'x' }, 'nextStepId': 'b' }, 'b': { 'step': { 'stepType': 'Custom', 'MyValue': 42 } } } }";
-        var rule = $"{{ 'id': '1', 'name': 'my-rule', 'isEnabled': true, 'trigger': {{ 'triggerType': 'Manual' }}, 'flow': {flow}, '_links': {{}} }}";
+        var flow = new
+        {
+            initialStepId = "a",
+            steps = new
+            {
+                a = new { step = new { stepType = "Script", script = "x" }, nextStepId = "b" },
+                b = new { step = new { stepType = "Custom", MyValue = 42 } },
+            },
+        };
 
-        server.Setup("rules", $"{{ 'items': [{rule}], '_links': {{}} }}");
-        server.Setup("rules/1", rule);
+        var rule = new
+        {
+            id = "1",
+            name = "my-rule",
+            isEnabled = true,
+            trigger = new { triggerType = "Manual" },
+            flow,
+        };
 
-        await ExportAsync(new RulesSynchronizer(log));
-        await ImportAsync(new RulesSynchronizer(log));
+        Setup("rules", Items(rule));
+        Setup("rules/1", rule);
 
-        var request = ParseBody(Assert.Single(server.Changes));
+        await ExportAsync(new RulesSynchronizer(Log));
+        await ImportAsync(new RulesSynchronizer(Log));
 
-        Assert.True(JToken.DeepEquals(JObject.Parse(flow), request["flow"]));
+        var request = Assert.Single(GetChanges()).Body!;
+
+        AssertJson(flow, request["flow"]);
     }
 
     [Fact]
     public async Task Should_still_import_rule_with_action()
     {
-        server.Setup("rules", "{ 'items': [{ 'id': '1', 'name': 'my-rule', 'isEnabled': true, '_links': {} }], '_links': {} }");
-        server.Setup("rules/1", "{ 'id': '1', 'name': 'my-rule', 'isEnabled': true, '_links': {} }");
+        var rule = new { id = "1", name = "my-rule", isEnabled = true };
 
-        WriteFile("rules/rule0.json", "{ 'name': 'my-rule', 'isEnabled': true, 'trigger': { 'triggerType': 'Manual' }, 'action': { 'actionType': 'Script', 'script': 'x' } }");
+        Setup("rules", Items(rule));
+        Setup("rules/1", rule);
 
-        await ImportAsync(new RulesSynchronizer(log));
+        WriteJson("rules/rule0.json", new
+        {
+            name = "my-rule",
+            isEnabled = true,
+            trigger = new { triggerType = "Manual" },
+            action = new { actionType = "Script", script = "x" },
+        });
 
-        var request = ParseBody(Assert.Single(server.Changes));
+        await ImportAsync(new RulesSynchronizer(Log));
+
+        var request = Assert.Single(GetChanges()).Body!;
 
         Assert.Equal("Script", request.SelectToken("action.actionType")?.ToString());
     }
@@ -163,17 +162,17 @@ public sealed class SynchronizerTests : IDisposable
     {
         SetupAssets();
 
-        await ImportAsync(new AssetsSynchronizer(log));
+        await ImportAsync(new AssetsSynchronizer(Log));
 
-        var annotate = ParseBody(server.Changes.First(x => x.StartsWith("POST assets/bulk", StringComparison.Ordinal)));
+        var annotate = GetChanges().First(x => x.Request == "POST assets/bulk").Body!;
 
         Assert.Equal("my-slug", annotate.SelectToken("jobs[0].slug")?.ToString());
         Assert.Equal("my-tag", annotate.SelectToken("jobs[0].tags[0]")?.ToString());
         Assert.Equal("my-value", annotate.SelectToken("jobs[0].metadata.key")?.ToString());
         Assert.True(annotate.SelectToken("jobs[0].isProtected")?.Value<bool>());
 
-        A.CallTo(() => log.StepSkipped(A<string>._)).MustNotHaveHappened();
-        A.CallTo(() => log.StepFailed(A<string>._)).MustNotHaveHappened();
+        A.CallTo(() => Log.StepSkipped(A<string>._)).MustNotHaveHappened();
+        A.CallTo(() => Log.StepFailed(A<string>._)).MustNotHaveHappened();
     }
 
     [Fact]
@@ -181,9 +180,9 @@ public sealed class SynchronizerTests : IDisposable
     {
         SetupAssets();
 
-        await ImportAsync(new AssetsSynchronizer(log), new SyncOptions { SkipAssets = true });
+        await ImportAsync(new AssetsSynchronizer(Log), new SyncOptions { SkipAssets = true });
 
-        Assert.Empty(server.Changes);
+        Assert.Empty(GetChanges());
     }
 
     [Theory]
@@ -192,7 +191,7 @@ public sealed class SynchronizerTests : IDisposable
     [InlineData("en", "iv,en")]
     public void Should_filter_content_languages(string? languages, string expected)
     {
-        var field = JObject.Parse("{ 'iv': 1, 'en': 2, 'de': 3 }");
+        var field = JObject.FromObject(new { iv = 1, en = 2, de = 3 });
 
         var model = new ContentsModel
         {
@@ -209,7 +208,11 @@ public sealed class SynchronizerTests : IDisposable
     [Fact]
     public async Task Should_map_references_and_folders_of_rich_text_fields()
     {
-        server.Setup("assets/folders", "{ 'items': [], 'path': [{ 'id': 'folder1', 'folderName': 'images', '_links': {} }], '_links': {} }");
+        Setup("assets/folders", new
+        {
+            items = Array.Empty<object>(),
+            path = new[] { new { id = "folder1", folderName = "images" } },
+        });
 
         var properties = new RichTextFieldPropertiesDto { FolderId = "folder1", SchemaIds = ["id1"] };
 
@@ -219,7 +222,7 @@ public sealed class SynchronizerTests : IDisposable
         };
 
         await schema.MapReferencesAsync(new Dictionary<string, string> { ["id1"] = "blog" });
-        await schema.MapFoldersAsync(new AssetFolderTree(session.Client.Assets), true);
+        await schema.MapFoldersAsync(new AssetFolderTree(Session.Client.Assets), true);
 
         Assert.Equal(["blog"], properties.SchemaIds);
         Assert.Equal("images", properties.FolderId);
@@ -227,52 +230,29 @@ public sealed class SynchronizerTests : IDisposable
 
     private void SetupAssets()
     {
-        server.Setup("assets/1", "{ 'id': '1', '_links': {} }");
-        server.Setup("assets/2", "{ 'id': '2', '_links': {} }");
-        server.Setup("assets/bulk", "[{ 'jobIndex': 0, 'id': '1' }, { 'jobIndex': 1, 'id': '2' }]");
+        Setup("assets/1", new { id = "1" });
+        Setup("assets/2", new { id = "2" });
+        Setup("assets/bulk", new[]
+        {
+            new { jobIndex = 0, id = "1" },
+            new { jobIndex = 1, id = "2" },
+        });
+
+        var asset1 = new
+        {
+            id = "1",
+            fileName = "1.txt",
+            isProtected = true,
+            metadata = new { key = "my-value" },
+            mimeType = "text/plain",
+            slug = "my-slug",
+            tags = new[] { "my-tag" },
+        };
+
+        var asset2 = new { id = "2", fileName = "2.txt", mimeType = "text/plain" };
 
         WriteFile("assets/files/1.blob", "1");
         WriteFile("assets/files/2.blob", "2");
-        WriteFile("assets/0.json", "{ 'assets': [{ 'id': '1', 'mimeType': 'text/plain', 'fileName': '1.txt', 'slug': 'my-slug', 'tags': ['my-tag'], 'metadata': { 'key': 'my-value' }, 'isProtected': true }, { 'id': '2', 'mimeType': 'text/plain', 'fileName': '2.txt' }] }");
-    }
-
-    private async Task ExportAsync(ISynchronizer synchronizer)
-    {
-        using (var fs = await FileSystems.CreateAsync(folder.FullName))
-        {
-            await synchronizer.ExportAsync(new SyncService(fs, session), new SyncOptions(), session);
-        }
-    }
-
-    private async Task ImportAsync(ISynchronizer synchronizer, SyncOptions? options = null)
-    {
-        using (var fs = await FileSystems.CreateAsync(folder.FullName))
-        {
-            await synchronizer.ImportAsync(new SyncService(fs, session), options ?? new SyncOptions(), session);
-        }
-    }
-
-    private void WriteFile(string path, string content)
-    {
-        var file = new FileInfo(Path.Combine(folder.FullName, path));
-
-        file.Directory!.Create();
-
-        File.WriteAllText(file.FullName, content.Replace('\'', '"'));
-    }
-
-    private JObject ReadJson(string path)
-    {
-        return JObject.Parse(File.ReadAllText(Path.Combine(folder.FullName, path)));
-    }
-
-    private static JObject ParseBody(string request)
-    {
-        return JObject.Parse(request[request.IndexOf('{', StringComparison.Ordinal)..]);
-    }
-
-    private static string WithoutBody(string request)
-    {
-        return string.Join(' ', request.Split(' ').Take(2));
+        WriteJson("assets/0.json", new { assets = new object[] { asset1, asset2 } });
     }
 }

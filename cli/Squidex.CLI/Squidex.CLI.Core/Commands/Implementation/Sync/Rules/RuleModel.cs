@@ -12,7 +12,7 @@ using Squidex.ClientLibrary;
 
 namespace Squidex.CLI.Commands.Implementation.Sync.Rules;
 
-internal sealed class RuleModel
+public sealed class RuleModel
 {
     public bool IsEnabled { get; set; }
 
@@ -33,7 +33,7 @@ internal sealed class RuleModel
     {
         set
         {
-            Action = [with(JObject.FromObject(value))];
+            Action = new DynamicRuleAction(JObject.FromObject(value));
         }
     }
 }

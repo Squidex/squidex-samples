@@ -29,7 +29,7 @@ public sealed class SyncService : ISyncService
 
     public AssetFolderTree Folders { get; }
 
-    internal sealed class CamelCaseExceptDictionaryKeysResolver : CamelCasePropertyNamesContractResolver
+    public sealed class CamelCaseExceptDictionaryKeysResolver : CamelCasePropertyNamesContractResolver
     {
         protected override JsonDictionaryContract CreateDictionaryContract(Type objectType)
         {
@@ -87,7 +87,6 @@ public sealed class SyncService : ISyncService
         var jsonSchema = GetSchema<T>();
 
         var errors = jsonSchema.Validate(jsonText);
-
         if (errors.Count != 0)
         {
             log.WriteLine("File {0} is not valid", file.FullName);
