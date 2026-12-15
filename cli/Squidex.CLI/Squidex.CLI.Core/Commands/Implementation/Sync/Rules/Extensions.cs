@@ -6,6 +6,7 @@
 // ==========================================================================
 
 using System.Globalization;
+using Newtonsoft.Json.Linq;
 using Squidex.CLI.Commands.Implementation.Utils;
 using Squidex.ClientLibrary;
 
@@ -45,8 +46,13 @@ internal static class Extensions
         return name;
     }
 
-    public static string TypeName(this DynamicRuleAction action)
+    public static string ActionName(this RuleModel model)
     {
-        return action.GetValueOrDefault("actionType")?.ToString() ?? string.Empty;
+        if (model.Flow?["steps"] is JObject steps)
+        {
+            return string.Join(", ", steps.PropertyValues().Select(x => x.SelectToken("step.stepType")));
+        }
+
+        return model.Action?.GetValueOrDefault("actionType")?.ToString() ?? string.Empty;
     }
 }

@@ -202,7 +202,7 @@ internal static class Extensions
 
         private void ClearLanguages(ContentModel model)
         {
-            if (languages == null || languages.Count > 0)
+            if (languages is not { Count: > 0 })
             {
                 return;
             }

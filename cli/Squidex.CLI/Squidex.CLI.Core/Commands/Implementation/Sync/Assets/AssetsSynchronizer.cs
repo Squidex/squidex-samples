@@ -103,6 +103,12 @@ public sealed class AssetsSynchronizer(ILogger log) : ISynchronizer
 
     public async Task ImportAsync(ISyncService sync, SyncOptions options, ISession session)
     {
+        if (options.SkipAssets)
+        {
+            log.WriteLine("Assets synchronization skipped.");
+            return;
+        }
+
         var models =
             GetFiles(sync.FileSystem)
                 .Select(x => (x, sync.Read<AssetsModel>(x, log)));
@@ -133,7 +139,7 @@ public sealed class AssetsSynchronizer(ILogger log) : ISynchronizer
                 // Use separate batches to not cause issues with older Squidex version.
                 var annotateBatch = new BulkUpdateAssetsDto
                 {
-                    Jobs = new List<BulkUpdateAssetsJobDto>(),
+                    Jobs = [],
                 };
 
                 foreach (var asset in model.Assets)
@@ -145,7 +151,7 @@ public sealed class AssetsSynchronizer(ILogger log) : ISynchronizer
 
                 var moveBatch = new BulkUpdateAssetsDto
                 {
-                    Jobs = new List<BulkUpdateAssetsJobDto>(),
+                    Jobs = [],
                 };
 
                 foreach (var asset in model.Assets)
@@ -169,21 +175,15 @@ public sealed class AssetsSynchronizer(ILogger log) : ISynchronizer
 
         foreach (var asset in model.Assets)
         {
-            // We create wo commands per asset.
-            var result1 = results.FirstOrDefault(x => x.JobIndex == (index * 2));
-            var result2 = results.FirstOrDefault(x => x.JobIndex == (index * 2) + 1);
+            var result = results.FirstOrDefault(x => x.JobIndex == index);
 
             log.StepStart($"{name} #{batchIndex}/{index}");
 
-            if (result1?.Error != null)
+            if (result?.Error != null)
             {
-                log.StepFailed(result1.Error.ToString());
+                log.StepFailed(result.Error.ToString());
             }
-            else if (result2?.Error != null)
-            {
-                log.StepFailed(result2.Error.ToString());
-            }
-            else if (result1?.Id != null && result2?.Id != null)
+            else if (result?.Id != null)
             {
                 log.StepSuccess();
             }
@@ -213,8 +213,8 @@ public sealed class AssetsSynchronizer(ILogger log) : ISynchronizer
 
         var sample = new AssetsModel
         {
-            Assets = new List<AssetModel>
-            {
+            Assets =
+            [
                 new AssetModel
                 {
                     Id = Guid.NewGuid().ToString(),
@@ -222,7 +222,7 @@ public sealed class AssetsSynchronizer(ILogger log) : ISynchronizer
                     FileHash = "<Optional Hash>",
                     MimeType = "plain/text",
                 },
-            },
+            ],
         };
 
         await sync.WriteWithSchema(new FilePath("assets", "__asset.json"), sample, Ref);

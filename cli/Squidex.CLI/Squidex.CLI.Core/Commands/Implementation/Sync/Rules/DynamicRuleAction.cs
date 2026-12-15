@@ -21,8 +21,13 @@ internal sealed class DynamicRuleAction : Dictionary<string, JToken?>
     {
     }
 
-    public static implicit operator JObject(DynamicRuleAction other)
+    public static implicit operator JObject?(DynamicRuleAction? other)
     {
+        if (other == null)
+        {
+            return null;
+        }
+
         var result = new JObject();
 
         foreach (var (key, value) in other)

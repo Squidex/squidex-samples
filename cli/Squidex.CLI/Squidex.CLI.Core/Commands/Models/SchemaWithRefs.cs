@@ -24,7 +24,7 @@ public sealed class SchemaWithRefs<T> where T : class
     {
         Schema = schema;
 
-        ReferencedSchemas = new Dictionary<string, string>();
+        ReferencedSchemas = [];
     }
 
     public static SchemaWithRefs<T> Parse(string json)

@@ -34,7 +34,7 @@ public sealed class AssetFoldersSynchronizer(ILogger log) : ISynchronizer
     {
         var model = new AssetFoldersModel
         {
-            Paths = new List<string>(),
+            Paths = [],
         };
 
         async Task QueryAsync(string id)
@@ -105,12 +105,12 @@ public sealed class AssetFoldersSynchronizer(ILogger log) : ISynchronizer
 
         var sample = new AssetFoldersModel
         {
-            Paths = new List<string>
-            {
+            Paths =
+            [
                 "images",
                 "documents",
                 "videos",
-            },
+            ],
         };
 
         await sync.WriteWithSchema(new FilePath("assetFolders", "__assetFolder.json"), sample, Ref);

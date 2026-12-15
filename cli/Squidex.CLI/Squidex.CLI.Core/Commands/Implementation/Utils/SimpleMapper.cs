@@ -102,7 +102,7 @@ internal static class SimpleMapper
 
     private static class ClassMapper<TSource, TTarget> where TSource : class where TTarget : class
     {
-        private static readonly List<PropertyMapper> Mappers = new List<PropertyMapper>();
+        private static readonly List<PropertyMapper> Mappers = [];
 
         static ClassMapper()
         {

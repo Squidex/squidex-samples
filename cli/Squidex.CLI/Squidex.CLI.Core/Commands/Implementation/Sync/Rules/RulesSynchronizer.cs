@@ -44,6 +44,12 @@ public sealed class RulesSynchronizer(ILogger log) : ISynchronizer
                 ruleName = "<Unnammed>";
             }
 
+            if (rule.Flow != null)
+            {
+                // The server ignores the deprecated action if a flow is defined.
+                rule.Action = null;
+            }
+
             await log.DoSafeAsync($"Exporting {ruleName} ({rule.Id})", async () =>
             {
                 await sync.WriteWithSchemaAs<RuleModel>(new FilePath("rules", $"rule{i}.json"), rule, Ref);
@@ -62,7 +68,7 @@ public sealed class RulesSynchronizer(ILogger log) : ISynchronizer
 
         if (models.Count > 0)
         {
-            var rows = models.Select(x => new object[] { x.Name, x.Trigger.TypeName(), x.Action.TypeName() }).OrderBy(x => x[0]).ToArray();
+            var rows = models.Select(x => new object[] { x.Name, x.Trigger.TypeName(), x.ActionName() }).OrderBy(x => x[0]).ToArray();
 
             writer.Table(["Name", "Trigger", "Action"], rows);
         }

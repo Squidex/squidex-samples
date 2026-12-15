@@ -42,7 +42,7 @@ internal static class Extensions
     {
         var bulkJob = model.ToJob(BulkUpdateAssetType.Annotate);
 
-        SimpleMapper.Map(bulkJob, model, CultureInfo.InvariantCulture);
+        SimpleMapper.Map(model, bulkJob, CultureInfo.InvariantCulture);
 
         return bulkJob;
     }

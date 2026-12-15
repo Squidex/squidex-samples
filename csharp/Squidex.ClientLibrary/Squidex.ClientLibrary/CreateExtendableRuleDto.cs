@@ -36,7 +36,15 @@ public sealed class CreateExtendableRuleDto
     /// <value>
     /// The rule action.
     /// </value>
-    public JObject Action { get; set; }
+    public JObject? Action { get; set; }
+
+    /// <summary>
+    /// Gets or sets the rule flow as dynamic object.
+    /// </summary>
+    /// <value>
+    /// The rule flow as dynamic object.
+    /// </value>
+    public JObject? Flow { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether this rule is enabled.

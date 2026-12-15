@@ -22,8 +22,9 @@ internal sealed class RuleModel
     [Required]
     public RuleTriggerDto Trigger { get; set; }
 
-    [Required]
-    public DynamicRuleAction Action { get; set; }
+    public DynamicRuleAction? Action { get; set; }
+
+    public JObject? Flow { get; set; }
 
     [JsonIgnore]
 #pragma warning disable CS0618 // Type or member is obsolete
@@ -32,7 +33,7 @@ internal sealed class RuleModel
     {
         set
         {
-            Action = new DynamicRuleAction(JObject.FromObject(value));
+            Action = [with(JObject.FromObject(value))];
         }
     }
 }

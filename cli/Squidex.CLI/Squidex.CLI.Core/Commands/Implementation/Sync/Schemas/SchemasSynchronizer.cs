@@ -176,8 +176,8 @@ public sealed class SchemasSynchronizer(ILogger log) : ISynchronizer
                 {
                     Label = "My Schema",
                 },
-                Fields = new List<UpsertSchemaFieldDto>
-                {
+                Fields =
+                [
                     new UpsertSchemaFieldDto
                     {
                         Name = "my-string",
@@ -187,7 +187,7 @@ public sealed class SchemasSynchronizer(ILogger log) : ISynchronizer
                         },
                         Partitioning = "invariant",
                     },
-                },
+                ],
                 IsPublished = true,
             },
         };

@@ -28,18 +28,18 @@ public sealed class AppSynchronizer(ILogger log) : ISynchronizer
     {
         var model = new AppModel
         {
-            Contributors = new Dictionary<string, AppContributorModel>(),
+            Contributors = [],
         };
 
         await log.DoSafeAsync("Exporting clients", async () =>
         {
             var clients = await session.Client.Apps.GetClientsAsync();
 
-            model.Clients = new Dictionary<string, AppClientModel>();
+            model.Clients = [];
 
             foreach (var client in clients.Items)
             {
-                model.Clients[client.Name] = client.ToModel();
+                model.Clients[client.Id] = client.ToModel();
             }
         });
 
@@ -47,7 +47,7 @@ public sealed class AppSynchronizer(ILogger log) : ISynchronizer
         {
             var languages = await session.Client.Apps.GetLanguagesAsync();
 
-            model.Languages = new Dictionary<string, UpdateLanguageDto>();
+            model.Languages = [];
 
             foreach (var language in languages.Items)
             {
@@ -59,7 +59,7 @@ public sealed class AppSynchronizer(ILogger log) : ISynchronizer
         {
             var roles = await session.Client.Apps.GetRolesAsync();
 
-            model.Roles = new Dictionary<string, AppRoleModel>();
+            model.Roles = [];
 
             foreach (var role in roles.Items.Where(x => !x.IsDefaultRole))
             {
@@ -139,9 +139,11 @@ public sealed class AppSynchronizer(ILogger log) : ISynchronizer
 
         var model = sync.Read<AppModel>(appFile, log);
 
+        // Clients and contributors can only be assigned to existing roles and only unused roles can be deleted.
+        await SynchronizeRolesAsync(model, session);
         await SynchronizeClientsAsync(model, options, session);
-        await SynchronizeRolesAsync(model, options, session);
         await SynchronizeContributorsAsync(model, session);
+        await DeleteRolesAsync(model, options, session);
         await SynchronizeLanguagesAsync(model, options, session);
         await SynchronizeAssetScriptsAsync(model, session);
     }
@@ -167,9 +169,7 @@ public sealed class AppSynchronizer(ILogger log) : ISynchronizer
         {
             foreach (var client in current.Items)
             {
-                var generatedClientId = $"{session.App}:{client.Id}";
-
-                if (model.Clients.ContainsKey(client.Id) || session.ClientId.Equals(generatedClientId, StringComparison.Ordinal))
+                if (model.Clients.ContainsKey(client.Id) || IsCurrentClient(session, client.Id))
                 {
                     continue;
                 }
@@ -207,7 +207,7 @@ public sealed class AppSynchronizer(ILogger log) : ISynchronizer
                 continue;
             }
 
-            if (!options.UpdateCurrentClient && session.ClientId.Equals(clientId, StringComparison.Ordinal))
+            if (!options.UpdateCurrentClient && IsCurrentClient(session, clientId))
             {
                 continue;
             }
@@ -274,28 +274,9 @@ public sealed class AppSynchronizer(ILogger log) : ISynchronizer
         }
     }
 
-    private async Task SynchronizeRolesAsync(AppModel model, SyncOptions options, ISession session)
+    private async Task SynchronizeRolesAsync(AppModel model, ISession session)
     {
         var current = await session.Client.Apps.GetRolesAsync();
-
-        if (options.Delete)
-        {
-            foreach (var role in current.Items)
-            {
-                if (model.Roles.ContainsKey(role.Name) ||
-                    role.IsDefaultRole ||
-                    role.NumClients > 0 ||
-                    role.NumContributors > 0)
-                {
-                    continue;
-                }
-
-                await log.DoSafeAsync($"Role '{role.Name}' deleting", async () =>
-                {
-                    await session.Client.Apps.DeleteRoleAsync(role.Name);
-                });
-            }
-        }
 
         foreach (var (roleName, _) in model.Roles)
         {
@@ -332,6 +313,39 @@ public sealed class AppSynchronizer(ILogger log) : ISynchronizer
         }
     }
 
+    private async Task DeleteRolesAsync(AppModel model, SyncOptions options, ISession session)
+    {
+        if (!options.Delete)
+        {
+            return;
+        }
+
+        var current = await session.Client.Apps.GetRolesAsync();
+
+        foreach (var role in current.Items)
+        {
+            if (model.Roles.ContainsKey(role.Name) || role.IsDefaultRole)
+            {
+                continue;
+            }
+
+            if (role.NumClients > 0 || role.NumContributors > 0)
+            {
+                continue;
+            }
+
+            await log.DoSafeAsync($"Role '{role.Name}' deleting", async () =>
+            {
+                await session.Client.Apps.DeleteRoleAsync(role.Name);
+            });
+        }
+    }
+
+    private static bool IsCurrentClient(ISession session, string clientId)
+    {
+        return session.ClientId.Equals($"{session.App}:{clientId}", StringComparison.Ordinal);
+    }
+
     private async Task SynchronizeAssetScriptsAsync(AppModel model, ISession session)
     {
         if (model.AssetScripts == null)
@@ -357,10 +371,10 @@ public sealed class AppSynchronizer(ILogger log) : ISynchronizer
             {
                 ["custom"] = new AppRoleModel
                 {
-                    Permissions = new List<string>
-                    {
+                    Permissions =
+                    [
                         "schemas.*",
-                    },
+                    ],
                 },
             },
             Clients = new Dictionary<string, AppClientModel>

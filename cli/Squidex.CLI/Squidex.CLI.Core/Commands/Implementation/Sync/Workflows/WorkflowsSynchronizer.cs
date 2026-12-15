@@ -95,12 +95,11 @@ public sealed class WorkflowsSynchronizer(ILogger log) : ISynchronizer
         {
             foreach (var (name, workflow) in workflowsByName.ToList())
             {
-                if (models.TrueForAll(x => x.Name == name))
+                if (models.TrueForAll(x => x.Name != name))
                 {
                     await log.DoSafeAsync($"Workflow '{name}' deleting", async () =>
                     {
                         await session.Client.Apps.DeleteWorkflowAsync(workflow.Id);
-
                         workflowsByName.Remove(name);
                     });
                 }

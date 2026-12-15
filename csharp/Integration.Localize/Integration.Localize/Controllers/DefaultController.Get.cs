@@ -21,7 +21,7 @@ public partial class DefaultController : ControllerBase
 
         var response = new CacheResponse
         {
-            Items = new List<UniqueItemIdentifier>()
+            Items = []
         };
 
         var schemas =
@@ -60,7 +60,7 @@ public partial class DefaultController : ControllerBase
 
         var response = new CacheItemsResponse
         {
-            Items = new List<CacheItem>()
+            Items = []
         };
 
         var languages =
@@ -140,7 +140,7 @@ public partial class DefaultController : ControllerBase
 
         var response = new TranslateResponse
         {
-            Items = new List<ContentItem>()
+            Items = []
         };
 
         var fieldsById = body.Items.Select(x => new

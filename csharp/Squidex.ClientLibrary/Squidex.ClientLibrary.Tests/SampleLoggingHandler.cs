@@ -12,7 +12,7 @@ namespace Squidex.ClientLibrary.Tests;
 
 internal sealed class SampleLoggingHandler : DelegatingHandler
 {
-    public ConcurrentBag<(string Url, bool IsAuthorized, HttpStatusCode StatusCode)> Log { get; } = new ();
+    public ConcurrentBag<(string Url, bool IsAuthorized, HttpStatusCode StatusCode)> Log { get; } = [];
 
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {

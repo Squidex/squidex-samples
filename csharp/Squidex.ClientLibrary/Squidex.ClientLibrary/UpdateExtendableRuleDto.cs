@@ -36,5 +36,13 @@ public sealed class UpdateExtendableRuleDto
     /// <value>
     /// The optional new action.
     /// </value>
-    public JObject Action { get; set; }
+    public JObject? Action { get; set; }
+
+    /// <summary>
+    /// Gets or sets the optional new flow as dynamic object.
+    /// </summary>
+    /// <value>
+    /// The optional new flow as dynamic object.
+    /// </value>
+    public JObject? Flow { get; set; }
 }

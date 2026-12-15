@@ -223,8 +223,8 @@ public sealed class ContentsSynchronizer(ILogger log) : ISynchronizer
 
         var sample = new ContentsModel
         {
-            Contents = new List<ContentModel>
-            {
+            Contents =
+            [
                 new ContentModel
                 {
                     Schema = "my-schema",
@@ -241,7 +241,7 @@ public sealed class ContentsSynchronizer(ILogger log) : ISynchronizer
                     },
                     Status = "Published",
                 },
-            },
+            ],
         };
 
         await sync.WriteWithSchema(new FilePath("contents", "__contents.json"), sample, Ref);
