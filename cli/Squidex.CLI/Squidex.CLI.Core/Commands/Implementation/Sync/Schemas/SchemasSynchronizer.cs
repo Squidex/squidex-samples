@@ -55,16 +55,18 @@ public sealed class SchemasSynchronizer(ILogger log) : ISynchronizer
     public async Task ExportAsync(ISyncService sync, SyncOptions options, ISession session)
     {
         var current = await session.Client.Schemas.GetSchemasAsync();
-
         var schemaMap = current.Items.ToDictionary(x => x.Id, x => x.Name);
+        var schemaIndexes = new SchemaIndexes(session, log);
 
         foreach (var schema in current.Items.OrderBy(x => x.Name))
         {
+            SchemaModel? model = null;
+
             await log.DoSafeAsync($"Exporting '{schema.Name}'", async () =>
             {
                 var details = await session.Client.Schemas.GetSchemaAsync(schema.Name);
 
-                var model = new SchemaModel
+                model = new SchemaModel
                 {
                     Name = schema.Name,
                     Schema = sync.Convert<SynchronizeSchemaDto>(details),
@@ -74,7 +76,17 @@ public sealed class SchemasSynchronizer(ILogger log) : ISynchronizer
 
                 await model.Schema.MapReferencesAsync(schemaMap);
                 await model.Schema.MapFoldersAsync(sync.Folders, true);
+            });
 
+            if (model == null)
+            {
+                continue;
+            }
+
+            await schemaIndexes.ExportAsync(model);
+
+            await log.DoSafeAsync($"Writing '{schema.Name}'", async () =>
+            {
                 await sync.WriteWithSchema(new FilePath($"schemas", $"{schema.Name}.json"), model, Ref);
             });
         }
@@ -150,6 +162,13 @@ public sealed class SchemasSynchronizer(ILogger log) : ISynchronizer
                 return result.Version;
             });
         }
+
+        var indexes = new SchemaIndexes(session, log);
+
+        foreach (var model in models)
+        {
+            await indexes.ImportAsync(model, options.Delete);
+        }
     }
 
     private static IEnumerable<IFile> GetSchemaFiles(IFileSystem fs)
@@ -176,8 +195,8 @@ public sealed class SchemasSynchronizer(ILogger log) : ISynchronizer
                 {
                     Label = "My Schema",
                 },
-                Fields = new List<UpsertSchemaFieldDto>
-                {
+                Fields =
+                [
                     new UpsertSchemaFieldDto
                     {
                         Name = "my-string",
@@ -187,7 +206,7 @@ public sealed class SchemasSynchronizer(ILogger log) : ISynchronizer
                         },
                         Partitioning = "invariant",
                     },
-                },
+                ],
                 IsPublished = true,
             },
         };

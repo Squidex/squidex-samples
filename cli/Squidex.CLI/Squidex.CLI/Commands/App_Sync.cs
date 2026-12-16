@@ -5,6 +5,7 @@
 //  All rights reserved. Licensed under the MIT license.
 // ==========================================================================
 
+using System.Globalization;
 using CommandDotNet;
 using ConsoleTables;
 using FluentValidation;
@@ -109,8 +110,14 @@ public sealed partial class App
             [Option("content-action", Description = "Defines how to handle content.")]
             public ContentAction ContentAction { get; set; }
 
-            [Option("delete", Description = "Use this flag to also delete entities.")]
+            [Option("delete", Description = "Use this flag to also delete entities, but not contents and assets.")]
             public bool Delete { get; set; }
+
+            [Option("delete-contents", Description = "Use this flag to also delete contents that are not in the folder. Only use it with full exports.")]
+            public bool DeleteContents { get; set; }
+
+            [Option("delete-assets", Description = "Use this flag to also delete assets and empty asset folders that are not in the folder. Only use it with full exports.")]
+            public bool DeleteAssets { get; set; }
 
             [Option("patch-content", Description = "Make content updates as patch.")]
             public bool PatchContent { get; set; }
@@ -129,7 +136,7 @@ public sealed partial class App
 
             public SyncOptions ToOptions()
             {
-                var result = SimpleMapper.Map(this, new SyncOptions());
+                var result = SimpleMapper.Map(this, new SyncOptions(), CultureInfo.InvariantCulture);
 
                 if (PatchContent)
                 {
@@ -162,6 +169,9 @@ public sealed partial class App
             [Option("max-age", Description = "Content & assets created or last modified within time span defined.")]
             public TimeSpan? MaxAge { get; set; }
 
+            [Option("contributors", Description = "Also export contributors. They are invited when the folder is imported.")]
+            public bool ExportContributors { get; set; }
+
             [Option("describe", Description = "Create a README.md file.")]
             public bool Describe { get; set; }
 
@@ -170,7 +180,7 @@ public sealed partial class App
                 return SimpleMapper.Map(this, new SyncOptions
                 {
                     MaxAgeDate = GetMaxAgeDate(),
-                });
+                }, CultureInfo.InvariantCulture);
             }
 
             public sealed class Validator : AbstractValidator<OutArguments>

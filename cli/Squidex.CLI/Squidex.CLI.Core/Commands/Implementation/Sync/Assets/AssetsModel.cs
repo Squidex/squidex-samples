@@ -9,7 +9,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Squidex.CLI.Commands.Implementation.Sync.Assets;
 
-internal class AssetsModel
+public class AssetsModel
 {
     [Required]
     public List<AssetModel> Assets { get; set; }

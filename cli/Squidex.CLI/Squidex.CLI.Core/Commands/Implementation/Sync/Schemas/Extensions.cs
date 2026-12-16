@@ -11,7 +11,7 @@ using Squidex.ClientLibrary;
 
 namespace Squidex.CLI.Commands.Implementation.Sync.Schemas;
 
-internal static class Extensions
+public static class Extensions
 {
     public static CreateSchemaDto ToCreate(this SchemaCreateModel model)
     {
@@ -56,6 +56,9 @@ internal static class Extensions
                 break;
             case StringFieldPropertiesDto strings:
                 strings.FolderId = await MapFoldersAsync(strings.FolderId, folders, fromId);
+                break;
+            case RichTextFieldPropertiesDto richText:
+                richText.FolderId = await MapFoldersAsync(richText.FolderId, folders, fromId);
                 break;
         }
     }
@@ -105,6 +108,9 @@ internal static class Extensions
                 break;
             case StringFieldPropertiesDto @string:
                 @string.SchemaIds = await MapReferencesAsync(@string.SchemaIds, map);
+                break;
+            case RichTextFieldPropertiesDto richText:
+                richText.SchemaIds = await MapReferencesAsync(richText.SchemaIds, map);
                 break;
         }
     }

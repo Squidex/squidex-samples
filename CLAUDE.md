@@ -41,6 +41,7 @@ dotnet test cli/Squidex.CLI/Squidex.CLI.slnx
 - Use xUnit assertions (`Assert.Equal`, `Assert.True`, `Assert.Single`, `Assert.Empty`, ...) for simple properties and values.
 - In Verify snapshot tests, verify one result per `Verify`/`VerifyJson` call. Do not combine several results into one snapshot.
 - Prefer scrubbing (`ScrubInlineGuids`, `AddScrubber`, ...) over ignoring members (`IgnoreMember`) for values that change between runs or environments. Only ignore members if they cannot be scrubbed.
+- Use anonymous objects instead of JSON strings for test data and assertions. Use dictionaries for keys that are not valid C# names.
 - In test classes, put helper methods after all tests.
 
 ## Best Practices
@@ -54,6 +55,7 @@ dotnet test cli/Squidex.CLI/Squidex.CLI.slnx
 - Do not put a blank line between a variable assignment and an `if` statement that checks this variable.
 - Use the same prefix for related variables, e.g. `postsAll` and `postsTaken` instead of `allPosts` and `taken`.
 - Use primary constructors whenever possible.
+- Avoid `internal` and `InternalsVisibleTo`. Make types and members `public` or `private` instead. This does not apply to the SDK, because everything public is part of the NuGet API, and to generated code.
 
 ## Maintaining this file
 

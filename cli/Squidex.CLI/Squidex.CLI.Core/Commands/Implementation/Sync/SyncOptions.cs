@@ -17,7 +17,15 @@ public sealed class SyncOptions
 
     public bool Delete { get; set; }
 
+    public bool DeleteAssets { get; set; }
+
+    public bool DeleteContents { get; set; }
+
+    public bool ExportContributors { get; set; }
+
     public bool Recreate { get; set; }
+
+    public bool SkipAssets { get; set; }
 
     public bool StreamContents { get; set; }
 

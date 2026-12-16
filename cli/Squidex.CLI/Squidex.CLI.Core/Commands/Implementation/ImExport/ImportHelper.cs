@@ -30,7 +30,7 @@ public static class ImportHelper
 
             var update = new BulkUpdate
             {
-                Jobs = new List<BulkUpdateJob>(),
+                Jobs = [],
                 DoNotScript = false,
                 DoNotValidate = false,
                 Publish = !setting.Unpublished,

@@ -12,7 +12,7 @@ using Squidex.ClientLibrary;
 
 namespace Squidex.CLI.Commands.Implementation.Sync.Assets;
 
-internal static class Extensions
+public static class Extensions
 {
     public static IFile GetBlobFile(this IFileSystem fs, string id)
     {
@@ -42,7 +42,7 @@ internal static class Extensions
     {
         var bulkJob = model.ToJob(BulkUpdateAssetType.Annotate);
 
-        SimpleMapper.Map(bulkJob, model, CultureInfo.InvariantCulture);
+        SimpleMapper.Map(model, bulkJob, CultureInfo.InvariantCulture);
 
         return bulkJob;
     }

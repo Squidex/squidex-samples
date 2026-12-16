@@ -55,21 +55,21 @@ public class AssetFolderTreeTests
         A.CallTo(() => assets.GetAssetFoldersAsync(folder1.Id, A<AssetFolderScope?>._, A<CancellationToken>._))
             .Returns(new AssetFoldersDto
             {
-                Items = new List<AssetFolderDto>(),
-                Path = new List<AssetFolderDto>
-                {
+                Items = [],
+                Path =
+                [
                     folder1,
-                },
+                ],
             });
 
         A.CallTo(() => assets.GetAssetFoldersAsync(folder2.Id, A<AssetFolderScope?>._, A<CancellationToken>._))
             .Returns(new AssetFoldersDto
             {
-                Items = new List<AssetFolderDto>(),
-                Path = new List<AssetFolderDto>
-                {
+                Items = [],
+                Path =
+                [
                     folder2,
-                },
+                ],
             });
 
         Assert.Equal("folder1", await sut.GetPathAsync(folder1.Id));
@@ -99,12 +99,12 @@ public class AssetFolderTreeTests
         A.CallTo(() => assets.GetAssetFoldersAsync(folder2.Id, A<AssetFolderScope?>._, A<CancellationToken>._))
             .Returns(new AssetFoldersDto
             {
-                Items = new List<AssetFolderDto>(),
-                Path = new List<AssetFolderDto>
-                {
+                Items = [],
+                Path =
+                [
                     folder1,
                     folder2,
-                },
+                ],
             });
 
         Assert.Equal("folder1/folder2", await sut.GetPathAsync(folder2.Id));
@@ -134,14 +134,14 @@ public class AssetFolderTreeTests
         A.CallTo(() => assets.GetAssetFoldersAsync(folder1.Id, A<AssetFolderScope?>._, A<CancellationToken>._))
             .Returns(new AssetFoldersDto
             {
-                Items = new List<AssetFolderDto>
-                {
+                Items =
+                [
                     folder2,
-                },
-                Path = new List<AssetFolderDto>
-                {
+                ],
+                Path =
+                [
                     folder1,
-                },
+                ],
             });
 
         Assert.Equal("folder1", await sut.GetPathAsync(folder1.Id));
@@ -171,12 +171,12 @@ public class AssetFolderTreeTests
         A.CallTo(() => assets.GetAssetFoldersAsync(RootId, A<AssetFolderScope?>._, A<CancellationToken>._))
             .Returns(new AssetFoldersDto
             {
-                Items = new List<AssetFolderDto>
-                {
+                Items =
+                [
                     folder1,
                     folder2,
-                },
-                Path = new List<AssetFolderDto>(),
+                ],
+                Path = [],
             });
 
         Assert.Equal(folder1.Id, await sut.GetIdAsync("folder1"));
@@ -206,14 +206,14 @@ public class AssetFolderTreeTests
         A.CallTo(() => assets.GetAssetFoldersAsync(folder1.Id, A<AssetFolderScope?>._, A<CancellationToken>._))
             .Returns(new AssetFoldersDto
             {
-                Items = new List<AssetFolderDto>
-                {
+                Items =
+                [
                     folder2,
-                },
-                Path = new List<AssetFolderDto>
-                {
+                ],
+                Path =
+                [
                     folder1,
-                },
+                ],
             });
 
         Assert.Equal("folder1", await sut.GetPathAsync(folder1.Id));
@@ -243,11 +243,11 @@ public class AssetFolderTreeTests
         A.CallTo(() => assets.GetAssetFoldersAsync(RootId, A<AssetFolderScope?>._, A<CancellationToken>._))
             .Returns(new AssetFoldersDto
             {
-                Items = new List<AssetFolderDto>
-                {
+                Items =
+                [
                     folder1,
-                },
-                Path = new List<AssetFolderDto>(),
+                ],
+                Path = [],
             });
 
         A.CallTo(() => assets.PostAssetFolderAsync(

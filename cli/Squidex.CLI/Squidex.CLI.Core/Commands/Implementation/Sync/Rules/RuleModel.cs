@@ -12,7 +12,7 @@ using Squidex.ClientLibrary;
 
 namespace Squidex.CLI.Commands.Implementation.Sync.Rules;
 
-internal sealed class RuleModel
+public sealed class RuleModel
 {
     public bool IsEnabled { get; set; }
 
@@ -22,8 +22,9 @@ internal sealed class RuleModel
     [Required]
     public RuleTriggerDto Trigger { get; set; }
 
-    [Required]
-    public DynamicRuleAction Action { get; set; }
+    public DynamicRuleAction? Action { get; set; }
+
+    public JObject? Flow { get; set; }
 
     [JsonIgnore]
 #pragma warning disable CS0618 // Type or member is obsolete

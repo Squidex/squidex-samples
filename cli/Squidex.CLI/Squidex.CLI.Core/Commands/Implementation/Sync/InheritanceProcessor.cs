@@ -18,7 +18,6 @@ public sealed class InheritanceProcessor : ISchemaProcessor
     public void Process(SchemaProcessorContext context)
     {
         var discriminator = GetDiscriminator(context.ContextualType);
-
         if (discriminator != null)
         {
             context.Schema.AllowAdditionalProperties = true;
@@ -34,13 +33,9 @@ public sealed class InheritanceProcessor : ISchemaProcessor
     private static string? GetDiscriminator(Type type)
     {
         var attribute = type.GetCustomAttribute<JsonConverterAttribute>();
-
-        if (attribute != null &&
-            attribute.ConverterType == typeof(JsonInheritanceConverter) &&
-            attribute.ConverterParameters != null &&
-            attribute.ConverterParameters.Length == 1)
+        if (attribute?.ConverterType == typeof(JsonInheritanceConverter) && attribute.ConverterParameters is [string discriminator])
         {
-            return attribute.ConverterParameters[0] as string;
+            return discriminator;
         }
 
         return type.GetCustomAttribute<InheritanceAttribute>()?.Discriminator;

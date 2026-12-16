@@ -17,15 +17,15 @@ public sealed class EnrichedEventSerializationBinder : ISerializationBinder
     /// <summary>
     /// List of available event classes.
     /// </summary>
-    public IList<Type> EnrichedEventTypes { get; set; } = new List<Type>
-    {
+    public IList<Type> EnrichedEventTypes { get; set; } =
+    [
         typeof(EnrichedCommentEvent),
         typeof(EnrichedContentEvent),
         typeof(EnrichedManualEvent),
         typeof(EnrichedAssetEvent),
         typeof(EnrichedSchemaEvent),
         typeof(EnrichedUsageExceededEvent),
-    };
+    ];
 
     /// <inheritdoc/>
     public Type BindToType(string? assemblyName, string typeName)

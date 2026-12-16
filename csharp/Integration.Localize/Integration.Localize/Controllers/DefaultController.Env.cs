@@ -16,7 +16,7 @@ public partial class DefaultController : ControllerBase
 
         var response = new EnvResponse
         {
-            Locales = new List<Locale>(),
+            Locales = [],
             CacheItemStructure = new CacheItemStructure
             {
                 [MetaFields.SchemaName] = "Schema",

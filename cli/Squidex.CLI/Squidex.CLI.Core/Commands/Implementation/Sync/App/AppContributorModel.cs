@@ -9,7 +9,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Squidex.CLI.Commands.Implementation.Sync.App;
 
-internal sealed class AppContributorModel
+public sealed class AppContributorModel
 {
     [Required]
     public string Role { get; set; }

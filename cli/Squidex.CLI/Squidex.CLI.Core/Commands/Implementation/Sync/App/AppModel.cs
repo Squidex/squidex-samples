@@ -10,8 +10,12 @@ using Squidex.ClientLibrary;
 
 namespace Squidex.CLI.Commands.Implementation.Sync.App;
 
-internal sealed class AppModel
+public sealed class AppModel
 {
+    public string? Label { get; set; }
+
+    public string? Description { get; set; }
+
     [Required]
     public Dictionary<string, AppClientModel> Clients { get; set; }
 
@@ -23,6 +27,10 @@ internal sealed class AppModel
 
     [Required]
     public Dictionary<string, AppContributorModel> Contributors { get; set; }
+
+    public Dictionary<string, UpdateAppPartitionDto>? Partitions { get; set; }
+
+    public UpdateAppSettingsDto? Settings { get; set; }
 
     public AssetScriptsModel? AssetScripts { get; set; }
 }

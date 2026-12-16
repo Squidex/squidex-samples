@@ -12,7 +12,7 @@ using Newtonsoft.Json;
 
 namespace Squidex.CLI.Commands.Implementation.Utils;
 
-internal static class Extensions
+public static class Extensions
 {
     private static readonly Regex QueryRegex = new Regex(@"[?&](\w[\w.]*)=([^?&]+)");
 

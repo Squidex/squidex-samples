@@ -25,11 +25,11 @@ public sealed class GenerateRequest
 
     public bool GenerateImages { get; set; }
 
-    public bool DeleteSchema { get; internal set; }
+    public bool DeleteSchema { get; set; }
 
-    public bool NoSchema { get; internal set; }
+    public bool NoSchema { get; set; }
 
-    public bool NoContents { get; internal set; }
+    public bool NoContents { get; set; }
 
     public string? SystemPrompt { get; set; }
 

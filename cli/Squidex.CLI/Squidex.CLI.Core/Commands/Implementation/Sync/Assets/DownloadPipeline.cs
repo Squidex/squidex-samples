@@ -60,7 +60,6 @@ public sealed class DownloadPipeline
             {
                 var assetFile = fs.GetFile(path);
                 var assetHash = assetFile.GetFileHash(asset);
-
                 if (assetHash == null || !string.Equals(asset.FileHash, assetHash, StringComparison.Ordinal))
                 {
                     var response = await GetAssetAsync(session, asset);

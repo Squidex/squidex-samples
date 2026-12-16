@@ -38,10 +38,15 @@ public sealed class RulesSynchronizer(ILogger log) : ISynchronizer
         await current.Items.OrderBy(x => x.Created).Foreach(async (rule, i) =>
         {
             var ruleName = rule.Name;
-
             if (string.IsNullOrWhiteSpace(ruleName))
             {
                 ruleName = "<Unnammed>";
+            }
+
+            if (rule.Flow != null)
+            {
+                // The server ignores the deprecated action if a flow is defined.
+                rule.Action = null;
             }
 
             await log.DoSafeAsync($"Exporting {ruleName} ({rule.Id})", async () =>
@@ -62,7 +67,7 @@ public sealed class RulesSynchronizer(ILogger log) : ISynchronizer
 
         if (models.Count > 0)
         {
-            var rows = models.Select(x => new object[] { x.Name, x.Trigger.TypeName(), x.Action.TypeName() }).OrderBy(x => x[0]).ToArray();
+            var rows = models.Select(x => new object[] { x.Name, x.Trigger.TypeName(), x.ActionName() }).OrderBy(x => x[0]).ToArray();
 
             writer.Table(["Name", "Trigger", "Action"], rows);
         }
@@ -84,7 +89,6 @@ public sealed class RulesSynchronizer(ILogger log) : ISynchronizer
         }
 
         var current = await session.Client.ExtendableRules.GetRulesAsync();
-
         if (!current.Items.HasDistinctNames(x => x.Name))
         {
             log.WriteLine("ERROR: Can only sync rules when all current rules have distinct names.");
@@ -136,10 +140,9 @@ public sealed class RulesSynchronizer(ILogger log) : ISynchronizer
         foreach (var newRule in models)
         {
             var rule = rulesByName.GetValueOrDefault(newRule.Name);
-
             if (rule == null)
             {
-                return;
+                continue;
             }
 
             await log.DoVersionedAsync($"Rule '{newRule.Name}' updating", rule.Version, async () =>

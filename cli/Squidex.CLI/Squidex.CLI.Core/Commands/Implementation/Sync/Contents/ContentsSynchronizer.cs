@@ -13,11 +13,11 @@ namespace Squidex.CLI.Commands.Implementation.Sync.Contents;
 
 public sealed class ContentsSynchronizer(ILogger log) : ISynchronizer
 {
-    private const string Ref = "../__json/contents";
+    public const string Ref = "../__json/contents";
 
     public string Name => "Contents";
 
-    public string Description => "Synchronizes all content items across all schemas.";
+    public string Description => "Synchronizes all content items of published schemas, including drafts and scheduled status changes.";
 
     public Task CleanupAsync(IFileSystem fs)
     {
@@ -56,6 +56,8 @@ public sealed class ContentsSynchronizer(ILogger log) : ISynchronizer
             var contents = new List<ContentModel>();
             var contentBatch = 0;
 
+            var versions = new ContentVersions(client, log);
+
             Task SaveAsync()
             {
                 var model = new ContentsModel
@@ -67,6 +69,8 @@ public sealed class ContentsSynchronizer(ILogger log) : ISynchronizer
 
                 return log.DoSafeAsync($"Exporting {schema.Name} ({contentBatch})", async () =>
                 {
+                    await versions.ResolvePublishedAsync(contents, schemaMap, context);
+
                     await sync.WriteWithSchema(new FilePath("contents", schema.Name, $"{contentBatch}.json"), model, Ref);
                 });
             }
@@ -136,74 +140,7 @@ public sealed class ContentsSynchronizer(ILogger log) : ISynchronizer
             GetFiles(sync.FileSystem)
                 .Select(x => (x, sync.Read<ContentsModel>(x, log)));
 
-        var schemas = await session.Client.Schemas.GetSchemasAsync();
-        var schemaMap = schemas.Items.ToDictionary(x => x.Name, x => x.Id);
-
-        var mapper = new Extensions.Mapper(session.Url, session.App, options.Languages);
-
-        var batchIndex = 0;
-
-        foreach (var (file, model) in models)
-        {
-            if (model?.Contents?.Count > 0)
-            {
-                mapper.Map(model);
-
-                var client = session.Client.DynamicContents(model.Contents[0].Schema);
-
-                var request = new BulkUpdate
-                {
-                    OptimizeValidation = true,
-                    DoNotScript = true,
-                    DoNotValidate = false,
-                    DoNotValidateWorkflow = true,
-                    Jobs = model.Contents.Select(x => x.ToUpsert(schemas, schemaMap, options.ContentAction)).ToList(),
-                };
-
-                var contentIdAssigned = false;
-                var contentIndex = 0;
-
-                var results = await client.BulkUpdateAsync(request);
-
-                foreach (var content in model.Contents)
-                {
-                    var result = results.Find(x => x.JobIndex == contentIndex);
-
-                    log.StepStart($"Upserting #{batchIndex}/{contentIndex}");
-
-                    if (result?.Error != null)
-                    {
-                        log.StepFailed(result.Error.ToString());
-                    }
-                    else if (result?.ContentId != null)
-                    {
-                        if (string.IsNullOrWhiteSpace(content.Id))
-                        {
-                            content.Id = result.ContentId;
-                            contentIdAssigned = true;
-                        }
-
-                        log.StepSuccess();
-                    }
-                    else
-                    {
-                        log.StepSkipped("Unknown Reason");
-                    }
-
-                    contentIndex++;
-                }
-
-                if (contentIdAssigned)
-                {
-                    await log.DoSafeAsync($"Saving {file.Name}", async () =>
-                    {
-                        await sync.WriteWithSchema(file, model, Ref);
-                    });
-                }
-            }
-
-            batchIndex++;
-        }
+        await new ContentsImporter(sync, options, session, log).ImportAsync(models);
     }
 
     private static IEnumerable<IFile> GetFiles(IFileSystem fs)
@@ -223,8 +160,8 @@ public sealed class ContentsSynchronizer(ILogger log) : ISynchronizer
 
         var sample = new ContentsModel
         {
-            Contents = new List<ContentModel>
-            {
+            Contents =
+            [
                 new ContentModel
                 {
                     Schema = "my-schema",
@@ -241,7 +178,7 @@ public sealed class ContentsSynchronizer(ILogger log) : ISynchronizer
                     },
                     Status = "Published",
                 },
-            },
+            ],
         };
 
         await sync.WriteWithSchema(new FilePath("contents", "__contents.json"), sample, Ref);

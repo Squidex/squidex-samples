@@ -9,7 +9,7 @@ using Squidex.ClientLibrary;
 
 namespace Squidex.CLI.Commands.Implementation;
 
-internal static class LogExtensions
+public static class LogExtensions
 {
     private static readonly SemaphoreSlim LockObject = new SemaphoreSlim(1);
 

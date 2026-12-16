@@ -82,7 +82,6 @@ public sealed class WorkflowsSynchronizer(ILogger log) : ISynchronizer
         }
 
         var current = await session.Client.Apps.GetWorkflowsAsync();
-
         if (!current.Items.HasDistinctNames(x => x.Name))
         {
             log.WriteLine("ERROR: Can only sync workflows when all current workflows have distinct names.");
@@ -95,12 +94,11 @@ public sealed class WorkflowsSynchronizer(ILogger log) : ISynchronizer
         {
             foreach (var (name, workflow) in workflowsByName.ToList())
             {
-                if (models.TrueForAll(x => x.Name == name))
+                if (models.TrueForAll(x => x.Name != name))
                 {
                     await log.DoSafeAsync($"Workflow '{name}' deleting", async () =>
                     {
                         await session.Client.Apps.DeleteWorkflowAsync(workflow.Id);
-
                         workflowsByName.Remove(name);
                     });
                 }
@@ -138,10 +136,9 @@ public sealed class WorkflowsSynchronizer(ILogger log) : ISynchronizer
         foreach (var workflow in models)
         {
             var existing = workflowsByName.GetValueOrDefault(workflow.Name);
-
             if (existing == null)
             {
-                return;
+                continue;
             }
 
             MapSchemas(workflow, schemaMap);

@@ -50,6 +50,14 @@ public abstract class ContentBase : Entity
     public string Status { get; set; } = string.Empty;
 
     /// <summary>
+    /// Gets or sets the scheduled status change.
+    /// </summary>
+    /// <value>
+    /// The scheduled status change or null, if no change is scheduled.
+    /// </value>
+    public ScheduleJob? ScheduleJob { get; set; }
+
+    /// <summary>
     /// Gets current status about the version currently being edited.
     /// </summary>
     /// <value>

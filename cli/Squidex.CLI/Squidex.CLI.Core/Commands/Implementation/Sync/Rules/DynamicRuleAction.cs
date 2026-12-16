@@ -10,7 +10,7 @@ using Newtonsoft.Json.Linq;
 namespace Squidex.CLI.Commands.Implementation.Sync.Rules;
 
 [Inheritance("actionType")]
-internal sealed class DynamicRuleAction : Dictionary<string, JToken?>
+public sealed class DynamicRuleAction : Dictionary<string, JToken?>
 {
     public DynamicRuleAction()
     {
@@ -21,8 +21,13 @@ internal sealed class DynamicRuleAction : Dictionary<string, JToken?>
     {
     }
 
-    public static implicit operator JObject(DynamicRuleAction other)
+    public static implicit operator JObject?(DynamicRuleAction? other)
     {
+        if (other == null)
+        {
+            return null;
+        }
+
         var result = new JObject();
 
         foreach (var (key, value) in other)

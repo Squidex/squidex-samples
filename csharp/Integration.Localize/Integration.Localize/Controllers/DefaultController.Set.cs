@@ -30,7 +30,7 @@ public partial class DefaultController : ControllerBase
         {
             var update = new BulkUpdate
             {
-                Jobs = new List<BulkUpdateJob>(),
+                Jobs = [],
                 DoNotScript = true,
                 DoNotValidate = false,
                 DoNotValidateWorkflow = false,

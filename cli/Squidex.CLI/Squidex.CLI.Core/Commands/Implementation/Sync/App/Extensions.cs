@@ -11,7 +11,7 @@ using Squidex.ClientLibrary;
 
 namespace Squidex.CLI.Commands.Implementation.Sync.App;
 
-internal static class Extensions
+public static class Extensions
 {
     public static AppRoleModel ToModel(this RoleDto role)
     {
@@ -36,6 +36,16 @@ internal static class Extensions
     public static UpdateLanguageDto ToModel(this AppLanguageDto language)
     {
         return SimpleMapper.Map(language, new UpdateLanguageDto(), CultureInfo.InvariantCulture);
+    }
+
+    public static UpdateAppPartitionDto ToModel(this AppPartitionDto partition)
+    {
+        return SimpleMapper.Map(partition, new UpdateAppPartitionDto(), CultureInfo.InvariantCulture);
+    }
+
+    public static UpdateAppSettingsDto ToModel(this AppSettingsDto settings)
+    {
+        return SimpleMapper.Map(settings, new UpdateAppSettingsDto(), CultureInfo.InvariantCulture);
     }
 
     public static UpdateAssetScriptsDto ToUpdate(this AssetScriptsModel model)

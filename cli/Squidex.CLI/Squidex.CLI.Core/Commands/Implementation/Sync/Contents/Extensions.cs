@@ -12,7 +12,7 @@ using Squidex.ClientLibrary;
 
 namespace Squidex.CLI.Commands.Implementation.Sync.Contents;
 
-internal static class Extensions
+public static class Extensions
 {
     public static BulkUpdateJob ToUpsert(this ContentModel model,
         SchemasDto schemas,
@@ -58,6 +58,16 @@ internal static class Extensions
 
         result.Schema = schema;
 
+        if (!string.IsNullOrWhiteSpace(content.NewStatus))
+        {
+            result.Draft = new ContentDraftModel { Data = content.Data, Status = content.NewStatus };
+        }
+
+        if (content.ScheduleJob != null)
+        {
+            result.Schedule = new ContentScheduleModel { DueTime = content.ScheduleJob.DueTime, Status = content.ScheduleJob.Status };
+        }
+
         return result;
     }
 
@@ -69,6 +79,11 @@ internal static class Extensions
     public static void MapComponents(this ContentModel model, Dictionary<string, string> map)
     {
         MapComponents(model.Data, map);
+
+        if (model.Draft != null)
+        {
+            MapComponents(model.Draft.Data, map);
+        }
     }
 
     public sealed class Mapper
@@ -92,7 +107,7 @@ internal static class Extensions
             this.languages = languages?.ToHashSet();
         }
 
-        public void Map(ContentsModel model)
+        public void Map(ContentsModel model, IReadOnlySet<string>? fieldsToKeep = null)
         {
             if (model.Contents == null || model.Contents.Count == 0)
             {
@@ -114,13 +129,20 @@ internal static class Extensions
 
             foreach (var content in model.Contents)
             {
-                ClearLanguages(content);
+                ClearLanguages(content.Data, fieldsToKeep);
 
-                MapStrings(content);
+                MapStrings(content.Data);
+
+                if (content.Draft != null)
+                {
+                    ClearLanguages(content.Draft.Data, fieldsToKeep);
+
+                    MapStrings(content.Draft.Data);
+                }
             }
         }
 
-        private void MapStrings(ContentModel content)
+        private void MapStrings(DynamicData data)
         {
             if (string.IsNullOrWhiteSpace(sourceUrl))
             {
@@ -161,7 +183,6 @@ internal static class Extensions
                             for (var i = 0; i < array.Count; i++)
                             {
                                 var item = array[i];
-
                                 if (item.Type == JTokenType.String)
                                 {
                                     array[i] = ReplaceUrl(item?.ToString());
@@ -194,21 +215,26 @@ internal static class Extensions
                 }
             }
 
-            foreach (var item in content.Data.Values)
+            foreach (var item in data.Values)
             {
                 Map(item);
             }
         }
 
-        private void ClearLanguages(ContentModel model)
+        private void ClearLanguages(DynamicData data, IReadOnlySet<string>? fieldsToKeep)
         {
-            if (languages == null || languages.Count > 0)
+            if (languages is not { Count: > 0 })
             {
                 return;
             }
 
-            foreach (var field in model.Data.Values.OfType<JObject>())
+            foreach (var (name, value) in data)
             {
+                if (value is not JObject field || fieldsToKeep?.Contains(name) == true)
+                {
+                    continue;
+                }
+
                 foreach (var property in field.Properties().ToList())
                 {
                     if (property.Name != "iv" && !languages.Contains(property.Name))
