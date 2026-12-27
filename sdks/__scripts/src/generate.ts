@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { execute, executeNpm } from './process.ts';
@@ -9,6 +9,7 @@ const GENERATORS = {
   typescript: { version: 'v7.22.0', generator: 'typescript-fetch', output: 'typescript/src/generated' },
   php: { version: 'v7.9.0', generator: 'php', output: 'php' },
   java: { version: 'v7.9.0', generator: 'java', output: 'java' },
+  python: { version: 'v7.22.0', generator: 'python', output: 'python' },
 };
 
 const { positionals, values } = parseArgs({
@@ -27,6 +28,10 @@ for (const name of parseSdks(positionals)) {
     // The generated code contains unused imports.
     executeNpm('install', join(SDKS_FOLDER, name));
     executeNpm('run format:source', join(SDKS_FOLDER, name));
+  }
+
+  if (name === 'python') {
+    improvePythonTypes(join(SDKS_FOLDER, name, 'squidex'));
   }
 }
 
@@ -58,6 +63,22 @@ function generate(name: keyof typeof GENERATORS) {
   for (const file of filesBefore.filter((x) => !files.has(x))) {
     console.log(`Remove ${name}/${file}`);
     rmSync(join(folder, file), { force: true });
+  }
+}
+
+function improvePythonTypes(folder: string) {
+  for (const file of readdirSync(folder, { encoding: 'utf8', recursive: true }).filter((x) => /^(api|models)[\\/].*\.py$/.test(x))) {
+    const path = join(folder, file);
+
+    const code = readFileSync(path, 'utf8')
+      // With a normal alias, type checkers and editors only accept the JSON name in constructors.
+      .replace(/\balias=("[^"]+")\)$/gm, 'validation_alias=$1, serialization_alias=$1)')
+      // Dynamic values cannot be used without a cast, if they are typed as object or optional.
+      .replace(/: Optional\[Any\] = /g, ': Any = ')
+      .replace(/-> object:$/gm, '-> Any:')
+      .replace(/-> ApiResponse\[object\]:$/gm, '-> ApiResponse[Any]:');
+
+    writeFileSync(path, code);
   }
 }
 

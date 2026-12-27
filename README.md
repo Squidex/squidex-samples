@@ -16,6 +16,7 @@ Please join our community forum: https://support.squidex.io
 | [TypeScript](sdks/typescript) | [![npm](https://img.shields.io/npm/v/@squidex/squidex)](https://www.npmjs.com/package/@squidex/squidex) | [sdk-node](https://github.com/Squidex/sdk-node) |
 | [PHP](sdks/php) | [![Packagist](https://img.shields.io/packagist/v/squidex/squidex)](https://packagist.org/packages/squidex/squidex) | [sdk-php](https://github.com/Squidex/sdk-php) |
 | [Java](sdks/java) | [![Maven Central](https://img.shields.io/maven-central/v/io.squidex/squidex)](https://central.sonatype.com/artifact/io.squidex/squidex) | [sdk-java](https://github.com/Squidex/sdk-java) |
+| [Python](sdks/python) | [![PyPI](https://img.shields.io/pypi/v/squidex)](https://pypi.org/project/squidex/) | [sdk-python](https://github.com/Squidex/sdk-python) |
 
 The SDKs are developed and released here. Read [how it works](sdks/README.md).
 

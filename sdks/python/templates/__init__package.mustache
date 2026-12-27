@@ -1,0 +1,24 @@
+# coding: utf-8
+
+# flake8: noqa
+
+{{>partial_header}}
+
+
+# Define package exports
+__all__ = [
+    "SquidexClient",
+    {{#apiInfo}}{{#apis}}"{{classname}}",
+    {{/apis}}{{/apiInfo}}"ApiResponse",
+    "ApiException",
+    "BadRequestException",
+    "ConflictException",
+    "ForbiddenException",
+    "NotFoundException",
+    "ServiceException",
+    "UnauthorizedException",
+    {{#models}}{{#model}}"{{classname}}"{{^-last}},
+    {{/-last}}{{#-last}},{{/-last}}{{/model}}{{/models}}
+]
+
+{{>exports_package}}
