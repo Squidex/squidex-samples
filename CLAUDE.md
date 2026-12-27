@@ -6,7 +6,7 @@ SDKs, CLI, starters, custom editors and samples for the Squidex Headless CMS. Th
 
 - `cli/` — the `sq` command line tool. See `cli/CLAUDE.md`.
 - `sdks/` — all SDKs. See `sdks/README.md` for generation, versions and releases.
-  - `dotnet/`, `typescript/`, `php/`, `java/` — the SDKs. Each has its own version and is copied to a read-only mirror repository with each release.
+  - `dotnet/`, `typescript/`, `php/`, `java/`, `python/` — the SDKs. Each has its own version and is copied to a read-only mirror repository with each release.
   - `__generator/` — generates the OpenAPI documents and the .NET SDK from a running server.
   - `__scripts/` — TypeScript scripts for generation, versions, releases and mirrors. See `sdks/__scripts/CLAUDE.md`.
   - `__spec/` — the public OpenAPI document and `sdks.json`, which the Squidex frontend loads from the mirror `sdk-specs`. Do not change the structure of this file.
@@ -19,11 +19,11 @@ SDKs, CLI, starters, custom editors and samples for the Squidex Headless CMS. Th
 
 ## SDKs
 
-- Never edit generated code by hand: `dotnet/Squidex.ClientLibrary/Generated.cs`, `typescript/src/generated`, `php/lib` and `java/src/main`, except the files listed in `.openapi-generator-ignore` and the handwritten clients.
+- Never edit generated code by hand: `dotnet/Squidex.ClientLibrary/Generated.cs`, `typescript/src/generated`, `php/lib`, `java/src/main` and `python/squidex` (except `client.py`), except the files listed in `.openapi-generator-ignore` and the handwritten clients.
 - Change the templates (`__generator/*.liquid` or `templates/` of the SDK) or the generator classes to change the generated code.
 - In the .NET SDK, the content clients (`ContentsClient`, `ContentsSharedClient`) and `ExtendableRulesClient` are written by hand.
 - Increase the version only for the SDKs that have changed: `node sdks/__scripts/src/version.ts php minor`.
-- Never commit to the mirror repositories (`sdk-dotnet`, `sdk-node`, `sdk-php`, `sdk-java`, `sdk-specs`). They are overwritten with each release.
+- Never commit to the mirror repositories (`sdk-dotnet`, `sdk-node`, `sdk-php`, `sdk-java`, `sdk-python`, `sdk-specs`). They are overwritten with each release.
 - The CLI references the .NET SDK as project. Build the CLI after each change of the .NET SDK.
 
 ## Tests

@@ -6,6 +6,7 @@
 | `typescript` | `typescript-v1.2.3`  | `typescript/package.json`      | npm           | [sdk-node](https://github.com/Squidex/sdk-node)        |
 | `php`        | `php-v1.2.3`         | `php/VERSION`                  | Packagist     | [sdk-php](https://github.com/Squidex/sdk-php)          |
 | `java`       | `java-v1.2.3`        | `java/build.gradle`            | Maven Central | [sdk-java](https://github.com/Squidex/sdk-java)        |
+| `python`     | `python-v1.2.3`      | `python/pyproject.toml`        | PyPI          | [sdk-python](https://github.com/Squidex/sdk-python)    |
 
 The other folders are not SDKs:
 
@@ -74,6 +75,12 @@ docker compose -f __scripts/docker-compose.yml up -d
 
 This starts Squidex at `http://localhost:8080`. Set `CONFIG__SERVER__URL=http://localhost:8080` and run the tests of the SDK, for example with `npm test`.
 
+The Python tests also run without a local Python, in the network of the proxy:
+
+```
+docker run --rm --network container:squidex-sdks-squidex_proxy1-1 -e CONFIG__SERVER__URL=http://localhost:8080 -v ./python:/sdk -w /sdk python:3.13 sh -c "pip install -q -e .[dev] && mypy && pytest"
+```
+
 ## Mirrors
 
 The mirror repositories are read-only copies. Each release replaces their content and creates a tag with the plain version, for example `1.3.0`. Packagist reads the PHP versions from these tags.
@@ -90,7 +97,8 @@ The mirror of the specification has no versions. The workflow **Mirror specifica
 
 | Setting                                | Purpose                                                                                                          |
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Secret `MIRROR_TOKEN`                  | Fine-grained token with write access to contents and workflows of the five mirrors                               |
+| Secret `MIRROR_TOKEN`                  | Fine-grained token with write access to contents and workflows of the six mirrors                                |
 | Secret `NUGET_USER`                    | NuGet user for trusted publishing with the workflow `sdk.yml`                                                    |
 | Trusted publisher on npm               | Repository `Squidex/squidex-samples`, workflow `sdk.yml`                                                         |
+| Trusted publisher on PyPI              | Project `squidex`, repository `Squidex/squidex-samples`, workflow `sdk.yml`, no environment                      |
 | Secrets `MAVEN_*`, `SIGNING_*`         | `MAVEN_USERNAME`, `MAVEN_PASSWORD`, `SIGNING_PRIVATE_KEY`, `SIGNING_PASSWORD`                                    |

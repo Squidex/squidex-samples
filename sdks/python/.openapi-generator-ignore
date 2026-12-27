@@ -1,0 +1,13 @@
+# Use this file to prevent files from being overwritten by the generator.
+.github/**
+.gitignore
+.gitlab-ci.yml
+.travis.yml
+README.md
+git_push.sh
+pyproject.toml
+requirements.txt
+setup.cfg
+setup.py
+test-requirements.txt
+tox.ini

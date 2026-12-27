@@ -37,6 +37,12 @@ export const SDKS = {
     versionFile: 'java/build.gradle',
     versionPattern: /(coordinates\("io\.squidex", "squidex", ")([^"]+)("\))/,
   },
+  python: {
+    tagPrefix: 'python-v',
+    mirror: 'sdk-python',
+    versionFile: 'python/pyproject.toml',
+    versionPattern: /^(version = ")([^"]+)(")/m,
+  },
 } satisfies Record<string, Sdk>;
 
 export type SdkName = keyof typeof SDKS;

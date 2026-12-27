@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "squidex"
+version = "0.1.0"
+description = "The official Python SDK for Squidex, the open source headless CMS."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Squidex" }]
+keywords = ["squidex", "cms", "headless"]
+classifiers = ["Programming Language :: Python :: 3", "Typing :: Typed"]
+requires-python = ">=3.10"
+dependencies = [
+  "pydantic>=2.11,<3",
+  "python-dateutil>=2.8.2",
+  "typing-extensions>=4.7.1",
+  "urllib3>=2.1.0,<3",
+]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.18", "pytest>=8", "types-python-dateutil>=2.8.19"]
+
+[project.urls]
+Homepage = "https://squidex.io"
+Documentation = "https://docs.squidex.io"
+Repository = "https://github.com/Squidex/squidex-samples/tree/master/sdks/python"
+
+[tool.hatch.build.targets.sdist]
+include = ["/squidex", "/README.md", "/LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+files = ["squidex/client.py", "tests"]
+disallow_untyped_defs = true
+
+# The generated code is not completely typed.
+[[tool.mypy.overrides]]
+module = ["squidex.api.*", "squidex.api_client", "squidex.configuration", "squidex.exceptions", "squidex.models.*", "squidex.rest"]
+ignore_errors = true

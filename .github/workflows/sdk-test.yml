@@ -45,7 +45,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sdk: ${{ fromJSON(inputs.sdks || '["dotnet", "typescript", "php", "java"]') }}
+        sdk: ${{ fromJSON(inputs.sdks || '["dotnet", "typescript", "php", "java", "python"]') }}
 
     env:
       CONFIG__WAIT: 60
@@ -101,6 +101,20 @@ jobs:
       if: matrix.sdk == 'java'
       working-directory: sdks/java
       run: bash ./gradlew test
+
+    - name: setup python
+      if: matrix.sdk == 'python'
+      uses: actions/setup-python@v6
+      with:
+        python-version: '3.10'
+
+    - name: test python
+      if: matrix.sdk == 'python'
+      working-directory: sdks/python
+      run: |
+        pip install -e .[dev]
+        mypy
+        pytest
 
     - name: show Squidex logs
       if: failure() && matrix.sdk != 'dotnet'

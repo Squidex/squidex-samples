@@ -1,0 +1,24 @@
+globalProperties:
+  apiDocs: false
+  apiTests: false
+  modelDocs: false
+  modelTests: false
+
+additionalProperties:
+  packageName: squidex
+  httpUserAgent: squidex-python
+
+removeOperationIdPrefix: true
+
+parameterNameMappings:
+  schema: schema
+
+nameMappings:
+  schema: schema_
+  validate: validate_
+
+operationIdNameMappings:
+  ContentsShared_GetGraphQL: get_graphql
+  ContentsShared_GetGraphQLBatch: get_graphql_batch
+  ContentsShared_PostGraphQL: post_graphql
+  ContentsShared_PostGraphQLBatch: post_graphql_batch
