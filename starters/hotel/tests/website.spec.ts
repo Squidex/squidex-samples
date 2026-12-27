@@ -330,6 +330,14 @@ test.describe('Webhook', () => {
         expect(response.status()).toBe(200);
     });
 
+    test('should accept schema that is not used by the website', async ({ request }) => {
+        const other = JSON.stringify({ schema: 'booking-requests' });
+        const signature = createHash('sha256').update(other + REVALIDATE_SECRET).digest('base64');
+        const response = await request.post('/api/revalidate', { data: Buffer.from(other), headers: { 'X-Signature': signature } });
+
+        expect(response.status()).toBe(200);
+    });
+
     for (const signature of ['', 'invalid', createHash('sha256').update(body).digest('base64')]) {
         test(`should reject signature "${signature}"`, async ({ request }) => {
             const response = await request.post('/api/revalidate', { data: Buffer.from(body), headers: { 'X-Signature': signature } });

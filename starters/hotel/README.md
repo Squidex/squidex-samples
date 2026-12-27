@@ -118,7 +118,7 @@ The form creates a draft in the schema `booking-requests` with `name`, `email`, 
 
 Pages are cached for at most 60 seconds. The preview is never cached.
 
-The template contains the disabled rule `Update website`. When it is enabled, Squidex calls `/api/revalidate` after each change with the body `{ "schema": "posts" }` and the website removes all pages that use this schema from the cache. Squidex runs rules every 10 seconds by default, so changes are visible within about 15 seconds.
+The template contains the disabled rule `Update website`. When it is enabled, Squidex calls `/api/revalidate` after each change with the body `{ "schema": "posts" }` and the website removes all pages that use this schema from the cache. Squidex runs rules every 10 seconds by default, so changes are visible within about 15 seconds. The rule runs for all schemas, so return the status 200 for schemas that the website does not use, for example `booking-requests`.
 
 The header `X-Signature` contains the Base64 encoded SHA-256 hash of the body followed by `REVALIDATE_SECRET`. Compare it before you do anything else and return the status 401 if it is wrong.
 

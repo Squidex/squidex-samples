@@ -2,8 +2,6 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import { revalidateTag } from 'next/cache';
 import { getSetting } from '@/lib/squidex';
 
-const SCHEMAS = ['authors', 'hotels', 'pages', 'posts'];
-
 // Called by the rule "Update website" in Squidex when a content has been changed.
 export async function POST(request: Request) {
     const body = await request.text();
@@ -13,10 +11,6 @@ export async function POST(request: Request) {
     }
 
     const { schema } = JSON.parse(body);
-
-    if (!SCHEMAS.includes(schema)) {
-        return new Response('The schema is not used by the website.', { status: 400 });
-    }
 
     revalidateTag(schema, { expire: 0 });
 
