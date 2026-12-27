@@ -1,0 +1,51 @@
+@page "/{locale}/hotels"
+@model HotelsModel
+@{
+    var texts = Site.Texts;
+
+    ViewData["Title"] = texts["hotels.title"];
+    ViewData["Description"] = texts["hotels.intro"];
+}
+
+<h1 class="text-4xl md:text-5xl">@texts["hotels.title"]</h1>
+<p class="mt-4 text-xl">@texts["hotels.intro"]</p>
+
+<form method="get" class="my-10 flex flex-wrap items-end gap-4">
+    <label>
+        <span class="mb-1 block">@texts["hotels.amenity"]</span>
+        <select name="amenity" class="select w-52 text-base">
+            <option value="">@texts["hotels.any"]</option>
+            @foreach (var (key, label) in texts.GetGroup("amenities"))
+            {
+                <option value="@key" selected="@(key == Model.Amenity)">@label</option>
+            }
+        </select>
+    </label>
+
+    <label>
+        <span class="mb-1 block">@texts["hotels.maxPrice"]</span>
+        <select name="maxPrice" class="select w-40 text-base">
+            <option value="">@texts["hotels.any"]</option>
+            @foreach (var price in HotelsModel.Prices)
+            {
+                <option value="@price" selected="@(price == Model.MaxPrice)">@texts["hotels.upTo"] @Site.FormatPrice(price)</option>
+            }
+        </select>
+    </label>
+
+    <button type="submit" class="btn btn-primary text-base">@texts["hotels.apply"]</button>
+
+    @if (Model.Amenity != null || Model.MaxPrice != null)
+    {
+        <a href="/@Site.Locale/hotels" class="link py-2">@texts["hotels.reset"]</a>
+    }
+</form>
+
+@if (Model.Hotels.Count > 0)
+{
+    <partial name="_HotelGrid" model="Model.Hotels" />
+}
+else
+{
+    <p class="text-xl">@texts["hotels.empty"]</p>
+}

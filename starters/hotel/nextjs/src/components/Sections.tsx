@@ -13,7 +13,9 @@ type SectionOf<T extends Section['schemaName']> = Extract<Section, { schemaName:
 export function Sections({ sections, locale }: { sections?: Section[]; locale: Locale }) {
     return (
         <div className='grid gap-16 *:min-w-0 md:gap-24'>
-            {sections?.map((section, index) => <SectionView key={index} section={section} locale={locale} isFirst={index === 0} />)}
+            {sections?.map((section, index) => (
+                <SectionView key={index} section={section} locale={locale} isFirst={index === 0} />
+            ))}
         </div>
     );
 }
@@ -51,11 +53,19 @@ function Hero({ section, locale, isFirst }: { section: SectionOf<'hero'>; locale
                 {section.text && <p className='mt-5 max-w-[34ch] text-xl'>{section.text}</p>}
 
                 {section.linkText && section.linkUrl && (
-                    <Link href={toHref(section.linkUrl, locale)} className='btn btn-primary btn-lg mt-8 text-base'>{section.linkText}</Link>
+                    <Link href={toHref(section.linkUrl, locale)} className='btn btn-primary btn-lg mt-8 text-base'>
+                        {section.linkText}
+                    </Link>
                 )}
             </div>
 
-            <Photo id={section.image} alt='' eager sizes='(min-width: 768px) 60vw, 100vw' className='order-1 aspect-3/2 rounded-box md:order-2 md:aspect-5/4' />
+            <Photo
+                id={section.image}
+                alt=''
+                eager
+                sizes='(min-width: 768px) 60vw, 100vw'
+                className='order-1 aspect-3/2 rounded-box md:order-2 md:aspect-5/4'
+            />
         </section>
     );
 }
@@ -75,7 +85,13 @@ function Gallery({ section }: { section: SectionOf<'gallery'> }) {
         <figure>
             <div className='flex flex-col gap-4 md:h-[26rem] md:flex-row'>
                 {section.images.map(id => (
-                    <Photo key={id} id={id} alt={section.caption ?? ''} sizes='(min-width: 768px) 50vw, 100vw' className='aspect-3/2 min-w-0 rounded-box md:aspect-auto md:h-full md:flex-1 md:first:flex-[2]' />
+                    <Photo
+                        key={id}
+                        id={id}
+                        alt={section.caption ?? ''}
+                        sizes='(min-width: 768px) 50vw, 100vw'
+                        className='aspect-3/2 min-w-0 rounded-box md:aspect-auto md:h-full md:flex-1 md:first:flex-[2]'
+                    />
                 ))}
             </div>
 

@@ -1,0 +1,4 @@
+.next/
+next-env.d.ts
+src/gql/
+package-lock.json

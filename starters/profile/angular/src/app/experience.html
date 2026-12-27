@@ -1,0 +1,43 @@
+<section class="bg-neutral pt-[30px] pb-[84px] text-neutral-content lg:pt-0">
+    <div class="container-page">
+        <div class="absolute -top-[124px] -right-[105px] hidden h-[59px] w-[15px] bg-secondary xl:block"></div>
+
+        <app-heading class="mb-5 pt-[130px]! before:top-[30px]">
+            My Experience @if (basics().linkedInLink) {
+            <a [href]="basics().linkedInLink" target="_blank" rel="noreferrer" class="inline-flex items-center gap-[11px]">
+                <img src="/images/social-linkedin.png" alt="" width="32" height="32" />
+                <span
+                    class="bg-linear-to-r from-accent to-accent bg-size-[0_2px] bg-right-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-300 hover:bg-size-[100%_2px]"
+                    >View my LinkedIn Profile</span
+                >
+            </a>
+            }
+        </app-heading>
+
+        <app-timeline [items]="experienceItems()" [count]="3" />
+
+        <app-heading class="mt-[30px] mb-5">
+            My Skills @if (basics().emailAddress) {
+            <a
+                [href]="'mailto:' + basics().emailAddress"
+                class="bg-linear-to-r from-accent to-accent bg-size-[0_2px] bg-right-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-300 hover:bg-size-[100%_2px]"
+                >Want to test? Let me know!</a
+            >
+            }
+        </app-heading>
+
+        <ul class="mt-[38px] flex flex-wrap justify-center gap-2.5 md:justify-start">
+            @for (skill of skills(); track skill.id) {
+            <li
+                class="scroll-rise bg-neutral-light px-[17px] py-[15px] font-title text-[17px] transition-colors duration-300 hover:bg-[#19497f] md:px-[22px] md:py-[17px]"
+            >
+                {{ skill.name }} <span class="ml-[5px] text-sm text-neutral-muted">- {{ skill.experience }}</span>
+            </li>
+            }
+        </ul>
+
+        <app-heading class="mt-[30px] mb-5">My Education</app-heading>
+
+        <app-timeline [items]="educationItems()" [count]="1" />
+    </div>
+</section>

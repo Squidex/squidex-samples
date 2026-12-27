@@ -1,0 +1,50 @@
+@let current = filters(); @let url = ['/', locale(), 'journal'];
+
+<h1 class="text-4xl md:text-5xl">{{ messages().title }}</h1>
+<p class="mt-4 text-xl">{{ messages().intro }}</p>
+
+<div class="my-10 flex flex-wrap items-center justify-between gap-6">
+    <nav class="flex flex-wrap gap-2">
+        @for (item of categories(); track item.key) { @let isActive = item.key === current.category;
+
+        <a
+            [routerLink]="url"
+            [queryParams]="getQuery(item.key)"
+            [attr.aria-current]="isActive ? 'page' : null"
+            [class]="isActive ? 'btn-primary' : 'btn-ghost'"
+            class="btn text-base"
+            >{{ item.label }}</a
+        >
+        }
+    </nav>
+
+    <form role="search" class="join" (submit)="find($event, searchInput.value)">
+        <input
+            #searchInput
+            type="search"
+            name="search"
+            [value]="current.search"
+            [attr.aria-label]="messages().search"
+            [placeholder]="messages().search"
+            class="input join-item w-56 text-base"
+        />
+        <button type="submit" class="btn join-item text-base">{{ messages().searchButton }}</button>
+    </form>
+</div>
+
+@if (posts.error(); as error) {
+<p role="alert">{{ error.message }}</p>
+} @else if (posts.hasValue()) { @if (posts.value().items.length > 0) {
+<app-post-list [posts]="posts.value().items" [locale]="locale()" />
+} @else {
+<p class="text-xl">{{ messages().empty }}</p>
+}
+
+<div class="mt-8 flex flex-wrap gap-6">
+    @if (current.page > 1) {
+    <a [routerLink]="url" [queryParams]="getQuery(current.category, current.page - 1)" rel="prev" class="link">{{ messages().newer }}</a>
+    } @if (hasOlder()) {
+    <a [routerLink]="url" [queryParams]="getQuery(current.category, current.page + 1)" rel="next" class="link">{{ messages().older }}</a>
+    }
+</div>
+}

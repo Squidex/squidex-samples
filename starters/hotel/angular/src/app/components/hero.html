@@ -1,0 +1,21 @@
+<div class="order-2 md:order-1 md:pb-4">
+    @if (isFirst()) {
+    <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem]">{{ hero().title }}</h1>
+    } @else {
+    <h2 class="text-4xl sm:text-5xl lg:text-[3.5rem]">{{ hero().title }}</h2>
+    } @if (hero().text) {
+    <p class="mt-5 max-w-[34ch] text-xl">{{ hero().text }}</p>
+    } @if (hero().linkText && hero().linkUrl) { @if (localUrl()) {
+    <a [routerLink]="localUrl()" class="btn btn-primary btn-lg mt-8 text-base">{{ hero().linkText }}</a>
+    } @else {
+    <a [href]="hero().linkUrl" class="btn btn-primary btn-lg mt-8 text-base">{{ hero().linkText }}</a>
+    } }
+</div>
+
+<img
+    [appPhoto]="hero().image"
+    alt=""
+    [eager]="true"
+    sizes="(min-width: 768px) 60vw, 100vw"
+    class="order-1 aspect-3/2 rounded-box md:order-2 md:aspect-5/4"
+/>

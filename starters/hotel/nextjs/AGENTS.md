@@ -10,4 +10,4 @@
 - Texts of the user interface are in `src/lib/i18n.ts`, always in English and German.
 - Render HTML from Squidex only with `RichText`, which sanitizes it.
 - Use daisyUI components and theme colors (`primary`, `base-200`, ...), not fixed colors.
-- Run `npm run typecheck`, `npm run build` and the tests in `../tests` after changes.
+- Run `npm run format`, `npm run lint`, `npm run typecheck`, `npm run build` and the tests in `../_tests` after changes.

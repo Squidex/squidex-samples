@@ -3,5 +3,10 @@ export function toLocalPath(path: string | null) {
     const base = 'http://local';
     const url = URL.canParse(path ?? '', base) ? new URL(path ?? '', base) : null;
 
-    return url?.origin === base ? url.pathname + url.search : '/';
+    if (url?.origin !== base) {
+        return '/';
+    }
+
+    // Paths like "/.//host" are normalized to "//host", which is another website.
+    return url.pathname.startsWith('//') ? '/' : url.pathname + url.search;
 }

@@ -1,7 +1,7 @@
 #
 # Stage 1, Prebuild
 #
-FROM mcr.microsoft.com/dotnet/sdk:10.0 as builder
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS builder
 
 WORKDIR /
 
@@ -28,6 +28,6 @@ WORKDIR /app
 # Copy from build stage
 COPY --from=builder /app/publish .
 
-EXPOSE 80
+EXPOSE 8080
 
 ENTRYPOINT ["dotnet", "Sample.Profile.dll"]

@@ -1,0 +1,43 @@
+@model ProfileModel
+@{
+    var experience = Model.Experience.Select(x => new TimelineItem(x.Position, x.Company, x.Logo, x.From, x.To));
+    var education = Model.Education.Select(x => new TimelineItem(x.Degree, x.School, x.Logo, x.From, x.To));
+}
+
+<section class="bg-neutral pt-[30px] pb-[84px] text-neutral-content lg:pt-0">
+    <div class="container-page">
+        <div class="absolute -top-[124px] -right-[105px] hidden h-[59px] w-[15px] bg-secondary xl:block"></div>
+
+        <heading title="My Experience" class="mb-5 pt-[130px]! before:top-[30px]">
+            @if (!string.IsNullOrEmpty(Model.Basics.LinkedInLink))
+            {
+                <a href="@Model.Basics.LinkedInLink" target="_blank" rel="noreferrer" class="inline-flex items-center gap-[11px]">
+                    <img src="/images/social-linkedin.png" alt="" width="32" height="32" />
+                    <span class="bg-linear-to-r from-accent to-accent bg-size-[0_2px] bg-right-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-300 hover:bg-size-[100%_2px]">View my LinkedIn Profile</span>
+                </a>
+            }
+        </heading>
+
+        <partial name="_Timeline" model="new TimelineModel(experience, 3)" />
+
+        <heading title="My Skills" class="mt-[30px] mb-5">
+            @if (!string.IsNullOrEmpty(Model.Basics.EmailAddress))
+            {
+                <a href="mailto:@Model.Basics.EmailAddress" class="bg-linear-to-r from-accent to-accent bg-size-[0_2px] bg-right-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-300 hover:bg-size-[100%_2px]">Want to test? Let me know!</a>
+            }
+        </heading>
+
+        <ul class="mt-[38px] flex flex-wrap justify-center gap-2.5 md:justify-start">
+            @foreach (var skill in Model.Skills)
+            {
+                <li class="scroll-rise bg-neutral-light px-[17px] py-[15px] font-title text-[17px] transition-colors duration-300 hover:bg-[#19497f] md:px-[22px] md:py-[17px]">
+                    @skill.Name <span class="ml-[5px] text-sm text-neutral-muted">- @skill.Experience</span>
+                </li>
+            }
+        </ul>
+
+        <heading title="My Education" class="mt-[30px] mb-5"></heading>
+
+        <partial name="_Timeline" model="new TimelineModel(education, 1)" />
+    </div>
+</section>

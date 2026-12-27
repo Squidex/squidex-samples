@@ -1,0 +1,20 @@
+@model List<HotelCard>
+
+<div class="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+    @foreach (var hotel in Model)
+    {
+        <article class="group relative" data-testid="hotel" squidex-token="@hotel.EditToken">
+            <div class="overflow-hidden rounded-box">
+                <photo id="@hotel.Photo" alt="" sizes="(min-width: 768px) 33vw, 100vw" class="aspect-4/5 transition-transform duration-700 motion-safe:group-hover:scale-103" />
+            </div>
+
+            <h3 class="mt-4 text-2xl">
+                <a href="/@Site.Locale/hotels/@hotel.Slug" class="after:absolute after:inset-0">@hotel.Name</a>
+            </h3>
+
+            <p class="text-base-content/70">@hotel.Place</p>
+            <p class="mt-2">@hotel.Summary</p>
+            <p class="mt-2 text-secondary">@Site.Texts["from"] @Site.FormatPrice(hotel.PriceFrom) @Site.Texts["perNight"]</p>
+        </article>
+    }
+</div>

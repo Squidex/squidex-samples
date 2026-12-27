@@ -1,0 +1,77 @@
+@page "/{locale}/journal"
+@using Microsoft.AspNetCore.Http.Extensions
+@model JournalModel
+@{
+    var texts = Site.Texts;
+
+    ViewData["Title"] = texts["journal.title"];
+    ViewData["Description"] = texts["journal.intro"];
+
+    string GetUrl(string? category, int page = 1)
+    {
+        var query = new QueryBuilder();
+
+        if (category != null)
+        {
+            query.Add("category", category);
+        }
+
+        if (Model.Search != null)
+        {
+            query.Add("search", Model.Search);
+        }
+
+        if (page > 1)
+        {
+            query.Add("page", page.ToString());
+        }
+
+        return $"/{Site.Locale}/journal{query}";
+    }
+}
+
+<h1 class="text-4xl md:text-5xl">@texts["journal.title"]</h1>
+<p class="mt-4 text-xl">@texts["journal.intro"]</p>
+
+<div class="my-10 flex flex-wrap items-center justify-between gap-6">
+    <nav class="flex flex-wrap gap-2">
+        <a href="@GetUrl(null)" aria-current="@(Model.Category == null ? "page" : null)" class="btn text-base @(Model.Category == null ? "btn-primary" : "btn-ghost")">@texts["journal.all"]</a>
+
+        @foreach (var (key, label) in texts.GetGroup("categories"))
+        {
+            <a href="@GetUrl(key)" aria-current="@(Model.Category == key ? "page" : null)" class="btn text-base @(Model.Category == key ? "btn-primary" : "btn-ghost")">@label</a>
+        }
+    </nav>
+
+    <form method="get" role="search" class="join">
+        @if (Model.Category != null)
+        {
+            <input type="hidden" name="category" value="@Model.Category" />
+        }
+
+        <input type="search" name="search" value="@Model.Search" aria-label="@texts["journal.search"]" placeholder="@texts["journal.search"]" class="input join-item w-56 text-base" />
+        <button type="submit" class="btn join-item text-base">@texts["journal.searchButton"]</button>
+    </form>
+</div>
+
+@if (Model.Posts.Count > 0)
+{
+    <partial name="_PostList" model="Model.Posts" />
+}
+else
+{
+    <p class="text-xl">@texts["journal.empty"]</p>
+}
+
+<div class="mt-8 flex flex-wrap gap-6">
+    @if (Model.PageNumber > 1)
+    {
+        <a href="@GetUrl(Model.Category, Model.PageNumber - 1)" rel="prev" class="link">@texts["journal.newer"]</a>
+    }
+    @if (Model.HasOlder)
+    {
+        <a href="@GetUrl(Model.Category, Model.PageNumber + 1)" rel="next" class="link">@texts["journal.older"]</a>
+    }
+
+    <a href="/@Site.Locale/journal/rss.xml" class="link ml-auto">@texts["journal.feed"]</a>
+</div>

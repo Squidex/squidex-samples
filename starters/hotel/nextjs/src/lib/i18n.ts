@@ -94,7 +94,14 @@ const de: typeof en = {
         map: 'Auf der Karte zeigen',
         request: 'Aufenthalt anfragen',
     },
-    amenities: { breakfast: 'Frühstück', dogs: 'Hunde willkommen', parking: 'Parkplatz', pool: 'Pool', restaurant: 'Restaurant', sauna: 'Sauna' },
+    amenities: {
+        breakfast: 'Frühstück',
+        dogs: 'Hunde willkommen',
+        parking: 'Parkplatz',
+        pool: 'Pool',
+        restaurant: 'Restaurant',
+        sauna: 'Sauna',
+    },
     booking: {
         title: 'Aufenthalt anfragen',
         intro: 'Wir antworten innerhalb eines Tages. Es wird noch nichts gebucht oder berechnet.',

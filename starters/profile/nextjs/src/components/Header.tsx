@@ -15,16 +15,28 @@ export function Header({ basics }: { basics: Basics }) {
         <header className='bg-linear-to-t from-base-100 from-[41px] to-primary to-[41px] pt-10 text-[#92c1f7] md:pt-[79px]'>
             <div className='container-page flex flex-col items-center lg:flex-row lg:items-start lg:justify-between'>
                 <div className='flex flex-col text-center lg:w-2/5 lg:pb-[69px] lg:text-left'>
-                    <h1 className='animate-intro font-display text-[55px]/[57px] text-primary-content'>{basics.firstName}<br />{basics.lastName}</h1>
+                    <h1 className='animate-intro font-display text-[55px]/[57px] text-primary-content'>
+                        {basics.firstName}
+                        <br />
+                        {basics.lastName}
+                    </h1>
 
-                    <p className='animate-intro mt-[17px] [animation-delay:0.1s] mb-[25px] font-title text-[17px] text-primary-content md:mt-[35px] md:mb-[50px]'>{basics.profession}</p>
+                    <p className='animate-intro mt-[17px] [animation-delay:0.1s] mb-[25px] font-title text-[17px] text-primary-content md:mt-[35px] md:mb-[50px]'>
+                        {basics.profession}
+                    </p>
 
                     <p className='animate-intro [animation-delay:0.2s] max-md:order-1'>{basics.summary}</p>
 
                     <ul className='animate-intro flex [animation-delay:0.3s] justify-center gap-2 max-md:mb-2.5 md:mt-[30px] lg:mt-[60px] lg:justify-start'>
                         {links.map(link => (
                             <li key={link.name}>
-                                <a href={link.url} target='_blank' rel='noreferrer' className='tooltip block hover:opacity-80' data-tip={link.name}>
+                                <a
+                                    href={link.url}
+                                    target='_blank'
+                                    rel='noreferrer'
+                                    className='tooltip block hover:opacity-80'
+                                    data-tip={link.name}
+                                >
                                     <img src={`/images/${link.icon}.png`} alt={link.name} width={32} height={32} />
                                 </a>
                             </li>

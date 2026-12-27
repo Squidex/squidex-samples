@@ -18,7 +18,9 @@ export async function POST(request: Request) {
 }
 
 function isValid(body: string, signature: string) {
-    const expected = createHash('sha256').update(body + getSetting('REVALIDATE_SECRET')).digest();
+    const expected = createHash('sha256')
+        .update(body + getSetting('REVALIDATE_SECRET'))
+        .digest();
     const actual = Buffer.from(signature, 'base64');
 
     return actual.length === expected.length && timingSafeEqual(actual, expected);

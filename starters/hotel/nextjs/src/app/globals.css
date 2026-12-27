@@ -29,8 +29,8 @@
     --color-error: #ab3326;
     --color-error-content: #fff5f3;
     --radius-selector: 1rem;
-    --radius-field: .25rem;
-    --radius-box: .25rem;
+    --radius-field: 0.25rem;
+    --radius-box: 0.25rem;
     --border: 1px;
     --depth: 0;
     --noise: 0;
@@ -61,8 +61,8 @@
     --color-error: #f0988c;
     --color-error-content: #380c06;
     --radius-selector: 1rem;
-    --radius-field: .25rem;
-    --radius-box: .25rem;
+    --radius-field: 0.25rem;
+    --radius-box: 0.25rem;
     --border: 1px;
     --depth: 0;
     --noise: 0;

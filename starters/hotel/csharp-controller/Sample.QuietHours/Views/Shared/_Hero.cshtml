@@ -1,0 +1,29 @@
+@model HeroSection
+@{
+    var linkUrl = Model.LinkUrl?.StartsWith('/') == true ? $"/{Site.Locale}{Model.LinkUrl}" : Model.LinkUrl;
+}
+
+<section class="grid items-end gap-8 md:grid-cols-[5fr_7fr] md:gap-12">
+    <div class="order-2 md:order-1 md:pb-4">
+        @if (Model.IsFirst)
+        {
+            <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem]">@Model.Title</h1>
+        }
+        else
+        {
+            <h2 class="text-4xl sm:text-5xl lg:text-[3.5rem]">@Model.Title</h2>
+        }
+
+        @if (!string.IsNullOrEmpty(Model.Text))
+        {
+            <p class="mt-5 max-w-[34ch] text-xl">@Model.Text</p>
+        }
+
+        @if (!string.IsNullOrEmpty(Model.LinkText) && !string.IsNullOrEmpty(linkUrl))
+        {
+            <a href="@linkUrl" class="btn btn-primary btn-lg mt-8 text-base">@Model.LinkText</a>
+        }
+    </div>
+
+    <photo id="@Model.Image" alt="" eager="true" sizes="(min-width: 768px) 60vw, 100vw" class="order-1 aspect-3/2 rounded-box md:order-2 md:aspect-5/4" />
+</section>

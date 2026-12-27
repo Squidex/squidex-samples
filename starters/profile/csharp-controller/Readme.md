@@ -1,31 +1,52 @@
-# C# Profile Sample
+# Profile with ASP.NET Core MVC
 
-You can create an app with prepulated schemas directly in Squidex.
+A personal profile, built with ASP.NET Core MVC, Tailwind CSS and daisyUI. The [specification](../README.md) describes all sections.
 
-## How to run it?
+## 1. Create the app in Squidex
 
-Just press F5 in Visual Studio, thats it.
+Create a new app and choose the template **Profile**, or import it with the [CLI](https://github.com/Squidex/squidex-samples/releases):
 
-## How to run it with a custom app?
+```
+sq sync in https://github.com/Squidex/templates.git/?folder=sample-profile
+```
 
-Have a look to the configuration first: [appsettings.json](Sample.Profile/appsettings.json)
+## 2. Configure the website
 
-You have to change the following settings:
+Enter the values of your app in `Sample.Profile/appsettings.json`, or better, keep the secret out of the repository:
 
-* `appName`: The name of your app.
-* `clientId`: The client id, usually: '`appName`:sample-client'
-* `clientSecret`: The secret for your client. You can get it from the Squidex UI.
+```
+cd Sample.Profile
+dotnet user-secrets init
+dotnet user-secrets set Squidex:AppName "<APP>"
+dotnet user-secrets set Squidex:ClientId "<APP>:website"
+dotnet user-secrets set Squidex:ClientSecret "<SECRET>"
+```
 
-Optionally:
+You find the secret of the client `website` under **Settings > Clients**. Environment variables work as well, for example `Squidex__AppName`.
 
-* `url`: The url to your squidex instance, e.g. `http://localhost:5000` if you run it locally.
+## 3. Start it
 
-## How to run with docker?
+Requires the .NET 10 SDK.
 
-    docker run \
-    -d \
-    -p 80:80 \
-    -e app:appName='YOUR_APP' \
-    -e app:clientId='YOUR_APP:sample-client' \
-    -e app:clientSecret='SECRET' \
-    squidex/sample-profile:latest
+```
+dotnet run --project Sample.Profile
+```
+
+Open http://localhost:3000. Run `dotnet tool restore` once and `dotnet csharpier format .` after changes.
+
+## Run with Docker
+
+```
+docker build -t sample-profile .
+docker run -p 8080:8080 -e Squidex__AppName=<APP> -e Squidex__ClientId=<APP>:website -e Squidex__ClientSecret=<SECRET> sample-profile
+```
+
+## Change the design
+
+The colors, fonts and animations are in `Sample.Profile/Styles/site.css`. The generated file `wwwroot/css/site.css` is part of the repository, so you only need Node.js to change the design. Generate it again when you change the styles or use new classes:
+
+```
+cd Sample.Profile
+npm install
+npm run build
+```

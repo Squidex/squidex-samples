@@ -1,0 +1,19 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = $"{Model.Profile.Basics.FirstName} {Model.Profile.Basics.LastName}";
+}
+
+<partial name="_Header" model="Model.Profile.Basics" />
+
+<main>
+    <partial name="_Projects" model="Model.Profile.Projects" />
+    <partial name="_Experience" model="Model.Profile" />
+
+    @if (Model.Profile.Publications.Count > 0)
+    {
+        <partial name="_Publications" model="Model.Profile.Publications" />
+    }
+</main>
+
+<partial name="_Footer" model="Model.Profile.Basics" />

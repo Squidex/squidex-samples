@@ -1,0 +1,94 @@
+@model HotelModel
+@{
+    var texts = Site.Texts;
+    var hotel = Model.Hotel.Data;
+    var photos = hotel.Photos ?? [];
+    var location = hotel.Location;
+
+    ViewData["Title"] = hotel.Name;
+    ViewData["Description"] = hotel.Summary;
+    ViewData["Image"] = photos.FirstOrDefault();
+}
+
+<div squidex-token="@(Site.IsPreview ? Model.Hotel.EditToken : null)">
+    <photo id="@photos.FirstOrDefault()" alt="@hotel.Name" eager="true" sizes="(min-width: 1152px) 1088px, 100vw" class="aspect-3/2 rounded-box md:aspect-5/2" />
+
+    <div class="mt-10 grid gap-12 md:grid-cols-[1fr_18rem] md:gap-16">
+        <div class="min-w-0">
+            <h1 class="text-4xl md:text-5xl">@hotel.Name</h1>
+            <p class="mt-2 text-xl text-base-content/70">@hotel.Place</p>
+
+            <partial name="_RichText" model="new TextSection(hotel.Description, [])" view-data='new(ViewData) { ["Class"] = "mt-8" }' />
+
+            <h2 class="mt-14 mb-4 text-3xl">@texts["hotels.rooms"]</h2>
+
+            <div class="overflow-x-auto">
+                <table class="table text-base max-sm:[&_:is(td,th)]:px-2">
+                    <thead class="text-base">
+                        <tr>
+                            <th class="pl-0">@texts["hotels.room"]</th>
+                            <th class="max-sm:hidden">@texts["hotels.size"]</th>
+                            <th>@texts["hotels.guests"]</th>
+                            <th class="pr-0 text-right">@texts["hotels.price"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var room in hotel.Rooms ?? [])
+                        {
+                            var nameDe = Site.Locale == "de" ? room.NameDe : null;
+
+                            <tr>
+                                <th class="pl-0">@(string.IsNullOrEmpty(nameDe) ? room.NameEn : nameDe)</th>
+                                <td class="max-sm:hidden">@room.Size m²</td>
+                                <td>@room.Guests</td>
+                                <td class="pr-0 text-right tabular-nums">@Site.FormatPrice(room.Price)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <aside class="grid content-start gap-6 md:pt-2">
+            <p class="font-display text-2xl text-secondary">
+                @texts["from"] @Site.FormatPrice(hotel.PriceFrom) <span class="font-sans text-base">@texts["perNight"]</span>
+            </p>
+
+            <a href="#booking" class="btn btn-primary btn-lg text-base">@texts["hotels.request"]</a>
+
+            <div>
+                <h2 class="mb-2 text-xl">@texts["hotels.amenities"]</h2>
+                <ul>
+                    @foreach (var amenity in hotel.Amenities ?? [])
+                    {
+                        <li class="border-t border-base-300 py-2">@texts[$"amenities.{amenity}"]</li>
+                    }
+                </ul>
+            </div>
+
+            @if (location != null)
+            {
+                var query = FormattableString.Invariant($"mlat={location.Latitude}&mlon={location.Longitude}&zoom=14");
+
+                <a href="https://www.openstreetmap.org/?@query" class="link">@texts["hotels.map"]</a>
+            }
+        </aside>
+    </div>
+
+    @if (photos.Length > 1)
+    {
+        <div class="mt-16 grid gap-4 sm:grid-cols-2">
+            @foreach (var id in photos.Skip(1))
+            {
+                <photo id="@id" alt="@hotel.Name" sizes="(min-width: 640px) 50vw, 100vw" class="aspect-3/2 rounded-box" />
+            }
+        </div>
+    }
+
+    <section id="booking" class="mt-16 max-w-3xl scroll-mt-8">
+        <h2 class="text-3xl">@texts["booking.title"]</h2>
+        <p class="mt-2 mb-8">@texts["booking.intro"]</p>
+
+        <partial name="_BookingForm" model="Model.Form" />
+    </section>
+</div>

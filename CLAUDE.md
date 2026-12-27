@@ -11,6 +11,8 @@ SDKs, CLI, starters, custom editors and samples for the Squidex Headless CMS. Th
   - `__scripts/` — TypeScript scripts for generation, versions, releases and mirrors. See `sdks/__scripts/CLAUDE.md`.
   - `__spec/` — the public OpenAPI document and `sdks.json`, which the Squidex frontend loads from the mirror `sdk-specs`. Do not change the structure of this file.
 - `starters/` — complete websites that can be used as a starting point. Each starter has one folder per framework.
+  - All Node projects use ESLint and Prettier (`npm run lint`, `npm run format`), all C# projects use CSharpier (`dotnet csharpier format .`).
+  - All versions of a starter have the same look and pass the same tests in `_tests/`. The underscore shows that the folder is not a starter.
 - `samples/` — small, independent samples with their own dependencies.
 - `old/` — old samples that are not maintained anymore. Do not change or extend them.
 - `editors/` — custom editors, deployed to GitHub Pages on every push to `master`. `markdown/` and `richtext/` are Vite projects, the other editors are plain HTML files. Do not rename files, because users have these URLs in their schemas.

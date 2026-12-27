@@ -1,0 +1,8 @@
+@page "/not-found"
+@{
+    ViewData["Title"] = Site.Texts["notFound.title"];
+}
+
+<h1 class="text-4xl md:text-5xl">@Site.Texts["notFound.title"]</h1>
+<p class="mt-4 text-xl">@Site.Texts["notFound.text"]</p>
+<a href="/@Site.Locale" class="btn btn-primary mt-8 text-base">@Site.Texts["notFound.link"]</a>

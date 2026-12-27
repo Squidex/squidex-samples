@@ -1,0 +1,6 @@
+@model PostCard
+
+<p class="text-base text-base-content/70">
+    <span class="text-secondary">@Site.Texts[$"categories.{Model.Category}"]</span>,
+    <time datetime="@Model.Published.ToString("O")">@Site.FormatDate(Model.Published)</time>
+</p>

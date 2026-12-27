@@ -11,7 +11,12 @@ export function Publications({ publications }: { publications: Publication[] }) 
                 <ul className='mt-10 grid gap-5'>
                     {publications.map(publication => (
                         <li key={publication.id} className='scroll-rise'>
-                            <a href={publication.link || undefined} target='_blank' rel='noreferrer' className='group relative flex flex-col items-center bg-base-200 transition-all duration-300 hover:bg-base-100 hover:shadow-[0_0_30px_rgb(0_0_0/0.1)] max-md:pt-[30px] md:flex-row md:items-start'>
+                            <a
+                                href={publication.link || undefined}
+                                target='_blank'
+                                rel='noreferrer'
+                                className='group relative flex flex-col items-center bg-base-200 transition-all duration-300 hover:bg-base-100 hover:shadow-[0_0_30px_rgb(0_0_0/0.1)] max-md:pt-[30px] md:flex-row md:items-start'
+                            >
                                 <Photo ids={publication.cover} alt='' width={188} height={238} className='h-[238px] w-[188px] shrink-0' />
 
                                 <div className='p-[30px] text-center md:text-left'>

@@ -7,6 +7,8 @@ export function LanguageLink({ locale, label }: { locale: Locale; label: string 
     const other = locale === 'en' ? 'de' : 'en';
 
     return (
-        <a href={usePathname().replace(/^\/\w+/, `/${other}`)} hrefLang={other} lang={other} className='link link-hover'>{label}</a>
+        <a href={usePathname().replace(/^\/\w+/, `/${other}`)} hrefLang={other} lang={other} className='link link-hover'>
+            {label}
+        </a>
     );
 }

@@ -4,9 +4,7 @@ import type { HotelSummary, PhotoNote, Section } from './content';
 type PageSource = NonNullable<PageBySlugQuery['queryPagesContents']>[number];
 type PostSource = NonNullable<PostBySlugQuery['queryPostsContents']>[number];
 
-type SectionSource =
-    | NonNullable<PageSource['flatData']['sections']>[number]
-    | NonNullable<PostSource['flatData']['body']>[number];
+type SectionSource = NonNullable<PageSource['flatData']['sections']>[number] | NonNullable<PostSource['flatData']['body']>[number];
 
 export function toSections(source?: SectionSource[] | null) {
     return source?.map(toSection).filter(x => !!x) ?? [];

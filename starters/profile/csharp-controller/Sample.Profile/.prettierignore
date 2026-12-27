@@ -1,0 +1,5 @@
+bin/
+obj/
+wwwroot/css/
+package-lock.json
+*.cshtml

@@ -49,27 +49,51 @@ export default async function JournalPage({ params, searchParams }: PageProps<'/
             <div className='my-10 flex flex-wrap items-center justify-between gap-6'>
                 <nav className='flex flex-wrap gap-2'>
                     {[undefined, ...Object.keys(categories)].map(x => (
-                        <Link key={x ?? ''} href={getUrl({ category: x })} aria-current={x === category ? 'page' : undefined} className={`btn text-base ${x === category ? 'btn-primary' : 'btn-ghost'}`}>
+                        <Link
+                            key={x ?? ''}
+                            href={getUrl({ category: x })}
+                            aria-current={x === category ? 'page' : undefined}
+                            className={`btn text-base ${x === category ? 'btn-primary' : 'btn-ghost'}`}
+                        >
                             {x ? categories[x as keyof typeof categories] : messages.all}
                         </Link>
                     ))}
                 </nav>
 
-                <form role='search' className='join'>
+                <form key={`${category}-${search}`} role='search' className='join'>
                     {category && <input type='hidden' name='category' value={category} />}
 
-                    <input type='search' name='search' defaultValue={search} aria-label={messages.search} placeholder={messages.search} className='input join-item w-56 text-base' />
-                    <button type='submit' className='btn join-item text-base'>{messages.searchButton}</button>
+                    <input
+                        type='search'
+                        name='search'
+                        defaultValue={search}
+                        aria-label={messages.search}
+                        placeholder={messages.search}
+                        className='input join-item w-56 text-base'
+                    />
+                    <button type='submit' className='btn join-item text-base'>
+                        {messages.searchButton}
+                    </button>
                 </form>
             </div>
 
             {items.length > 0 ? <PostList posts={items} locale={locale} /> : <p className='text-xl'>{messages.empty}</p>}
 
             <div className='mt-8 flex flex-wrap gap-6'>
-                {page > 1 && <Link href={getUrl({ category, page: page - 1 })} rel='prev' className='link'>{messages.newer}</Link>}
-                {page * POSTS_PER_PAGE < total && <Link href={getUrl({ category, page: page + 1 })} rel='next' className='link'>{messages.older}</Link>}
+                {page > 1 && (
+                    <Link href={getUrl({ category, page: page - 1 })} rel='prev' className='link'>
+                        {messages.newer}
+                    </Link>
+                )}
+                {page * POSTS_PER_PAGE < total && (
+                    <Link href={getUrl({ category, page: page + 1 })} rel='next' className='link'>
+                        {messages.older}
+                    </Link>
+                )}
 
-                <a href={`/${locale}/journal/rss.xml`} className='link ml-auto'>{messages.feed}</a>
+                <a href={`/${locale}/journal/rss.xml`} className='link ml-auto'>
+                    {messages.feed}
+                </a>
             </div>
         </>
     );

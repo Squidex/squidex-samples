@@ -115,7 +115,7 @@ jobs:
                  - php: `composer install` and `vendor/bin/phpunit`.
                  - java: `bash ./gradlew test`.
                  - __scripts: `npm ci`, `npm run lint` and `npm test`.
-               - starters: `npm ci` and `npm run typecheck`, or `dotnet build`.
+               - starters: `npm ci`, `npm run lint`, `npm run format:check` and `npm run typecheck`, or `dotnet csharpier check .` and `dotnet build`.
                - editors: `npm ci` and `npm run build-editor` for markdown and richtext.
             5. Write the PR description to ${{ runner.temp }}/pr-body.md: first line is the
                PR title, then category,

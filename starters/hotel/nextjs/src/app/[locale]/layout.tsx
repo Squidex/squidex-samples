@@ -38,20 +38,30 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
                     <div className='bg-warning py-2 text-warning-content'>
                         <p className='container-page flex gap-4'>
                             {messages.preview.text}
-                            <a href={`/api/preview/exit?path=/${locale}`} className='link'>{messages.preview.exit}</a>
+                            <a href={`/api/preview/exit?path=/${locale}`} className='link'>
+                                {messages.preview.exit}
+                            </a>
                         </p>
                     </div>
                 )}
 
                 <header className='container-page flex flex-wrap items-baseline gap-x-8 gap-y-2 py-6'>
-                    <Link href={`/${locale}`} className='mr-auto font-display text-2xl'>Quiet Hours</Link>
+                    <Link href={`/${locale}`} className='mr-auto font-display text-2xl'>
+                        Quiet Hours
+                    </Link>
 
                     <nav className='flex flex-wrap gap-x-6 gap-y-1'>
-                        <Link href={`/${locale}/hotels`} className='link link-hover'>{messages.menu.hotels}</Link>
-                        <Link href={`/${locale}/journal`} className='link link-hover'>{messages.menu.journal}</Link>
+                        <Link href={`/${locale}/hotels`} className='link link-hover'>
+                            {messages.menu.hotels}
+                        </Link>
+                        <Link href={`/${locale}/journal`} className='link link-hover'>
+                            {messages.menu.journal}
+                        </Link>
 
                         {menu.items.map(page => (
-                            <Link key={page.id} href={`/${locale}/${page.slug}`} className='link link-hover'>{page.title}</Link>
+                            <Link key={page.id} href={`/${locale}/${page.slug}`} className='link link-hover'>
+                                {page.title}
+                            </Link>
                         ))}
 
                         <LanguageLink locale={locale} label={messages.language} />
@@ -63,7 +73,12 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
                 <footer className='mt-16 bg-neutral py-10 text-neutral-content'>
                     <div className='container-page flex flex-wrap justify-between gap-4'>
                         <p>{messages.footer}</p>
-                        <p>Content by <a href='https://squidex.io' className='link'>Squidex</a></p>
+                        <p>
+                            Content by{' '}
+                            <a href='https://squidex.io' className='link'>
+                                Squidex
+                            </a>
+                        </p>
                     </div>
                 </footer>
             </body>

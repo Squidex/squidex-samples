@@ -1,0 +1,16 @@
+@model TextSection
+@inject RichText RichText
+
+<div class="grid gap-8 *:min-w-0 @ViewData["Class"]">
+    @foreach (var part in RichText.GetParts(Model.Html, Model.Hotels))
+    {
+        @if (part.Hotel != null)
+        {
+            <partial name="_HotelTeaser" model="part.Hotel" />
+        }
+        else
+        {
+            <div class="prose prose-lg max-w-[65ch] prose-headings:font-normal *:first:mt-0 *:last:mb-0">@Html.Raw(part.Html)</div>
+        }
+    }
+</div>

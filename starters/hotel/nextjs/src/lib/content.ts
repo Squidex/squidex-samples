@@ -106,7 +106,10 @@ export function getHotels(locale: Locale, options: { amenity?: string; maxPrice?
     return query<Hotel>('hotels', locale, { ...where(and), sort: [{ path: 'data.name.iv', order: 'ascending' }] });
 }
 
-export function getPosts(locale: Locale, options: { category?: string; exclude?: string; page?: number; search?: string; take?: number } = {}) {
+export function getPosts(
+    locale: Locale,
+    options: { category?: string; exclude?: string; page?: number; search?: string; take?: number } = {},
+) {
     const { category, exclude, page = 1, search, take = POSTS_PER_PAGE } = options;
 
     const and: Filter[] = [];
@@ -119,7 +122,13 @@ export function getPosts(locale: Locale, options: { category?: string; exclude?:
         and.push({ path: 'id', op: 'ne', value: exclude });
     }
 
-    return query<PostSummary>('posts', locale, { ...where(and), fullText: search || undefined, sort: NEWEST, skip: (page - 1) * take, take });
+    return query<PostSummary>('posts', locale, {
+        ...where(and),
+        fullText: search || undefined,
+        sort: NEWEST,
+        skip: (page - 1) * take,
+        take,
+    });
 }
 
 export function getPages(locale: Locale) {

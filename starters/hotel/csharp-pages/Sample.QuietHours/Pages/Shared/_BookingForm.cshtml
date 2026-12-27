@@ -1,0 +1,66 @@
+@model BookingForm
+@{
+    var texts = Site.Texts;
+    var booking = Model.Booking;
+
+    (string Name, string Type, string? Value, string? AutoComplete)[] fields =
+    [
+        ("name", "text", booking.Name, "name"),
+        ("email", "email", booking.Email, "email"),
+        ("arrival", "date", booking.Arrival, null),
+        ("departure", "date", booking.Departure, null),
+        ("guests", "number", booking.Guests, null),
+    ];
+}
+
+@if (Model.IsSent)
+{
+    <p role="status" class="alert alert-success text-base">@texts["booking.success"]</p>
+}
+else
+{
+    @* The website has no login, therefore the form does not need a token and the page can be cached. *@
+    <form method="post" action="/@Site.Locale@Site.Path#booking" asp-antiforgery="false" novalidate class="grid gap-5 sm:grid-cols-2">
+        @foreach (var field in fields)
+        {
+            var hasError = Model.Errors.Contains(field.Name);
+
+            <label class="block">
+                <span class="mb-1 block">@texts[$"booking.{field.Name}"]</span>
+
+                <input
+                    name="@field.Name"
+                    type="@field.Type"
+                    value="@field.Value"
+                    required
+                    autocomplete="@field.AutoComplete"
+                    min="@(field.Name == "guests" ? "1" : null)"
+                    max="@(field.Name == "guests" ? "8" : null)"
+                    maxlength="@(field.Name == "name" ? "100" : null)"
+                    aria-invalid="@(hasError ? "true" : "false")"
+                    aria-describedby="@(hasError ? $"{field.Name}-error" : null)"
+                    class="input input-lg w-full text-base @(hasError ? "input-error" : null)"
+                />
+
+                @if (hasError)
+                {
+                    <span id="@field.Name-error" class="mt-1 block text-base text-error">@texts[$"booking.errors.{field.Name}"]</span>
+                }
+            </label>
+        }
+
+        <label class="block sm:col-span-2">
+            <span class="mb-1 block">@texts["booking.message"]</span>
+            <textarea name="message" rows="4" maxlength="2000" class="textarea textarea-lg w-full text-base">@booking.Message</textarea>
+        </label>
+
+        <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
+        @if (Model.HasFailed)
+        {
+            <p role="alert" class="alert alert-error text-base sm:col-span-2">@texts["booking.failed"]</p>
+        }
+
+        <button type="submit" class="btn btn-primary btn-lg text-base sm:col-span-2 sm:justify-self-start">@texts["booking.send"]</button>
+    </form>
+}

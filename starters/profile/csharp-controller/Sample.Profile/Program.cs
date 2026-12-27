@@ -1,27 +1,16 @@
-﻿// ==========================================================================
-//  Squidex Headless CMS
-// ==========================================================================
-//  Copyright (c) Squidex UG (haftungsbeschraenkt)
-//  All rights reserved. Licensed under the MIT license.
-// ==========================================================================
+using Sample.Profile;
+using Squidex.ClientLibrary.ServiceExtensions;
 
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.Extensions.Hosting;
+var builder = WebApplication.CreateBuilder(args);
 
-namespace Sample.Profile
-{
-    public class Program
-    {
-        public static void Main(string[] args)
-        {
-            CreateHostBuilder(args).Build().Run();
-        }
+builder.Services.AddSquidexClient();
+builder.Services.Configure<SquidexServiceOptions>(builder.Configuration.GetSection("Squidex"));
+builder.Services.AddSingleton<ProfileService>();
+builder.Services.AddControllersWithViews();
 
-        public static IHostBuilder CreateHostBuilder(string[] args) =>
-            Host.CreateDefaultBuilder(args)
-                .ConfigureWebHostDefaults(webBuilder =>
-                {
-                    webBuilder.UseStartup<Startup>();
-                });
-    }
-}
+var app = builder.Build();
+
+app.UseStaticFiles();
+app.MapDefaultControllerRoute();
+
+app.Run();

@@ -1,0 +1,40 @@
+@let texts = messages().hotels;
+
+<h1 class="text-4xl md:text-5xl">{{ texts.title }}</h1>
+<p class="mt-4 text-xl">{{ texts.intro }}</p>
+
+<form class="my-10 flex flex-wrap items-end gap-4" (submit)="filter($event, amenityInput.value, maxPriceInput.value)">
+    <label>
+        <span class="mb-1 block">{{ texts.amenity }}</span>
+        <select #amenityInput name="amenity" class="select w-52 text-base">
+            <option value="" [selected]="!filters().amenity">{{ texts.any }}</option>
+            @for (item of amenities(); track item[0]) {
+            <option [value]="item[0]" [selected]="item[0] === filters().amenity">{{ item[1] }}</option>
+            }
+        </select>
+    </label>
+
+    <label>
+        <span class="mb-1 block">{{ texts.maxPrice }}</span>
+        <select #maxPriceInput name="maxPrice" class="select w-40 text-base">
+            <option value="" [selected]="!filters().maxPrice">{{ texts.any }}</option>
+            @for (item of prices(); track item.price) {
+            <option [value]="item.price" [selected]="item.price === filters().maxPrice">{{ texts.upTo }} {{ item.label }}</option>
+            }
+        </select>
+    </label>
+
+    <button type="submit" class="btn btn-primary text-base">{{ texts.apply }}</button>
+
+    @if (filters().amenity || filters().maxPrice) {
+    <a [routerLink]="['/', locale(), 'hotels']" class="link py-2">{{ texts.reset }}</a>
+    }
+</form>
+
+@if (hotels.error(); as error) {
+<p role="alert">{{ error.message }}</p>
+} @else if (hotels.hasValue()) { @if (hotels.value().items.length > 0) {
+<app-hotel-grid [hotels]="hotels.value().items" [locale]="locale()" />
+} @else {
+<p class="text-xl">{{ texts.empty }}</p>
+} }

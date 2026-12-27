@@ -1,0 +1,150 @@
+@import 'tailwindcss';
+@plugin 'daisyui' {
+    themes: false;
+}
+
+@plugin 'daisyui/theme' {
+    name: 'profile';
+    default: true;
+    color-scheme: light;
+    --color-base-100: #ffffff;
+    --color-base-200: #eff2f6;
+    --color-base-300: #d8dfe8;
+    --color-base-content: #353638;
+    --color-primary: #237de3;
+    --color-primary-content: #f4f6f8;
+    --color-secondary: #4adce6;
+    --color-secondary-content: #0c3460;
+    --color-accent: #eef703;
+    --color-accent-content: #353638;
+    --color-neutral: #0c3460;
+    --color-neutral-content: #ffffff;
+    --color-info: #237de3;
+    --color-info-content: #f4f6f8;
+    --color-success: #2c7048;
+    --color-success-content: #f2fbf5;
+    --color-warning: #e2b04a;
+    --color-warning-content: #2e2208;
+    --color-error: #ab3326;
+    --color-error-content: #fff5f3;
+    --radius-selector: 2rem;
+    --radius-field: 0;
+    --radius-box: 0;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+}
+
+@font-face {
+    font-family: 'Stolzl';
+    font-weight: 400;
+    font-display: swap;
+    src: url('./fonts/Stolzl-Regular.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Stolzl';
+    font-weight: 500;
+    font-display: swap;
+    src: url('./fonts/Stolzl-Medium.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Revelstoke Condensed';
+    font-display: swap;
+    src: url('./fonts/revelstoke-condensed-webfont.woff2') format('woff2');
+}
+
+@theme {
+    --breakpoint-lg: 62rem;
+    --breakpoint-xl: 81.25rem;
+    --font-sans: Arial, sans-serif;
+    --font-title: 'Stolzl', Arial, sans-serif;
+    --font-display: 'Revelstoke Condensed', Arial, sans-serif;
+    --color-muted: #5e646c;
+    --color-neutral-light: #144377;
+    --color-neutral-muted: #b2d6ff;
+}
+
+@layer base {
+    body {
+        @apply overflow-x-hidden text-sm/[21px] text-muted;
+    }
+}
+
+@utility container-page {
+    @apply relative mx-auto w-[90%] max-w-5xl;
+}
+
+@utility arrow-on-hover {
+    @apply absolute bottom-0 left-[25px] size-0 rounded-full bg-accent bg-[url(/images/arrow.png)] bg-size-[30px_17px] bg-center bg-no-repeat opacity-0 transition-all duration-300 group-hover:-bottom-[35px] group-hover:size-[70px] group-hover:opacity-100;
+}
+
+/* Played once when the page is loaded. */
+@utility animate-intro {
+    @media (prefers-reduced-motion: no-preference) {
+        animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+}
+
+@utility animate-pop {
+    @media (prefers-reduced-motion: no-preference) {
+        animation: pop 0.6s cubic-bezier(0.3, 1.6, 0.6, 1) both;
+    }
+}
+
+/* Follow the scroll position. Other browsers show the content without animation. */
+@utility scroll-rise {
+    @media (prefers-reduced-motion: no-preference) {
+        @supports (animation-timeline: view()) {
+            animation: rise linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 180px;
+        }
+    }
+}
+
+@utility scroll-line {
+    @media (prefers-reduced-motion: no-preference) {
+        @supports (animation-timeline: view()) {
+            animation: line linear both;
+            animation-timeline: view();
+            animation-range: entry 60px entry 260px;
+        }
+    }
+}
+
+@utility scroll-turn {
+    @media (prefers-reduced-motion: no-preference) {
+        @supports (animation-timeline: view()) {
+            animation: turn linear both;
+            animation-timeline: view();
+        }
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        translate: 0 40px;
+    }
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        scale: 0;
+    }
+}
+
+@keyframes line {
+    from {
+        scale: 1 0;
+    }
+}
+
+@keyframes turn {
+    to {
+        rotate: 180deg;
+    }
+}

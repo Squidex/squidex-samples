@@ -1,0 +1,42 @@
+@if (post.error(); as error) {
+<p role="alert">{{ error.message }}</p>
+} @else if (post.hasValue()) { @let content = post.value();
+
+<article>
+    <header class="grid items-end gap-8 md:grid-cols-[7fr_5fr] md:gap-12">
+        <div>
+            <p [appPostMeta]="content" [locale]="locale()"></p>
+
+            <h1 class="mt-3 text-4xl md:text-5xl">{{ content.title }}</h1>
+            <p class="mt-5 max-w-[45ch] text-xl">{{ content.summary }}</p>
+
+            @if (content.author.name) {
+            <p class="mt-5 text-base-content/70">
+                {{ messages().journal.by }} {{ content.author.name }}{{ content.author.role ? ', ' + content.author.role : '' }}
+            </p>
+            }
+        </div>
+
+        <img
+            [appPhoto]="content.cover[0]"
+            alt=""
+            [eager]="true"
+            sizes="(min-width: 768px) 40vw, 100vw"
+            class="aspect-3/2 rounded-box md:aspect-4/5"
+        />
+    </header>
+
+    <div class="mt-12 md:mt-16">
+        <app-sections [sections]="content.body" [locale]="locale()" />
+    </div>
+</article>
+
+@if (content.related.length > 0) {
+<aside class="mt-20">
+    <h2 class="mb-8 text-3xl">{{ messages().journal.related }} {{ messages().categories[content.category] }}</h2>
+
+    <app-post-list [posts]="content.related" [locale]="locale()" />
+</aside>
+} } @else if (post.status() === 'resolved') {
+<app-not-found [locale]="locale()" />
+}

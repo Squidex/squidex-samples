@@ -7,12 +7,20 @@ export function LegalTerms({ text }: { text?: string }) {
 
     return (
         <>
-            <button type='button' className='cursor-pointer leading-[46px] text-[#79b3f5] hover:underline' onClick={() => dialog.current!.showModal()}>Legal Terms</button>
+            <button
+                type='button'
+                className='cursor-pointer leading-[46px] text-[#79b3f5] hover:underline'
+                onClick={() => dialog.current!.showModal()}
+            >
+                Legal Terms
+            </button>
 
             <dialog ref={dialog} className='modal'>
                 <div className='modal-box max-w-[500px] p-[30px] text-center text-muted md:p-[50px]'>
                     <form method='dialog'>
-                        <button className='btn absolute top-2.5 right-2.5 btn-square btn-ghost btn-sm' aria-label='Close'>✕</button>
+                        <button className='btn absolute top-2.5 right-2.5 btn-square btn-ghost btn-sm' aria-label='Close'>
+                            ✕
+                        </button>
                     </form>
 
                     <h3 className='pb-[22px] font-title text-[17px] text-primary'>Legal Terms</h3>

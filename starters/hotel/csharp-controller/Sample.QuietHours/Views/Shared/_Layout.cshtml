@@ -1,0 +1,79 @@
+@inject ContentService ContentService
+@{
+    var texts = Site.Texts;
+    var title = ViewData["Title"] as string;
+    var description = ViewData["Description"] as string;
+    var image = ViewData["Image"] as string;
+    var menu = await ContentService.GetMenuAsync(Context.RequestAborted);
+}
+<!doctype html>
+<html lang="@Site.Locale">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>@title – Quiet Hours</title>
+        @if (!string.IsNullOrEmpty(description))
+        {
+            <meta name="description" content="@description" />
+            <meta property="og:description" content="@description" />
+        }
+        <meta property="og:title" content="@title" />
+        <meta property="og:locale" content="@Site.Locale" />
+        @if (image != null)
+        {
+            <meta property="og:image" content="@Site.GetImageUrl(image, "width=1200&height=630&mode=Crop")" />
+        }
+        @if (Context.Response.StatusCode == 200)
+        {
+            <link rel="canonical" href="@Site.GetUrl(Site.Path)" />
+            @foreach (var locale in Texts.Locales)
+            {
+                <link rel="alternate" hreflang="@locale" href="@Site.GetUrl(Site.Path, locale)" />
+            }
+        }
+        <link rel="stylesheet" href="/css/site.css" asp-append-version="true" />
+        @if (Site.IsPreview)
+        {
+            <script src="@Site.SquidexUrl/scripts/embed-sdk.js" defer></script>
+            <script src="/js/preview.js" type="module"></script>
+        }
+    </head>
+    <body class="flex min-h-screen flex-col">
+        @if (Site.IsPreview)
+        {
+            <div class="bg-warning py-2 text-warning-content">
+                <p class="container-page flex gap-4">
+                    @texts["preview.text"]
+                    <a href="/api/preview/exit?path=/@Site.Locale" class="link">@texts["preview.exit"]</a>
+                </p>
+            </div>
+        }
+
+        <header class="container-page flex flex-wrap items-baseline gap-x-8 gap-y-2 py-6">
+            <a href="/@Site.Locale" class="mr-auto font-display text-2xl">Quiet Hours</a>
+
+            <nav class="flex flex-wrap gap-x-6 gap-y-1">
+                <a href="/@Site.Locale/hotels" class="link link-hover">@texts["menu.hotels"]</a>
+                <a href="/@Site.Locale/journal" class="link link-hover">@texts["menu.journal"]</a>
+
+                @foreach (var item in menu)
+                {
+                    <a href="/@Site.Locale/@item.Slug" class="link link-hover">@item.Title</a>
+                }
+
+                <a href="/@Site.OtherLocale@Site.Path" hreflang="@Site.OtherLocale" lang="@Site.OtherLocale" class="link link-hover">@texts["language"]</a>
+            </nav>
+        </header>
+
+        <main class="container-page grow py-8 md:py-12">
+            @RenderBody()
+        </main>
+
+        <footer class="mt-16 bg-neutral py-10 text-neutral-content">
+            <div class="container-page flex flex-wrap justify-between gap-4">
+                <p>@texts["footer"]</p>
+                <p>Content by <a href="https://squidex.io" class="link">Squidex</a></p>
+            </div>
+        </footer>
+    </body>
+</html>

@@ -45,10 +45,21 @@ export default async function PostPage({ params }: PageProps<'/[locale]/journal/
                         <h1 className='mt-3 text-4xl md:text-5xl'>{post.title}</h1>
                         <p className='mt-5 max-w-[45ch] text-xl'>{post.summary}</p>
 
-                        {author.name && <p className='mt-5 text-base-content/70'>{messages.by} {author.name}{author.role && `, ${author.role}`}</p>}
+                        {author.name && (
+                            <p className='mt-5 text-base-content/70'>
+                                {messages.by} {author.name}
+                                {author.role && `, ${author.role}`}
+                            </p>
+                        )}
                     </div>
 
-                    <Photo id={post.cover[0]} alt='' eager sizes='(min-width: 768px) 40vw, 100vw' className='aspect-3/2 rounded-box md:aspect-4/5' />
+                    <Photo
+                        id={post.cover[0]}
+                        alt=''
+                        eager
+                        sizes='(min-width: 768px) 40vw, 100vw'
+                        className='aspect-3/2 rounded-box md:aspect-4/5'
+                    />
                 </header>
 
                 <div className='mt-12 md:mt-16'>
@@ -58,7 +69,9 @@ export default async function PostPage({ params }: PageProps<'/[locale]/journal/
 
             {related.items.length > 0 && (
                 <aside className='mt-20'>
-                    <h2 className='mb-8 text-3xl'>{messages.related} {categories[post.category]}</h2>
+                    <h2 className='mb-8 text-3xl'>
+                        {messages.related} {categories[post.category]}
+                    </h2>
 
                     <PostList posts={related.items} locale={locale} />
                 </aside>

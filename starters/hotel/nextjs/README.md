@@ -12,7 +12,7 @@ sq sync in https://github.com/Squidex/templates.git/?folder=sample-quiet-hours
 
 ## 2. Configure the website
 
-Copy `.env.example` to `.env.local` and enter the values of your app. Use the client `website`, which is part of the template. It can read the content and create booking requests, but nothing else.
+Copy `.env.example` to `.env.local` and enter the values of your app. Use the client `website`, which is part of the template. It can read the content and create booking requests, but nothing else. The website does not need the client `browser`, so turn off its anonymous access.
 
 ## 3. Start it
 

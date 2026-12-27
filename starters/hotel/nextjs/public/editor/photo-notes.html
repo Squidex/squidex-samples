@@ -1,321 +1,323 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="utf-8">
-    <title>Photo with notes</title>
+    <head>
+        <meta charset="utf-8" />
+        <title>Photo with notes</title>
 
-    <!-- Redirects to {SQUIDEX_URL}/scripts/editor-sdk.js -->
-    <script src="squidex.js"></script>
+        <!-- Redirects to {SQUIDEX_URL}/scripts/editor-sdk.js -->
+        <script src="squidex.js"></script>
 
-    <style>
-        :root {
-            --text: #1b2823;
-            --muted: #5d6b65;
-            --line: #cfd8d3;
-            --surface: #fff;
-            --accent: #1d5a45;
-            --on-accent: #fff;
-        }
+        <style>
+            :root {
+                --text: #1b2823;
+                --muted: #5d6b65;
+                --line: #cfd8d3;
+                --surface: #fff;
+                --accent: #1d5a45;
+                --on-accent: #fff;
+            }
 
-        [data-bs-theme=dark] {
-            --text: #e4ebe7;
-            --muted: #a3b0aa;
-            --line: #44524c;
-            --surface: #1b2420;
-            --accent: #7fc4a8;
-            --on-accent: #0c2219;
-        }
+            [data-bs-theme='dark'] {
+                --text: #e4ebe7;
+                --muted: #a3b0aa;
+                --line: #44524c;
+                --surface: #1b2420;
+                --accent: #7fc4a8;
+                --on-accent: #0c2219;
+            }
 
-        * {
-            box-sizing: border-box;
-        }
+            * {
+                box-sizing: border-box;
+            }
 
-        body {
-            color: var(--text);
-            font: 14px/1.5 system-ui, sans-serif;
-        }
+            body {
+                color: var(--text);
+                font:
+                    14px/1.5 system-ui,
+                    sans-serif;
+            }
 
-        main {
-            padding: 4px;
-        }
+            main {
+                padding: 4px;
+            }
 
-        button,
-        input,
-        textarea {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 4px;
-            color: inherit;
-            font: inherit;
-            padding: 6px 10px;
-        }
+            button,
+            input,
+            textarea {
+                background: var(--surface);
+                border: 1px solid var(--line);
+                border-radius: 4px;
+                color: inherit;
+                font: inherit;
+                padding: 6px 10px;
+            }
 
-        button {
-            cursor: pointer;
-        }
+            button {
+                cursor: pointer;
+            }
 
-        :focus-visible {
-            outline: 2px solid var(--accent);
-            outline-offset: 1px;
-        }
+            :focus-visible {
+                outline: 2px solid var(--accent);
+                outline-offset: 1px;
+            }
 
-        :disabled {
-            cursor: default;
-            opacity: .6;
-        }
+            :disabled {
+                cursor: default;
+                opacity: 0.6;
+            }
 
-        [hidden] {
-            display: none !important;
-        }
+            [hidden] {
+                display: none !important;
+            }
 
-        #toolbar {
-            align-items: center;
-            display: flex;
-            gap: 12px;
-            margin-bottom: 8px;
-        }
+            #toolbar {
+                align-items: center;
+                display: flex;
+                gap: 12px;
+                margin-bottom: 8px;
+            }
 
-        #hint {
-            color: var(--muted);
-        }
+            #hint {
+                color: var(--muted);
+            }
 
-        #photo {
-            cursor: crosshair;
-            margin-bottom: 8px;
-            max-width: 640px;
-            position: relative;
-        }
+            #photo {
+                cursor: crosshair;
+                margin-bottom: 8px;
+                max-width: 640px;
+                position: relative;
+            }
 
-        #photo img {
-            border-radius: 4px;
-            display: block;
-            width: 100%;
-        }
+            #photo img {
+                border-radius: 4px;
+                display: block;
+                width: 100%;
+            }
 
-        .marker {
-            background: var(--surface);
-            border: 0;
-            border-radius: 50%;
-            box-shadow: 0 1px 4px #0006;
-            cursor: grab;
-            font-weight: 600;
-            height: 28px;
-            padding: 0;
-            position: absolute;
-            touch-action: none;
-            transform: translate(-50%, -50%);
-            width: 28px;
-        }
+            .marker {
+                background: var(--surface);
+                border: 0;
+                border-radius: 50%;
+                box-shadow: 0 1px 4px #0006;
+                cursor: grab;
+                font-weight: 600;
+                height: 28px;
+                padding: 0;
+                position: absolute;
+                touch-action: none;
+                transform: translate(-50%, -50%);
+                width: 28px;
+            }
 
-        .marker[aria-pressed=true] {
-            background: var(--accent);
-            color: var(--on-accent);
-        }
+            .marker[aria-pressed='true'] {
+                background: var(--accent);
+                color: var(--on-accent);
+            }
 
-        #note {
-            display: grid;
-            gap: 8px;
-            max-width: 640px;
-        }
+            #note {
+                display: grid;
+                gap: 8px;
+                max-width: 640px;
+            }
 
-        #note label {
-            display: grid;
-            gap: 2px;
-        }
+            #note label {
+                display: grid;
+                gap: 2px;
+            }
 
-        #note div {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-    </style>
-</head>
-<body>
-    <main>
-        <div id="toolbar">
-            <button type="button" id="select"></button>
-            <span id="hint">Click on the photo to add a note. Drag a number to move it.</span>
-        </div>
-
-        <div id="photo">
-            <img alt="">
-        </div>
-
-        <div id="note">
-            <label>Title <input id="title" maxlength="60"></label>
-            <label>Text <textarea id="text" rows="2" maxlength="200"></textarea></label>
-
-            <div>
-                <button type="button" id="hotel"></button>
-                <button type="button" id="hotel-remove">Remove hotel</button>
-                <button type="button" id="remove">Delete note</button>
+            #note div {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <div id="toolbar">
+                <button type="button" id="select"></button>
+                <span id="hint">Click on the photo to add a note. Drag a number to move it.</span>
             </div>
-        </div>
-    </main>
 
-    <script>
-        // Value: { image: 'ASSET_ID', notes: [{ x: 10, y: 20, title: '', text: '', hotel: { id: '', title: '' } }] }
-        // The position is in percent, so that it is correct for all sizes of the photo.
-        const field = new SquidexFormField();
-        const get = id => document.getElementById(id);
-        const photo = get('photo');
+            <div id="photo">
+                <img alt="" />
+            </div>
 
-        let value = { image: null, notes: [] };
-        let selected = -1;
-        let isDisabled = false;
+            <div id="note">
+                <label>Title <input id="title" maxlength="60" /></label>
+                <label>Text <textarea id="text" rows="2" maxlength="200"></textarea></label>
 
-        field.onValueChanged(newValue => {
-            value = { image: newValue?.image ?? null, notes: newValue?.notes ?? [] };
+                <div>
+                    <button type="button" id="hotel"></button>
+                    <button type="button" id="hotel-remove">Remove hotel</button>
+                    <button type="button" id="remove">Delete note</button>
+                </div>
+            </div>
+        </main>
 
-            // Keep the selection, because Squidex also sends our own changes back.
-            selected = Math.min(selected, value.notes.length - 1);
+        <script>
+            // Value: { image: 'ASSET_ID', notes: [{ x: 10, y: 20, title: '', text: '', hotel: { id: '', title: '' } }] }
+            // The position is in percent, so that it is correct for all sizes of the photo.
+            const field = new SquidexFormField();
+            const get = id => document.getElementById(id);
+            const photo = get('photo');
+
+            let value = { image: null, notes: [] };
+            let selected = -1;
+            let isDisabled = false;
+
+            field.onValueChanged(newValue => {
+                value = { image: newValue?.image ?? null, notes: newValue?.notes ?? [] };
+
+                // Keep the selection, because Squidex also sends our own changes back.
+                selected = Math.min(selected, value.notes.length - 1);
+                render();
+            });
+
+            field.onDisabled(disabled => {
+                isDisabled = disabled;
+                render();
+            });
+
+            // The context with the address of the photos is available from now on.
+            field.onInit(render);
+
+            get('select').addEventListener('click', () => {
+                field.pickAssets(assets => {
+                    if (assets.length > 0) {
+                        update({ image: assets[0].id, notes: value.notes });
+                    }
+                });
+            });
+
+            photo.addEventListener('click', event => {
+                if (isDisabled || event.target.closest('.marker')) {
+                    return;
+                }
+
+                selected = value.notes.length;
+                update({ ...value, notes: [...value.notes, { ...getPosition(event), title: '', text: '' }] });
+                get('title').focus();
+            });
+
+            get('title').addEventListener('input', event => updateNote({ title: event.target.value }));
+            get('text').addEventListener('input', event => updateNote({ text: event.target.value }));
+
+            get('hotel').addEventListener('click', () => {
+                field.pickContents(['hotels'], ([hotel]) => {
+                    if (hotel) {
+                        updateNote({ hotel: { id: hotel.id, title: hotel.data.name.iv } });
+                    }
+                });
+            });
+
+            get('hotel-remove').addEventListener('click', () => updateNote({ hotel: undefined }));
+
+            get('remove').addEventListener('click', () => {
+                const notes = value.notes.filter((_, i) => i !== selected);
+
+                selected = -1;
+                update({ ...value, notes });
+            });
+
+            function getPosition(event) {
+                const { height, left, top, width } = photo.getBoundingClientRect();
+                const toPercent = x => Math.round(Math.min(Math.max(x, 0), 1) * 1000) / 10;
+
+                return { x: toPercent((event.clientX - left) / width), y: toPercent((event.clientY - top) / height) };
+            }
+
+            function updateNote(changes) {
+                update({ ...value, notes: value.notes.map((note, i) => (i === selected ? { ...note, ...changes } : note)) });
+            }
+
+            function update(newValue) {
+                value = newValue;
+
+                field.valueChanged(value);
+                field.touched();
+                render();
+            }
+
+            function createMarker(note, index) {
+                const marker = document.createElement('button');
+
+                marker.type = 'button';
+                marker.className = 'marker';
+                marker.textContent = index + 1;
+                marker.title = note.title;
+                marker.disabled = isDisabled;
+                marker.style.left = `${note.x}%`;
+                marker.style.top = `${note.y}%`;
+                marker.setAttribute('aria-pressed', index === selected);
+
+                let position = null;
+
+                marker.addEventListener('pointerdown', event => marker.setPointerCapture(event.pointerId));
+
+                marker.addEventListener('pointermove', event => {
+                    if (marker.hasPointerCapture(event.pointerId)) {
+                        position = getPosition(event);
+                        marker.style.left = `${position.x}%`;
+                        marker.style.top = `${position.y}%`;
+                    }
+                });
+
+                marker.addEventListener('click', () => {
+                    selected = index;
+
+                    if (position) {
+                        updateNote(position);
+                    } else {
+                        render();
+                    }
+                });
+
+                return marker;
+            }
+
+            function render() {
+                const context = field.getContext();
+                const note = value.notes[selected];
+                const image = photo.querySelector('img');
+
+                get('select').textContent = value.image ? 'Change photo' : 'Select photo';
+                get('hint').hidden = !value.image || isDisabled;
+                photo.hidden = !value.image || !context;
+
+                if (value.image && context) {
+                    const url = `${context.apiUrl.replace(/\/$/, '')}/assets/${context.appName}/${value.image}?width=1280&mode=Max`;
+
+                    if (image.src !== url) {
+                        image.src = url;
+                    }
+                }
+
+                photo.querySelectorAll('.marker').forEach(x => x.remove());
+                photo.append(...value.notes.map(createMarker));
+
+                get('note').hidden = !note;
+
+                if (note) {
+                    setValue(get('title'), note.title);
+                    setValue(get('text'), note.text);
+                    get('hotel').textContent = note.hotel ? `Hotel: ${note.hotel.title}` : 'Link a hotel';
+                    get('hotel-remove').hidden = !note.hotel;
+                }
+
+                document.querySelectorAll('#toolbar button, #note button, #note input, #note textarea').forEach(x => {
+                    x.disabled = isDisabled;
+                });
+            }
+
+            // Setting the same value again would move the cursor.
+            function setValue(input, text) {
+                if (input.value !== (text ?? '')) {
+                    input.value = text ?? '';
+                }
+            }
+
             render();
-        });
-
-        field.onDisabled(disabled => {
-            isDisabled = disabled;
-            render();
-        });
-
-        // The context with the address of the photos is available from now on.
-        field.onInit(render);
-
-        get('select').addEventListener('click', () => {
-            field.pickAssets(assets => {
-                if (assets.length > 0) {
-                    update({ image: assets[0].id, notes: value.notes });
-                }
-            });
-        });
-
-        photo.addEventListener('click', event => {
-            if (isDisabled || event.target.closest('.marker')) {
-                return;
-            }
-
-            selected = value.notes.length;
-            update({ ...value, notes: [...value.notes, { ...getPosition(event), title: '', text: '' }] });
-            get('title').focus();
-        });
-
-        get('title').addEventListener('input', event => updateNote({ title: event.target.value }));
-        get('text').addEventListener('input', event => updateNote({ text: event.target.value }));
-
-        get('hotel').addEventListener('click', () => {
-            field.pickContents(['hotels'], ([hotel]) => {
-                if (hotel) {
-                    updateNote({ hotel: { id: hotel.id, title: hotel.data.name.iv } });
-                }
-            });
-        });
-
-        get('hotel-remove').addEventListener('click', () => updateNote({ hotel: undefined }));
-
-        get('remove').addEventListener('click', () => {
-            const notes = value.notes.filter((_, i) => i !== selected);
-
-            selected = -1;
-            update({ ...value, notes });
-        });
-
-        function getPosition(event) {
-            const { height, left, top, width } = photo.getBoundingClientRect();
-            const toPercent = x => Math.round(Math.min(Math.max(x, 0), 1) * 1000) / 10;
-
-            return { x: toPercent((event.clientX - left) / width), y: toPercent((event.clientY - top) / height) };
-        }
-
-        function updateNote(changes) {
-            update({ ...value, notes: value.notes.map((note, i) => i === selected ? { ...note, ...changes } : note) });
-        }
-
-        function update(newValue) {
-            value = newValue;
-
-            field.valueChanged(value);
-            field.touched();
-            render();
-        }
-
-        function createMarker(note, index) {
-            const marker = document.createElement('button');
-
-            marker.type = 'button';
-            marker.className = 'marker';
-            marker.textContent = index + 1;
-            marker.title = note.title;
-            marker.disabled = isDisabled;
-            marker.style.left = `${note.x}%`;
-            marker.style.top = `${note.y}%`;
-            marker.setAttribute('aria-pressed', index === selected);
-
-            let position = null;
-
-            marker.addEventListener('pointerdown', event => marker.setPointerCapture(event.pointerId));
-
-            marker.addEventListener('pointermove', event => {
-                if (marker.hasPointerCapture(event.pointerId)) {
-                    position = getPosition(event);
-                    marker.style.left = `${position.x}%`;
-                    marker.style.top = `${position.y}%`;
-                }
-            });
-
-            marker.addEventListener('click', () => {
-                selected = index;
-
-                if (position) {
-                    updateNote(position);
-                } else {
-                    render();
-                }
-            });
-
-            return marker;
-        }
-
-        function render() {
-            const context = field.getContext();
-            const note = value.notes[selected];
-            const image = photo.querySelector('img');
-
-            get('select').textContent = value.image ? 'Change photo' : 'Select photo';
-            get('hint').hidden = !value.image || isDisabled;
-            photo.hidden = !value.image || !context;
-
-            if (value.image && context) {
-                const url = `${context.apiUrl.replace(/\/$/, '')}/assets/${context.appName}/${value.image}?width=1280&mode=Max`;
-
-                if (image.src !== url) {
-                    image.src = url;
-                }
-            }
-
-            photo.querySelectorAll('.marker').forEach(x => x.remove());
-            photo.append(...value.notes.map(createMarker));
-
-            get('note').hidden = !note;
-
-            if (note) {
-                setValue(get('title'), note.title);
-                setValue(get('text'), note.text);
-                get('hotel').textContent = note.hotel ? `Hotel: ${note.hotel.title}` : 'Link a hotel';
-                get('hotel-remove').hidden = !note.hotel;
-            }
-
-            document.querySelectorAll('#toolbar button, #note button, #note input, #note textarea').forEach(x => {
-                x.disabled = isDisabled;
-            });
-        }
-
-        // Setting the same value again would move the cursor.
-        function setValue(input, text) {
-            if (input.value !== (text ?? '')) {
-                input.value = text ?? '';
-            }
-        }
-
-        render();
-    </script>
-</body>
+        </script>
+    </body>
 </html>

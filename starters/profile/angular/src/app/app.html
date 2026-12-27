@@ -1,0 +1,17 @@
+@if (profile.error(); as error) {
+<p role="alert" class="container-page py-10">{{ error.message }}</p>
+} @else if (profile.hasValue()) { @let content = profile.value();
+
+<app-header [basics]="content.basics" />
+
+<main>
+    <app-projects [projects]="content.projects" />
+    <app-experience [basics]="content.basics" [experience]="content.experience" [skills]="content.skills" [education]="content.education" />
+
+    @if (content.publications.length > 0) {
+    <app-publications [publications]="content.publications" />
+    }
+</main>
+
+<app-footer [basics]="content.basics" />
+}

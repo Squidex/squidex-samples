@@ -29,12 +29,16 @@ export default async function HotelsPage({ params, searchParams }: PageProps<'/[
             <h1 className='text-4xl md:text-5xl'>{messages.title}</h1>
             <p className='mt-4 text-xl'>{messages.intro}</p>
 
-            <form className='my-10 flex flex-wrap items-end gap-4'>
+            <form key={`${amenity}-${maxPrice}`} className='my-10 flex flex-wrap items-end gap-4'>
                 <label>
                     <span className='mb-1 block'>{messages.amenity}</span>
                     <select name='amenity' defaultValue={amenity ?? ''} className='select w-52 text-base'>
                         <option value=''>{messages.any}</option>
-                        {Object.entries(amenities).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+                        {Object.entries(amenities).map(([key, label]) => (
+                            <option key={key} value={key}>
+                                {label}
+                            </option>
+                        ))}
                     </select>
                 </label>
 
@@ -42,13 +46,23 @@ export default async function HotelsPage({ params, searchParams }: PageProps<'/[
                     <span className='mb-1 block'>{messages.maxPrice}</span>
                     <select name='maxPrice' defaultValue={maxPrice ?? ''} className='select w-40 text-base'>
                         <option value=''>{messages.any}</option>
-                        {PRICES.map(price => <option key={price} value={price}>{messages.upTo} {formatPrice(price, locale)}</option>)}
+                        {PRICES.map(price => (
+                            <option key={price} value={price}>
+                                {messages.upTo} {formatPrice(price, locale)}
+                            </option>
+                        ))}
                     </select>
                 </label>
 
-                <button type='submit' className='btn btn-primary text-base'>{messages.apply}</button>
+                <button type='submit' className='btn btn-primary text-base'>
+                    {messages.apply}
+                </button>
 
-                {(amenity || maxPrice) && <Link href={`/${locale}/hotels`} className='link py-2'>{messages.reset}</Link>}
+                {(amenity || maxPrice) && (
+                    <Link href={`/${locale}/hotels`} className='link py-2'>
+                        {messages.reset}
+                    </Link>
+                )}
             </form>
 
             {items.length > 0 ? <HotelGrid hotels={items} locale={locale} /> : <p className='text-xl'>{messages.empty}</p>}

@@ -1,0 +1,48 @@
+@for (section of sections(); track $index) { @switch (section.schemaName) { @case ('gallery') {
+<figure>
+    <div class="flex flex-col gap-4 md:h-[26rem] md:flex-row">
+        @for (id of section.images; track id) {
+        <img
+            [appPhoto]="id"
+            [alt]="section.caption ?? ''"
+            sizes="(min-width: 768px) 50vw, 100vw"
+            class="aspect-3/2 min-w-0 rounded-box md:aspect-auto md:h-full md:flex-1 md:first:flex-[2]"
+        />
+        }
+    </div>
+
+    @if (section.caption) {
+    <figcaption class="mt-3 text-base text-base-content/70">{{ section.caption }}</figcaption>
+    }
+</figure>
+} @case ('hero') {
+<section [appHero]="section" [isFirst]="$first" [locale]="locale()"></section>
+} @case ('hotel-list') {
+<section>
+    @if (section.title) {
+    <h2 class="mb-8 text-3xl">{{ section.title }}</h2>
+    }
+
+    <app-hotel-grid [hotels]="section.hotels" [locale]="locale()" />
+</section>
+} @case ('latest-posts') {
+<section>
+    @if (section.title) {
+    <h2 class="mb-8 text-3xl">{{ section.title }}</h2>
+    }
+
+    <app-post-list [posts]="section.posts" [locale]="locale()" />
+</section>
+} @case ('photo-notes') {
+<section [appPhotoNotes]="section.notes" [title]="section.title" [image]="section.image" [locale]="locale()"></section>
+} @case ('quote') {
+<figure class="max-w-[40rem] border-l-2 border-secondary pl-6 md:pl-10">
+    <blockquote class="font-display text-2xl leading-snug text-balance md:text-3xl">{{ section.text }}</blockquote>
+
+    @if (section.source) {
+    <figcaption class="mt-4 text-base-content/70">{{ section.source }}</figcaption>
+    }
+</figure>
+} @case ('text') {
+<app-rich-text [html]="section.html" [hotels]="section.hotels" [locale]="locale()" />
+} } }

@@ -1,0 +1,22 @@
+@for (post of posts(); track post.id) {
+<article class="group relative grid gap-5 border-t border-base-300 py-8 sm:grid-cols-[14rem_1fr] sm:gap-8" data-testid="post">
+    <div class="overflow-hidden rounded-box">
+        <img
+            [appPhoto]="post.cover[0]"
+            alt=""
+            sizes="(min-width: 640px) 14rem, 100vw"
+            class="aspect-3/2 transition-transform duration-700 motion-safe:group-hover:scale-103"
+        />
+    </div>
+
+    <div>
+        <p [appPostMeta]="post" [locale]="locale()"></p>
+
+        <h3 class="mt-1 text-2xl">
+            <a [routerLink]="['/', locale(), 'journal', post.slug]" class="after:absolute after:inset-0">{{ post.title }}</a>
+        </h3>
+
+        <p class="mt-2 max-w-[55ch]">{{ post.summary }}</p>
+    </div>
+</article>
+}

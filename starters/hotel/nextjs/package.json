@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
-    "codegen": "graphql-codegen"
+    "codegen": "graphql-codegen",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^5.0.0",
@@ -31,6 +34,10 @@
     "@types/react-dom": "^19.0.0",
     "@types/sanitize-html": "^2.0.0",
     "daisyui": "^5.8.3",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.3",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",
     "typescript": "~5.9.0"
   }

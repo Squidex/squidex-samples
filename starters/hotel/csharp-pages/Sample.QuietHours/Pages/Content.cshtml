@@ -1,0 +1,17 @@
+@page "/{locale}/{slug?}"
+@model ContentModel
+@{
+    var content = Model.Details;
+
+    ViewData["Title"] = content.Title;
+    ViewData["Description"] = content.Description;
+}
+
+<div squidex-token="@content.EditToken">
+    @if (Site.Path.Length > 0)
+    {
+        <h1 class="mb-10 text-4xl md:text-5xl">@content.Title</h1>
+    }
+
+    <partial name="_Sections" model="content.Sections" />
+</div>

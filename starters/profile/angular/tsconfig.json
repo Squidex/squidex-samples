@@ -1,0 +1,18 @@
+{
+    "compilerOptions": {
+        "target": "ES2022",
+        "module": "preserve",
+        "strict": true,
+        "isolatedModules": true,
+        "importHelpers": true,
+        "skipLibCheck": true,
+        "outDir": "./dist/tsc",
+        "types": []
+    },
+    "angularCompilerOptions": {
+        "strictInjectionParameters": true,
+        "strictInputAccessModifiers": true,
+        "strictTemplates": true
+    },
+    "include": ["src/**/*.ts"]
+}

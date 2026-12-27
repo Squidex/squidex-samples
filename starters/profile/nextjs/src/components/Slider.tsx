@@ -2,7 +2,8 @@
 
 import { Children, useEffect, useRef, useState, type ReactNode } from 'react';
 
-const BUTTON = 'absolute top-[calc(50%+8px)] hidden -translate-y-1/2 cursor-pointer items-center gap-[15px] font-display text-[31px] text-base-content uppercase transition-opacity disabled:cursor-default disabled:opacity-15 xl:flex';
+const BUTTON =
+    'absolute top-[calc(50%+8px)] hidden -translate-y-1/2 cursor-pointer items-center gap-[15px] font-display text-[31px] text-base-content uppercase transition-opacity disabled:cursor-default disabled:opacity-15 xl:flex';
 
 export function Slider({ children }: { children: ReactNode }) {
     const list = useRef<HTMLUListElement>(null);
@@ -46,17 +47,35 @@ export function Slider({ children }: { children: ReactNode }) {
 
             {steps > 0 && (
                 <>
-                    <button type='button' className={`${BUTTON} right-[calc(100%+27px)]`} disabled={index === 0} onClick={() => goTo(index - 1)}>
-                        Prev<span className='-ml-2 h-0.5 w-[35px] bg-current' />
+                    <button
+                        type='button'
+                        className={`${BUTTON} right-[calc(100%+27px)]`}
+                        disabled={index === 0}
+                        onClick={() => goTo(index - 1)}
+                    >
+                        Prev
+                        <span className='-ml-2 h-0.5 w-[35px] bg-current' />
                     </button>
 
-                    <button type='button' className={`${BUTTON} left-[calc(100%+27px)]`} disabled={index >= steps} onClick={() => goTo(index + 1)}>
-                        <span className='h-0.5 w-[35px] bg-current' />Next
+                    <button
+                        type='button'
+                        className={`${BUTTON} left-[calc(100%+27px)]`}
+                        disabled={index >= steps}
+                        onClick={() => goTo(index + 1)}
+                    >
+                        <span className='h-0.5 w-[35px] bg-current' />
+                        Next
                     </button>
 
                     <div className='absolute inset-x-0 -bottom-7 flex justify-center gap-2.5 lg:-bottom-2 xl:hidden'>
                         {Array.from({ length: steps + 1 }, (_, i) => (
-                            <button key={i} type='button' aria-label={`Go to project ${i + 1}`} className={`size-2.5 cursor-pointer rounded-full bg-white ${i === index ? 'opacity-75' : 'opacity-25'}`} onClick={() => goTo(i)} />
+                            <button
+                                key={i}
+                                type='button'
+                                aria-label={`Go to project ${i + 1}`}
+                                className={`size-2.5 cursor-pointer rounded-full bg-white ${i === index ? 'opacity-75' : 'opacity-25'}`}
+                                onClick={() => goTo(i)}
+                            />
                         ))}
                     </div>
                 </>

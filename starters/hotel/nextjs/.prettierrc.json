@@ -1,0 +1,14 @@
+{
+    "arrowParens": "avoid",
+    "endOfLine": "auto",
+    "jsxSingleQuote": true,
+    "printWidth": 140,
+    "singleQuote": true,
+    "tabWidth": 4,
+    "overrides": [
+        {
+            "files": ["package.json", "*.yml"],
+            "options": { "tabWidth": 2 }
+        }
+    ]
+}

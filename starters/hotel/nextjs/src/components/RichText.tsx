@@ -31,7 +31,9 @@ export function RichText({ html, hotels = [], locale, className = '' }: Props) {
                 const hotel = hotels.find(x => x.id === id);
 
                 // Keep only the text if the hotel is not published.
-                return hotel ? { tagName: 'a', attribs: { 'href': `/${locale}/hotels/${hotel.slug}`, 'data-hotel': id } } : { tagName: 'span', attribs: {} };
+                return hotel
+                    ? { tagName: 'a', attribs: { href: `/${locale}/hotels/${hotel.slug}`, 'data-hotel': id } }
+                    : { tagName: 'span', attribs: {} };
             },
         },
     });
@@ -48,8 +50,14 @@ export function RichText({ html, hotels = [], locale, className = '' }: Props) {
                     return hotel && <HotelTeaser key={index} hotel={hotel} locale={locale} />;
                 }
 
-                return part.trim() && (
-                    <div key={index} className='prose prose-lg max-w-[65ch] prose-headings:font-normal *:first:mt-0 *:last:mb-0' dangerouslySetInnerHTML={{ __html: part }} />
+                return (
+                    part.trim() && (
+                        <div
+                            key={index}
+                            className='prose prose-lg max-w-[65ch] prose-headings:font-normal *:first:mt-0 *:last:mb-0'
+                            dangerouslySetInnerHTML={{ __html: part }}
+                        />
+                    )
                 );
             })}
         </div>

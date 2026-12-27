@@ -10,7 +10,8 @@ interface Props {
     education: Education[];
 }
 
-const LINK = 'bg-linear-to-r from-accent to-accent bg-size-[0_2px] bg-right-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-300 hover:bg-size-[100%_2px]';
+const LINK =
+    'bg-linear-to-r from-accent to-accent bg-size-[0_2px] bg-right-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-300 hover:bg-size-[100%_2px]';
 
 export function Experience({ basics, experience, skills, education }: Props) {
     const linkedIn = basics.linkedInLink && (
@@ -21,7 +22,9 @@ export function Experience({ basics, experience, skills, education }: Props) {
     );
 
     const email = basics.emailAddress && (
-        <a href={`mailto:${basics.emailAddress}`} className={LINK}>Want to test? Let me know!</a>
+        <a href={`mailto:${basics.emailAddress}`} className={LINK}>
+            Want to test? Let me know!
+        </a>
     );
 
     return (
@@ -29,7 +32,9 @@ export function Experience({ basics, experience, skills, education }: Props) {
             <div className='container-page'>
                 <div className='absolute -top-[124px] -right-[105px] hidden h-[59px] w-[15px] bg-secondary xl:block' />
 
-                <Heading className='mb-5 pt-[130px]! before:top-[30px]' link={linkedIn}>My Experience</Heading>
+                <Heading className='mb-5 pt-[130px]! before:top-[30px]' link={linkedIn}>
+                    My Experience
+                </Heading>
 
                 <ShowMore count={3}>
                     {experience.map(item => (
@@ -37,11 +42,16 @@ export function Experience({ basics, experience, skills, education }: Props) {
                     ))}
                 </ShowMore>
 
-                <Heading className='mt-[30px] mb-5' link={email}>My Skills</Heading>
+                <Heading className='mt-[30px] mb-5' link={email}>
+                    My Skills
+                </Heading>
 
                 <ul className='mt-[38px] flex flex-wrap justify-center gap-2.5 md:justify-start'>
                     {skills.map(skill => (
-                        <li key={skill.id} className='scroll-rise bg-neutral-light px-[17px] py-[15px] font-title text-[17px] transition-colors duration-300 hover:bg-[#19497f] md:px-[22px] md:py-[17px]'>
+                        <li
+                            key={skill.id}
+                            className='scroll-rise bg-neutral-light px-[17px] py-[15px] font-title text-[17px] transition-colors duration-300 hover:bg-[#19497f] md:px-[22px] md:py-[17px]'
+                        >
                             {skill.name} <span className='ml-[5px] text-sm text-neutral-muted'>- {skill.experience}</span>
                         </li>
                     ))}
@@ -69,7 +79,9 @@ function Item({ title, text, logo, from, to }: { title: string; text: string; lo
             <div className='p-[25px]'>
                 <h3 className='font-title text-[17px]'>{title}</h3>
                 <p className='mt-[5px] font-title text-[15px]'>{text}</p>
-                <p className='mt-3 text-neutral-muted'>{formatDate(from)} - {to ? formatDate(to) : 'Now'}</p>
+                <p className='mt-3 text-neutral-muted'>
+                    {formatDate(from)} - {to ? formatDate(to) : 'Now'}
+                </p>
             </div>
         </div>
     );

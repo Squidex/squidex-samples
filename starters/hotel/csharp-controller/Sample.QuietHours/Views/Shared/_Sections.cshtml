@@ -1,0 +1,53 @@
+@model List<Section>
+@* Pages and posts consist of the same components, which editors can combine in any order. *@
+
+<div class="grid gap-16 *:min-w-0 md:gap-24">
+    @foreach (var section in Model)
+    {
+        @switch (section)
+        {
+            case GallerySection gallery:
+                <partial name="_Gallery" model="gallery" />
+                break;
+            case HeroSection hero:
+                <partial name="_Hero" model="hero" />
+                break;
+            case HotelListSection list:
+                <section>
+                    @if (!string.IsNullOrEmpty(list.Title))
+                    {
+                        <h2 class="mb-8 text-3xl">@list.Title</h2>
+                    }
+
+                    <partial name="_HotelGrid" model="list.Hotels" />
+                </section>
+                break;
+            case LatestPostsSection latest:
+                <section>
+                    @if (!string.IsNullOrEmpty(latest.Title))
+                    {
+                        <h2 class="mb-8 text-3xl">@latest.Title</h2>
+                    }
+
+                    <partial name="_PostList" model="latest.Posts" />
+                </section>
+                break;
+            case PhotoNotesSection photo:
+                <partial name="_PhotoNotes" model="photo" />
+                break;
+            case QuoteSection quote:
+                <figure class="max-w-[40rem] border-l-2 border-secondary pl-6 md:pl-10">
+                    <blockquote class="font-display text-2xl leading-snug text-balance md:text-3xl">@quote.Text</blockquote>
+
+                    @if (!string.IsNullOrEmpty(quote.Source))
+                    {
+                        <figcaption class="mt-4 text-base-content/70">@quote.Source</figcaption>
+                    }
+                </figure>
+                break;
+            case TextSection text:
+                <partial name="_RichText" model="text" />
+                break;
+        }
+    }
+</div>

@@ -20,8 +20,15 @@ const POST_QUERY = graphql(`
                 summary
                 category
                 published
-                cover { id }
-                author { flatData { name role } }
+                cover {
+                    id
+                }
+                author {
+                    flatData {
+                        name
+                        role
+                    }
+                }
                 body {
                     __typename
                     ...Gallery
@@ -58,22 +65,85 @@ const PAGE_QUERY = graphql(`
     }
 `);
 
-graphql(`fragment Gallery on GalleryComponent { caption images { id } }`);
+graphql(`
+    fragment Gallery on GalleryComponent {
+        caption
+        images {
+            id
+        }
+    }
+`);
 
 // The aliases are required, because the field "text" has another type in the other components.
-graphql(`fragment Hero on HeroComponent { title intro: text image { id } linkText linkUrl }`);
+graphql(`
+    fragment Hero on HeroComponent {
+        title
+        intro: text
+        image {
+            id
+        }
+        linkText
+        linkUrl
+    }
+`);
 
-graphql(`fragment HotelCard on Hotels { id editToken @include(if: $preview) flatData { name slug place summary priceFrom photos { id } } }`);
+graphql(`
+    fragment HotelCard on Hotels {
+        id
+        editToken @include(if: $preview)
+        flatData {
+            name
+            slug
+            place
+            summary
+            priceFrom
+            photos {
+                id
+            }
+        }
+    }
+`);
 
-graphql(`fragment HotelList on HotelListComponent { title hotels { ...HotelCard } }`);
+graphql(`
+    fragment HotelList on HotelListComponent {
+        title
+        hotels {
+            ...HotelCard
+        }
+    }
+`);
 
-graphql(`fragment LatestPosts on LatestPostsComponent { title count }`);
+graphql(`
+    fragment LatestPosts on LatestPostsComponent {
+        title
+        count
+    }
+`);
 
-graphql(`fragment PhotoNotes on PhotoNotesComponent { title photo }`);
+graphql(`
+    fragment PhotoNotes on PhotoNotesComponent {
+        title
+        photo
+    }
+`);
 
-graphql(`fragment Quote on QuoteComponent { quote: text source }`);
+graphql(`
+    fragment Quote on QuoteComponent {
+        quote: text
+        source
+    }
+`);
 
-graphql(`fragment Text on TextComponent { content: text { text contents { ...HotelCard } } }`);
+graphql(`
+    fragment Text on TextComponent {
+        content: text {
+            text
+            contents {
+                ...HotelCard
+            }
+        }
+    }
+`);
 
 // The metadata and the page need the same content, so load it only once per request.
 export const getPost = cache(async (locale: Locale, slug: string): Promise<Post | undefined> => {
@@ -120,7 +190,12 @@ export const getPage = cache(async (locale: Locale, slug: string): Promise<Page 
     };
 });
 
-async function execute<TResult>(document: TypedDocumentString<TResult, { filter: string; preview: boolean }>, locale: Locale, slug: string, tags: string[]): Promise<TResult> {
+async function execute<TResult>(
+    document: TypedDocumentString<TResult, { filter: string; preview: boolean }>,
+    locale: Locale,
+    slug: string,
+    tags: string[],
+): Promise<TResult> {
     const { isEnabled } = await draftMode();
 
     // Double the quotes, because the slug comes from the address.
@@ -128,7 +203,8 @@ async function execute<TResult>(document: TypedDocumentString<TResult, { filter:
 
     const { data, errors } = await getClient().contents.postGraphQL(
         { body: { query: document.toString(), variables }, unpublished: isEnabled || undefined },
-        async ({ init }) => ({ headers: { ...init.headers, 'X-Languages': locale }, next: { revalidate: REVALIDATE_SECONDS, tags } }) as RequestInit,
+        async ({ init }) =>
+            ({ headers: { ...init.headers, 'X-Languages': locale }, next: { revalidate: REVALIDATE_SECONDS, tags } }) as RequestInit,
     );
 
     if (errors?.length > 0) {

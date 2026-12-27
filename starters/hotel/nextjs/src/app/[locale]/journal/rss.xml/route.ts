@@ -16,13 +16,17 @@ export async function GET(_: Request, { params }: RouteContext<'/[locale]/journa
 <link>${SITE_URL}/${locale}/journal</link>
 <description>${escape(messages.intro)}</description>
 <language>${locale}</language>
-${items.map(post => `<item>
+${items
+    .map(
+        post => `<item>
 <title>${escape(post.title)}</title>
 <link>${SITE_URL}/${locale}/journal/${post.slug}</link>
 <guid>${SITE_URL}/${locale}/journal/${post.slug}</guid>
 <pubDate>${new Date(post.published).toUTCString()}</pubDate>
 <description>${escape(post.summary)}</description>
-</item>`).join('\n')}
+</item>`,
+    )
+    .join('\n')}
 </channel>
 </rss>`;
 

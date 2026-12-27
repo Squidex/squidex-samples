@@ -7,14 +7,23 @@ A personal profile on a single page with projects, experience, skills, education
 | Folder                                   | Content                                                             |
 | ---------------------------------------- | ------------------------------------------------------------------- |
 | [`nextjs`](nextjs)                       | The reference implementation with Next.js, Tailwind CSS and daisyUI |
-| [`csharp-controller`](csharp-controller) | ASP.NET Core MVC with Bootstrap                                     |
-| [`tests`](tests)                         | Browser tests for the reference implementation                      |
+| [`react`](react)                         | React with Vite                                                     |
+| [`angular`](angular)                     | Angular                                                             |
+| [`vue`](vue)                             | Vue with Vite                                                       |
+| [`csharp-controller`](csharp-controller) | ASP.NET Core MVC                                                    |
+| [`csharp-pages`](csharp-pages)           | ASP.NET Core Razor Pages                                            |
+| [`_tests`](_tests)                       | Browser tests that every implementation must pass                   |
+
+All versions use Tailwind CSS and daisyUI with the same classes, so that they look the same.
 
 The content comes from the template [`sample-profile`](https://github.com/Squidex/templates/tree/main/sample-profile).
 
 ## Specification
 
-The settings are environment variables: `SQUIDEX_URL`, `SQUIDEX_APP_NAME`, `SQUIDEX_CLIENT_ID` and `SQUIDEX_CLIENT_SECRET`. The client secret must never reach the browser, so all requests to Squidex run on the server.
+The client secret must never reach the browser:
+
+* **Next.js and ASP.NET Core** send all requests from the server and use the client `website` with its secret.
+* **React, Angular and Vue** send the requests from the browser and only need the address of Squidex and the name of the app. They use the client `browser` of the template, which has anonymous access and can only read the schemas of the website. Drafts of these schemas can be read as well, so do not store anything confidential in them.
 
 | Section                | Schema         | Order            | Behavior                                                 |
 | ---------------------- | -------------- | ---------------- | -------------------------------------------------------- |

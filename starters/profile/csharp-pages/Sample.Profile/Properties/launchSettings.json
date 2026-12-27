@@ -1,0 +1,12 @@
+{
+    "profiles": {
+        "Sample.Profile": {
+            "commandName": "Project",
+            "applicationUrl": "http://localhost:3000",
+            "launchBrowser": true,
+            "environmentVariables": {
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            }
+        }
+    }
+}

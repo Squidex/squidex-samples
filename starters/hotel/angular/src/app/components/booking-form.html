@@ -1,0 +1,47 @@
+@if (state().status === 'success') {
+<p role="status" class="alert alert-success text-base">{{ messages().success }}</p>
+} @else {
+<form novalidate class="grid gap-5 sm:grid-cols-2" (submit)="submit($event)">
+    @for (field of fields; track field.name) { @let hasError = state().errors.includes(field.name);
+
+    <label class="block">
+        <span class="mb-1 block">{{ messages()[field.name] }}</span>
+
+        <input
+            [name]="field.name"
+            [type]="field.type"
+            required
+            [attr.autocomplete]="field.autocomplete"
+            [attr.min]="field.max ? 1 : null"
+            [attr.max]="field.max"
+            [attr.maxlength]="field.name === 'name' ? 100 : null"
+            [attr.value]="field.name === 'guests' ? 2 : null"
+            [attr.aria-invalid]="hasError"
+            [attr.aria-describedby]="hasError ? field.name + '-error' : null"
+            [class.input-error]="hasError"
+            class="input input-lg w-full text-base"
+        />
+
+        @if (hasError) {
+        <span [id]="field.name + '-error'" class="mt-1 block text-base text-error">{{ messages().errors[field.name] }}</span>
+        }
+    </label>
+    }
+
+    <label class="block sm:col-span-2">
+        <span class="mb-1 block">{{ messages().message }}</span>
+        <textarea name="message" rows="4" maxlength="2000" class="textarea textarea-lg w-full text-base"></textarea>
+    </label>
+
+    <!-- People do not see this field, so only bots fill it. -->
+    <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
+    @if (state().status === 'failed') {
+    <p role="alert" class="alert alert-error text-base sm:col-span-2">{{ messages().failed }}</p>
+    }
+
+    <button type="submit" [disabled]="isPending()" class="btn btn-primary btn-lg text-base sm:col-span-2 sm:justify-self-start">
+        {{ isPending() ? messages().sending : messages().send }}
+    </button>
+</form>
+}

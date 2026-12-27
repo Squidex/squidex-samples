@@ -1,0 +1,90 @@
+@if (hotel.error(); as error) {
+<p role="alert">{{ error.message }}</p>
+} @else if (hotel.hasValue()) { @let content = hotel.value();
+
+<img
+    [appPhoto]="content.photos[0]"
+    [alt]="content.name"
+    [eager]="true"
+    sizes="(min-width: 1152px) 1088px, 100vw"
+    class="aspect-3/2 rounded-box md:aspect-5/2"
+/>
+
+<div class="mt-10 grid gap-12 md:grid-cols-[1fr_18rem] md:gap-16">
+    <div class="min-w-0">
+        <h1 class="text-4xl md:text-5xl">{{ content.name }}</h1>
+        <p class="mt-2 text-xl text-base-content/70">{{ content.place }}</p>
+
+        <app-rich-text [html]="content.description" [locale]="locale()" class="mt-8" />
+
+        <h2 class="mt-14 mb-4 text-3xl">{{ messages().hotels.rooms }}</h2>
+
+        <div class="overflow-x-auto">
+            <table class="table text-base max-sm:[&_:is(td,th)]:px-2">
+                <thead class="text-base">
+                    <tr>
+                        <th class="pl-0">{{ messages().hotels.room }}</th>
+                        <th class="max-sm:hidden">{{ messages().hotels.size }}</th>
+                        <th>{{ messages().hotels.guests }}</th>
+                        <th class="pr-0 text-right">{{ messages().hotels.price }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (room of content.rooms; track room.nameEn) {
+                    <tr>
+                        <th class="pl-0">{{ (locale() === 'de' && room.nameDe) || room.nameEn }}</th>
+                        <td class="max-sm:hidden">{{ room.size }} m²</td>
+                        <td>{{ room.guests }}</td>
+                        <td class="pr-0 text-right tabular-nums">{{ formatPrice(room.price) }}</td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <aside class="grid content-start gap-6 md:pt-2">
+        <p class="font-display text-2xl text-secondary">
+            {{ messages().from }} {{ formatPrice(content.priceFrom) }}
+            <span class="font-sans text-base">{{ messages().perNight }}</span>
+        </p>
+
+        <a [href]="'/' + locale() + '/hotels/' + content.slug + '#booking'" class="btn btn-primary btn-lg text-base"
+            >{{ messages().hotels.request }}</a
+        >
+
+        <div>
+            <h2 class="mb-2 text-xl">{{ messages().hotels.amenities }}</h2>
+            <ul>
+                @for (amenity of content.amenities; track amenity) {
+                <li class="border-t border-base-300 py-2">{{ messages().amenities[amenity] }}</li>
+                }
+            </ul>
+        </div>
+
+        @if (content.location; as location) {
+        <a [href]="'https://www.openstreetmap.org/?mlat=' + location.latitude + '&mlon=' + location.longitude + '&zoom=14'" class="link">
+            {{ messages().hotels.map }}
+        </a>
+        }
+    </aside>
+</div>
+
+@if (content.photos.length > 1) {
+<div class="mt-16 grid gap-4 sm:grid-cols-2">
+    @for (id of content.photos.slice(1); track id) {
+    <img [appPhoto]="id" [alt]="content.name" sizes="(min-width: 640px) 50vw, 100vw" class="aspect-3/2 rounded-box" />
+    }
+</div>
+}
+
+<section id="booking" class="mt-16 max-w-3xl scroll-mt-8">
+    <h2 class="text-3xl">{{ messages().booking.title }}</h2>
+    <p class="mt-2 mb-8">{{ messages().booking.intro }}</p>
+
+    <app-booking-form [hotelId]="content.id" [messages]="messages().booking" />
+</section>
+
+} @else if (hotel.status() === 'resolved') {
+<app-not-found [locale]="locale()" />
+}

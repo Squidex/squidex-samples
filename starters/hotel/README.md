@@ -2,10 +2,26 @@
 
 A website for a small, fictional hotel group with a journal, in English and German. It shows how to use Squidex in a real project and can be built with any framework.
 
-| Folder             | Content                                                             |
-| ------------------ | ------------------------------------------------------------------- |
-| [`nextjs`](nextjs) | The reference implementation with Next.js, Tailwind CSS and daisyUI |
-| [`tests`](tests)   | Browser tests that every implementation must pass                   |
+| Folder                                   | Content                                                             |
+| ---------------------------------------- | ------------------------------------------------------------------- |
+| [`nextjs`](nextjs)                       | The reference implementation with Next.js, Tailwind CSS and daisyUI |
+| [`react`](react)                         | React with Vite                                                     |
+| [`angular`](angular)                     | Angular                                                             |
+| [`vue`](vue)                             | Vue with Vite                                                       |
+| [`csharp-controller`](csharp-controller) | ASP.NET Core MVC                                                    |
+| [`csharp-pages`](csharp-pages)           | ASP.NET Core Razor Pages                                            |
+| [`_tests`](_tests)                       | Browser tests that every implementation must pass                   |
+
+All versions have the same look and content. There are two kinds:
+
+|                                             | Next.js, ASP.NET Core      | React, Angular, Vue           |
+| ------------------------------------------- | -------------------------- | ----------------------------- |
+| Requests to Squidex                         | On the server              | In the browser                |
+| Client of the template                      | `website` with its secret  | `browser`, anonymous access   |
+| Pages, filters, languages, booking          | Yes                        | Yes                           |
+| Preview, live updates, edit links           | Yes                        | No                            |
+| Feed, sitemap, status 404, metadata         | Yes                        | No, only title and description |
+| Cache with webhook                          | Yes                        | No                            |
 
 The content comes from the template [`sample-quiet-hours`](https://github.com/Squidex/templates/tree/main/sample-quiet-hours).
 
@@ -14,13 +30,15 @@ The content comes from the template [`sample-quiet-hours`](https://github.com/Sq
 1. Create an app from the template.
 2. Create a folder next to `nextjs`, for example `nuxt`.
 3. Implement the specification below. Copy the classes from the reference implementation and the themes from `nextjs/src/app/globals.css`, so that all versions look the same.
-4. Run the [tests](tests) against it.
+4. Run the [tests](_tests) against it.
 
 ## Specification
 
 ### Settings
 
-The settings are environment variables: `SQUIDEX_URL`, `SQUIDEX_APP_NAME`, `SQUIDEX_CLIENT_ID`, `SQUIDEX_CLIENT_SECRET`, `PREVIEW_SECRET`, `REVALIDATE_SECRET` and `SITE_URL`. The client secret must never reach the browser, so all requests to Squidex run on the server.
+Versions with a server use `SQUIDEX_URL`, `SQUIDEX_APP_NAME`, `SQUIDEX_CLIENT_ID`, `SQUIDEX_CLIENT_SECRET`, `PREVIEW_SECRET`, `REVALIDATE_SECRET` and `SITE_URL`. The client secret must never reach the browser, so all their requests to Squidex run on the server.
+
+Versions without a server only need the address of Squidex and the name of the app. They use the anonymous client `browser`, which can read `authors`, `hotels`, `pages` and `posts` and create `booking-requests`. Everybody can use this client and also read drafts, so turn off its anonymous access if you do not need it.
 
 ### Addresses
 
@@ -101,9 +119,11 @@ The field `photo` is edited with a custom editor, the static file [`nextjs/publi
 { "image": "ASSET_ID", "notes": [{ "x": 72, "y": 40, "title": "...", "text": "...", "hotel": { "id": "HOTEL_ID", "title": "..." } }] }
 ```
 
-The position is in percent. Squidex does not resolve references in JSON fields, so load the hotels by their IDs. Copy the file to your implementation, serve it under `/editor/photo-notes.html` and redirect `/editor/squidex.js` to `{SQUIDEX_URL}/scripts/editor-sdk.js`.
+The position is in percent. Squidex does not resolve references in JSON fields, so load the hotels by their IDs. Copy the file to your implementation, serve it under `/editor/photo-notes.html` and redirect `/editor/squidex.js` to `{SQUIDEX_URL}/scripts/editor-sdk.js`. Versions without a server load the script from Squidex Cloud, which works with every installation.
 
 ### Preview
+
+Only for versions with a server.
 
 `/api/preview?secret={PREVIEW_SECRET}&path=/en/hotels/stillwater` starts the preview, `/api/preview/exit?path=/en` ends it. Wrong secrets return the status 401. Only redirect to paths of the website. In the preview:
 
@@ -112,9 +132,11 @@ The position is in percent. Squidex does not resolve references in JSON fields, 
 
 ### Booking form
 
-The form creates a draft in the schema `booking-requests` with `name`, `email`, `hotel`, `arrival`, `departure`, `guests` and `message`. Validate the values on the server: valid email address, arrival from today on, departure after the arrival, 1 to 8 guests. Keep the values when the validation fails. Ignore requests in which the hidden field `website` is filled.
+The form creates a draft in the schema `booking-requests` with `name`, `email`, `hotel`, `arrival`, `departure`, `guests` and `message`. Validate the values, on the server if there is one: valid email address, arrival from today on, departure after the arrival, 1 to 8 guests. Keep the values when the validation fails. Ignore requests in which the hidden field `website` is filled.
 
 ### Caching
+
+Only for versions with a server.
 
 Pages are cached for at most 60 seconds. The preview is never cached.
 
@@ -125,5 +147,6 @@ The header `X-Signature` contains the Base64 encoded SHA-256 hash of the body fo
 ### Markup for the tests
 
 * Hotel cards have the attribute `data-testid="hotel"`, post cards `data-testid="post"`, photos with notes `data-testid="photo-notes"`.
+* Tests with the tag `@server` are only for versions with a server.
 * The names of the form fields are the names in this specification.
 * The texts of the user interface are in `nextjs/src/lib/i18n.ts`.

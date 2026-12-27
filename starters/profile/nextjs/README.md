@@ -12,7 +12,7 @@ sq sync in https://github.com/Squidex/templates.git/?folder=sample-profile
 
 ## 2. Configure the website
 
-Copy `.env.example` to `.env.local` and enter the values of your app. You find the client under **Settings > Clients**. The role `Reader` is sufficient.
+Copy `.env.example` to `.env.local` and enter the values of your app. Use the client `website`, which is part of the template and can only read the content. You find it under **Settings > Clients**.
 
 ## 3. Start it
 
@@ -24,6 +24,8 @@ npm run dev
 ```
 
 Open http://localhost:3000. `npm run build` loads content from Squidex, so the settings must be available for the build as well.
+
+Run `npm run lint` and `npm run format` after changes.
 
 Changes in Squidex are visible after at most 60 seconds.
 

@@ -1,0 +1,55 @@
+@model PhotoNotesSection
+@{
+    var anchor = $"note-{Model.Image?[..Math.Min(8, Model.Image.Length)]}";
+    var notes = Model.Notes.Index().ToList();
+}
+
+<section data-testid="photo-notes">
+    @if (!string.IsNullOrEmpty(Model.Title))
+    {
+        <h2 class="mb-8 text-3xl">@Model.Title</h2>
+    }
+
+    <div class="grid items-start gap-8 md:grid-cols-[2fr_1fr] md:gap-10">
+        <div class="relative">
+            <photo id="@Model.Image" alt="@Model.Title" sizes="(min-width: 768px) 66vw, 100vw" class="rounded-box" />
+
+            @foreach (var (index, note) in notes)
+            {
+                <a
+                    href="#@anchor-@(index + 1)"
+                    aria-label="@note.Title"
+                    style="@FormattableString.Invariant($"left: {note.X}%; top: {note.Y}%")"
+                    class="absolute grid size-9 -translate-1/2 place-items-center rounded-full bg-base-100 font-semibold text-base-content shadow-md outline-offset-2 transition-transform motion-safe:hover:scale-110"
+                >
+                    @(index + 1)
+                </a>
+            }
+        </div>
+
+        <ol>
+            @foreach (var (index, note) in notes)
+            {
+                var hotel = Model.Hotels.Find(x => x.Id == note.Hotel?.Id);
+
+                <li id="@anchor-@(index + 1)" class="grid scroll-mt-8 grid-cols-[1.5rem_1fr] gap-x-3 border-t border-base-300 px-3 py-4 last:border-b target:bg-base-200">
+                    <span class="font-semibold text-secondary">@(index + 1)</span>
+
+                    <div>
+                        <h3 class="text-xl">@note.Title</h3>
+
+                        @if (!string.IsNullOrEmpty(note.Text))
+                        {
+                            <p class="mt-1">@note.Text</p>
+                        }
+
+                        @if (hotel != null)
+                        {
+                            <a href="/@Site.Locale/hotels/@hotel.Slug" class="link mt-1 inline-block">@hotel.Name</a>
+                        }
+                    </div>
+                </li>
+            }
+        </ol>
+    </div>
+</section>

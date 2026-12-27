@@ -34,7 +34,13 @@ export default async function HotelPage({ params }: PageProps<'/[locale]/hotels/
 
     return (
         <div squidex-token={hotel.editToken}>
-            <Photo id={cover} alt={hotel.name} eager sizes='(min-width: 1152px) 1088px, 100vw' className='aspect-3/2 rounded-box md:aspect-5/2' />
+            <Photo
+                id={cover}
+                alt={hotel.name}
+                eager
+                sizes='(min-width: 1152px) 1088px, 100vw'
+                className='aspect-3/2 rounded-box md:aspect-5/2'
+            />
 
             <div className='mt-10 grid gap-12 md:grid-cols-[1fr_18rem] md:gap-16'>
                 <div className='min-w-0'>
@@ -70,24 +76,47 @@ export default async function HotelPage({ params }: PageProps<'/[locale]/hotels/
                 </div>
 
                 <aside className='grid content-start gap-6 md:pt-2'>
-                    <p className='font-display text-2xl text-secondary'>{from} {formatPrice(hotel.priceFrom, locale)} <span className='font-sans text-base'>{perNight}</span></p>
+                    <p className='font-display text-2xl text-secondary'>
+                        {from} {formatPrice(hotel.priceFrom, locale)} <span className='font-sans text-base'>{perNight}</span>
+                    </p>
 
-                    <a href='#booking' className='btn btn-primary btn-lg text-base'>{messages.request}</a>
+                    <a href='#booking' className='btn btn-primary btn-lg text-base'>
+                        {messages.request}
+                    </a>
 
                     <div>
                         <h2 className='mb-2 text-xl'>{messages.amenities}</h2>
-                        <ul>{hotel.amenities?.map(x => <li key={x} className='border-t border-base-300 py-2'>{amenities[x]}</li>)}</ul>
+                        <ul>
+                            {hotel.amenities?.map(x => (
+                                <li key={x} className='border-t border-base-300 py-2'>
+                                    {amenities[x]}
+                                </li>
+                            ))}
+                        </ul>
                     </div>
 
                     {hotel.location && (
-                        <a href={`https://www.openstreetmap.org/?mlat=${hotel.location.latitude}&mlon=${hotel.location.longitude}&zoom=14`} className='link'>{messages.map}</a>
+                        <a
+                            href={`https://www.openstreetmap.org/?mlat=${hotel.location.latitude}&mlon=${hotel.location.longitude}&zoom=14`}
+                            className='link'
+                        >
+                            {messages.map}
+                        </a>
                     )}
                 </aside>
             </div>
 
             {photos.length > 0 && (
                 <div className='mt-16 grid gap-4 sm:grid-cols-2'>
-                    {photos.map(id => <Photo key={id} id={id} alt={hotel.name} sizes='(min-width: 640px) 50vw, 100vw' className='aspect-3/2 rounded-box' />)}
+                    {photos.map(id => (
+                        <Photo
+                            key={id}
+                            id={id}
+                            alt={hotel.name}
+                            sizes='(min-width: 640px) 50vw, 100vw'
+                            className='aspect-3/2 rounded-box'
+                        />
+                    ))}
                 </div>
             )}
 

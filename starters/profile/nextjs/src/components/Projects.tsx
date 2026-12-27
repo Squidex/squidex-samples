@@ -11,11 +11,19 @@ export function Projects({ projects }: { projects: Project[] }) {
 
                 <Slider>
                     {projects.map(project => (
-                        <a key={project.id} href={project.link || undefined} target='_blank' rel='noreferrer' className='group relative top-0 block h-full bg-base-200 transition-all duration-300 hover:-top-2.5 hover:bg-base-100 hover:shadow-[0_0_30px_rgb(0_0_0/0.13)]'>
+                        <a
+                            key={project.id}
+                            href={project.link || undefined}
+                            target='_blank'
+                            rel='noreferrer'
+                            className='group relative top-0 block h-full bg-base-200 transition-all duration-300 hover:-top-2.5 hover:bg-base-100 hover:shadow-[0_0_30px_rgb(0_0_0/0.13)]'
+                        >
                             <Photo ids={project.image} alt='' width={305} height={236} className='h-auto w-full' />
 
                             {project.label && (
-                                <span className='absolute top-3.5 right-3.5 rounded-full bg-[#041324]/65 px-[15px] py-1.5 font-title text-[13px] text-white'>{project.label}</span>
+                                <span className='absolute top-3.5 right-3.5 rounded-full bg-[#041324]/65 px-[15px] py-1.5 font-title text-[13px] text-white'>
+                                    {project.label}
+                                </span>
                             )}
 
                             <div className='px-[25px] pt-[25px] pb-[50px]'>
