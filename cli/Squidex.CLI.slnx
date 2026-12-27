@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+  </Folder>
+  <Project Path="../sdks/__generator/CodeGeneration.csproj" />
+  <Project Path="../sdks/dotnet/Squidex.ClientLibrary.ServiceExtensions/Squidex.ClientLibrary.ServiceExtensions.csproj" />
+  <Project Path="../sdks/dotnet/Squidex.ClientLibrary.Tests/Squidex.ClientLibrary.Tests.csproj" />
+  <Project Path="../sdks/dotnet/Squidex.ClientLibrary/Squidex.ClientLibrary.csproj" />
+  <Project Path="Squidex.CLI.Core/Squidex.CLI.Core.csproj" />
+  <Project Path="Squidex.CLI.Tests/Squidex.CLI.Tests.csproj" />
+  <Project Path="Squidex.CLI/Squidex.CLI.csproj" />
+</Solution>

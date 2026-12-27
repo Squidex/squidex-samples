@@ -1,0 +1,107 @@
+name: Test SDKs
+
+on:
+  pull_request:
+    paths:
+      - 'sdks/**'
+      - '.github/workflows/sdk-test.yml'
+  push:
+    branches: [ master ]
+    paths:
+      - 'sdks/**'
+      - '.github/workflows/sdk-test.yml'
+  workflow_call:
+    inputs:
+      sdks:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: sdks/__scripts
+
+    steps:
+    - uses: actions/checkout@v5
+
+    - uses: actions/setup-node@v5
+      with:
+        node-version: 24
+
+    - run: npm ci
+    - run: npm run lint
+    - run: npm test
+
+  test:
+    name: test ${{ matrix.sdk }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        sdk: ${{ fromJSON(inputs.sdks || '["dotnet", "typescript", "php", "java"]') }}
+
+    env:
+      CONFIG__WAIT: 60
+      CONFIG__SERVER__URL: http://localhost:8080
+
+    steps:
+    - uses: actions/checkout@v5
+
+    - name: start Squidex
+      if: matrix.sdk != 'dotnet'
+      run: docker compose -f sdks/__scripts/docker-compose.yml up -d
+
+    - name: setup dotnet
+      if: matrix.sdk == 'dotnet'
+      uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: 10.0.x
+
+    - name: test dotnet
+      if: matrix.sdk == 'dotnet'
+      working-directory: sdks/dotnet
+      run: dotnet test -c Release
+
+    - name: setup node
+      if: matrix.sdk == 'typescript'
+      uses: actions/setup-node@v5
+      with:
+        node-version: 24
+
+    - name: test typescript
+      if: matrix.sdk == 'typescript'
+      working-directory: sdks/typescript
+      run: |
+        npm ci
+        npm run build
+        npm test
+
+    - name: test php
+      if: matrix.sdk == 'php'
+      working-directory: sdks/php
+      run: |
+        composer install --no-interaction
+        vendor/bin/phpunit
+
+    - name: setup java
+      if: matrix.sdk == 'java'
+      uses: actions/setup-java@v5
+      with:
+        java-version: '11'
+        distribution: microsoft
+
+    - name: test java
+      if: matrix.sdk == 'java'
+      working-directory: sdks/java
+      run: bash ./gradlew test
+
+    - name: show Squidex logs
+      if: failure() && matrix.sdk != 'dotnet'
+      run: docker compose -f sdks/__scripts/docker-compose.yml logs --tail 100

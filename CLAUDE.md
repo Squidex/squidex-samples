@@ -1,41 +1,37 @@
 # Squidex Samples
 
-.NET client SDK, CLI, custom editors and samples for the Squidex Headless CMS. The server lives in a separate repository (`Squidex/squidex`).
+SDKs, CLI, starters, custom editors and samples for the Squidex Headless CMS. The server lives in a separate repository (`Squidex/squidex`).
 
 ## Structure
 
-- `csharp/Squidex.ClientLibrary/` — the .NET SDK, published to NuGet with `dotnet-sdk-*` tags.
-  - `Squidex.ClientLibrary/` — the client. `Generated.cs` contains the management API, the content clients (`ContentsClient`, `ContentsSharedClient`) and `ExtendableRulesClient` are written by hand.
-  - `Squidex.ClientLibrary.ServiceExtensions/` — integration into the ASP.NET Core service collection.
-  - `CodeGeneration/` — generates `Generated.cs` from the OpenAPI document of a running server.
-- `cli/Squidex.CLI/` — the `sq` command line tool, published with `cli-*` tags. References the SDK as project, so SDK changes can break the CLI.
-  - `Squidex.CLI/` — commands and argument definitions (`Commands/App_*.cs`).
-  - `Squidex.CLI.Core/` — implementation, also published as package.
-- `editors/` — custom editors, deployed to GitHub Pages on every push to `master`. `markdown/` and `richtext/` are Vite projects, the other editors are plain HTML files.
-- `csharp/Sample.*`, `csharp/Integration.Localize`, `jscript/`, `node/` — independent samples with their own dependencies.
+- `cli/` — the `sq` command line tool. See `cli/CLAUDE.md`.
+- `sdks/` — all SDKs. See `sdks/README.md` for generation, versions and releases.
+  - `dotnet/`, `typescript/`, `php/`, `java/` — the SDKs. Each has its own version and is copied to a read-only mirror repository with each release.
+  - `__generator/` — generates the OpenAPI documents and the .NET SDK from a running server.
+  - `__scripts/` — TypeScript scripts for generation, versions, releases and mirrors. See `sdks/__scripts/CLAUDE.md`.
+  - `__spec/` — the public OpenAPI document and `sdks.json`, which the Squidex frontend loads from the mirror `sdk-specs`. Do not change the structure of this file.
+- `starters/` — complete websites that can be used as a starting point. Each starter has one folder per framework.
+- `samples/` — small, independent samples with their own dependencies.
+- `old/` — old samples that are not maintained anymore. Do not change or extend them.
+- `editors/` — custom editors, deployed to GitHub Pages on every push to `master`. `markdown/` and `richtext/` are Vite projects, the other editors are plain HTML files. Do not rename files, because users have these URLs in their schemas.
 
-## SDK
+## SDKs
 
-- Never edit `Generated.cs` by hand. Start the Squidex backend at `https://localhost:5001`, set `SDKS_ROOT_FOLDER` to the parent folder of this repository and run the `CodeGeneration` project from its own folder. It also writes the OpenAPI document to the other SDK repositories, if they exist next to this one.
-- Change the templates (`*.liquid`) or the generator classes in `CodeGeneration/` to change the generated code.
-- Increase the version in `csharp/Squidex.ClientLibrary/Directory.Build.props` when the SDK changes.
-- Build the CLI after each SDK update.
-
-## CLI Sync
-
-- Each sync target implements `ISynchronizer` in `Squidex.CLI.Core/Commands/Implementation/Sync` and is registered in `Squidex.CLI/Program.cs`.
-- When the SDK gets new settings or properties for apps, schemas, rules, workflows, assets or contents, check whether the sync models need them as well. The models are mapped by property name, so missing properties are lost without an error.
-- References to other entities are exported as names or paths, not as IDs, because IDs are different in the target app.
-- `Order` defines the order of the targets. A target must run after the targets it depends on.
+- Never edit generated code by hand: `dotnet/Squidex.ClientLibrary/Generated.cs`, `typescript/src/generated`, `php/lib` and `java/src/main`, except the files listed in `.openapi-generator-ignore` and the handwritten clients.
+- Change the templates (`__generator/*.liquid` or `templates/` of the SDK) or the generator classes to change the generated code.
+- In the .NET SDK, the content clients (`ContentsClient`, `ContentsSharedClient`) and `ExtendableRulesClient` are written by hand.
+- Increase the version only for the SDKs that have changed: `node sdks/__scripts/src/version.ts php minor`.
+- Never commit to the mirror repositories (`sdk-dotnet`, `sdk-node`, `sdk-php`, `sdk-java`, `sdk-specs`). They are overwritten with each release.
+- The CLI references the .NET SDK as project. Build the CLI after each change of the .NET SDK.
 
 ## Tests
 
 ```bash
-dotnet test csharp/Squidex.ClientLibrary/Squidex.ClientLibrary.slnx
+dotnet test sdks/dotnet/Squidex.ClientLibrary.slnx
 ```
 
 ```bash
-dotnet test cli/Squidex.CLI/Squidex.CLI.slnx
+dotnet test cli/Squidex.CLI.slnx
 ```
 
 - Use xUnit assertions (`Assert.Equal`, `Assert.True`, `Assert.Single`, `Assert.Empty`, ...) for simple properties and values.
