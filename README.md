@@ -16,6 +16,7 @@ Please join our community forum: https://support.squidex.io
 
 ## Javascript
 
+* [Sample Next.js Blog](jscript/nextjs/sample-blog)
 * [Sample React Blog](jscript/react/sample-blog)
 * [Sample Angular Blog](jscript/angular/sample-blog)
 * [Sample Vue.js Blog](jscript/vue/sample-blog)
