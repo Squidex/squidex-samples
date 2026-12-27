@@ -35,15 +35,25 @@ Complete websites that you can use as a starting point for your project.
         </td>
         <td valign="top">
             <h3><a href="starters/hotel">Hotel</a></h3>
-            <p>Website for a hotel group with a journal, booking requests and two languages.</p>
+            <p>Website for a hotel group with a journal.</p>
             <ul>
-                <li><a href="starters/hotel/nextjs">Next.js</a></li>
-                <li><a href="starters/hotel/react">React</a></li>
-                <li><a href="starters/hotel/angular">Angular</a></li>
-                <li><a href="starters/hotel/vue">Vue</a></li>
-                <li><a href="starters/hotel/csharp-controller">ASP.NET Core MVC</a></li>
-                <li><a href="starters/hotel/csharp-pages">ASP.NET Core Razor Pages</a></li>
+                <li>English and German content</li>
+                <li>Pages built from components in any order</li>
+                <li>Hotels with filters and references</li>
+                <li>Journal with categories, search and paging</li>
+                <li>Hotels inside of rich text</li>
+                <li>Custom editor for photos with notes</li>
+                <li>Booking form that creates content</li>
+                <li>REST and GraphQL queries</li>
+                <li>Responsive images</li>
             </ul>
+            <p>With a server (Next.js, ASP.NET Core):</p>
+            <ul>
+                <li>Preview of drafts with live updates and edit links</li>
+                <li>Cache that is updated with a webhook</li>
+                <li>RSS feed, sitemap and metadata</li>
+            </ul>
+            <p><a href="starters/hotel/nextjs">Next.js</a> · <a href="starters/hotel/react">React</a> · <a href="starters/hotel/angular">Angular</a> · <a href="starters/hotel/vue">Vue</a> · <a href="starters/hotel/csharp-controller">ASP.NET Core MVC</a> · <a href="starters/hotel/csharp-pages">ASP.NET Core Razor Pages</a></p>
         </td>
     </tr>
     <tr>
@@ -52,15 +62,15 @@ Complete websites that you can use as a starting point for your project.
         </td>
         <td valign="top">
             <h3><a href="starters/profile">Profile</a></h3>
-            <p>Personal profile on a single page with projects, experience and skills.</p>
+            <p>Personal profile on a single page. The simple starter to learn the basics.</p>
             <ul>
-                <li><a href="starters/profile/nextjs">Next.js</a></li>
-                <li><a href="starters/profile/react">React</a></li>
-                <li><a href="starters/profile/angular">Angular</a></li>
-                <li><a href="starters/profile/vue">Vue</a></li>
-                <li><a href="starters/profile/csharp-controller">ASP.NET Core MVC</a></li>
-                <li><a href="starters/profile/csharp-pages">ASP.NET Core Razor Pages</a></li>
+                <li>Projects in a slider</li>
+                <li>Experience and education as timelines</li>
+                <li>Skills and publications</li>
+                <li>Legal terms in a dialog</li>
+                <li>Animations with pure CSS</li>
             </ul>
+            <p><a href="starters/profile/nextjs">Next.js</a> · <a href="starters/profile/react">React</a> · <a href="starters/profile/angular">Angular</a> · <a href="starters/profile/vue">Vue</a> · <a href="starters/profile/csharp-controller">ASP.NET Core MVC</a> · <a href="starters/profile/csharp-pages">ASP.NET Core Razor Pages</a></p>
         </td>
     </tr>
 </table>
