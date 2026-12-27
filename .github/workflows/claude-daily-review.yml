@@ -1,0 +1,152 @@
+name: Claude daily review
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+    inputs:
+      area:
+        description: "Force area (cli/sdks/starters/editors), empty = rotate"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+concurrency:
+  group: claude-daily-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CONFIG__WAIT: 60
+      CONFIG__SERVER__URL: http://localhost:8080
+    steps:
+      - name: Pick focus area
+        id: focus
+        env:
+          INPUT_AREA: ${{ github.event.inputs.area }}
+        run: |
+          area="$INPUT_AREA"
+          if [ -z "$area" ]; then
+            # Rotate by day of the year, 10# avoids octal parsing of days like 008.
+            areas=(cli sdks starters editors)
+            area=${areas[$(( 10#$(date +%j) % 4 ))]}
+          fi
+          case "$area" in
+            cli|sdks|starters|editors) ;;
+            *) echo "Invalid area: $area"; exit 1 ;;
+          esac
+          echo "area=$area" >> "$GITHUB_OUTPUT"
+          echo "Focus: $area"
+
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 50
+
+      - uses: actions/setup-dotnet@v5
+        if: steps.focus.outputs.area != 'editors'
+        with:
+          dotnet-version: 10.0.x
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - uses: actions/setup-java@v5
+        if: steps.focus.outputs.area == 'sdks'
+        with:
+          java-version: '11'
+          distribution: microsoft
+
+      - name: Start Squidex for the SDK tests
+        if: steps.focus.outputs.area == 'sdks'
+        run: docker compose -f sdks/__scripts/docker-compose.yml up -d
+
+      - name: Find and fix the worst problem
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          settings: .github/claude/settings-daily-review.json
+          prompt: |
+            You are doing a daily automated review of this repository (SDKs, CLI, starters
+            and custom editors for Squidex).
+            Today's focus area is: ${{ steps.focus.outputs.area }}
+            - cli      = `cli` (.NET command line tool)
+            - sdks     = `sdks` (.NET, TypeScript, PHP and Java SDKs and their scripts)
+            - starters = `starters` (websites that people copy for their own projects)
+            - editors  = `editors` (custom editors, used by customers in production)
+            Only look at and change code in today's focus area. Never change `old`.
+
+            1. Run `gh pr list --label claude-daily --state all --limit 30` and do not
+               repeat a problem that was already reported.
+            2. Find the single most severe problem in the focus area from a security,
+               correctness (bug) or performance perspective. Prefer real, reachable
+               issues over theoretical ones.
+            3. Fix it in the working tree, following CLAUDE.md. Add or adjust a test
+               if reasonable. The total diff (added + removed lines) MUST stay under
+               400 lines. If the fix would be bigger, make the smallest safe partial
+               fix and describe the rest.
+               The fix MUST be backwards compatible. Existing users of the SDKs, the CLI
+               and the editors must not have to change anything. Do not remove or rename
+               public types, methods, parameters, commands, options or editor files. Do not
+               add new required parameters. If the problem can only be fixed with a breaking
+               change, pick another problem instead.
+               Never edit generated code. Change the templates instead and describe in the
+               PR that the SDK must be generated again. Do not change the versions of the
+               SDKs, the files in `sdks/__spec` or the workflows.
+            4. Verify the fix. Commands without a path run in the folder of the changed project:
+               - cli: `dotnet test cli/Squidex.CLI.slnx`.
+               - sdks: Squidex runs at http://localhost:8080 for the tests.
+                 - dotnet: `dotnet test sdks/dotnet/Squidex.ClientLibrary.slnx` and
+                   `dotnet build cli/Squidex.CLI.slnx`, because the CLI uses this SDK.
+                 - typescript: `npm ci`, `npm run build` and `npm test`.
+                 - php: `composer install` and `vendor/bin/phpunit`.
+                 - java: `bash ./gradlew test`.
+                 - __scripts: `npm ci`, `npm run lint` and `npm test`.
+               - starters: `npm ci` and `npm run typecheck`, or `dotnet build`.
+               - editors: `npm ci` and `npm run build-editor` for markdown and richtext.
+            5. Write the PR description to ${{ runner.temp }}/pr-body.md: first line is the
+               PR title, then category,
+               severity, affected files, explanation of the problem, how it could be
+               triggered, what the fix does, and why it is backwards compatible.
+               The title is a plain summary: no prefix like "[cli]" or "[sdks]",
+               no issue or PR numbers like "#123" and no Co-authored-by or other attribution.
+
+            Do NOT commit, push or create the PR yourself.
+          claude_args: >-
+            --model ${{ vars.CLAUDE_MODEL || 'claude-opus-5-5' }}
+            --max-turns 80
+
+      - name: Enforce size limit and open PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AREA: ${{ steps.focus.outputs.area }}
+        run: |
+          git add -A
+          lines=$(git diff --cached --numstat | awk '{s+=$1+$2} END {print s+0}')
+          echo "Changed lines: $lines"
+          if [ "$lines" -eq 0 ]; then echo "No changes."; exit 0; fi
+          if [ "$lines" -gt 400 ]; then echo "Diff too large ($lines > 400)"; exit 1; fi
+          if [ ! -s "$RUNNER_TEMP/pr-body.md" ]; then echo "PR description missing."; exit 1; fi
+
+          branch="claude/daily-$AREA-$(date +%Y-%m-%d)"
+          # Remove area prefixes like "[cli]" and issue references like "#123", in case the prompt was not followed.
+          title=$(head -n 1 "$RUNNER_TEMP/pr-body.md" | sed -E 's/^\s*\[[^]]*\]\s*//; s/\s*\(?#[0-9]+\)?//g')
+          tail -n +2 "$RUNNER_TEMP/pr-body.md" > "$RUNNER_TEMP/body.md"
+
+          git config user.name "claude[bot]"
+          git config user.email "claude[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git commit -m "$title"
+          git push origin "$branch"
+
+          gh label create claude-daily --color 7057ff --force
+          gh label create "$AREA" --color 0e8a16 --force
+          gh pr create --title "$title" --body-file "$RUNNER_TEMP/body.md" --label claude-daily --label "$AREA" --base master
