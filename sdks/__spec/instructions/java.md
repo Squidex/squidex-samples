@@ -1,31 +1,30 @@
 ### Install the SDK
 
-The SDK is available on [Maven](https://mvnrepository.com/artifact/io.squidex/squidex). You can install it with:
+The SDK is available on [Maven Central](https://central.sonatype.com/artifact/io.squidex/squidex). Use the latest version from there.
 
 #### Gradle
 
 ```
 dependencies {
-    implementation 'io.squidex:squidex:1.0.0'
+    implementation 'io.squidex:squidex:2.0.1'
 }
 ```
 
-or
-
 #### Maven
+
 ```xml
-&lt;dependency&gt;
-    &lt;groupId&gt;io.squidex&lt;/groupId&gt;
-    &lt;artifactId&gt;squidex&lt;/artifactId&gt;
-    &lt;version&gt;1.0.0&lt;/version&gt;
-&lt;/dependency&gt;
+<dependency>
+    <groupId>io.squidex</groupId>
+    <artifactId>squidex</artifactId>
+    <version>2.0.1</version>
+</dependency>
 ```
 
-### Instantiate the SDK
-
-The `SquidexClient` is the main entry point for the SDK. It provides the properties for all endpoints. You can instantiate the client using the following code snippet:
+### Create a client
 
 ```java
+import com.squidex.api.SquidexClient;
+
 SquidexClient client = SquidexClient.builder()
     .appName("<APP_NAME>")
     .clientId("<CLIENT_ID>")
@@ -34,4 +33,4 @@ SquidexClient client = SquidexClient.builder()
     .build();
 ```
 
-The `url` parameter is optional if you are using Squidex Cloud.
+The URL is optional if you are using Squidex Cloud.

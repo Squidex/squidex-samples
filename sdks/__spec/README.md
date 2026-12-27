@@ -8,12 +8,13 @@
 
 ## SDKs
 
-| SDK        | Package                                                                  | Mirror                                              |
-| ---------- | ------------------------------------------------------------------------ | --------------------------------------------------- |
-| .NET       | [NuGet](https://www.nuget.org/packages/Squidex.ClientLibrary)            | [sdk-dotnet](https://github.com/Squidex/sdk-dotnet) |
-| TypeScript | [npm](https://www.npmjs.com/package/@squidex/squidex)                    | [sdk-node](https://github.com/Squidex/sdk-node)     |
-| PHP        | [Packagist](https://packagist.org/packages/squidex/squidex)              | [sdk-php](https://github.com/Squidex/sdk-php)       |
+| SDK        | Package                                                                   | Mirror                                              |
+| ---------- | ------------------------------------------------------------------------- | --------------------------------------------------- |
+| .NET       | [NuGet](https://www.nuget.org/packages/Squidex.ClientLibrary)             | [sdk-dotnet](https://github.com/Squidex/sdk-dotnet) |
+| TypeScript | [npm](https://www.npmjs.com/package/@squidex/squidex)                     | [sdk-node](https://github.com/Squidex/sdk-node)     |
+| PHP        | [Packagist](https://packagist.org/packages/squidex/squidex)               | [sdk-php](https://github.com/Squidex/sdk-php)       |
 | Java       | [Maven Central](https://central.sonatype.com/artifact/io.squidex/squidex) | [sdk-java](https://github.com/Squidex/sdk-java)     |
+| Python     | [PyPI](https://pypi.org/project/squidex/)                                 | [sdk-python](https://github.com/Squidex/sdk-python) |
 
 ## Contributing
 
