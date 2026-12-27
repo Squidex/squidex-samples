@@ -2410,11 +2410,11 @@ public class AssetsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("$filter", $filter));
         }
 
-        if (noTotal != null) {
+        if (noTotal != null && noTotal) {
             localVarHeaderParams.put("X-NoTotal", localVarApiClient.parameterToString(noTotal));
         }
 
-        if (noSlowTotal != null) {
+        if (noSlowTotal != null && noSlowTotal) {
             localVarHeaderParams.put("X-NoSlowTotal", localVarApiClient.parameterToString(noSlowTotal));
         }
 
@@ -2670,11 +2670,11 @@ public class AssetsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        if (noTotal != null) {
+        if (noTotal != null && noTotal) {
             localVarHeaderParams.put("X-NoTotal", localVarApiClient.parameterToString(noTotal));
         }
 
-        if (noSlowTotal != null) {
+        if (noSlowTotal != null && noSlowTotal) {
             localVarHeaderParams.put("X-NoSlowTotal", localVarApiClient.parameterToString(noSlowTotal));
         }
 

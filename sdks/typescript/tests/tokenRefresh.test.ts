@@ -99,6 +99,43 @@ describe("Token refresh", () => {
         expect(tokenRequestCount).toBe(2);
     });
 
+    it("keeps the token until it expires", async () => {
+        let tokenRequestCount = 0;
+
+        const client = new SquidexClient({
+            appName: "my-app",
+            clientId: "client-id",
+            clientSecret: "client-secret",
+            url: "https://squidex.example",
+            fetcher: async (input) => {
+                if (input.toString().endsWith("/identity-server/connect/token")) {
+                    tokenRequestCount++;
+                    return new Response(JSON.stringify({ access_token: "token", expires_in: 3600 }));
+                }
+
+                return new Response(JSON.stringify([]));
+            },
+        });
+
+        const now = Date.now();
+        const clock = jest.spyOn(Date.prototype, "getTime");
+
+        try {
+            clock.mockReturnValue(now);
+            await client.languages.getLanguages();
+
+            clock.mockReturnValue(now + 3599 * 1000);
+            await client.languages.getLanguages();
+            expect(tokenRequestCount).toBe(1);
+
+            clock.mockReturnValue(now + 3601 * 1000);
+            await client.languages.getLanguages();
+            expect(tokenRequestCount).toBe(2);
+        } finally {
+            clock.mockRestore();
+        }
+    });
+
     it("refreshes a cached token after a 401", async () => {
         let tokenRequestCount = 0;
         let rejectTokenOne = false;

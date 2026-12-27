@@ -1104,7 +1104,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         const headerParameters: runtime.HTTPHeaders = {};
 
-        if (_unpublished != null) {
+        if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
         }
 
@@ -1218,7 +1218,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         const headerParameters: runtime.HTTPHeaders = {};
 
-        if (_unpublished != null) {
+        if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
         }
 
@@ -1278,7 +1278,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         const headerParameters: runtime.HTTPHeaders = {};
 
-        if (_unpublished != null) {
+        if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
         }
 
@@ -1349,7 +1349,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
             headerParameters['X-Fields'] = String(_fields);
         }
 
-        if (_flatten != null) {
+        if (_flatten) {
             headerParameters['X-Flatten'] = String(_flatten);
         }
 
@@ -1361,7 +1361,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
             headerParameters['X-Partitions'] = String(_partitions);
         }
 
-        if (_unpublished != null) {
+        if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
         }
 
@@ -1466,7 +1466,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         const headerParameters: runtime.HTTPHeaders = {};
 
-        if (_unpublished != null) {
+        if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
         }
 
@@ -1562,7 +1562,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
             headerParameters['X-Fields'] = String(_fields);
         }
 
-        if (_flatten != null) {
+        if (_flatten) {
             headerParameters['X-Flatten'] = String(_flatten);
         }
 
@@ -1574,15 +1574,15 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
             headerParameters['X-Partitions'] = String(_partitions);
         }
 
-        if (_noSlowTotal != null) {
+        if (_noSlowTotal) {
             headerParameters['X-NoSlowTotal'] = String(_noSlowTotal);
         }
 
-        if (_noTotal != null) {
+        if (_noTotal) {
             headerParameters['X-NoTotal'] = String(_noTotal);
         }
 
-        if (_unpublished != null) {
+        if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
         }
 
@@ -1644,7 +1644,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
             headerParameters['X-Fields'] = String(_fields);
         }
 
-        if (_flatten != null) {
+        if (_flatten) {
             headerParameters['X-Flatten'] = String(_flatten);
         }
 
@@ -1656,15 +1656,15 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
             headerParameters['X-Partitions'] = String(_partitions);
         }
 
-        if (_noSlowTotal != null) {
+        if (_noSlowTotal) {
             headerParameters['X-NoSlowTotal'] = String(_noSlowTotal);
         }
 
-        if (_noTotal != null) {
+        if (_noTotal) {
             headerParameters['X-NoTotal'] = String(_noTotal);
         }
 
-        if (_unpublished != null) {
+        if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
         }
 
@@ -1730,7 +1730,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
             headerParameters['X-Fields'] = String(_fields);
         }
 
-        if (_flatten != null) {
+        if (_flatten) {
             headerParameters['X-Flatten'] = String(_flatten);
         }
 
@@ -1742,15 +1742,15 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
             headerParameters['X-Partitions'] = String(_partitions);
         }
 
-        if (_unpublished != null) {
+        if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
         }
 
-        if (_noSlowTotal != null) {
+        if (_noSlowTotal) {
             headerParameters['X-NoSlowTotal'] = String(_noSlowTotal);
         }
 
-        if (_noTotal != null) {
+        if (_noTotal) {
             headerParameters['X-NoTotal'] = String(_noTotal);
         }
 
@@ -1815,7 +1815,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
             headerParameters['X-Fields'] = String(_fields);
         }
 
-        if (_flatten != null) {
+        if (_flatten) {
             headerParameters['X-Flatten'] = String(_flatten);
         }
 
@@ -1827,15 +1827,15 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
             headerParameters['X-Partitions'] = String(_partitions);
         }
 
-        if (_unpublished != null) {
+        if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
         }
 
-        if (_noSlowTotal != null) {
+        if (_noSlowTotal) {
             headerParameters['X-NoSlowTotal'] = String(_noSlowTotal);
         }
 
-        if (_noTotal != null) {
+        if (_noTotal) {
             headerParameters['X-NoTotal'] = String(_noTotal);
         }
 
@@ -1897,7 +1897,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         headerParameters['Content-Type'] = 'application/json';
 
-        if (_unpublished != null) {
+        if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
         }
 
@@ -1975,7 +1975,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         headerParameters['Content-Type'] = 'application/json';
 
-        if (_unpublished != null) {
+        if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
         }
 
@@ -2116,7 +2116,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         headerParameters['Content-Type'] = 'application/json';
 
-        if (_unpublished != null) {
+        if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
         }
 
@@ -2192,7 +2192,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         headerParameters['Content-Type'] = 'application/json';
 
-        if (_unpublished != null) {
+        if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
         }
 
@@ -2258,7 +2258,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         const headerParameters: runtime.HTTPHeaders = {};
 
-        if (_unpublished != null) {
+        if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
         }
 
@@ -2328,7 +2328,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         headerParameters['Content-Type'] = 'application/json';
 
-        if (_unpublished != null) {
+        if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
         }
 
@@ -2456,7 +2456,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
             headerParameters['X-Fields'] = String(_fields);
         }
 
-        if (_flatten != null) {
+        if (_flatten) {
             headerParameters['X-Flatten'] = String(_flatten);
         }
 
@@ -2468,15 +2468,15 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
             headerParameters['X-Partitions'] = String(_partitions);
         }
 
-        if (_noSlowTotal != null) {
+        if (_noSlowTotal) {
             headerParameters['X-NoSlowTotal'] = String(_noSlowTotal);
         }
 
-        if (_noTotal != null) {
+        if (_noTotal) {
             headerParameters['X-NoTotal'] = String(_noTotal);
         }
 
-        if (_unpublished != null) {
+        if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
         }
 
@@ -2530,7 +2530,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
             headerParameters['X-Fields'] = String(_fields);
         }
 
-        if (_flatten != null) {
+        if (_flatten) {
             headerParameters['X-Flatten'] = String(_flatten);
         }
 
@@ -2542,15 +2542,15 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
             headerParameters['X-Partitions'] = String(_partitions);
         }
 
-        if (_noSlowTotal != null) {
+        if (_noSlowTotal) {
             headerParameters['X-NoSlowTotal'] = String(_noSlowTotal);
         }
 
-        if (_noTotal != null) {
+        if (_noTotal) {
             headerParameters['X-NoTotal'] = String(_noTotal);
         }
 
-        if (_unpublished != null) {
+        if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
         }
 
@@ -2600,7 +2600,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         const headerParameters: runtime.HTTPHeaders = {};
 
-        if (_unpublished != null) {
+        if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
         }
 
@@ -2653,7 +2653,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         const headerParameters: runtime.HTTPHeaders = {};
 
-        if (_unpublished != null) {
+        if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
         }
 
@@ -2694,7 +2694,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         headerParameters['Content-Type'] = 'application/json';
 
-        if (_unpublished != null) {
+        if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
         }
 
@@ -2736,7 +2736,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         headerParameters['Content-Type'] = 'application/json';
 
-        if (_unpublished != null) {
+        if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
         }
 

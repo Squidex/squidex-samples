@@ -51,6 +51,8 @@ public sealed class AuthenticatingHttpMessageHandler : DelegatingHandler
         var token = await options.Authenticator.GetAuthTokenAsync(options.AppName, cancellationToken);
 
         var (name, value) = token.SerializeAsHeader();
+        // Remove the rejected token, otherwise both tokens are sent when the request is repeated.
+        request.Headers.Remove(name);
         request.Headers.TryAddWithoutValidation(name, value);
 
         var response = await base.SendAsync(request, cancellationToken);
@@ -60,6 +62,7 @@ public sealed class AuthenticatingHttpMessageHandler : DelegatingHandler
 
             if (retry)
             {
+                response.Dispose();
                 return await InterceptAsync(request, false, cancellationToken);
             }
         }

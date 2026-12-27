@@ -36,7 +36,7 @@ for (const post of posts.items) {
 
 In ESM projects, enable [esModuleInterop](https://www.typescriptlang.org/tsconfig#esModuleInterop) in your `tsconfig.json`, because the SDK is published as CommonJS.
 
-The access token is kept in memory. Use the `tokenStore` option with a `SquidexStorageTokenStore` to keep it in the local storage of the browser.
+The access token is kept in memory. Use the `tokenStore` option with `new StorageTokenStore()` to keep it in the local storage of the browser.
 
 The default URL is `https://cloud.squidex.io`. Set the URL if you host Squidex yourself.
 

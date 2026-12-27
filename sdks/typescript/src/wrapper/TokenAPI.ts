@@ -49,7 +49,7 @@ export class TokenAPI extends BaseAPI {
                 const token = {
                     accessToken: body.access_token,
                     expiresIn,
-                    expiresAt: now + expiresIn,
+                    expiresAt: now + expiresIn * 1000,
                 };
 
                 return token;

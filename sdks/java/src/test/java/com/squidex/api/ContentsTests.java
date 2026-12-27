@@ -54,6 +54,17 @@ public class ContentsTests extends TestBase {
     }
 
     @Test
+    public void should_not_return_unpublished_content_when_unpublished_is_false() {
+        Map<String, Map<String, Object>> dataItem = Map.of("field1", Map.of("iv", "Draft"));
+
+        ContentDto createdContent = client.contents().postContent(schema.getName(), dataItem).execute();
+
+        ContentsDto contents = client.contents().getContents(schema.getName()).ids(createdContent.getId()).unpublished(false).execute();
+
+        assertEquals(0, contents.getItems().size());
+    }
+
+    @Test
     public void Should_create_and_fetch_unpublished_content() {
         UUID id = UUID.randomUUID();
 

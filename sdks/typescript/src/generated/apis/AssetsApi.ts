@@ -1271,11 +1271,11 @@ export class AssetsApi extends runtime.BaseAPI implements AssetsApiInterface {
 
         const headerParameters: runtime.HTTPHeaders = {};
 
-        if (_noTotal != null) {
+        if (_noTotal) {
             headerParameters['X-NoTotal'] = String(_noTotal);
         }
 
-        if (_noSlowTotal != null) {
+        if (_noSlowTotal) {
             headerParameters['X-NoSlowTotal'] = String(_noSlowTotal);
         }
 
@@ -1320,11 +1320,11 @@ export class AssetsApi extends runtime.BaseAPI implements AssetsApiInterface {
 
         headerParameters['Content-Type'] = 'application/json';
 
-        if (_noTotal != null) {
+        if (_noTotal) {
             headerParameters['X-NoTotal'] = String(_noTotal);
         }
 
-        if (_noSlowTotal != null) {
+        if (_noSlowTotal) {
             headerParameters['X-NoSlowTotal'] = String(_noSlowTotal);
         }
 

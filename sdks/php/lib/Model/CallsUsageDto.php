@@ -314,7 +314,7 @@ class CallsUsageDto implements ModelInterface, ArrayAccess, \JsonSerializable
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('total_calls', $data ?? [], null);
         $this->setIfExists('total_bytes', $data ?? [], null);

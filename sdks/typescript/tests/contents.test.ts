@@ -43,6 +43,17 @@ describe("Contents", () => {
         expect(content.status).toEqual("Published");
     });
 
+    it("should not return unpublished content when unpublished is false", async () => {
+        const createdContent = await client.contents.postContent(createdSchema.name, { field1: { iv: guid() } });
+
+        const contents = await client.contents.getContents(createdSchema.name, {
+            ids: createdContent.id,
+            unpublished: false,
+        });
+
+        expect(contents.items).toEqual([]);
+    });
+
     it("should create and fetch unpublished content", async () => {
         const value = guid();
 

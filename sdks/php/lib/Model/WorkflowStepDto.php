@@ -296,7 +296,7 @@ class WorkflowStepDto implements ModelInterface, ArrayAccess, \JsonSerializable
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('transitions', $data ?? [], null);
         $this->setIfExists('color', $data ?? [], null);

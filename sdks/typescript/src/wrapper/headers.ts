@@ -14,9 +14,9 @@ export function addHeader(init: RequestInit, key: string, value: string) {
     init.headers ||= {};
 
     if (Array.isArray(init.headers)) {
-        init.headers.push([key, value]);
+        init.headers = [...init.headers.filter((x) => x[0] !== key), [key, value]];
     } else if (init.headers instanceof Headers) {
-        init.headers.append(key, value);
+        init.headers.set(key, value);
     } else {
         init.headers[key] = value;
     }

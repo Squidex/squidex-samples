@@ -288,7 +288,7 @@ public class ContentsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        if (unpublished != null) {
+        if (unpublished != null && unpublished) {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 
@@ -711,7 +711,7 @@ public class ContentsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        if (unpublished != null) {
+        if (unpublished != null && unpublished) {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 
@@ -932,7 +932,7 @@ public class ContentsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        if (unpublished != null) {
+        if (unpublished != null && unpublished) {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 
@@ -1161,7 +1161,7 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Fields", localVarApiClient.parameterToString(fields));
         }
 
-        if (flatten != null) {
+        if (flatten != null && flatten) {
             localVarHeaderParams.put("X-Flatten", localVarApiClient.parameterToString(flatten));
         }
 
@@ -1173,7 +1173,7 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Partitions", localVarApiClient.parameterToString(partitions));
         }
 
-        if (unpublished != null) {
+        if (unpublished != null && unpublished) {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 
@@ -1587,7 +1587,7 @@ public class ContentsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        if (unpublished != null) {
+        if (unpublished != null && unpublished) {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 
@@ -1854,7 +1854,7 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Fields", localVarApiClient.parameterToString(fields));
         }
 
-        if (flatten != null) {
+        if (flatten != null && flatten) {
             localVarHeaderParams.put("X-Flatten", localVarApiClient.parameterToString(flatten));
         }
 
@@ -1866,15 +1866,15 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Partitions", localVarApiClient.parameterToString(partitions));
         }
 
-        if (noSlowTotal != null) {
+        if (noSlowTotal != null && noSlowTotal) {
             localVarHeaderParams.put("X-NoSlowTotal", localVarApiClient.parameterToString(noSlowTotal));
         }
 
-        if (noTotal != null) {
+        if (noTotal != null && noTotal) {
             localVarHeaderParams.put("X-NoTotal", localVarApiClient.parameterToString(noTotal));
         }
 
-        if (unpublished != null) {
+        if (unpublished != null && unpublished) {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 
@@ -2198,7 +2198,7 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Fields", localVarApiClient.parameterToString(fields));
         }
 
-        if (flatten != null) {
+        if (flatten != null && flatten) {
             localVarHeaderParams.put("X-Flatten", localVarApiClient.parameterToString(flatten));
         }
 
@@ -2210,15 +2210,15 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Partitions", localVarApiClient.parameterToString(partitions));
         }
 
-        if (noSlowTotal != null) {
+        if (noSlowTotal != null && noSlowTotal) {
             localVarHeaderParams.put("X-NoSlowTotal", localVarApiClient.parameterToString(noSlowTotal));
         }
 
-        if (noTotal != null) {
+        if (noTotal != null && noTotal) {
             localVarHeaderParams.put("X-NoTotal", localVarApiClient.parameterToString(noTotal));
         }
 
-        if (unpublished != null) {
+        if (unpublished != null && unpublished) {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 
@@ -2484,7 +2484,7 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Fields", localVarApiClient.parameterToString(fields));
         }
 
-        if (flatten != null) {
+        if (flatten != null && flatten) {
             localVarHeaderParams.put("X-Flatten", localVarApiClient.parameterToString(flatten));
         }
 
@@ -2496,15 +2496,15 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Partitions", localVarApiClient.parameterToString(partitions));
         }
 
-        if (unpublished != null) {
+        if (unpublished != null && unpublished) {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 
-        if (noSlowTotal != null) {
+        if (noSlowTotal != null && noSlowTotal) {
             localVarHeaderParams.put("X-NoSlowTotal", localVarApiClient.parameterToString(noSlowTotal));
         }
 
-        if (noTotal != null) {
+        if (noTotal != null && noTotal) {
             localVarHeaderParams.put("X-NoTotal", localVarApiClient.parameterToString(noTotal));
         }
 
@@ -2775,7 +2775,7 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Fields", localVarApiClient.parameterToString(fields));
         }
 
-        if (flatten != null) {
+        if (flatten != null && flatten) {
             localVarHeaderParams.put("X-Flatten", localVarApiClient.parameterToString(flatten));
         }
 
@@ -2787,15 +2787,15 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Partitions", localVarApiClient.parameterToString(partitions));
         }
 
-        if (unpublished != null) {
+        if (unpublished != null && unpublished) {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 
-        if (noSlowTotal != null) {
+        if (noSlowTotal != null && noSlowTotal) {
             localVarHeaderParams.put("X-NoSlowTotal", localVarApiClient.parameterToString(noSlowTotal));
         }
 
-        if (noTotal != null) {
+        if (noTotal != null && noTotal) {
             localVarHeaderParams.put("X-NoTotal", localVarApiClient.parameterToString(noTotal));
         }
 
@@ -3058,7 +3058,7 @@ public class ContentsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        if (unpublished != null) {
+        if (unpublished != null && unpublished) {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 
@@ -3299,7 +3299,7 @@ public class ContentsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("publish", publish));
         }
 
-        if (unpublished != null) {
+        if (unpublished != null && unpublished) {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 
@@ -3757,7 +3757,7 @@ public class ContentsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("publish", publish));
         }
 
-        if (unpublished != null) {
+        if (unpublished != null && unpublished) {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 
@@ -4035,7 +4035,7 @@ public class ContentsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("enrichDefaults", enrichDefaults));
         }
 
-        if (unpublished != null) {
+        if (unpublished != null && unpublished) {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 
@@ -4280,7 +4280,7 @@ public class ContentsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("enrichRequiredFields", enrichRequiredFields));
         }
 
-        if (unpublished != null) {
+        if (unpublished != null && unpublished) {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 
@@ -4512,7 +4512,7 @@ public class ContentsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        if (unpublished != null) {
+        if (unpublished != null && unpublished) {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 
@@ -4950,7 +4950,7 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Fields", localVarApiClient.parameterToString(fields));
         }
 
-        if (flatten != null) {
+        if (flatten != null && flatten) {
             localVarHeaderParams.put("X-Flatten", localVarApiClient.parameterToString(flatten));
         }
 
@@ -4962,15 +4962,15 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Partitions", localVarApiClient.parameterToString(partitions));
         }
 
-        if (noSlowTotal != null) {
+        if (noSlowTotal != null && noSlowTotal) {
             localVarHeaderParams.put("X-NoSlowTotal", localVarApiClient.parameterToString(noSlowTotal));
         }
 
-        if (noTotal != null) {
+        if (noTotal != null && noTotal) {
             localVarHeaderParams.put("X-NoTotal", localVarApiClient.parameterToString(noTotal));
         }
 
-        if (unpublished != null) {
+        if (unpublished != null && unpublished) {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 
@@ -5274,7 +5274,7 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Fields", localVarApiClient.parameterToString(fields));
         }
 
-        if (flatten != null) {
+        if (flatten != null && flatten) {
             localVarHeaderParams.put("X-Flatten", localVarApiClient.parameterToString(flatten));
         }
 
@@ -5286,15 +5286,15 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Partitions", localVarApiClient.parameterToString(partitions));
         }
 
-        if (noSlowTotal != null) {
+        if (noSlowTotal != null && noSlowTotal) {
             localVarHeaderParams.put("X-NoSlowTotal", localVarApiClient.parameterToString(noSlowTotal));
         }
 
-        if (noTotal != null) {
+        if (noTotal != null && noTotal) {
             localVarHeaderParams.put("X-NoTotal", localVarApiClient.parameterToString(noTotal));
         }
 
-        if (unpublished != null) {
+        if (unpublished != null && unpublished) {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 
@@ -5554,7 +5554,7 @@ public class ContentsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("operationName", operationName));
         }
 
-        if (unpublished != null) {
+        if (unpublished != null && unpublished) {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 
@@ -5767,7 +5767,7 @@ public class ContentsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("operationName", operationName));
         }
 
-        if (unpublished != null) {
+        if (unpublished != null && unpublished) {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 
@@ -5968,7 +5968,7 @@ public class ContentsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        if (unpublished != null) {
+        if (unpublished != null && unpublished) {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 
@@ -6153,7 +6153,7 @@ public class ContentsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
-        if (unpublished != null) {
+        if (unpublished != null && unpublished) {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 

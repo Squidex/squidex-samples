@@ -4232,11 +4232,11 @@ class AssetsApi
         ) ?? []);
 
         // header params
-        if ($no_total !== null) {
+        if ($no_total) {
             $headerParams['X-NoTotal'] = ObjectSerializer::toHeaderValue($no_total);
         }
         // header params
-        if ($no_slow_total !== null) {
+        if ($no_slow_total) {
             $headerParams['X-NoSlowTotal'] = ObjectSerializer::toHeaderValue($no_slow_total);
         }
 
@@ -4579,11 +4579,11 @@ class AssetsApi
 
 
         // header params
-        if ($no_total !== null) {
+        if ($no_total) {
             $headerParams['X-NoTotal'] = ObjectSerializer::toHeaderValue($no_total);
         }
         // header params
-        if ($no_slow_total !== null) {
+        if ($no_slow_total) {
             $headerParams['X-NoSlowTotal'] = ObjectSerializer::toHeaderValue($no_slow_total);
         }
 

@@ -844,7 +844,7 @@ class ContentsApi
 
 
         // header params
-        if ($unpublished !== null) {
+        if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
         }
         // header params
@@ -1530,7 +1530,7 @@ class ContentsApi
 
 
         // header params
-        if ($unpublished !== null) {
+        if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
         }
         // header params
@@ -1915,7 +1915,7 @@ class ContentsApi
 
 
         // header params
-        if ($unpublished !== null) {
+        if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
         }
         // header params
@@ -2308,7 +2308,7 @@ class ContentsApi
             $headerParams['X-Fields'] = ObjectSerializer::toHeaderValue($fields);
         }
         // header params
-        if ($flatten !== null) {
+        if ($flatten) {
             $headerParams['X-Flatten'] = ObjectSerializer::toHeaderValue($flatten);
         }
         // header params
@@ -2320,7 +2320,7 @@ class ContentsApi
             $headerParams['X-Partitions'] = ObjectSerializer::toHeaderValue($partitions);
         }
         // header params
-        if ($unpublished !== null) {
+        if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
         }
 
@@ -2962,7 +2962,7 @@ class ContentsApi
 
 
         // header params
-        if ($unpublished !== null) {
+        if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
         }
         // header params
@@ -3453,7 +3453,7 @@ class ContentsApi
             $headerParams['X-Fields'] = ObjectSerializer::toHeaderValue($fields);
         }
         // header params
-        if ($flatten !== null) {
+        if ($flatten) {
             $headerParams['X-Flatten'] = ObjectSerializer::toHeaderValue($flatten);
         }
         // header params
@@ -3465,15 +3465,15 @@ class ContentsApi
             $headerParams['X-Partitions'] = ObjectSerializer::toHeaderValue($partitions);
         }
         // header params
-        if ($no_slow_total !== null) {
+        if ($no_slow_total) {
             $headerParams['X-NoSlowTotal'] = ObjectSerializer::toHeaderValue($no_slow_total);
         }
         // header params
-        if ($no_total !== null) {
+        if ($no_total) {
             $headerParams['X-NoTotal'] = ObjectSerializer::toHeaderValue($no_total);
         }
         // header params
-        if ($unpublished !== null) {
+        if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
         }
 
@@ -3870,7 +3870,7 @@ class ContentsApi
             $headerParams['X-Fields'] = ObjectSerializer::toHeaderValue($fields);
         }
         // header params
-        if ($flatten !== null) {
+        if ($flatten) {
             $headerParams['X-Flatten'] = ObjectSerializer::toHeaderValue($flatten);
         }
         // header params
@@ -3882,15 +3882,15 @@ class ContentsApi
             $headerParams['X-Partitions'] = ObjectSerializer::toHeaderValue($partitions);
         }
         // header params
-        if ($no_slow_total !== null) {
+        if ($no_slow_total) {
             $headerParams['X-NoSlowTotal'] = ObjectSerializer::toHeaderValue($no_slow_total);
         }
         // header params
-        if ($no_total !== null) {
+        if ($no_total) {
             $headerParams['X-NoTotal'] = ObjectSerializer::toHeaderValue($no_total);
         }
         // header params
-        if ($unpublished !== null) {
+        if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
         }
 
@@ -4286,7 +4286,7 @@ class ContentsApi
             $headerParams['X-Fields'] = ObjectSerializer::toHeaderValue($fields);
         }
         // header params
-        if ($flatten !== null) {
+        if ($flatten) {
             $headerParams['X-Flatten'] = ObjectSerializer::toHeaderValue($flatten);
         }
         // header params
@@ -4298,15 +4298,15 @@ class ContentsApi
             $headerParams['X-Partitions'] = ObjectSerializer::toHeaderValue($partitions);
         }
         // header params
-        if ($unpublished !== null) {
+        if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
         }
         // header params
-        if ($no_slow_total !== null) {
+        if ($no_slow_total) {
             $headerParams['X-NoSlowTotal'] = ObjectSerializer::toHeaderValue($no_slow_total);
         }
         // header params
-        if ($no_total !== null) {
+        if ($no_total) {
             $headerParams['X-NoTotal'] = ObjectSerializer::toHeaderValue($no_total);
         }
 
@@ -4703,7 +4703,7 @@ class ContentsApi
             $headerParams['X-Fields'] = ObjectSerializer::toHeaderValue($fields);
         }
         // header params
-        if ($flatten !== null) {
+        if ($flatten) {
             $headerParams['X-Flatten'] = ObjectSerializer::toHeaderValue($flatten);
         }
         // header params
@@ -4715,15 +4715,15 @@ class ContentsApi
             $headerParams['X-Partitions'] = ObjectSerializer::toHeaderValue($partitions);
         }
         // header params
-        if ($unpublished !== null) {
+        if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
         }
         // header params
-        if ($no_slow_total !== null) {
+        if ($no_slow_total) {
             $headerParams['X-NoSlowTotal'] = ObjectSerializer::toHeaderValue($no_slow_total);
         }
         // header params
-        if ($no_total !== null) {
+        if ($no_total) {
             $headerParams['X-NoTotal'] = ObjectSerializer::toHeaderValue($no_total);
         }
 
@@ -5112,7 +5112,7 @@ class ContentsApi
 
 
         // header params
-        if ($unpublished !== null) {
+        if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
         }
         // header params
@@ -5549,7 +5549,7 @@ class ContentsApi
         ) ?? []);
 
         // header params
-        if ($unpublished !== null) {
+        if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
         }
         // header params
@@ -6364,7 +6364,7 @@ class ContentsApi
         ) ?? []);
 
         // header params
-        if ($unpublished !== null) {
+        if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
         }
         // header params
@@ -6783,7 +6783,7 @@ class ContentsApi
         ) ?? []);
 
         // header params
-        if ($unpublished !== null) {
+        if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
         }
         // header params
@@ -7190,7 +7190,7 @@ class ContentsApi
         ) ?? []);
 
         // header params
-        if ($unpublished !== null) {
+        if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
         }
         // header params
@@ -7587,7 +7587,7 @@ class ContentsApi
 
 
         // header params
-        if ($unpublished !== null) {
+        if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
         }
         // header params
@@ -8399,7 +8399,7 @@ class ContentsApi
             $headerParams['X-Fields'] = ObjectSerializer::toHeaderValue($fields);
         }
         // header params
-        if ($flatten !== null) {
+        if ($flatten) {
             $headerParams['X-Flatten'] = ObjectSerializer::toHeaderValue($flatten);
         }
         // header params
@@ -8411,15 +8411,15 @@ class ContentsApi
             $headerParams['X-Partitions'] = ObjectSerializer::toHeaderValue($partitions);
         }
         // header params
-        if ($no_slow_total !== null) {
+        if ($no_slow_total) {
             $headerParams['X-NoSlowTotal'] = ObjectSerializer::toHeaderValue($no_slow_total);
         }
         // header params
-        if ($no_total !== null) {
+        if ($no_total) {
             $headerParams['X-NoTotal'] = ObjectSerializer::toHeaderValue($no_total);
         }
         // header params
-        if ($unpublished !== null) {
+        if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
         }
 
@@ -8796,7 +8796,7 @@ class ContentsApi
             $headerParams['X-Fields'] = ObjectSerializer::toHeaderValue($fields);
         }
         // header params
-        if ($flatten !== null) {
+        if ($flatten) {
             $headerParams['X-Flatten'] = ObjectSerializer::toHeaderValue($flatten);
         }
         // header params
@@ -8808,15 +8808,15 @@ class ContentsApi
             $headerParams['X-Partitions'] = ObjectSerializer::toHeaderValue($partitions);
         }
         // header params
-        if ($no_slow_total !== null) {
+        if ($no_slow_total) {
             $headerParams['X-NoSlowTotal'] = ObjectSerializer::toHeaderValue($no_slow_total);
         }
         // header params
-        if ($no_total !== null) {
+        if ($no_total) {
             $headerParams['X-NoTotal'] = ObjectSerializer::toHeaderValue($no_total);
         }
         // header params
-        if ($unpublished !== null) {
+        if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
         }
 
@@ -9170,7 +9170,7 @@ class ContentsApi
         ) ?? []);
 
         // header params
-        if ($unpublished !== null) {
+        if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
         }
 
@@ -9517,7 +9517,7 @@ class ContentsApi
         ) ?? []);
 
         // header params
-        if ($unpublished !== null) {
+        if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
         }
 
@@ -9848,7 +9848,7 @@ class ContentsApi
 
 
         // header params
-        if ($unpublished !== null) {
+        if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
         }
 
@@ -10186,7 +10186,7 @@ class ContentsApi
 
 
         // header params
-        if ($unpublished !== null) {
+        if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
         }
 

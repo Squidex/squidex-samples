@@ -127,7 +127,7 @@ class SquidexClient
      */
     public function eventConsumers()
     {
-        return $this->eventConsumersClient?: $this->diagnosticsClient = new EventConsumersApi($this->config, $this->client);
+        return $this->eventConsumersClient?: $this->eventConsumersClient = new EventConsumersApi($this->config, $this->client);
     }
 
     /**
@@ -259,14 +259,20 @@ class SquidexClient
     }
 }
 
-function requestToken($config) 
+function requestToken($config, $requestHandler = null)
 {
-    $requestClient = new Client([ 'verify' => false ]);
+    $requestOptions = [ 'verify' => !$config->getIgnoreCertificates(), 'timeout' => $config->getTimeout() ];
+
+    if ($requestHandler !== null) {
+        $requestOptions['handler'] = $requestHandler;
+    }
+
+    $requestClient = new Client($requestOptions);
     $clientId = $config->getClientId();
     $clientSecret = $config->getClientSecret();
     $tokenStore = $config->getTokenStore();
 
-    $acquireToken = function () use ($clientId, $clientSecret, $config, $requestClient) 
+    $acquireToken = function () use ($clientId, $clientSecret, $config, $requestClient)
     {
         $request = $requestClient->request('POST', $config->getHost() . '/identity-server/connect/token', [
             'form_params' => [
@@ -282,14 +288,13 @@ function requestToken($config)
         return new AccessToken($response->access_token, $response->expires_in);
     };
 
-    $makeRequest = function (RequestInterface $request, array $options, $handler) use ($acquireToken, $tokenStore)
+    $getToken = function () use ($acquireToken, $tokenStore)
     {
         $token = $tokenStore->get();
 
-        if (isset($token) && $token->getExpiresAt() < time())
-        {
+        if (isset($token) && $token->getExpiresAt() < time()) {
+            $tokenStore->clear($token);
             $token = null;
-            $tokenStore->clear();
         }
 
         if ($token == null) {
@@ -297,26 +302,39 @@ function requestToken($config)
             $tokenStore->set($token);
         }
 
-        $request = $request->withHeader('Authorization', 'Bearer ' . $token->getAccessToken());
-        return $handler($request, $options);
+        return $token;
     };
 
-    return function (callable $handler) use ($makeRequest, $tokenStore)
+    return function (callable $handler) use ($getToken, $tokenStore)
     {
-        return function (RequestInterface $request, array $options) use ($handler, $makeRequest, $tokenStore)
+        return function (RequestInterface $request, array $options) use ($handler, $getToken, $tokenStore)
         {
-            try {
-                $response = $makeRequest($request, $options, $handler);
-            } catch (RequestException $e) {
-                if ($e->getCode() == 401) {
-                    $tokenStore->clear();
-                    $response = $makeRequest($request, $options, $handler);
-                } else {
-                    throw $e;
-                }
-            }
+            $token = $getToken();
 
-            return $response;
+            $makeRequest = function ($token) use ($request, $options, $handler)
+            {
+                return $handler($request->withHeader('Authorization', 'Bearer ' . $token->getAccessToken()), $options);
+            };
+
+            return $makeRequest($token)->then(function ($response) use ($request, $token, $getToken, $makeRequest, $tokenStore)
+            {
+                if ($response->getStatusCode() !== 401) {
+                    return $response;
+                }
+
+                $tokenStore->clear($token);
+
+                // The body has already been read by the first request.
+                if ($request->getBody()->tell() > 0) {
+                    if (!$request->getBody()->isSeekable()) {
+                        return $response;
+                    }
+
+                    $request->getBody()->rewind();
+                }
+
+                return $makeRequest($getToken());
+            });
         };
     };
 }

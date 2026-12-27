@@ -272,7 +272,7 @@ class ConfigureUIFieldsDto implements ModelInterface, ArrayAccess, \JsonSerializ
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('fields_in_lists', $data ?? [], null);
         $this->setIfExists('fields_in_references', $data ?? [], null);

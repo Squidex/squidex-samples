@@ -180,7 +180,7 @@ export class {{classname}} extends runtime.BaseAPI {
 
         {{/isArray}}
         {{^isArray}}
-        if (_{{paramName}} != null) {
+        if ({{#isBoolean}}_{{paramName}}{{/isBoolean}}{{^isBoolean}}_{{paramName}} != null{{/isBoolean}}) {
             headerParameters['{{vendorExtensions.x-header-name}}'] = String(_{{paramName}});
         }
 

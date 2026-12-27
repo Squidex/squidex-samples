@@ -619,7 +619,7 @@ use {{invokerPackage}}\ObjectSerializer;
             ${{paramName}} = ObjectSerializer::serializeCollection(${{paramName}}, '{{collectionFormat}}');
         }
         {{/collectionFormat}}
-        if (${{paramName}} !== null) {
+        if (${{paramName}}{{^isBoolean}} !== null{{/isBoolean}}) {
             $headerParams['{{vendorExtensions.x-header-name}}'] = ObjectSerializer::toHeaderValue(${{paramName}});
         }
         {{/headerParams}}

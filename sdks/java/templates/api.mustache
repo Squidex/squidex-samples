@@ -183,7 +183,7 @@ public class {{classname}} {
         {{/isQueryParam}}
         {{/constantParams}}
         {{#headerParams}}
-        if ({{paramName}} != null) {
+        if ({{paramName}} != null{{#isBoolean}} && {{paramName}}{{/isBoolean}}) {
             localVarHeaderParams.put("{{vendorExtensions.x-header-name}}", localVarApiClient.parameterToString({{paramName}}));
         }
 

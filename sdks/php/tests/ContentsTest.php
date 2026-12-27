@@ -75,4 +75,16 @@ class ContentsTest extends TestBase
         $this->assertTrue($content->getLastModifiedBy() != null);
         $this->assertEquals('Draft', $content->getStatus());
     }
+
+    public function testDoNotReturnUnpublishedContentWhenUnpublishedIsFalse()
+    {
+        $createdContent = $this->client->contents()->postContent(static::$schema->getName(), [
+            'field1' => [
+                'iv' => uniqid()
+            ]
+        ]);
+
+        $contents = $this->client->contents()->getContents(static::$schema->getName(), ids: $createdContent->getId(), unpublished: false);
+        $this->assertEmpty($contents->getItems());
+    }
 }

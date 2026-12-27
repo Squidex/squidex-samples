@@ -27,6 +27,6 @@ public class AccessTokenResponse {
     }
 
     public AccessToken toToken() {
-        return new AccessToken(accessToken, expiresIn, expiresIn + Instant.now().toEpochMilli());
+        return new AccessToken(accessToken, expiresIn, Instant.now().toEpochMilli() + expiresIn * 1000);
     }
 }
