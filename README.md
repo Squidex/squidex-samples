@@ -28,9 +28,11 @@ The SDKs are developed and released here. Read [how it works](sdks/README.md).
 Complete websites that you can use as a starting point for your project.
 
 * [Hotel](starters/hotel): Website for a hotel group with a journal (Next.js)
-* [Profile](starters/profile): Personal profile (ASP.NET Core)
+* [Profile](starters/profile): Personal profile (Next.js, ASP.NET Core)
 
 [![Home page of the hotel starter](starters/hotel/screenshot.jpg)](starters/hotel)
+
+[![Page of the profile starter](starters/profile/screenshot.jpg)](starters/profile)
 
 ## Custom Editors
 
