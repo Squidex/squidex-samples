@@ -34,6 +34,10 @@ public final class AuthInterceptor implements Interceptor {
     @NotNull
     @Override
     public Response intercept(@NotNull Chain chain) throws IOException {
+        return intercept(chain, true);
+    }
+
+    private Response intercept(Chain chain, boolean retry) throws IOException {
         Request originalRequest = chain.request();
 
         AccessToken token = this.tokenStore.get();
@@ -54,10 +58,13 @@ public final class AuthInterceptor implements Interceptor {
 
         Response response = chain.proceed(requestWithHeader);
         if (response.code() == 401) {
-            response.close();
             this.tokenStore.clear();
 
-            return intercept(chain);
+            // Retry only once, otherwise a permanent 401 causes an endless loop of requests.
+            if (retry) {
+                response.close();
+                return intercept(chain, false);
+            }
         }
 
         return response;
@@ -83,8 +90,17 @@ public final class AuthInterceptor implements Interceptor {
 
         AccessToken token;
         try (Response response = this.httpClient.newCall(tokenRequest).execute()) {
-            assert response.body() != null;
-            token = gson.fromJson(response.body().string(), AccessTokenResponse.class).toToken();
+            String body = response.body() != null ? response.body().string() : "";
+            if (!response.isSuccessful()) {
+                throw new IOException(String.format("Failed to retrieve access token for client '%s', got HTTP %d and error %s.", this.clientId, response.code(), body));
+            }
+
+            AccessTokenResponse tokenResponse = gson.fromJson(body, AccessTokenResponse.class);
+            if (tokenResponse == null || tokenResponse.getAccessToken() == null) {
+                throw new IOException(String.format("Failed to retrieve access token for client '%s', response has no access token.", this.clientId));
+            }
+
+            token = tokenResponse.toToken();
         }
 
         return token;
