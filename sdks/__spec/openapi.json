@@ -1,5 +1,5 @@
 {
-  "x-generator": "NSwag v14.1.0.0 (NJsonSchema v11.0.2.0 (Newtonsoft.Json v13.0.0.0))",
+  "x-generator": "NSwag v14.8.0.0 (NJsonSchema v11.6.2.0 (Newtonsoft.Json v13.0.0.0))",
   "openapi": "3.0.0",
   "info": {
     "title": "Squidex API",
@@ -332,7 +332,7 @@
         "security": [
           {
             "squidex-oauth-auth": [
-              "squidex.admin.users.unlock"
+              "squidex.admin.users.delete"
             ]
           }
         ]
@@ -801,6 +801,17 @@
         ],
         "summary": "Get all templates.",
         "operationId": "Templates_GetTemplates",
+        "parameters": [
+          {
+            "name": "includeDetails",
+            "in": "query",
+            "description": "Also include the details.",
+            "schema": {
+              "type": "boolean"
+            },
+            "x-position": 1
+          }
+        ],
         "responses": {
           "200": {
             "description": "Templates returned.",
@@ -1546,6 +1557,69 @@
         ]
       }
     },
+    "/api/teams/{team}/auth/verify": {
+      "post": {
+        "tags": [
+          "Teams"
+        ],
+        "summary": "Verify the ownership of the team auth domain with a DNS TXT record.",
+        "operationId": "Teams_PostTeamAuthVerify",
+        "parameters": [
+          {
+            "name": "team",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the team.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Domain verified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSchemeResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "DNS record not found or domain used by another team.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Team not found."
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "squidex-oauth-auth": [
+              "squidex.teams.{team}.auth.change"
+            ]
+          }
+        ]
+      }
+    },
     "/api/apps/{app}/usages/log": {
       "get": {
         "tags": [
@@ -1646,7 +1720,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CallsUsageDtoDto"
+                  "$ref": "#/components/schemas/CallsUsageDto"
                 }
               }
             }
@@ -1721,7 +1795,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CallsUsageDtoDto"
+                  "$ref": "#/components/schemas/CallsUsageDto"
                 }
               }
             }
@@ -2072,6 +2146,272 @@
           {
             "squidex-oauth-auth": [
               "squidex.apps.{app}.search"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/apps/{app}/script-logs": {
+      "get": {
+        "tags": [
+          "ScriptLogs"
+        ],
+        "summary": "Get the script logs.",
+        "description": "Returns the console output of content and asset scripts, newest first. Only the latest logs are stored.",
+        "operationId": "ScriptLogs_GetScriptLogs",
+        "parameters": [
+          {
+            "name": "app",
+            "in": "path",
+            "required": true,
+            "description": "The name of the app.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 1
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "description": "The optional name or name prefix of the script, for example 'contents/my-schema'.",
+            "schema": {
+              "type": "string",
+              "nullable": true
+            },
+            "x-position": 2
+          },
+          {
+            "name": "skip",
+            "in": "query",
+            "description": "The number of logs to skip.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            },
+            "x-position": 3
+          },
+          {
+            "name": "take",
+            "in": "query",
+            "description": "The number of logs to return.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            },
+            "x-position": 4
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Script logs returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScriptLogsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App not found."
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "squidex-oauth-auth": [
+              "squidex.apps.{app}.script-logs.read"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/apps/{app}/schemas/{schema}/contents/migrate": {
+      "post": {
+        "tags": [
+          "Schemas"
+        ],
+        "summary": "Migrate the contents to the current schema.",
+        "description": "Schema changes are not applied to the stored contents. This endpoint starts a job that rewrites all\ncontents of the schema so that the stored data matches the current schema. The draft and the published\nversion of a content are migrated independently.",
+        "operationId": "SchemaContents_PostContentMigration",
+        "parameters": [
+          {
+            "name": "app",
+            "in": "path",
+            "required": true,
+            "description": "The name of the app.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 1
+          },
+          {
+            "name": "schema",
+            "in": "path",
+            "required": true,
+            "description": "The name of the schema.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 2
+          },
+          {
+            "name": "reference",
+            "in": "query",
+            "description": "An optional reference to find the job.",
+            "schema": {
+              "type": "string",
+              "nullable": true
+            },
+            "x-position": 4
+          }
+        ],
+        "requestBody": {
+          "x-name": "request",
+          "description": "The request object that defines which versions to migrate.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MigrateContentsDto"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 3
+        },
+        "responses": {
+          "204": {
+            "description": "Content migration added to job queue."
+          },
+          "404": {
+            "description": "Schema or app not found."
+          },
+          "400": {
+            "description": "Validation error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "squidex-oauth-auth": [
+              "squidex.apps.{app}.schemas.{schema}.migrate"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/apps/{app}/schemas/{schema}/contents/export": {
+      "post": {
+        "tags": [
+          "Schemas"
+        ],
+        "summary": "Export the contents of the schema.",
+        "description": "Starts a job that writes the contents to a CSV or JSON file. The file can be downloaded from the job when it is completed.",
+        "operationId": "SchemaContents_PostContentExport",
+        "parameters": [
+          {
+            "name": "app",
+            "in": "path",
+            "required": true,
+            "description": "The name of the app.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 1
+          },
+          {
+            "name": "schema",
+            "in": "path",
+            "required": true,
+            "description": "The name of the schema.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 2
+          },
+          {
+            "name": "reference",
+            "in": "query",
+            "description": "An optional reference to find the job.",
+            "schema": {
+              "type": "string",
+              "nullable": true
+            },
+            "x-position": 4
+          }
+        ],
+        "requestBody": {
+          "x-name": "request",
+          "description": "The request object that defines the format and which contents to export.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportContentsDto"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 3
+        },
+        "responses": {
+          "204": {
+            "description": "Content export added to job queue."
+          },
+          "400": {
+            "description": "Field definition is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Schema or app not found."
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "squidex-oauth-auth": [
+              "squidex.apps.{app}.contents.{schema}.read"
             ]
           }
         ]
@@ -3834,6 +4174,242 @@
         ]
       }
     },
+    "/api/apps/{app}/schemas/{schema}/indexes": {
+      "get": {
+        "tags": [
+          "Schemas"
+        ],
+        "summary": "Gets the schema indexes.",
+        "operationId": "SchemaIndexes_GetIndexes",
+        "parameters": [
+          {
+            "name": "app",
+            "in": "path",
+            "required": true,
+            "description": "The name of the app.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 1
+          },
+          {
+            "name": "schema",
+            "in": "path",
+            "required": true,
+            "description": "The name of the schema.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 2
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Schema indexes returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IndexesDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Schema or app not found."
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "squidex-oauth-auth": [
+              "squidex.apps.{app}.schemas.{schema}.indexes"
+            ]
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Schemas"
+        ],
+        "summary": "Create a schema indexes.",
+        "operationId": "SchemaIndexes_PostIndex",
+        "parameters": [
+          {
+            "name": "app",
+            "in": "path",
+            "required": true,
+            "description": "The name of the app.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 1
+          },
+          {
+            "name": "schema",
+            "in": "path",
+            "required": true,
+            "description": "The name of the schema.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 2
+          },
+          {
+            "name": "reference",
+            "in": "query",
+            "description": "An optional reference to find the job.",
+            "schema": {
+              "type": "string",
+              "nullable": true
+            },
+            "x-position": 4
+          }
+        ],
+        "requestBody": {
+          "x-name": "request",
+          "description": "The request object that represents an index.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateIndexDto"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 3
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "404": {
+            "description": "Schema or app not found."
+          },
+          "400": {
+            "description": "Validation error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "squidex-oauth-auth": [
+              "squidex.apps.{app}.schemas.{schema}.indexes"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/apps/{app}/schemas/{schema}/indexes/{name}": {
+      "delete": {
+        "tags": [
+          "Schemas"
+        ],
+        "summary": "Create a schema indexes.",
+        "operationId": "SchemaIndexes_DeleteIndex",
+        "parameters": [
+          {
+            "name": "app",
+            "in": "path",
+            "required": true,
+            "description": "The name of the app.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 1
+          },
+          {
+            "name": "schema",
+            "in": "path",
+            "required": true,
+            "description": "The name of the schema.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 2
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "description": "The name of the index.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 3
+          },
+          {
+            "name": "reference",
+            "in": "query",
+            "description": "An optional reference to find the job.",
+            "schema": {
+              "type": "string",
+              "nullable": true
+            },
+            "x-position": 4
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Schema index deletion added to job queue."
+          },
+          "404": {
+            "description": "Schema or app not found."
+          },
+          "400": {
+            "description": "Validation error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "squidex-oauth-auth": [
+              "squidex.apps.{app}.schemas.{schema}.indexes"
+            ]
+          }
+        ]
+      }
+    },
     "/api/apps/{app}/schemas": {
       "get": {
         "tags": [
@@ -4140,6 +4716,15 @@
               "type": "string"
             },
             "x-position": 2
+          },
+          {
+            "name": "permanent",
+            "in": "query",
+            "description": "True to delete the schema and the contents permanently.",
+            "schema": {
+              "type": "boolean"
+            },
+            "x-position": 3
           }
         ],
         "responses": {
@@ -4174,6 +4759,89 @@
           {
             "squidex-oauth-auth": [
               "squidex.apps.{app}.schemas.{schema}.delete"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/apps/{app}/schemas/generate": {
+      "post": {
+        "tags": [
+          "Schemas"
+        ],
+        "summary": "Generate a new schema.",
+        "operationId": "Schemas_PostSchemaGenerate",
+        "parameters": [
+          {
+            "name": "app",
+            "in": "path",
+            "required": true,
+            "description": "The name of the app.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 1
+          }
+        ],
+        "requestBody": {
+          "x-name": "request",
+          "description": "The schema object that needs to be added to the app.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateSchemaDto"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 2
+        },
+        "responses": {
+          "201": {
+            "description": "Schema created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerateSchemaResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Schema request not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Schema name already in use.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "squidex-oauth-auth": [
+              "squidex.apps.{app}.schemas.create"
             ]
           }
         ]
@@ -4755,13 +5423,13 @@
         ]
       }
     },
-    "/api/rules/actions": {
+    "/api/rules/steps": {
       "get": {
         "tags": [
           "Rules"
         ],
-        "summary": "Get supported rule actions.",
-        "operationId": "Rules_GetActions",
+        "summary": "Get supported rule steps.",
+        "operationId": "Rules_GetSteps",
         "responses": {
           "200": {
             "description": "Rule actions returned.",
@@ -5299,6 +5967,19 @@
             "x-position": 2
           }
         ],
+        "requestBody": {
+          "x-name": "request",
+          "description": "The arguments for the rule flow.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TriggerRuleDto"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 3
+        },
         "responses": {
           "204": {
             "description": "Rule triggered."
@@ -5373,6 +6054,16 @@
               "default": false
             },
             "x-position": 3
+          },
+          {
+            "name": "reference",
+            "in": "query",
+            "description": "An optional reference to find the job.",
+            "schema": {
+              "type": "string",
+              "nullable": true
+            },
+            "x-position": 4
           }
         ],
         "responses": {
@@ -5442,6 +6133,9 @@
           "204": {
             "description": "Rule events cancelled."
           },
+          "404": {
+            "description": "Rule or app not found."
+          },
           "400": {
             "description": "Validation error.",
             "content": {
@@ -5468,6 +6162,140 @@
             "squidex-oauth-auth": [
               "squidex.apps.{app}.rules.events.delete"
             ]
+          }
+        ]
+      }
+    },
+    "/api/apps/{app}/rules/validate/trigger": {
+      "post": {
+        "tags": [
+          "Rules"
+        ],
+        "summary": "Validates a rule trigger.",
+        "operationId": "Rules_ValidateTrigger",
+        "parameters": [
+          {
+            "name": "app",
+            "in": "path",
+            "required": true,
+            "description": "The name of the app.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 1
+          }
+        ],
+        "requestBody": {
+          "x-name": "request",
+          "description": "The rule trigger that needs to be validate.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RuleTriggerDto"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 2
+        },
+        "responses": {
+          "204": {
+            "description": "Rule trigger validated."
+          },
+          "400": {
+            "description": "Rule trigger not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Rule or app not found."
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "squidex-oauth-auth": []
+          }
+        ]
+      }
+    },
+    "/api/apps/{app}/rules/validate/step": {
+      "post": {
+        "tags": [
+          "Rules"
+        ],
+        "summary": "Validates a rule step.",
+        "operationId": "Rules_ValidateStep",
+        "parameters": [
+          {
+            "name": "app",
+            "in": "path",
+            "required": true,
+            "description": "The name of the app.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 1
+          }
+        ],
+        "requestBody": {
+          "x-name": "request",
+          "description": "The rule step that needs to be validate.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlowStepDto"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 2
+        },
+        "responses": {
+          "204": {
+            "description": "Rule step validated."
+          },
+          "400": {
+            "description": "Rule step not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Rule or app not found."
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "squidex-oauth-auth": []
           }
         ]
       }
@@ -5771,7 +6599,8 @@
             "required": true,
             "description": "The event to enqueue.",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "guid"
             },
             "x-position": 2
           }
@@ -5835,7 +6664,8 @@
             "required": true,
             "description": "The event to cancel.",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "guid"
             },
             "x-position": 2
           }
@@ -6511,6 +7341,72 @@
         ]
       }
     },
+    "/api/apps/{app}/jobs/text-index": {
+      "post": {
+        "tags": [
+          "Jobs"
+        ],
+        "summary": "Rebuild the full text index.",
+        "operationId": "Jobs_PostTextIndexRebuild",
+        "parameters": [
+          {
+            "name": "app",
+            "in": "path",
+            "required": true,
+            "description": "The name of the app.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 1
+          },
+          {
+            "name": "reference",
+            "in": "query",
+            "description": "An optional reference to find the job.",
+            "schema": {
+              "type": "string",
+              "nullable": true
+            },
+            "x-position": 2
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Rebuild started."
+          },
+          "400": {
+            "description": "Another job is already running.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App not found."
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "squidex-oauth-auth": [
+              "squidex.admin.text-index"
+            ]
+          }
+        ]
+      }
+    },
     "/api/apps/{app}/jobs/{id}": {
       "delete": {
         "tags": [
@@ -7138,13 +8034,22 @@
             "x-position": 11
           },
           {
+            "name": "X-Partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 12
+          },
+          {
             "name": "X-NoSlowTotal",
             "in": "header",
             "description": "Do not return the total amount, if it would be slow.",
             "schema": {
               "type": "boolean"
             },
-            "x-position": 12
+            "x-position": 13
           },
           {
             "name": "X-NoTotal",
@@ -7153,7 +8058,7 @@
             "schema": {
               "type": "boolean"
             },
-            "x-position": 13
+            "x-position": 14
           },
           {
             "name": "X-Unpublished",
@@ -7162,7 +8067,7 @@
             "schema": {
               "type": "boolean"
             },
-            "x-position": 14
+            "x-position": 15
           }
         ],
         "responses": {
@@ -7270,6 +8175,15 @@
               "type": "string"
             },
             "x-position": 7
+          },
+          {
+            "name": "X-Partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 8
           }
         ],
         "requestBody": {
@@ -7386,13 +8300,22 @@
             "x-position": 5
           },
           {
+            "name": "X-Partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 6
+          },
+          {
             "name": "X-NoSlowTotal",
             "in": "header",
             "description": "Do not return the total amount, if it would be slow.",
             "schema": {
               "type": "boolean"
             },
-            "x-position": 6
+            "x-position": 7
           },
           {
             "name": "X-NoTotal",
@@ -7401,7 +8324,7 @@
             "schema": {
               "type": "boolean"
             },
-            "x-position": 7
+            "x-position": 8
           },
           {
             "name": "X-Unpublished",
@@ -7410,7 +8333,7 @@
             "schema": {
               "type": "boolean"
             },
-            "x-position": 8
+            "x-position": 9
           }
         ],
         "requestBody": {
@@ -7546,13 +8469,22 @@
             "x-position": 6
           },
           {
+            "name": "X-Partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 7
+          },
+          {
             "name": "X-Unpublished",
             "in": "header",
             "description": "Return unpublished content items.",
             "schema": {
               "type": "boolean"
             },
-            "x-position": 7
+            "x-position": 8
           }
         ],
         "responses": {
@@ -7678,6 +8610,15 @@
               "type": "string"
             },
             "x-position": 9
+          },
+          {
+            "name": "X-Partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 10
           }
         ],
         "requestBody": {
@@ -7800,6 +8741,15 @@
               "type": "string"
             },
             "x-position": 6
+          },
+          {
+            "name": "X-Partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 7
           }
         ],
         "requestBody": {
@@ -7913,6 +8863,15 @@
               "type": "string"
             },
             "x-position": 5
+          },
+          {
+            "name": "X-Partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 6
           }
         ],
         "requestBody": {
@@ -8217,13 +9176,22 @@
             "x-position": 6
           },
           {
+            "name": "X-Partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 7
+          },
+          {
             "name": "X-Unpublished",
             "in": "header",
             "description": "Return unpublished content items.",
             "schema": {
               "type": "boolean"
             },
-            "x-position": 7
+            "x-position": 8
           },
           {
             "name": "X-NoSlowTotal",
@@ -8232,7 +9200,7 @@
             "schema": {
               "type": "boolean"
             },
-            "x-position": 8
+            "x-position": 9
           },
           {
             "name": "X-NoTotal",
@@ -8241,7 +9209,7 @@
             "schema": {
               "type": "boolean"
             },
-            "x-position": 9
+            "x-position": 10
           }
         ],
         "responses": {
@@ -8353,13 +9321,22 @@
             "x-position": 6
           },
           {
+            "name": "X-Partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 7
+          },
+          {
             "name": "X-Unpublished",
             "in": "header",
             "description": "Return unpublished content items.",
             "schema": {
               "type": "boolean"
             },
-            "x-position": 7
+            "x-position": 8
           },
           {
             "name": "X-NoSlowTotal",
@@ -8368,7 +9345,7 @@
             "schema": {
               "type": "boolean"
             },
-            "x-position": 8
+            "x-position": 9
           },
           {
             "name": "X-NoTotal",
@@ -8377,7 +9354,7 @@
             "schema": {
               "type": "boolean"
             },
-            "x-position": 9
+            "x-position": 10
           }
         ],
         "responses": {
@@ -8479,6 +9456,15 @@
               "type": "string"
             },
             "x-position": 5
+          },
+          {
+            "name": "X-Partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 6
           }
         ],
         "responses": {
@@ -8740,7 +9726,7 @@
           {
             "name": "enrichRequiredFields",
             "in": "query",
-            "description": "True, to also enrich required fields. Default: false.\n            ",
+            "description": "True, to also enrich required fields. Default: false.",
             "schema": {
               "type": "boolean"
             },
@@ -8763,6 +9749,15 @@
               "type": "string"
             },
             "x-position": 5
+          },
+          {
+            "name": "X-Partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 6
           }
         ],
         "responses": {
@@ -8865,6 +9860,15 @@
               "type": "string"
             },
             "x-position": 5
+          },
+          {
+            "name": "X-Partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 6
           }
         ],
         "requestBody": {
@@ -8978,6 +9982,15 @@
               "type": "string"
             },
             "x-position": 4
+          },
+          {
+            "name": "X-Partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 5
           }
         ],
         "responses": {
@@ -9080,6 +10093,15 @@
               "type": "string"
             },
             "x-position": 4
+          },
+          {
+            "name": "X-Partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 5
           }
         ],
         "responses": {
@@ -9180,6 +10202,15 @@
               "type": "string"
             },
             "x-position": 4
+          },
+          {
+            "name": "X-Partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 5
           }
         ],
         "responses": {
@@ -9586,9 +10617,9 @@
             "x-position": 1
           },
           {
-            "name": "scheduleFrom",
+            "name": "scheduledFrom",
             "in": "query",
-            "description": "The start of the schedule.",
+            "description": "The start time of the scheduled content period (see scheduledTo).",
             "schema": {
               "type": "string",
               "format": "date-time",
@@ -9597,9 +10628,9 @@
             "x-position": 2
           },
           {
-            "name": "scheduleTo",
+            "name": "scheduledTo",
             "in": "query",
-            "description": "The end of the schedule.",
+            "description": "The end time of the scheduled content period (see scheduledFrom).",
             "schema": {
               "type": "string",
               "format": "date-time",
@@ -9665,13 +10696,22 @@
             "x-position": 9
           },
           {
+            "name": "X-Partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 10
+          },
+          {
             "name": "X-NoSlowTotal",
             "in": "header",
             "description": "Do not return the total amount, if it would be slow.",
             "schema": {
               "type": "boolean"
             },
-            "x-position": 10
+            "x-position": 11
           },
           {
             "name": "X-NoTotal",
@@ -9680,7 +10720,7 @@
             "schema": {
               "type": "boolean"
             },
-            "x-position": 11
+            "x-position": 12
           },
           {
             "name": "X-Unpublished",
@@ -9689,7 +10729,7 @@
             "schema": {
               "type": "boolean"
             },
-            "x-position": 12
+            "x-position": 13
           }
         ],
         "responses": {
@@ -9769,13 +10809,22 @@
             "x-position": 4
           },
           {
+            "name": "X-Partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 5
+          },
+          {
             "name": "X-NoSlowTotal",
             "in": "header",
             "description": "Do not return the total amount, if it would be slow.",
             "schema": {
               "type": "boolean"
             },
-            "x-position": 5
+            "x-position": 6
           },
           {
             "name": "X-NoTotal",
@@ -9784,7 +10833,7 @@
             "schema": {
               "type": "boolean"
             },
-            "x-position": 6
+            "x-position": 7
           },
           {
             "name": "X-Unpublished",
@@ -9793,7 +10842,7 @@
             "schema": {
               "type": "boolean"
             },
-            "x-position": 7
+            "x-position": 8
           }
         ],
         "requestBody": {
@@ -10199,6 +11248,16 @@
               "type": "string"
             },
             "x-position": 1
+          },
+          {
+            "name": "reference",
+            "in": "query",
+            "description": "An optional reference to find the job.",
+            "schema": {
+              "type": "string",
+              "nullable": true
+            },
+            "x-position": 2
           }
         ],
         "responses": {
@@ -10281,6 +11340,18 @@
         ],
         "summary": "Restore a backup.",
         "operationId": "Restore_PostRestoreJob",
+        "parameters": [
+          {
+            "name": "reference",
+            "in": "query",
+            "description": "An optional reference to find the job.",
+            "schema": {
+              "type": "string",
+              "nullable": true
+            },
+            "x-position": 2
+          }
+        ],
         "requestBody": {
           "x-name": "request",
           "description": "The backup to restore.",
@@ -10508,6 +11579,35 @@
             "x-position": 17
           },
           {
+            "name": "watermarkUrl",
+            "in": "query",
+            "description": "Adds the image with the given URL on to of your image. If the watermark cannot be loaded or found, the watermark is just ignored.",
+            "schema": {
+              "type": "string",
+              "nullable": true
+            },
+            "x-position": 18
+          },
+          {
+            "name": "watermarkOpacity",
+            "in": "query",
+            "description": "The opacity of the watermark image.",
+            "schema": {
+              "type": "number",
+              "format": "float"
+            },
+            "x-position": 19
+          },
+          {
+            "name": "watermarkAnchor",
+            "in": "query",
+            "description": "The anchor where the watermark should be placed.",
+            "schema": {
+              "$ref": "#/components/schemas/WatermarkAnchor"
+            },
+            "x-position": 20
+          },
+          {
             "name": "more",
             "in": "path",
             "required": true,
@@ -10515,7 +11615,7 @@
             "schema": {
               "type": "string"
             },
-            "x-position": 18
+            "x-position": 21
           }
         ],
         "responses": {
@@ -10719,6 +11819,35 @@
               "$ref": "#/components/schemas/ImageFormat"
             },
             "x-position": 16
+          },
+          {
+            "name": "watermarkUrl",
+            "in": "query",
+            "description": "Adds the image with the given URL on to of your image. If the watermark cannot be loaded or found, the watermark is just ignored.",
+            "schema": {
+              "type": "string",
+              "nullable": true
+            },
+            "x-position": 17
+          },
+          {
+            "name": "watermarkOpacity",
+            "in": "query",
+            "description": "The opacity of the watermark image.",
+            "schema": {
+              "type": "number",
+              "format": "float"
+            },
+            "x-position": 18
+          },
+          {
+            "name": "watermarkAnchor",
+            "in": "query",
+            "description": "The anchor where the watermark should be placed.",
+            "schema": {
+              "$ref": "#/components/schemas/WatermarkAnchor"
+            },
+            "x-position": 19
           }
         ],
         "responses": {
@@ -12676,6 +13805,80 @@
         ]
       }
     },
+    "/api/apps/{app}/clients/{id}/secret": {
+      "put": {
+        "tags": [
+          "Apps"
+        ],
+        "summary": "Regenerates the secret of an app client.",
+        "description": "The client ID stays the same, but applications that use the old secret cannot request new access tokens anymore.",
+        "operationId": "AppClients_PutClientSecret",
+        "parameters": [
+          {
+            "name": "app",
+            "in": "path",
+            "required": true,
+            "description": "The name of the app.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 1
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the client that must be updated.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 2
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Client secret regenerated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Client or app not found."
+          },
+          "400": {
+            "description": "Validation error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "squidex-oauth-auth": [
+              "squidex.apps.{app}.clients.update"
+            ]
+          }
+        ]
+      }
+    },
     "/api/apps/{app}/contributors": {
       "get": {
         "tags": [
@@ -13411,6 +14614,290 @@
         ]
       }
     },
+    "/api/apps/{app}/partitions": {
+      "get": {
+        "tags": [
+          "Apps"
+        ],
+        "summary": "Get the custom partitions of the app.",
+        "operationId": "AppPartitions_GetPartitions",
+        "parameters": [
+          {
+            "name": "app",
+            "in": "path",
+            "required": true,
+            "description": "The name of the app.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Partitions returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppPartitionsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App not found."
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "squidex-oauth-auth": [
+              "squidex.apps.{app}.partitions.read"
+            ]
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Apps"
+        ],
+        "summary": "Add a custom partition to the app.",
+        "operationId": "AppPartitions_PostPartition",
+        "parameters": [
+          {
+            "name": "app",
+            "in": "path",
+            "required": true,
+            "description": "The name of the app.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 1
+          }
+        ],
+        "requestBody": {
+          "x-name": "request",
+          "description": "The partition to add.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddAppPartitionDto"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 2
+        },
+        "responses": {
+          "200": {
+            "description": "Partition created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppPartitionsDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Partition request not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App not found."
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "squidex-oauth-auth": [
+              "squidex.apps.{app}.partitions.create"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/apps/{app}/partitions/{partition}": {
+      "put": {
+        "tags": [
+          "Apps"
+        ],
+        "summary": "Update a custom partition of the app.",
+        "operationId": "AppPartitions_PutPartition",
+        "parameters": [
+          {
+            "name": "app",
+            "in": "path",
+            "required": true,
+            "description": "The name of the app.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 1
+          },
+          {
+            "name": "partition",
+            "in": "path",
+            "required": true,
+            "description": "The key of the partition.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 2
+          }
+        ],
+        "requestBody": {
+          "x-name": "request",
+          "description": "The partition to update.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAppPartitionDto"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 3
+        },
+        "responses": {
+          "200": {
+            "description": "Partition updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppPartitionsDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Partition request not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Partition or app not found."
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "squidex-oauth-auth": [
+              "squidex.apps.{app}.partitions.update"
+            ]
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Apps"
+        ],
+        "summary": "Delete a custom partition from the app.",
+        "operationId": "AppPartitions_DeletePartition",
+        "parameters": [
+          {
+            "name": "app",
+            "in": "path",
+            "required": true,
+            "description": "The name of the app.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 1
+          },
+          {
+            "name": "partition",
+            "in": "path",
+            "required": true,
+            "description": "The key of the partition.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 2
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Partition deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppPartitionsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Partition or app not found."
+          },
+          "400": {
+            "description": "Validation error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "squidex-oauth-auth": [
+              "squidex.apps.{app}.partitions.delete"
+            ]
+          }
+        ]
+      }
+    },
     "/api/apps/{app}/roles": {
       "get": {
         "tags": [
@@ -13859,6 +15346,77 @@
         ]
       }
     },
+    "/api/v2/apps": {
+      "get": {
+        "tags": [
+          "Apps"
+        ],
+        "summary": "Get your apps.",
+        "description": "You can only retrieve the list of apps when you are authenticated as a user (OpenID implicit flow).\nYou will retrieve all apps, where you are assigned as a contributor.\nAdministrators retrieve all apps, paged and filtered by the query.",
+        "operationId": "Apps_GetAppsV2",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "description": "Optional query to search by app name. Only used for administrators.",
+            "schema": {
+              "type": "string",
+              "nullable": true
+            },
+            "x-position": 1
+          },
+          {
+            "name": "skip",
+            "in": "query",
+            "description": "The number of apps to skip. Only used for administrators.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            },
+            "x-position": 2
+          },
+          {
+            "name": "take",
+            "in": "query",
+            "description": "The number of apps to return. Only used for administrators.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            },
+            "x-position": 3
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Apps returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppsDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "squidex-oauth-auth": []
+          }
+        ]
+      }
+    },
     "/api/teams/{team}/apps": {
       "get": {
         "tags": [
@@ -14051,6 +15609,15 @@
               "type": "string"
             },
             "x-position": 1
+          },
+          {
+            "name": "permanent",
+            "in": "query",
+            "description": "True to delete the app permanently.",
+            "schema": {
+              "type": "boolean"
+            },
+            "x-position": 2
           }
         ],
         "responses": {
@@ -14710,11 +16277,11 @@
               },
               "isLocked": {
                 "type": "boolean",
-                "description": "Determines if the user is locked."
+                "description": "Determines if the user is locked. Only available for user managers and the user itself."
               },
               "permissions": {
                 "type": "array",
-                "description": "Additional permissions for the user.",
+                "description": "Additional permissions for the user. Only available for user managers and the user itself.",
                 "items": {
                   "type": "string"
                 }
@@ -14961,6 +16528,7 @@
               "name",
               "title",
               "description",
+              "details",
               "isStarter"
             ],
             "properties": {
@@ -14976,9 +16544,18 @@
                 "type": "string",
                 "description": "The description of the template."
               },
+              "details": {
+                "type": "string",
+                "description": "The details of the template."
+              },
               "isStarter": {
                 "type": "boolean",
                 "description": "True, if the template is a starter."
+              },
+              "logo": {
+                "type": "string",
+                "description": "The optional logo.",
+                "nullable": true
               }
             }
           }
@@ -15193,11 +16770,28 @@
           {
             "type": "object",
             "additionalProperties": false,
+            "required": [
+              "isVerified"
+            ],
             "properties": {
               "scheme": {
                 "description": "The auth scheme if configured.",
                 "nullable": true,
                 "$ref": "#/components/schemas/AuthSchemeDto"
+              },
+              "isVerified": {
+                "type": "boolean",
+                "description": "True, if the ownership of the domain has been verified."
+              },
+              "verificationRecordName": {
+                "type": "string",
+                "description": "The name of the DNS TXT record to verify the ownership of the domain.",
+                "nullable": true
+              },
+              "verificationRecordValue": {
+                "type": "string",
+                "description": "The value of the DNS TXT record to verify the ownership of the domain.",
+                "nullable": true
               }
             }
           }
@@ -15268,7 +16862,7 @@
           }
         }
       },
-      "CallsUsageDtoDto": {
+      "CallsUsageDto": {
         "type": "object",
         "additionalProperties": false,
         "required": [
@@ -15463,6 +17057,133 @@
           "Schema"
         ]
       },
+      "ScriptLogsDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "The script logs, newest first.",
+            "items": {
+              "$ref": "#/components/schemas/ScriptLogDto"
+            }
+          }
+        }
+      },
+      "ScriptLogDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "timestamp",
+          "entries",
+          "totalEntries"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the log."
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the script, for example 'contents/my-schema/create' or 'assets/annotate'."
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "The time when the script has been executed.",
+            "format": "date-time"
+          },
+          "entries": {
+            "type": "array",
+            "description": "The log entries.",
+            "items": {
+              "$ref": "#/components/schemas/ScriptLogEntryDto"
+            }
+          },
+          "totalEntries": {
+            "type": "integer",
+            "description": "The total number of entries the script has logged. Can be greater than the number of stored entries, because only the first entries are kept.",
+            "format": "int32"
+          }
+        }
+      },
+      "ScriptLogEntryDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "timestamp",
+          "level",
+          "message"
+        ],
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "description": "The time when the entry has been logged.",
+            "format": "date-time"
+          },
+          "level": {
+            "type": "string",
+            "description": "The log level, for example 'log', 'info', 'warn' or 'error'."
+          },
+          "message": {
+            "type": "string",
+            "description": "The logged message."
+          }
+        }
+      },
+      "MigrateContentsDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "migrateDraft": {
+            "type": "boolean",
+            "description": "True, to migrate the draft versions. Default: true.",
+            "nullable": true
+          },
+          "migratePublished": {
+            "type": "boolean",
+            "description": "True, to migrate the published versions. Default: true.",
+            "nullable": true
+          }
+        }
+      },
+      "ExportContentsDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "description": "The format of the exported file. Default: Csv.",
+            "nullable": true,
+            "$ref": "#/components/schemas/ExportFormat"
+          },
+          "fields": {
+            "type": "string",
+            "description": "The optional comma separated list of fields in the format 'name=path', for example 'id,Title=data.title.en'.",
+            "nullable": true
+          },
+          "unpublished": {
+            "type": "boolean",
+            "description": "True, to export the unpublished versions. Default: false.",
+            "nullable": true
+          }
+        }
+      },
+      "ExportFormat": {
+        "type": "string",
+        "description": "",
+        "x-enumNames": [
+          "Csv",
+          "Json"
+        ],
+        "enum": [
+          "Csv",
+          "Json"
+        ]
+      },
       "SchemaDto": {
         "allOf": [
           {
@@ -15654,6 +17375,14 @@
             "type": "boolean",
             "description": "True to validate the content items on publish."
           },
+          "searchFields": {
+            "type": "array",
+            "description": "The fields for automation processes.",
+            "nullable": true,
+            "items": {
+              "type": "string"
+            }
+          },
           "tags": {
             "type": "array",
             "description": "Tags for automation processes.",
@@ -15696,6 +17425,11 @@
           "change": {
             "type": "string",
             "description": "The script that is executed when change a content status.",
+            "nullable": true
+          },
+          "index": {
+            "type": "string",
+            "description": "The script that is executed when a content is indexed for the full text search.",
             "nullable": true
           }
         }
@@ -15818,7 +17552,8 @@
             "RichText": "#/components/schemas/RichTextFieldPropertiesDto",
             "String": "#/components/schemas/StringFieldPropertiesDto",
             "Tags": "#/components/schemas/TagsFieldPropertiesDto",
-            "UI": "#/components/schemas/UIFieldPropertiesDto"
+            "UI": "#/components/schemas/UIFieldPropertiesDto",
+            "UserInfo": "#/components/schemas/UserInfoFieldPropertiesDto"
           }
         },
         "x-abstract": true,
@@ -15860,6 +17595,10 @@
             "type": "boolean",
             "description": "Indicates if the field should be rendered with half width only."
           },
+          "isCreateOnly": {
+            "type": "boolean",
+            "description": "Indicates if the field can only be created and not modified."
+          },
           "editorUrl": {
             "type": "string",
             "description": "Optional url to the editor.",
@@ -15873,10 +17612,36 @@
               "type": "string"
             }
           },
+          "searchMode": {
+            "description": "Defines how the field is used for the full text search.",
+            "$ref": "#/components/schemas/FieldSearchMode"
+          },
+          "searchPaths": {
+            "type": "array",
+            "description": "Optional paths to the values that are indexed for the full text search, e.g. 'items.label'.",
+            "nullable": true,
+            "items": {
+              "type": "string"
+            }
+          },
           "fieldType": {
             "type": "string"
           }
         }
+      },
+      "FieldSearchMode": {
+        "type": "string",
+        "description": "",
+        "x-enumNames": [
+          "Default",
+          "Title",
+          "Exclude"
+        ],
+        "enum": [
+          "Default",
+          "Title",
+          "Exclude"
+        ]
       },
       "ArrayFieldPropertiesDto": {
         "allOf": [
@@ -16845,6 +18610,24 @@
           "Separator"
         ]
       },
+      "UserInfoFieldPropertiesDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/FieldPropertiesDto"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "defaultRole": {
+                "type": "string",
+                "description": "The role to create a default value.",
+                "nullable": true
+              }
+            }
+          }
+        ]
+      },
       "NestedFieldDto": {
         "allOf": [
           {
@@ -16967,6 +18750,105 @@
           "properties": {
             "description": "The field properties.",
             "$ref": "#/components/schemas/FieldPropertiesDto"
+          }
+        }
+      },
+      "IndexesDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Resource"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "items"
+            ],
+            "properties": {
+              "items": {
+                "type": "array",
+                "description": "The indexes.",
+                "items": {
+                  "$ref": "#/components/schemas/IndexDto"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "IndexDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Resource"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "fields"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "The name of the index.",
+                "minLength": 1
+              },
+              "fields": {
+                "type": "array",
+                "description": "The index fields.",
+                "items": {
+                  "$ref": "#/components/schemas/IndexFieldDto"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "IndexFieldDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "order"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The name of the field.",
+            "minLength": 1
+          },
+          "order": {
+            "description": "The sort order of the field.",
+            "$ref": "#/components/schemas/SortOrder"
+          }
+        }
+      },
+      "SortOrder": {
+        "type": "string",
+        "description": "",
+        "x-enumNames": [
+          "Ascending",
+          "Descending"
+        ],
+        "enum": [
+          "Ascending",
+          "Descending"
+        ]
+      },
+      "CreateIndexDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fields"
+        ],
+        "properties": {
+          "fields": {
+            "type": "array",
+            "description": "The index fields.",
+            "items": {
+              "$ref": "#/components/schemas/IndexFieldDto"
+            }
           }
         }
       },
@@ -17168,6 +19050,52 @@
           }
         }
       },
+      "GenerateSchemaResponseDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "log"
+        ],
+        "properties": {
+          "log": {
+            "type": "array",
+            "description": "The status log.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "schemaName": {
+            "type": "string",
+            "description": "The name of the created schema.",
+            "nullable": true
+          }
+        }
+      },
+      "GenerateSchemaDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "prompt",
+          "execute",
+          "numberOfContentItems"
+        ],
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "The prompt to generate.",
+            "minLength": 1
+          },
+          "execute": {
+            "type": "boolean",
+            "description": "Indicates if the schema should actually be generated."
+          },
+          "numberOfContentItems": {
+            "type": "integer",
+            "description": "The number of content items to generate.",
+            "format": "int32"
+          }
+        }
+      },
       "UpdateSchemaDto": {
         "type": "object",
         "additionalProperties": false,
@@ -17204,6 +19132,14 @@
           "validateOnPublish": {
             "type": "boolean",
             "description": "True to validate the content items on publish."
+          },
+          "searchFields": {
+            "type": "array",
+            "description": "The fields for automation processes.",
+            "nullable": true,
+            "items": {
+              "type": "string"
+            }
           },
           "tags": {
             "type": "array",
@@ -17325,8 +19261,8 @@
         ],
         "properties": {
           "editor": {
-            "description": "The html editor.",
-            "$ref": "#/components/schemas/RuleFieldEditor"
+            "type": "string",
+            "description": "The html editor."
           },
           "name": {
             "type": "string",
@@ -17358,32 +19294,6 @@
             "description": "Indicates if the property is required."
           }
         }
-      },
-      "RuleFieldEditor": {
-        "type": "string",
-        "description": "",
-        "x-enumNames": [
-          "Checkbox",
-          "Dropdown",
-          "Email",
-          "Javascript",
-          "Number",
-          "Password",
-          "Text",
-          "TextArea",
-          "Url"
-        ],
-        "enum": [
-          "Checkbox",
-          "Dropdown",
-          "Email",
-          "Javascript",
-          "Number",
-          "Password",
-          "Text",
-          "TextArea",
-          "Url"
-        ]
       },
       "RulesDto": {
         "allOf": [
@@ -17430,6 +19340,7 @@
               "version",
               "isEnabled",
               "trigger",
+              "flow",
               "action",
               "numSucceeded",
               "numFailed"
@@ -17475,8 +19386,14 @@
                 "description": "The trigger properties.",
                 "$ref": "#/components/schemas/RuleTriggerDto"
               },
+              "flow": {
+                "description": "The flow to describe the sequence of actions to perform.",
+                "$ref": "#/components/schemas/FlowDefinitionDto"
+              },
               "action": {
                 "description": "The action properties.",
+                "deprecated": true,
+                "x-deprecatedMessage": "Use the new 'Flow' property to define actions. Can be null if the flow cannot be converted.",
                 "$ref": "#/components/schemas/RuleActionDto"
               },
               "numSucceeded": {
@@ -17509,6 +19426,7 @@
             "AssetChanged": "#/components/schemas/AssetChangedRuleTriggerDto",
             "Comment": "#/components/schemas/CommentRuleTriggerDto",
             "ContentChanged": "#/components/schemas/ContentChangedRuleTriggerDto",
+            "CronJob": "#/components/schemas/CronJobRuleTriggerDto",
             "Manual": "#/components/schemas/ManualRuleTriggerDto",
             "SchemaChanged": "#/components/schemas/SchemaChangedRuleTriggerDto",
             "Usage": "#/components/schemas/UsageRuleTriggerDto"
@@ -17613,6 +19531,36 @@
           }
         }
       },
+      "CronJobRuleTriggerDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RuleTriggerDto"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "cronExpression",
+              "value"
+            ],
+            "properties": {
+              "cronExpression": {
+                "type": "string",
+                "description": "The cron expression that defines the interval.",
+                "minLength": 1
+              },
+              "cronTimezone": {
+                "type": "string",
+                "description": "The optional timezone.",
+                "nullable": true
+              },
+              "value": {
+                "description": "The value sent to the flow."
+              }
+            }
+          }
+        ]
+      },
       "ManualRuleTriggerDto": {
         "allOf": [
           {
@@ -17671,46 +19619,100 @@
           }
         ]
       },
-      "RuleActionDto": {
+      "FlowDefinitionDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "initialStepId",
+          "steps"
+        ],
+        "properties": {
+          "initialStepId": {
+            "type": "string",
+            "description": "The ID of the initial step.",
+            "format": "guid",
+            "minLength": 1
+          },
+          "steps": {
+            "type": "object",
+            "description": "The steps.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/FlowStepDefinitionDto"
+            }
+          }
+        }
+      },
+      "FlowStepDefinitionDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "step"
+        ],
+        "properties": {
+          "step": {
+            "description": "The actual step.",
+            "$ref": "#/components/schemas/FlowStepDto"
+          },
+          "name": {
+            "type": "string",
+            "description": "The optional descriptive name.",
+            "nullable": true
+          },
+          "nextStepId": {
+            "type": "string",
+            "description": "The next step.",
+            "format": "guid",
+            "nullable": true
+          },
+          "ignoreError": {
+            "type": "boolean",
+            "description": "Indicates if errors should be ignored."
+          }
+        }
+      },
+      "FlowStepDto": {
         "type": "object",
         "discriminator": {
-          "propertyName": "actionType",
+          "propertyName": "stepType",
           "mapping": {
-            "Algolia": "#/components/schemas/AlgoliaRuleActionDto",
-            "AzureQueue": "#/components/schemas/AzureQueueRuleActionDto",
-            "Comment": "#/components/schemas/CommentRuleActionDto",
-            "CreateContent": "#/components/schemas/CreateContentRuleActionDto",
-            "Discourse": "#/components/schemas/DiscourseRuleActionDto",
-            "ElasticSearch": "#/components/schemas/ElasticSearchRuleActionDto",
-            "Email": "#/components/schemas/EmailRuleActionDto",
-            "Fastly": "#/components/schemas/FastlyRuleActionDto",
-            "Medium": "#/components/schemas/MediumRuleActionDto",
-            "Notification": "#/components/schemas/NotificationRuleActionDto",
-            "OpenSearch": "#/components/schemas/OpenSearchRuleActionDto",
-            "Prerender": "#/components/schemas/PrerenderRuleActionDto",
-            "Script": "#/components/schemas/ScriptRuleActionDto",
-            "SignalR": "#/components/schemas/SignalRRuleActionDto",
-            "Slack": "#/components/schemas/SlackRuleActionDto",
-            "Tweet": "#/components/schemas/TweetRuleActionDto",
-            "Typesense": "#/components/schemas/TypesenseRuleActionDto",
-            "Webhook": "#/components/schemas/WebhookRuleActionDto"
+            "Algolia": "#/components/schemas/AlgoliaFlowStepDto",
+            "AzureQueue": "#/components/schemas/AzureQueueFlowStepDto",
+            "AzureServiceBus": "#/components/schemas/AzureServiceBusFlowStepDto",
+            "Comment": "#/components/schemas/CommentFlowStepDto",
+            "CreateContent": "#/components/schemas/CreateContentFlowStepDto",
+            "Delay": "#/components/schemas/DelayFlowStepDto",
+            "Discourse": "#/components/schemas/DiscourseFlowStepDto",
+            "ElasticSearch": "#/components/schemas/ElasticSearchFlowStepDto",
+            "Email": "#/components/schemas/EmailFlowStepDto",
+            "Fastly": "#/components/schemas/FastlyFlowStepDto",
+            "If": "#/components/schemas/IfFlowStepDto",
+            "Medium": "#/components/schemas/MediumFlowStepDto",
+            "Notification": "#/components/schemas/NotificationFlowStepDto",
+            "OpenSearch": "#/components/schemas/OpenSearchFlowStepDto",
+            "Prerender": "#/components/schemas/PrerenderFlowStepDto",
+            "Script": "#/components/schemas/ScriptFlowStepDto",
+            "SignalR": "#/components/schemas/SignalRFlowStepDto",
+            "Slack": "#/components/schemas/SlackFlowStepDto",
+            "Tweet": "#/components/schemas/TweetFlowStepDto",
+            "Typesense": "#/components/schemas/TypesenseFlowStepDto",
+            "Webhook": "#/components/schemas/WebhookFlowStepDto"
           }
         },
         "x-abstract": true,
         "additionalProperties": false,
         "required": [
-          "actionType"
+          "stepType"
         ],
         "properties": {
-          "actionType": {
+          "stepType": {
             "type": "string"
           }
         }
       },
-      "AlgoliaRuleActionDto": {
+      "AlgoliaFlowStepDto": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/RuleActionDto"
+            "$ref": "#/components/schemas/FlowStepDto"
           },
           {
             "type": "object",
@@ -17755,10 +19757,10 @@
           }
         ]
       },
-      "AzureQueueRuleActionDto": {
+      "AzureQueueFlowStepDto": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/RuleActionDto"
+            "$ref": "#/components/schemas/FlowStepDto"
           },
           {
             "type": "object",
@@ -17790,10 +19792,63 @@
           }
         ]
       },
-      "CommentRuleActionDto": {
+      "AzureServiceBusFlowStepDto": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/RuleActionDto"
+            "$ref": "#/components/schemas/FlowStepDto"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "connectionString",
+              "queueOrTopic"
+            ],
+            "properties": {
+              "connectionString": {
+                "title": "Connection",
+                "type": "string",
+                "description": "The connection string to the service bus namespace.",
+                "minLength": 1
+              },
+              "queueOrTopic": {
+                "title": "Queue or Topic",
+                "type": "string",
+                "description": "The name of the queue or topic.",
+                "minLength": 1
+              },
+              "payload": {
+                "title": "Payload (Optional)",
+                "type": "string",
+                "description": "Leave it empty to use the full event as body.",
+                "nullable": true
+              },
+              "subject": {
+                "title": "Subject (Optional)",
+                "type": "string",
+                "description": "The subject of the message, commonly used for filtering in subscriptions.",
+                "nullable": true
+              },
+              "sessionId": {
+                "title": "Session ID (Optional)",
+                "type": "string",
+                "description": "The session ID, required for session enabled queues and subscriptions.",
+                "nullable": true
+              },
+              "messageId": {
+                "title": "Message ID (Optional)",
+                "type": "string",
+                "description": "The message ID, used for duplicate detection.",
+                "nullable": true
+              }
+            }
+          }
+        ]
+      },
+      "CommentFlowStepDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/FlowStepDto"
           },
           {
             "type": "object",
@@ -17818,10 +19873,10 @@
           }
         ]
       },
-      "CreateContentRuleActionDto": {
+      "CreateContentFlowStepDto": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/RuleActionDto"
+            "$ref": "#/components/schemas/FlowStepDto"
           },
           {
             "type": "object",
@@ -17829,8 +19884,8 @@
             "required": [
               "data",
               "schema",
-              "client",
-              "publish"
+              "publish",
+              "patch"
             ],
             "properties": {
               "data": {
@@ -17848,21 +19903,55 @@
               "client": {
                 "title": "Client",
                 "type": "string",
-                "description": "An optional client name."
+                "description": "An optional client name.",
+                "nullable": true
               },
               "publish": {
                 "title": "Publish",
                 "type": "boolean",
                 "description": "Publish the content."
+              },
+              "id": {
+                "title": "ID (Optional)",
+                "type": "string",
+                "description": "The ID of the content. If set, the content is created when it does not exist and updated otherwise.",
+                "nullable": true
+              },
+              "patch": {
+                "title": "Patch",
+                "type": "boolean",
+                "description": "Only update the fields from the data when the content already exists. Requires an ID."
               }
             }
           }
         ]
       },
-      "DiscourseRuleActionDto": {
+      "DelayFlowStepDto": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/RuleActionDto"
+            "$ref": "#/components/schemas/FlowStepDto"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "delayInSec"
+            ],
+            "properties": {
+              "delayInSec": {
+                "title": "Delay",
+                "type": "integer",
+                "description": "The delay in seconds.",
+                "format": "int32"
+              }
+            }
+          }
+        ]
+      },
+      "DiscourseFlowStepDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/FlowStepDto"
           },
           {
             "type": "object",
@@ -17923,10 +20012,10 @@
           }
         ]
       },
-      "ElasticSearchRuleActionDto": {
+      "ElasticSearchFlowStepDto": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/RuleActionDto"
+            "$ref": "#/components/schemas/FlowStepDto"
           },
           {
             "type": "object",
@@ -17977,10 +20066,10 @@
           }
         ]
       },
-      "EmailRuleActionDto": {
+      "EmailFlowStepDto": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/RuleActionDto"
+            "$ref": "#/components/schemas/FlowStepDto"
           },
           {
             "type": "object",
@@ -18046,10 +20135,10 @@
           }
         ]
       },
-      "FastlyRuleActionDto": {
+      "FastlyFlowStepDto": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/RuleActionDto"
+            "$ref": "#/components/schemas/FlowStepDto"
           },
           {
             "type": "object",
@@ -18075,10 +20164,52 @@
           }
         ]
       },
-      "MediumRuleActionDto": {
+      "IfFlowStepDto": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/RuleActionDto"
+            "$ref": "#/components/schemas/FlowStepDto"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "branches": {
+                "title": "Branches",
+                "type": "array",
+                "description": "The delay in seconds.",
+                "nullable": true,
+                "items": {
+                  "$ref": "#/components/schemas/IfFlowBranch"
+                }
+              },
+              "elseStepId": {
+                "type": "string",
+                "format": "guid",
+                "nullable": true
+              }
+            }
+          }
+        ]
+      },
+      "IfFlowBranch": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "condition": {
+            "type": "string",
+            "nullable": true
+          },
+          "nextStepId": {
+            "type": "string",
+            "format": "guid",
+            "nullable": true
+          }
+        }
+      },
+      "MediumFlowStepDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/FlowStepDto"
           },
           {
             "type": "object",
@@ -18135,10 +20266,10 @@
           }
         ]
       },
-      "NotificationRuleActionDto": {
+      "NotificationFlowStepDto": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/RuleActionDto"
+            "$ref": "#/components/schemas/FlowStepDto"
           },
           {
             "type": "object",
@@ -18176,10 +20307,10 @@
           }
         ]
       },
-      "OpenSearchRuleActionDto": {
+      "OpenSearchFlowStepDto": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/RuleActionDto"
+            "$ref": "#/components/schemas/FlowStepDto"
           },
           {
             "type": "object",
@@ -18230,10 +20361,10 @@
           }
         ]
       },
-      "PrerenderRuleActionDto": {
+      "PrerenderFlowStepDto": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/RuleActionDto"
+            "$ref": "#/components/schemas/FlowStepDto"
           },
           {
             "type": "object",
@@ -18259,32 +20390,29 @@
           }
         ]
       },
-      "ScriptRuleActionDto": {
+      "ScriptFlowStepDto": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/RuleActionDto"
+            "$ref": "#/components/schemas/FlowStepDto"
           },
           {
             "type": "object",
             "additionalProperties": false,
-            "required": [
-              "script"
-            ],
             "properties": {
               "script": {
                 "title": "Script",
                 "type": "string",
-                "description": "The script to render.",
-                "minLength": 1
+                "description": "The script to execute.",
+                "nullable": true
               }
             }
           }
         ]
       },
-      "SignalRRuleActionDto": {
+      "SignalRFlowStepDto": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/RuleActionDto"
+            "$ref": "#/components/schemas/FlowStepDto"
           },
           {
             "type": "object",
@@ -18310,7 +20438,7 @@
               "action": {
                 "title": "Action",
                 "description": "* Broadcast = send to all users.\n * User = send to all target users(s).\n * Group = send to all target group(s).",
-                "$ref": "#/components/schemas/ActionTypeEnum"
+                "$ref": "#/components/schemas/SignalRActionType"
               },
               "methodName": {
                 "title": "Methode Name",
@@ -18334,7 +20462,7 @@
           }
         ]
       },
-      "ActionTypeEnum": {
+      "SignalRActionType": {
         "type": "string",
         "description": "",
         "x-enumNames": [
@@ -18348,10 +20476,10 @@
           "Group"
         ]
       },
-      "SlackRuleActionDto": {
+      "SlackFlowStepDto": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/RuleActionDto"
+            "$ref": "#/components/schemas/FlowStepDto"
           },
           {
             "type": "object",
@@ -18378,10 +20506,10 @@
           }
         ]
       },
-      "TweetRuleActionDto": {
+      "TweetFlowStepDto": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/RuleActionDto"
+            "$ref": "#/components/schemas/FlowStepDto"
           },
           {
             "type": "object",
@@ -18414,10 +20542,10 @@
           }
         ]
       },
-      "TypesenseRuleActionDto": {
+      "TypesenseFlowStepDto": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/RuleActionDto"
+            "$ref": "#/components/schemas/FlowStepDto"
           },
           {
             "type": "object",
@@ -18463,30 +20591,29 @@
           }
         ]
       },
-      "WebhookRuleActionDto": {
+      "WebhookFlowStepDto": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/RuleActionDto"
+            "$ref": "#/components/schemas/FlowStepDto"
           },
           {
             "type": "object",
             "additionalProperties": false,
             "required": [
-              "url",
-              "method"
+              "method",
+              "url"
             ],
             "properties": {
-              "url": {
-                "title": "Url",
-                "type": "string",
-                "description": "The url to the webhook.",
-                "format": "uri",
-                "minLength": 1
-              },
               "method": {
                 "title": "Method",
                 "description": "The type of the request.",
                 "$ref": "#/components/schemas/WebhookMethod"
+              },
+              "url": {
+                "title": "Url",
+                "type": "string",
+                "description": "The URL to the webhook.",
+                "minLength": 1
               },
               "payload": {
                 "title": "Payload (Optional)",
@@ -18494,16 +20621,16 @@
                 "description": "Leave it empty to use the full event as body.",
                 "nullable": true
               },
-              "payloadType": {
-                "title": "Payload Type",
-                "type": "string",
-                "description": "The mime type of the payload.",
-                "nullable": true
-              },
               "headers": {
                 "title": "Headers (Optional)",
                 "type": "string",
                 "description": "The message headers in the format '[Key]=[Value]', one entry per line.",
+                "nullable": true
+              },
+              "payloadType": {
+                "title": "Payload Type",
+                "type": "string",
+                "description": "The mime type of the payload.",
                 "nullable": true
               },
               "sharedSecret": {
@@ -18534,21 +20661,748 @@
           "PATCH"
         ]
       },
+      "RuleActionDto": {
+        "type": "object",
+        "discriminator": {
+          "propertyName": "actionType",
+          "mapping": {
+            "Algolia": "#/components/schemas/AlgoliaRuleActionDto",
+            "AzureQueue": "#/components/schemas/AzureQueueRuleActionDto",
+            "Comment": "#/components/schemas/CommentRuleActionDto",
+            "CreateContent": "#/components/schemas/CreateContentRuleActionDto",
+            "Discourse": "#/components/schemas/DiscourseRuleActionDto",
+            "ElasticSearch": "#/components/schemas/ElasticSearchRuleActionDto",
+            "Email": "#/components/schemas/EmailRuleActionDto",
+            "Fastly": "#/components/schemas/FastlyRuleActionDto",
+            "Medium": "#/components/schemas/MediumRuleActionDto",
+            "Notification": "#/components/schemas/NotificationRuleActionDto",
+            "OpenSearch": "#/components/schemas/OpenSearchRuleActionDto",
+            "Prerender": "#/components/schemas/PrerenderRuleActionDto",
+            "Script": "#/components/schemas/ScriptRuleActionDto",
+            "SignalR": "#/components/schemas/SignalRRuleActionDto",
+            "Slack": "#/components/schemas/SlackRuleActionDto",
+            "Tweet": "#/components/schemas/TweetRuleActionDto",
+            "Typesense": "#/components/schemas/TypesenseRuleActionDto",
+            "Webhook": "#/components/schemas/WebhookRuleActionDto"
+          }
+        },
+        "deprecated": true,
+        "x-deprecatedMessage": "Has been replaced by flows.",
+        "x-abstract": true,
+        "additionalProperties": false,
+        "required": [
+          "actionType"
+        ],
+        "properties": {
+          "actionType": {
+            "type": "string"
+          }
+        }
+      },
+      "AlgoliaRuleActionDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RuleActionDto"
+          },
+          {
+            "type": "object",
+            "deprecated": true,
+            "x-deprecatedMessage": "Has been replaced by flows.",
+            "additionalProperties": false,
+            "required": [
+              "appId",
+              "apiKey",
+              "indexName"
+            ],
+            "properties": {
+              "appId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "apiKey": {
+                "type": "string",
+                "minLength": 1
+              },
+              "indexName": {
+                "type": "string",
+                "minLength": 1
+              },
+              "document": {
+                "type": "string",
+                "nullable": true
+              },
+              "delete": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          }
+        ]
+      },
+      "AzureQueueRuleActionDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RuleActionDto"
+          },
+          {
+            "type": "object",
+            "deprecated": true,
+            "x-deprecatedMessage": "Has been replaced by flows.",
+            "additionalProperties": false,
+            "required": [
+              "connectionString",
+              "queue"
+            ],
+            "properties": {
+              "connectionString": {
+                "type": "string",
+                "minLength": 1
+              },
+              "queue": {
+                "type": "string",
+                "minLength": 1
+              },
+              "payload": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          }
+        ]
+      },
+      "CommentRuleActionDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RuleActionDto"
+          },
+          {
+            "type": "object",
+            "deprecated": true,
+            "x-deprecatedMessage": "Has been replaced by flows.",
+            "additionalProperties": false,
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "client": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          }
+        ]
+      },
+      "CreateContentRuleActionDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RuleActionDto"
+          },
+          {
+            "type": "object",
+            "deprecated": true,
+            "x-deprecatedMessage": "Has been replaced by flows.",
+            "additionalProperties": false,
+            "required": [
+              "data",
+              "schema",
+              "publish"
+            ],
+            "properties": {
+              "data": {
+                "type": "string",
+                "minLength": 1
+              },
+              "schema": {
+                "type": "string",
+                "minLength": 1
+              },
+              "client": {
+                "type": "string",
+                "nullable": true
+              },
+              "publish": {
+                "type": "boolean"
+              }
+            }
+          }
+        ]
+      },
+      "DiscourseRuleActionDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RuleActionDto"
+          },
+          {
+            "type": "object",
+            "deprecated": true,
+            "x-deprecatedMessage": "Has been replaced by flows.",
+            "additionalProperties": false,
+            "required": [
+              "url",
+              "apiKey",
+              "apiUsername",
+              "text"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "apiKey": {
+                "type": "string",
+                "minLength": 1
+              },
+              "apiUsername": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "title": {
+                "type": "string",
+                "nullable": true
+              },
+              "topic": {
+                "type": "integer",
+                "format": "int32",
+                "nullable": true
+              },
+              "category": {
+                "type": "integer",
+                "format": "int32",
+                "nullable": true
+              }
+            }
+          }
+        ]
+      },
+      "ElasticSearchRuleActionDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RuleActionDto"
+          },
+          {
+            "type": "object",
+            "deprecated": true,
+            "x-deprecatedMessage": "Has been replaced by flows.",
+            "additionalProperties": false,
+            "required": [
+              "host",
+              "indexName"
+            ],
+            "properties": {
+              "host": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "indexName": {
+                "type": "string",
+                "minLength": 1
+              },
+              "username": {
+                "type": "string",
+                "nullable": true
+              },
+              "password": {
+                "type": "string",
+                "nullable": true
+              },
+              "document": {
+                "type": "string",
+                "nullable": true
+              },
+              "delete": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          }
+        ]
+      },
+      "EmailRuleActionDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RuleActionDto"
+          },
+          {
+            "type": "object",
+            "deprecated": true,
+            "x-deprecatedMessage": "Has been replaced by flows.",
+            "additionalProperties": false,
+            "required": [
+              "serverHost",
+              "serverPort",
+              "messageFrom",
+              "messageTo",
+              "messageSubject",
+              "messageBody",
+              "serverUsername",
+              "serverPassword"
+            ],
+            "properties": {
+              "serverHost": {
+                "type": "string",
+                "minLength": 1
+              },
+              "serverPort": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "messageFrom": {
+                "type": "string",
+                "minLength": 1
+              },
+              "messageTo": {
+                "type": "string",
+                "minLength": 1
+              },
+              "messageSubject": {
+                "type": "string",
+                "minLength": 1
+              },
+              "messageBody": {
+                "type": "string",
+                "minLength": 1
+              },
+              "serverUsername": {
+                "type": "string"
+              },
+              "serverPassword": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "FastlyRuleActionDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RuleActionDto"
+          },
+          {
+            "type": "object",
+            "deprecated": true,
+            "x-deprecatedMessage": "Has been replaced by flows.",
+            "additionalProperties": false,
+            "required": [
+              "apiKey",
+              "serviceId"
+            ],
+            "properties": {
+              "apiKey": {
+                "type": "string",
+                "minLength": 1
+              },
+              "serviceId": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        ]
+      },
+      "MediumRuleActionDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RuleActionDto"
+          },
+          {
+            "type": "object",
+            "deprecated": true,
+            "x-deprecatedMessage": "Has been replaced by flows.",
+            "additionalProperties": false,
+            "required": [
+              "accessToken",
+              "title",
+              "content",
+              "isHtml"
+            ],
+            "properties": {
+              "accessToken": {
+                "type": "string",
+                "minLength": 1
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "content": {
+                "type": "string",
+                "minLength": 1
+              },
+              "canonicalUrl": {
+                "type": "string",
+                "nullable": true
+              },
+              "tags": {
+                "type": "string",
+                "nullable": true
+              },
+              "publicationId": {
+                "type": "string",
+                "nullable": true
+              },
+              "isHtml": {
+                "type": "boolean"
+              }
+            }
+          }
+        ]
+      },
+      "NotificationRuleActionDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RuleActionDto"
+          },
+          {
+            "type": "object",
+            "deprecated": true,
+            "x-deprecatedMessage": "Has been replaced by flows.",
+            "additionalProperties": false,
+            "required": [
+              "user",
+              "text"
+            ],
+            "properties": {
+              "user": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "nullable": true
+              },
+              "client": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          }
+        ]
+      },
+      "OpenSearchRuleActionDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RuleActionDto"
+          },
+          {
+            "type": "object",
+            "deprecated": true,
+            "x-deprecatedMessage": "Has been replaced by flows.",
+            "additionalProperties": false,
+            "required": [
+              "host",
+              "indexName"
+            ],
+            "properties": {
+              "host": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "indexName": {
+                "type": "string",
+                "minLength": 1
+              },
+              "username": {
+                "type": "string",
+                "nullable": true
+              },
+              "password": {
+                "type": "string",
+                "nullable": true
+              },
+              "document": {
+                "type": "string",
+                "nullable": true
+              },
+              "delete": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          }
+        ]
+      },
+      "PrerenderRuleActionDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RuleActionDto"
+          },
+          {
+            "type": "object",
+            "deprecated": true,
+            "x-deprecatedMessage": "Has been replaced by flows.",
+            "additionalProperties": false,
+            "required": [
+              "token",
+              "url"
+            ],
+            "properties": {
+              "token": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        ]
+      },
+      "ScriptRuleActionDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RuleActionDto"
+          },
+          {
+            "type": "object",
+            "deprecated": true,
+            "x-deprecatedMessage": "Has been replaced by flows.",
+            "additionalProperties": false,
+            "required": [
+              "script"
+            ],
+            "properties": {
+              "script": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        ]
+      },
+      "SignalRRuleActionDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RuleActionDto"
+          },
+          {
+            "type": "object",
+            "deprecated": true,
+            "x-deprecatedMessage": "Has been replaced by flows.",
+            "additionalProperties": false,
+            "required": [
+              "connectionString",
+              "hubName",
+              "action"
+            ],
+            "properties": {
+              "connectionString": {
+                "type": "string",
+                "minLength": 1
+              },
+              "hubName": {
+                "type": "string",
+                "minLength": 1
+              },
+              "action": {
+                "$ref": "#/components/schemas/SignalRActionType"
+              },
+              "methodName": {
+                "type": "string",
+                "nullable": true
+              },
+              "target": {
+                "type": "string",
+                "nullable": true
+              },
+              "payload": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          }
+        ]
+      },
+      "SlackRuleActionDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RuleActionDto"
+          },
+          {
+            "type": "object",
+            "deprecated": true,
+            "x-deprecatedMessage": "Has been replaced by flows.",
+            "additionalProperties": false,
+            "required": [
+              "webhookUrl",
+              "text"
+            ],
+            "properties": {
+              "webhookUrl": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        ]
+      },
+      "TweetRuleActionDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RuleActionDto"
+          },
+          {
+            "type": "object",
+            "deprecated": true,
+            "x-deprecatedMessage": "Has been replaced by flows.",
+            "additionalProperties": false,
+            "required": [
+              "accessToken",
+              "accessSecret",
+              "text"
+            ],
+            "properties": {
+              "accessToken": {
+                "type": "string",
+                "minLength": 1
+              },
+              "accessSecret": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        ]
+      },
+      "TypesenseRuleActionDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RuleActionDto"
+          },
+          {
+            "type": "object",
+            "deprecated": true,
+            "x-deprecatedMessage": "Has been replaced by flows.",
+            "additionalProperties": false,
+            "required": [
+              "host",
+              "indexName",
+              "apiKey"
+            ],
+            "properties": {
+              "host": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "indexName": {
+                "type": "string",
+                "minLength": 1
+              },
+              "apiKey": {
+                "type": "string"
+              },
+              "document": {
+                "type": "string",
+                "nullable": true
+              },
+              "delete": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          }
+        ]
+      },
+      "WebhookRuleActionDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RuleActionDto"
+          },
+          {
+            "type": "object",
+            "deprecated": true,
+            "x-deprecatedMessage": "Has been replaced by flows.",
+            "additionalProperties": false,
+            "required": [
+              "url",
+              "method"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "minLength": 1
+              },
+              "method": {
+                "$ref": "#/components/schemas/WebhookMethod"
+              },
+              "payload": {
+                "type": "string",
+                "nullable": true
+              },
+              "payloadType": {
+                "type": "string",
+                "nullable": true
+              },
+              "headers": {
+                "type": "string",
+                "nullable": true
+              },
+              "sharedSecret": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          }
+        ]
+      },
       "CreateRuleDto": {
         "type": "object",
         "additionalProperties": false,
         "required": [
           "trigger",
-          "action"
+          "flow"
         ],
         "properties": {
+          "name": {
+            "type": "string",
+            "description": "Optional rule name.",
+            "nullable": true
+          },
           "trigger": {
             "description": "The trigger properties.",
             "$ref": "#/components/schemas/RuleTriggerDto"
           },
           "action": {
             "description": "The action properties.",
+            "deprecated": true,
+            "x-deprecatedMessage": "Use the new 'Flow' property to define actions",
+            "nullable": true,
             "$ref": "#/components/schemas/RuleActionDto"
+          },
+          "flow": {
+            "description": "The flow to describe the sequence of actions to perform.",
+            "$ref": "#/components/schemas/FlowDefinitionDto"
+          },
+          "isEnabled": {
+            "type": "boolean",
+            "description": "Enable or disable the rule.",
+            "nullable": true
           }
         }
       },
@@ -18567,14 +21421,30 @@
             "$ref": "#/components/schemas/RuleTriggerDto"
           },
           "action": {
-            "description": "The action properties.",
+            "description": "The flow to describe the sequence of actions to perform.",
+            "deprecated": true,
+            "x-deprecatedMessage": "Use the new 'Flow' property to define actions",
             "nullable": true,
             "$ref": "#/components/schemas/RuleActionDto"
+          },
+          "flow": {
+            "description": "The flow.",
+            "nullable": true,
+            "$ref": "#/components/schemas/FlowDefinitionDto"
           },
           "isEnabled": {
             "type": "boolean",
             "description": "Enable or disable the rule.",
             "nullable": true
+          }
+        }
+      },
+      "TriggerRuleDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "description": "The optional value to send to the flow."
           }
         }
       },
@@ -18621,18 +21491,15 @@
           "eventId": {
             "type": "string",
             "description": "The unique event id.",
-            "format": "guid",
-            "minLength": 1
+            "format": "guid"
           },
           "uniqueId": {
             "type": "string",
-            "description": "The the unique id of the simulated event.",
-            "minLength": 1
+            "description": "The the unique id of the simulated event."
           },
           "eventName": {
             "type": "string",
-            "description": "The name of the event.",
-            "minLength": 1
+            "description": "The name of the event."
           },
           "event": {
             "description": "The source event."
@@ -18641,20 +21508,10 @@
             "description": "The enriched event.",
             "nullable": true
           },
-          "actionName": {
-            "type": "string",
-            "description": "The data for the action.",
-            "nullable": true
-          },
-          "actionData": {
-            "type": "string",
-            "description": "The name of the action.",
-            "nullable": true
-          },
-          "error": {
-            "type": "string",
-            "description": "The name of the event.",
-            "nullable": true
+          "flowState": {
+            "description": "The flow state.",
+            "nullable": true,
+            "$ref": "#/components/schemas/FlowExecutionStateDto"
           },
           "skipReasons": {
             "type": "array",
@@ -18662,6 +21519,163 @@
             "items": {
               "$ref": "#/components/schemas/SkipReason"
             }
+          }
+        }
+      },
+      "FlowExecutionStateDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "definition",
+          "context",
+          "description",
+          "steps",
+          "nextStepId",
+          "created",
+          "completed",
+          "status"
+        ],
+        "properties": {
+          "definition": {
+            "description": "The actual definition of the the steps to be executed.",
+            "$ref": "#/components/schemas/FlowDefinitionDto"
+          },
+          "context": {
+            "description": "The context."
+          },
+          "description": {
+            "type": "string",
+            "description": "The description of the execution state (usually the event name)."
+          },
+          "steps": {
+            "type": "object",
+            "description": "The state of each step.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/FlowExecutionStepStateDto"
+            }
+          },
+          "nextStepId": {
+            "type": "string",
+            "description": "The next step to be executed.",
+            "format": "guid"
+          },
+          "nextRun": {
+            "type": "string",
+            "description": "THe time when the next step will be executed.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "created": {
+            "type": "string",
+            "description": "The creation time.",
+            "format": "date-time"
+          },
+          "completed": {
+            "type": "string",
+            "description": "The completion time.",
+            "format": "date-time"
+          },
+          "status": {
+            "description": "The overall status.",
+            "$ref": "#/components/schemas/FlowExecutionStatus"
+          }
+        }
+      },
+      "FlowExecutionStepStateDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "attempts"
+        ],
+        "properties": {
+          "status": {
+            "description": "The status of this step.",
+            "$ref": "#/components/schemas/FlowExecutionStatus"
+          },
+          "attempts": {
+            "type": "array",
+            "description": "The different attempts.",
+            "items": {
+              "$ref": "#/components/schemas/FlowExecutionStepAttemptDto"
+            }
+          }
+        }
+      },
+      "FlowExecutionStatus": {
+        "type": "string",
+        "description": "",
+        "x-enumNames": [
+          "Pending",
+          "Scheduled",
+          "Completed",
+          "Failed",
+          "Running",
+          "Cancelled"
+        ],
+        "enum": [
+          "Pending",
+          "Scheduled",
+          "Completed",
+          "Failed",
+          "Running",
+          "Cancelled"
+        ]
+      },
+      "FlowExecutionStepAttemptDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "log",
+          "started",
+          "completed"
+        ],
+        "properties": {
+          "log": {
+            "type": "array",
+            "description": "The log messages.",
+            "items": {
+              "$ref": "#/components/schemas/FlowExecutionStepLogEntryDto"
+            }
+          },
+          "started": {
+            "type": "string",
+            "description": "The time when the attempt has been started.",
+            "format": "date-time"
+          },
+          "completed": {
+            "type": "string",
+            "description": "The time when the attempt has been completed.",
+            "format": "date-time"
+          },
+          "error": {
+            "type": "string",
+            "description": "The error, if there is any.",
+            "nullable": true
+          }
+        }
+      },
+      "FlowExecutionStepLogEntryDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "timestamp",
+          "message"
+        ],
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "description": "The timestamp.",
+            "format": "date-time"
+          },
+          "message": {
+            "type": "string",
+            "description": "The log message."
+          },
+          "dump": {
+            "type": "string",
+            "description": "A detailed dump.",
+            "nullable": true
           }
         }
       },
@@ -18676,7 +21690,6 @@
           "Disabled",
           "Failed",
           "FromRule",
-          "NoAction",
           "NoTrigger",
           "TooOld",
           "WrongEvent",
@@ -18689,7 +21702,6 @@
           "Disabled",
           "Failed",
           "FromRule",
-          "NoAction",
           "NoTrigger",
           "TooOld",
           "WrongEvent",
@@ -18735,91 +21747,20 @@
             "additionalProperties": false,
             "required": [
               "id",
-              "created",
-              "description",
-              "eventName",
-              "numCalls",
-              "result",
-              "jobResult"
+              "flowState"
             ],
             "properties": {
               "id": {
                 "type": "string",
-                "description": "The ID of the event."
+                "description": "The ID of the event.",
+                "format": "guid"
               },
-              "created": {
-                "type": "string",
-                "description": "The time when the event has been created.",
-                "format": "date-time"
-              },
-              "description": {
-                "type": "string",
-                "description": "The description."
-              },
-              "eventName": {
-                "type": "string",
-                "description": "The name of the event."
-              },
-              "lastDump": {
-                "type": "string",
-                "description": "The last dump.",
-                "nullable": true
-              },
-              "numCalls": {
-                "type": "integer",
-                "description": "The number of calls.",
-                "format": "int32"
-              },
-              "nextAttempt": {
-                "type": "string",
-                "description": "The next attempt.",
-                "format": "date-time",
-                "nullable": true
-              },
-              "result": {
-                "description": "The result of the event.",
-                "$ref": "#/components/schemas/RuleResult"
-              },
-              "jobResult": {
-                "description": "The result of the job.",
-                "$ref": "#/components/schemas/RuleJobResult"
+              "flowState": {
+                "description": "The flow state.",
+                "$ref": "#/components/schemas/FlowExecutionStateDto"
               }
             }
           }
-        ]
-      },
-      "RuleResult": {
-        "type": "string",
-        "description": "",
-        "x-enumNames": [
-          "Pending",
-          "Success",
-          "Failed",
-          "Timeout"
-        ],
-        "enum": [
-          "Pending",
-          "Success",
-          "Failed",
-          "Timeout"
-        ]
-      },
-      "RuleJobResult": {
-        "type": "string",
-        "description": "",
-        "x-enumNames": [
-          "Pending",
-          "Success",
-          "Retry",
-          "Failed",
-          "Cancelled"
-        ],
-        "enum": [
-          "Pending",
-          "Success",
-          "Retry",
-          "Failed",
-          "Cancelled"
         ]
       },
       "PlansDto": {
@@ -19125,6 +22066,11 @@
               "taskName": {
                 "type": "string",
                 "description": "The name of the task."
+              },
+              "reference": {
+                "type": "string",
+                "description": "The optional reference that has been passed in when the job has been started.",
+                "nullable": true
               },
               "description": {
                 "type": "string",
@@ -19629,7 +22575,7 @@
           },
           "enrichRequiredFields": {
             "type": "boolean",
-            "description": "True, to also enrich required fields. Default: false.\n            "
+            "description": "True, to also enrich required fields. Default: false."
           },
           "doNotValidate": {
             "type": "boolean",
@@ -19664,7 +22610,12 @@
             "nullable": true
           },
           "data": {
-            "description": "The data of the content when type is set to 'Upsert', 'Create', 'Update' or 'Patch.",
+            "description": "The data of the content when type is set to 'Upsert', 'Create', 'Update', 'Patch' or 'Migrate'.",
+            "nullable": true,
+            "$ref": "#/components/schemas/ContentData"
+          },
+          "newData": {
+            "description": "The data of the new version (draft) when the type is set to 'Migrate'.",
             "nullable": true,
             "$ref": "#/components/schemas/ContentData"
           },
@@ -19729,6 +22680,10 @@
             "type": "string",
             "nullable": true
           },
+          "collation": {
+            "type": "string",
+            "nullable": true
+          },
           "skip": {
             "type": "integer",
             "format": "int64"
@@ -19770,18 +22725,6 @@
           }
         }
       },
-      "SortOrder": {
-        "type": "string",
-        "description": "",
-        "x-enumNames": [
-          "Ascending",
-          "Descending"
-        ],
-        "enum": [
-          "Ascending",
-          "Descending"
-        ]
-      },
       "BulkUpdateContentType": {
         "type": "string",
         "description": "",
@@ -19793,7 +22736,8 @@
           "Patch",
           "Update",
           "Validate",
-          "EnrichDefaults"
+          "EnrichDefaults",
+          "Migrate"
         ],
         "enum": [
           "Upsert",
@@ -19803,7 +22747,8 @@
           "Patch",
           "Update",
           "Validate",
-          "EnrichDefaults"
+          "EnrichDefaults",
+          "Migrate"
         ]
       },
       "ChangeStatusDto": {
@@ -19843,13 +22788,13 @@
           },
           "scheduledFrom": {
             "type": "string",
-            "description": "The start of the schedule.",
+            "description": "The start time of the scheduled content period (see scheduledTo).",
             "format": "date-time",
             "nullable": true
           },
           "scheduledTo": {
             "type": "string",
-            "description": "The end of the schedule.",
+            "description": "The end time of the scheduled content period (see scheduledFrom).",
             "format": "date-time",
             "nullable": true
           },
@@ -20054,6 +22999,24 @@
           "TGA",
           "TIFF",
           "WEBP"
+        ]
+      },
+      "WatermarkAnchor": {
+        "type": "string",
+        "description": "",
+        "x-enumNames": [
+          "TopLeft",
+          "TopRight",
+          "BottomLeft",
+          "BottomRight",
+          "Center"
+        ],
+        "enum": [
+          "TopLeft",
+          "TopRight",
+          "BottomLeft",
+          "BottomRight",
+          "Center"
         ]
       },
       "AssetFoldersDto": {
@@ -20683,7 +23646,7 @@
               },
               "secret": {
                 "type": "string",
-                "description": "The client secret."
+                "description": "The client secret. Empty, if the client has more permissions than the current user."
               },
               "name": {
                 "type": "string",
@@ -20860,6 +23823,165 @@
             "nullable": true,
             "items": {
               "type": "string"
+            }
+          }
+        }
+      },
+      "AppPartitionsDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Resource"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "items"
+            ],
+            "properties": {
+              "items": {
+                "type": "array",
+                "description": "The custom partitions.",
+                "items": {
+                  "$ref": "#/components/schemas/AppPartitionDto"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "AppPartitionDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Resource"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "dimensions"
+            ],
+            "properties": {
+              "key": {
+                "type": "string",
+                "description": "The key of the partition, which is used as partitioning of the fields.",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "description": "The optional display name of the partition.",
+                "nullable": true
+              },
+              "dimensions": {
+                "type": "array",
+                "description": "The dimensions, ordered by priority. At most one dimension is the language.",
+                "items": {
+                  "$ref": "#/components/schemas/AppPartitionDimensionDto"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "AppPartitionDimensionDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "isLanguage"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The key of the dimension, which is used in the content data.",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "description": "The optional display name of the dimension.",
+            "nullable": true
+          },
+          "isLanguage": {
+            "type": "boolean",
+            "description": "True, if the dimension is the language. Its values are the languages of the app."
+          },
+          "values": {
+            "type": "array",
+            "description": "The allowed values of the dimension. Not used for the language dimension.",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/AppPartitionValueDto"
+            }
+          }
+        }
+      },
+      "AppPartitionValueDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "isMaster"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The key of the value, which is used in the content data.",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "description": "The optional display name of the value.",
+            "nullable": true
+          },
+          "fallback": {
+            "type": "array",
+            "description": "The keys of other values of the same dimension, which are used when the value has no content.",
+            "nullable": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "isMaster": {
+            "type": "boolean",
+            "description": "Indicates whether the value is the master value, which is used after the fallbacks of the other values."
+          }
+        }
+      },
+      "AddAppPartitionDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The key of the partition, which is used as partitioning of the fields. Cannot be changed later.",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "description": "The optional display name of the partition.",
+            "nullable": true
+          }
+        }
+      },
+      "UpdateAppPartitionDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The optional display name of the partition.",
+            "nullable": true
+          },
+          "dimensions": {
+            "type": "array",
+            "description": "The dimensions, ordered by priority. At most one dimension can be the language.",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/AppPartitionDimensionDto"
             }
           }
         }
@@ -21064,6 +24186,40 @@
                 "additionalProperties": {
                   "description": "Any"
                 }
+              }
+            }
+          }
+        ]
+      },
+      "AppsDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Resource"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "total",
+              "items",
+              "containsAllApps"
+            ],
+            "properties": {
+              "total": {
+                "type": "integer",
+                "description": "The total number of apps.",
+                "format": "int64"
+              },
+              "items": {
+                "type": "array",
+                "description": "The apps.",
+                "items": {
+                  "$ref": "#/components/schemas/AppDto"
+                }
+              },
+              "containsAllApps": {
+                "type": "boolean",
+                "description": "True, if all apps are returned and not only the apps where the user is assigned to."
               }
             }
           }
@@ -21416,6 +24572,743 @@
           "initial": {
             "type": "string",
             "description": "The initial step."
+          }
+        }
+      },
+      "EnrichedEventDto": {
+        "type": "object",
+        "discriminator": {
+          "propertyName": "$type",
+          "mapping": {
+            "EnrichedAssetEvent": "#/components/schemas/EnrichedAssetEventDto",
+            "EnrichedCommentEvent": "#/components/schemas/EnrichedCommentEventDto",
+            "EnrichedContentEvent": "#/components/schemas/EnrichedContentEventDto",
+            "EnrichedCronJobEvent": "#/components/schemas/EnrichedCronJobEventDto",
+            "EnrichedManualEvent": "#/components/schemas/EnrichedManualEventDto",
+            "EnrichedSchemaEvent": "#/components/schemas/EnrichedSchemaEventDto",
+            "EnrichedUsageExceededEvent": "#/components/schemas/EnrichedUsageExceededEventDto"
+          }
+        },
+        "x-abstract": true,
+        "additionalProperties": false,
+        "required": [
+          "$type",
+          "appId",
+          "timestamp",
+          "name",
+          "version",
+          "partition"
+        ],
+        "properties": {
+          "appId": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "partition": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "$type": {
+            "type": "string"
+          }
+        }
+      },
+      "EnrichedAssetEventDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EnrichedUserEventBaseEventDto"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "id",
+              "created",
+              "lastModified",
+              "createdBy",
+              "lastModifiedBy",
+              "parentId",
+              "mimeType",
+              "fileName",
+              "fileHash",
+              "slug",
+              "fileVersion",
+              "fileSize",
+              "isProtected",
+              "assetType",
+              "metadata",
+              "isImage",
+              "partition"
+            ],
+            "properties": {
+              "type": {
+                "$ref": "#/components/schemas/EnrichedAssetEventType"
+              },
+              "id": {
+                "type": "string"
+              },
+              "created": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "lastModified": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "createdBy": {
+                "type": "string"
+              },
+              "lastModifiedBy": {
+                "type": "string"
+              },
+              "parentId": {
+                "type": "string"
+              },
+              "mimeType": {
+                "type": "string"
+              },
+              "fileName": {
+                "type": "string"
+              },
+              "fileHash": {
+                "type": "string"
+              },
+              "slug": {
+                "type": "string"
+              },
+              "fileVersion": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "fileSize": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "isProtected": {
+                "type": "boolean"
+              },
+              "pixelWidth": {
+                "type": "integer",
+                "format": "int32",
+                "nullable": true
+              },
+              "pixelHeight": {
+                "type": "integer",
+                "format": "int32",
+                "nullable": true
+              },
+              "assetType": {
+                "$ref": "#/components/schemas/AssetType"
+              },
+              "metadata": {
+                "type": "object",
+                "additionalProperties": {
+                  "description": "Any"
+                }
+              },
+              "isImage": {
+                "type": "boolean"
+              },
+              "partition": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          }
+        ]
+      },
+      "EnrichedAssetEventType": {
+        "type": "string",
+        "description": "",
+        "x-enumNames": [
+          "Created",
+          "Deleted",
+          "Annotated",
+          "Updated"
+        ],
+        "enum": [
+          "Created",
+          "Deleted",
+          "Annotated",
+          "Updated"
+        ]
+      },
+      "EnrichedUserEventBaseEventDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EnrichedEventDto"
+          },
+          {
+            "type": "object",
+            "x-abstract": true,
+            "additionalProperties": false,
+            "required": [
+              "actor"
+            ],
+            "properties": {
+              "actor": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "EnrichedCommentEventDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EnrichedUserEventBaseEventDto"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "nullable": true
+              }
+            }
+          }
+        ]
+      },
+      "EnrichedContentEventDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EnrichedSchemaEventBaseEventDto"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "id",
+              "created",
+              "lastModified",
+              "createdBy",
+              "lastModifiedBy",
+              "data",
+              "status",
+              "partition"
+            ],
+            "properties": {
+              "type": {
+                "$ref": "#/components/schemas/EnrichedContentEventType"
+              },
+              "id": {
+                "type": "string"
+              },
+              "created": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "lastModified": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "createdBy": {
+                "type": "string"
+              },
+              "lastModifiedBy": {
+                "type": "string"
+              },
+              "data": {
+                "$ref": "#/components/schemas/ContentData"
+              },
+              "dataOld": {
+                "nullable": true,
+                "$ref": "#/components/schemas/ContentData"
+              },
+              "status": {
+                "type": "string"
+              },
+              "newStatus": {
+                "type": "string",
+                "nullable": true
+              },
+              "partition": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          }
+        ]
+      },
+      "EnrichedContentEventType": {
+        "type": "string",
+        "description": "",
+        "x-enumNames": [
+          "Created",
+          "Deleted",
+          "Published",
+          "StatusChanged",
+          "Updated",
+          "Unpublished",
+          "ReferenceUpdated"
+        ],
+        "enum": [
+          "Created",
+          "Deleted",
+          "Published",
+          "StatusChanged",
+          "Updated",
+          "Unpublished",
+          "ReferenceUpdated"
+        ]
+      },
+      "EnrichedSchemaEventBaseEventDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EnrichedUserEventBaseEventDto"
+          },
+          {
+            "type": "object",
+            "x-abstract": true,
+            "additionalProperties": false,
+            "required": [
+              "schemaId"
+            ],
+            "properties": {
+              "schemaId": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "EnrichedCronJobEventDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EnrichedUserEventBaseEventDto"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "value",
+              "partition"
+            ],
+            "properties": {
+              "value": {},
+              "partition": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          }
+        ]
+      },
+      "EnrichedManualEventDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EnrichedUserEventBaseEventDto"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "value",
+              "partition"
+            ],
+            "properties": {
+              "value": {},
+              "partition": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          }
+        ]
+      },
+      "EnrichedSchemaEventDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EnrichedSchemaEventBaseEventDto"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "id",
+              "partition"
+            ],
+            "properties": {
+              "type": {
+                "$ref": "#/components/schemas/EnrichedSchemaEventType"
+              },
+              "id": {
+                "type": "string"
+              },
+              "partition": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          }
+        ]
+      },
+      "EnrichedSchemaEventType": {
+        "type": "string",
+        "description": "",
+        "x-enumNames": [
+          "Created",
+          "Deleted",
+          "Published",
+          "Unpublished",
+          "Updated"
+        ],
+        "enum": [
+          "Created",
+          "Deleted",
+          "Published",
+          "Unpublished",
+          "Updated"
+        ]
+      },
+      "EnrichedUsageExceededEventDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EnrichedEventDto"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "callsCurrent",
+              "callsLimit",
+              "partition"
+            ],
+            "properties": {
+              "callsCurrent": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "callsLimit": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "partition": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          }
+        ]
+      },
+      "DynamicCreateRuleDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "trigger",
+          "flow"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Optional rule name.",
+            "nullable": true
+          },
+          "trigger": {
+            "description": "The trigger properties.",
+            "$ref": "#/components/schemas/RuleTriggerDto"
+          },
+          "action": {
+            "type": "object",
+            "description": "The action properties.",
+            "deprecated": true,
+            "x-deprecatedMessage": "Use the new 'Flow' property to define actions",
+            "nullable": true,
+            "additionalProperties": {}
+          },
+          "flow": {
+            "description": "The flow to describe the sequence of actions to perform.",
+            "$ref": "#/components/schemas/DynamicFlowDefinitionDto"
+          },
+          "isEnabled": {
+            "type": "boolean",
+            "description": "Enable or disable the rule.",
+            "nullable": true
+          }
+        }
+      },
+      "DynamicFlowDefinitionDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "initialStepId",
+          "steps"
+        ],
+        "properties": {
+          "initialStepId": {
+            "type": "string",
+            "description": "The ID of the initial step.",
+            "format": "guid",
+            "minLength": 1
+          },
+          "steps": {
+            "type": "object",
+            "description": "The steps.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/DynamicFlowStepDefinitionDto"
+            }
+          }
+        }
+      },
+      "DynamicFlowStepDefinitionDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "step"
+        ],
+        "properties": {
+          "step": {
+            "type": "object",
+            "description": "The actual step.",
+            "additionalProperties": {}
+          },
+          "name": {
+            "type": "string",
+            "description": "The optional descriptive name.",
+            "nullable": true
+          },
+          "nextStepId": {
+            "type": "string",
+            "description": "The next step.",
+            "format": "guid",
+            "nullable": true
+          },
+          "ignoreError": {
+            "type": "boolean",
+            "description": "Indicates if errors should be ignored."
+          }
+        }
+      },
+      "DynamicFlowExecutionStateDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "definition",
+          "context",
+          "steps",
+          "nextStepId",
+          "created",
+          "completed",
+          "status"
+        ],
+        "properties": {
+          "definition": {
+            "description": "The actual definition of the the steps to be executed.",
+            "$ref": "#/components/schemas/DynamicFlowDefinitionDto"
+          },
+          "context": {
+            "description": "The context."
+          },
+          "steps": {
+            "type": "object",
+            "description": "The state of each step.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/FlowExecutionStepStateDto"
+            }
+          },
+          "nextStepId": {
+            "type": "string",
+            "description": "The next step to be executed.",
+            "format": "guid"
+          },
+          "nextRun": {
+            "type": "string",
+            "description": "THe time when the next step will be executed.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "created": {
+            "type": "string",
+            "description": "The creation time.",
+            "format": "date-time"
+          },
+          "completed": {
+            "type": "string",
+            "description": "The completion time.",
+            "format": "date-time"
+          },
+          "status": {
+            "description": "The overall status.",
+            "$ref": "#/components/schemas/FlowExecutionStatus"
+          }
+        }
+      },
+      "DynamicRulesDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Resource"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "items"
+            ],
+            "properties": {
+              "items": {
+                "type": "array",
+                "description": "The rules.",
+                "items": {
+                  "$ref": "#/components/schemas/DynamicRuleDto"
+                }
+              },
+              "runningRuleId": {
+                "type": "string",
+                "description": "The ID of the rule that is currently rerunning.",
+                "nullable": true
+              }
+            }
+          }
+        ]
+      },
+      "DynamicRuleDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Resource"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "createdBy",
+              "lastModifiedBy",
+              "created",
+              "lastModified",
+              "version",
+              "isEnabled",
+              "trigger",
+              "flow",
+              "action",
+              "numSucceeded",
+              "numFailed"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "The ID of the rule."
+              },
+              "createdBy": {
+                "type": "string",
+                "description": "The user that has created the rule."
+              },
+              "lastModifiedBy": {
+                "type": "string",
+                "description": "The user that has updated the rule."
+              },
+              "created": {
+                "type": "string",
+                "description": "The date and time when the rule has been created.",
+                "format": "date-time"
+              },
+              "lastModified": {
+                "type": "string",
+                "description": "The date and time when the rule has been modified last.",
+                "format": "date-time"
+              },
+              "version": {
+                "type": "integer",
+                "description": "The version of the rule.",
+                "format": "int64"
+              },
+              "isEnabled": {
+                "type": "boolean",
+                "description": "Determines if the rule is enabled."
+              },
+              "name": {
+                "type": "string",
+                "description": "Optional rule name.",
+                "nullable": true
+              },
+              "trigger": {
+                "description": "The trigger properties.",
+                "$ref": "#/components/schemas/RuleTriggerDto"
+              },
+              "flow": {
+                "description": "The flow to describe the sequence of actions to perform.",
+                "$ref": "#/components/schemas/DynamicFlowDefinitionDto"
+              },
+              "action": {
+                "type": "object",
+                "description": "The action properties.",
+                "deprecated": true,
+                "x-deprecatedMessage": "Use the new 'Flow' property to define actions. Can be null if the flow cannot be converted.",
+                "additionalProperties": {}
+              },
+              "numSucceeded": {
+                "type": "integer",
+                "description": "The number of completed executions.",
+                "format": "int64"
+              },
+              "numFailed": {
+                "type": "integer",
+                "description": "The number of failed executions.",
+                "format": "int64"
+              },
+              "lastExecuted": {
+                "type": "string",
+                "description": "The date and time when the rule was executed the last time.",
+                "format": "date-time",
+                "deprecated": true,
+                "x-deprecatedMessage": "Removed when migrated to new rule statistics.",
+                "nullable": true
+              }
+            }
+          }
+        ]
+      },
+      "DynamicUpdateRuleDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Optional rule name.",
+            "nullable": true
+          },
+          "trigger": {
+            "description": "The trigger properties.",
+            "nullable": true,
+            "$ref": "#/components/schemas/RuleTriggerDto"
+          },
+          "action": {
+            "type": "object",
+            "description": "The action properties.",
+            "deprecated": true,
+            "x-deprecatedMessage": "Use the new 'Flow' property to define actions",
+            "nullable": true,
+            "additionalProperties": {}
+          },
+          "flow": {
+            "description": "The flow to describe the sequence of actions to perform.",
+            "nullable": true,
+            "$ref": "#/components/schemas/DynamicFlowDefinitionDto"
+          },
+          "isEnabled": {
+            "type": "boolean",
+            "description": "Enable or disable the rule.",
+            "nullable": true
           }
         }
       }

@@ -1,5 +1,7 @@
 # Squidex Node Library
 
+> This SDK is developed in [squidex-samples](https://github.com/Squidex/squidex-samples/tree/master/sdks/typescript). Please open issues and pull requests there. The repository with only this SDK is a read-only copy.
+
 The Squidex Node.js library provides access to the Squidex API from JavaScript and TypeScript. Can be used in node and in the browser.
 
 Requires **TypeScript 4.5** or higher.

@@ -22,3 +22,5 @@ build.gradle
 build.sbt
 
 README.md
+# Not needed for a single project
+settings.gradle

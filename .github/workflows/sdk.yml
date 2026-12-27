@@ -1,39 +1,171 @@
-name: Build Dotnet SDK
+name: Release SDKs
 
 on:
+  workflow_dispatch:
+    inputs:
+      sdk:
+        description: 'SDK to release. All releases every SDK with a new version.'
+        type: choice
+        default: all
+        options: [all, dotnet, typescript, php, java]
+      dry_run:
+        description: 'Only build and test, do not publish anything.'
+        type: boolean
+        default: true
   push:
     tags:
-      - 'dotnet-sdk-*'
+      - 'dotnet-sdk-v*'
+      - 'typescript-v*'
+      - 'php-v*'
+      - 'java-v*'
+
+concurrency: sdk-release
+
+permissions:
+  contents: read
 
 jobs:
-  build:
-
+  plan:
     runs-on: ubuntu-latest
 
-    permissions:
-      contents: read
-      id-token: write
+    outputs:
+      names: ${{ steps.plan.outputs.names }}
+      releases: ${{ steps.plan.outputs.releases }}
 
     steps:
     - uses: actions/checkout@v5
- 
+
+    - uses: actions/setup-node@v5
+      with:
+        node-version: 24
+
+    - name: find new versions
+      id: plan
+      env:
+        SDK: ${{ inputs.sdk }}
+      run: |
+        if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+          node sdks/__scripts/src/plan.ts --tag "$GITHUB_REF_NAME"
+        else
+          node sdks/__scripts/src/plan.ts "$SDK"
+        fi
+
+  test:
+    needs: plan
+    if: needs.plan.outputs.names != '[]'
+    uses: ./.github/workflows/sdk-test.yml
+    with:
+      sdks: ${{ needs.plan.outputs.names }}
+
+  release:
+    needs: [plan, test]
+    if: ${{ !inputs.dry_run }}
+    name: release ${{ matrix.name }} ${{ matrix.version }}
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+      id-token: write
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.releases) }}
+
+    env:
+      VERSION: ${{ matrix.version }}
+
+    steps:
+    - uses: actions/checkout@v5
+      with:
+        persist-credentials: false
+
+    - name: check mirror token
+      env:
+        MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+      run: test -n "$MIRROR_TOKEN" || (echo "The secret MIRROR_TOKEN is missing." && exit 1)
+
+    # .NET
     - name: setup dotnet
+      if: matrix.name == 'dotnet'
       uses: actions/setup-dotnet@v5
       with:
         dotnet-version: 10.0.x
 
-    - name: pack
-      run: |
-        cd csharp/Squidex.ClientLibrary
-        dotnet pack -c Release
+    - name: pack for NuGet
+      if: matrix.name == 'dotnet'
+      working-directory: sdks/dotnet
+      run: dotnet pack -c Release
 
-    - name: publish_login
-      id: publish_login
+    - name: login to NuGet
+      if: matrix.name == 'dotnet'
+      id: nuget
       uses: NuGet/login@v1
       with:
         user: ${{ secrets.NUGET_USER }}
 
-    - name: push to nuget.org
+    - name: publish to NuGet
+      if: matrix.name == 'dotnet'
+      working-directory: sdks/dotnet
+      run: dotnet nuget push **/*.nupkg --source 'https://api.nuget.org/v3/index.json' --skip-duplicate -k ${{ steps.nuget.outputs.NUGET_API_KEY }}
+
+    # TypeScript
+    - name: setup node
+      uses: actions/setup-node@v5
+      with:
+        node-version: 24
+        registry-url: 'https://registry.npmjs.org'
+
+    - name: publish to npm
+      if: matrix.name == 'typescript'
+      working-directory: sdks/typescript
       run: |
-        cd csharp/Squidex.ClientLibrary
-        dotnet nuget push **/*.nupkg --source 'https://api.nuget.org/v3/index.json' --skip-duplicate -k ${{ steps.publish_login.outputs.NUGET_API_KEY }}
+        if npm view "@squidex/squidex@$VERSION" version 2>/dev/null | grep -q .; then
+          echo "Already published." && exit 0
+        fi
+        npm install -g npm@latest
+        npm ci
+        npm run build
+        case "$VERSION" in *-*) tag=next ;; *) tag=latest ;; esac
+        npm publish --access public --tag "$tag"
+
+    # Java
+    - name: setup java
+      if: matrix.name == 'java'
+      uses: actions/setup-java@v5
+      with:
+        java-version: '11'
+        distribution: microsoft
+
+    - name: publish to Maven Central
+      if: matrix.name == 'java'
+      working-directory: sdks/java
+      run: |
+        if curl -sfI "https://repo1.maven.org/maven2/io/squidex/squidex/$VERSION/squidex-$VERSION.pom" > /dev/null; then
+          echo "Already published." && exit 0
+        fi
+        bash ./gradlew publishAndReleaseToMavenCentral --no-configuration-cache
+      env:
+        ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_USERNAME }}
+        ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_PASSWORD }}
+        ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_PRIVATE_KEY }}
+        ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
+
+    # Packagist reads the PHP versions from the tags of the mirror.
+    - name: update mirror
+      env:
+        MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+        SDK: ${{ matrix.name }}
+      run: |
+        git config --global user.name 'github-actions[bot]'
+        git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+        git config --global credential.https://github.com.helper '!f() { echo username=x-access-token; echo "password=$MIRROR_TOKEN"; }; f'
+        node sdks/__scripts/src/mirror.ts "$SDK"
+
+    - name: create GitHub release
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TAG: ${{ matrix.tag }}
+        TITLE: ${{ matrix.name }} SDK ${{ matrix.version }}
+      run: |
+        gh release view "$TAG" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$TITLE" --latest=false

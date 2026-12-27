@@ -1,5 +1,7 @@
 # Squidex PHP Library
 
+> This SDK is developed in [squidex-samples](https://github.com/Squidex/squidex-samples/tree/master/sdks/php). Please open issues and pull requests there. The repository with only this SDK is a read-only copy.
+
 The Squidex PHP library provides access to the Squidex API from PHP.
 
 Requires **PHP 7** or higher.
@@ -7,7 +9,7 @@ Requires **PHP 7** or higher.
 
 ## Status
 
-[![Version Shield](https://img.shields.io/github/v/release/squidex/sdk-php?label=packagist)](https://packagist.org/packages/squidex/squidex)
+[![Version Shield](https://img.shields.io/packagist/v/squidex/squidex)](https://packagist.org/packages/squidex/squidex)
 ![Packagist PHP Version](https://img.shields.io/packagist/dependency-v/squidex/squidex/php)
 
 ## Documentation
@@ -56,23 +58,6 @@ try {
   }
 }
 ```
-
-## Generation Config
-
-To generate the config you have to execute the following steps.
-
-1. Run a Squidex version locally.
-2. Run the `/api/docs` URL to get the OpenAPI spec.
-3. Copy the OpenAPI spec to this repository.
-4. Run the generator:
-
-```
-docker run --rm -v ${PWD}:/local openapitools/openapi-generator-cli generate -i /local/openapi.json -g php --template-dir  /local/templates -o /local/ -c /local/openapi-config.yml
-```
-
-### Releases
-
-To create a new release, just create a tag. Packagist will use this tag to calculate the version.
 
 ## Contributing
 

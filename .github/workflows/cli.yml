@@ -27,37 +27,37 @@ jobs:
 
     - name: publish dotnet
       run: |
-        cd cli/Squidex.CLI/Squidex.CLI
+        cd cli/Squidex.CLI
         dotnet publish -c Release
 
     - name: publish win-x64
       run: |
-        cd cli/Squidex.CLI/Squidex.CLI
+        cd cli/Squidex.CLI
         dotnet publish -r win-x64 --self-contained -c Release /p:PublishSingleFile=true
 
     - name: publish win-x86
       run: |
-        cd cli/Squidex.CLI/Squidex.CLI
+        cd cli/Squidex.CLI
         dotnet publish -r win-x86 --self-contained -c Release /p:PublishSingleFile=true
 
     - name: publish linux-x64
       run: |
-        cd cli/Squidex.CLI/Squidex.CLI
+        cd cli/Squidex.CLI
         dotnet publish -r linux-x64 --self-contained -c Release /p:PublishSingleFile=true
 
     - name: publish osx-x64
       run: |
-        cd cli/Squidex.CLI/Squidex.CLI
+        cd cli/Squidex.CLI
         dotnet publish -r osx-x64 --self-contained -c Release /p:PublishSingleFile=true
 
     - name: publish osx-arm64
       run: |
-        cd cli/Squidex.CLI/Squidex.CLI
+        cd cli/Squidex.CLI
         dotnet publish -r osx-arm64 --self-contained -c Release /p:PublishSingleFile=true
 
     - name: pack dotnet tool
       run: |
-        cd cli/Squidex.CLI/Squidex.CLI
+        cd cli/Squidex.CLI
         dotnet pack -p:PackDotnetTool=1 -c Release
 
     - name: publish_login
@@ -68,55 +68,55 @@ jobs:
 
     - name: push dotnet tool to nuget.org
       run: |
-        cd cli/Squidex.CLI/Squidex.CLI/bin/Release
+        cd cli/Squidex.CLI/bin/Release
         dotnet nuget push **/*.nupkg --source 'https://api.nuget.org/v3/index.json' --skip-duplicate -k ${{ steps.publish_login.outputs.NUGET_API_KEY }}
 
     - name: pack core
       run: |
-        cd cli/Squidex.CLI/Squidex.CLI.Core
+        cd cli/Squidex.CLI.Core
         dotnet pack -c Release
 
     - name: push core to nuget.org
       run: |
-        cd cli/Squidex.CLI/Squidex.CLI.Core/bin/Release
+        cd cli/Squidex.CLI.Core/bin/Release
         dotnet nuget push **/*.nupkg --source 'https://api.nuget.org/v3/index.json' --skip-duplicate -k ${{ steps.publish_login.outputs.NUGET_API_KEY }}
 
     - name: create dir
       run: |
-        mkdir cli/Squidex.CLI/Squidex.CLI/bin/Release/out
+        mkdir cli/Squidex.CLI/bin/Release/out
 
     - name: archive dotnet
       run: |
-        cd cli/Squidex.CLI/Squidex.CLI/bin/Release/net10.0/publish/
+        cd cli/Squidex.CLI/bin/Release/net10.0/publish/
         zip -r '../../out/dotnet.zip' *
   
     - name: archive win-x64
       run: |
-        cd cli/Squidex.CLI/Squidex.CLI/bin/Release/net10.0/win-x64/publish/
+        cd cli/Squidex.CLI/bin/Release/net10.0/win-x64/publish/
         zip -r '../../../out/win-x64.zip' *
   
     - name: archive win-x86
       run: |
-        cd cli/Squidex.CLI/Squidex.CLI/bin/Release/net10.0/win-x86/publish/
+        cd cli/Squidex.CLI/bin/Release/net10.0/win-x86/publish/
         zip -r '../../../out/win-x86.zip' *
   
     - name: archive linux-x64
       run: |
-        cd cli/Squidex.CLI/Squidex.CLI/bin/Release/net10.0/linux-x64/publish/
+        cd cli/Squidex.CLI/bin/Release/net10.0/linux-x64/publish/
         zip -r '../../../out/linux-x64.zip' *
 
     - name: archive osx-x64
       run: |
-        cd cli/Squidex.CLI/Squidex.CLI/bin/Release/net10.0/osx-x64/publish/
+        cd cli/Squidex.CLI/bin/Release/net10.0/osx-x64/publish/
         zip -r '../../../out/osx-x64.zip' *
 
     - name: archive osx-arm64
       run: |
-        cd cli/Squidex.CLI/Squidex.CLI/bin/Release/net10.0/osx-arm64/publish/
+        cd cli/Squidex.CLI/bin/Release/net10.0/osx-arm64/publish/
         zip -r '../../../out/osx-arm64.zip' *
 
     - name: release
       uses: fnkr/github-action-ghr@v1
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        GHR_PATH: 'cli/Squidex.CLI/Squidex.CLI/bin/Release/out/'
+        GHR_PATH: 'cli/Squidex.CLI/bin/Release/out/'

@@ -4,7 +4,8 @@
     "private": false,
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/Squidex/sdk-node.git"
+        "url": "git+https://github.com/Squidex/squidex-samples.git",
+        "directory": "sdks/typescript"
     },
     "main": "./index.js",
     "types": "./index.d.ts",
@@ -12,9 +13,7 @@
         "build": "tsc",
         "format:tests": "prettier --write tests/**/*.ts",
         "format:source": "prettier --write src/wrapper/**/*.ts && eslint --fix src/**/*.ts",
-        "generate:help": "cross-env-shell docker run --rm -v $INIT_CWD:/local openapitools/openapi-generator-cli config-help -g typescript-fetch",
-        "generate:run": "cross-env-shell docker run --rm -v $INIT_CWD:/local openapitools/openapi-generator-cli generate -i /local/openapi.json -g typescript-fetch --template-dir  /local/templates -o /local/src/generated -c /local/openapi-config.yml",
-        "generate": "npm run generate:run && npm run format:source && npm run format:tests",
+        "generate": "node ../__scripts/src/generate.ts typescript",
         "prepack": "cp -rv dist/. .",
         "test": "jest tests"
     },

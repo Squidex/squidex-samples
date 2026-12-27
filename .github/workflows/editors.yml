@@ -1,4 +1,4 @@
-name: Build Dotnet SDK
+name: Deploy Editors
 
 on:
   push:

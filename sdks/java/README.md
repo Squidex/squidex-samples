@@ -1,5 +1,7 @@
 # Squidex Java Library
 
+> This SDK is developed in [squidex-samples](https://github.com/Squidex/squidex-samples/tree/master/sdks/java). Please open issues and pull requests there. The repository with only this SDK is a read-only copy.
+
 [![Maven Central](https://img.shields.io/maven-central/v/io.squidex/squidex)](https://central.sonatype.com/artifact/io.squidex/squidex)
 
 The Squidex Java SDK provides convenient access to the Squidex API from Java. 

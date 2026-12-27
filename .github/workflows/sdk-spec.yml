@@ -1,0 +1,35 @@
+name: Mirror specification
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ master ]
+    paths:
+      - 'sdks/__spec/**'
+
+concurrency: sdk-spec
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v5
+      with:
+        persist-credentials: false
+
+    - uses: actions/setup-node@v5
+      with:
+        node-version: 24
+
+    - name: update mirror
+      env:
+        MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+      run: |
+        git config --global user.name 'github-actions[bot]'
+        git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+        git config --global credential.https://github.com.helper '!f() { echo username=x-access-token; echo "password=$MIRROR_TOKEN"; }; f'
+        node sdks/__scripts/src/mirror.ts spec
