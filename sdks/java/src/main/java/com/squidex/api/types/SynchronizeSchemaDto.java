@@ -426,14 +426,6 @@ public class SynchronizeSchemaDto {
           throw new IllegalArgumentException(String.format("The required field(s) %s in SynchronizeSchemaDto is not found in the empty JSON string", SynchronizeSchemaDto.openapiRequiredFields.toString()));
         }
       }
-
-      Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
-      // check to see if the JSON string contains additional fields
-      for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!SynchronizeSchemaDto.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `SynchronizeSchemaDto` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
-        }
-      }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the optional field `properties`
       if (jsonObj.get("properties") != null && !jsonObj.get("properties").isJsonNull()) {

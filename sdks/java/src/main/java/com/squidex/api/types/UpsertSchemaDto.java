@@ -380,14 +380,6 @@ public class UpsertSchemaDto {
           throw new IllegalArgumentException(String.format("The required field(s) %s in UpsertSchemaDto is not found in the empty JSON string", UpsertSchemaDto.openapiRequiredFields.toString()));
         }
       }
-
-      Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
-      // check to see if the JSON string contains additional fields
-      for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!UpsertSchemaDto.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `UpsertSchemaDto` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
-        }
-      }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the optional field `properties`
       if (jsonObj.get("properties") != null && !jsonObj.get("properties").isJsonNull()) {

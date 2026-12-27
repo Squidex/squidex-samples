@@ -189,14 +189,6 @@ public class ConfigureUIFieldsDto {
           throw new IllegalArgumentException(String.format("The required field(s) %s in ConfigureUIFieldsDto is not found in the empty JSON string", ConfigureUIFieldsDto.openapiRequiredFields.toString()));
         }
       }
-
-      Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
-      // check to see if the JSON string contains additional fields
-      for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!ConfigureUIFieldsDto.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `ConfigureUIFieldsDto` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
-        }
-      }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // ensure the optional json data is an array if present
       if (jsonObj.get("fieldsInLists") != null && !jsonObj.get("fieldsInLists").isJsonNull() && !jsonObj.get("fieldsInLists").isJsonArray()) {
