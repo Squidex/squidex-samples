@@ -113,7 +113,11 @@ public sealed class RulesSynchronizer(ILogger log) : ISynchronizer
             }
         }
 
-        await MapSchemaNamesToIdsAsync(session, models);
+        // New schemas do not exist if the changes are emulated.
+        if (!options.Emulate)
+        {
+            await MapSchemaNamesToIdsAsync(session, models);
+        }
 
         foreach (var newRule in models)
         {

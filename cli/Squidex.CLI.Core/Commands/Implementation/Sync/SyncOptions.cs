@@ -21,6 +21,8 @@ public sealed class SyncOptions
 
     public bool DeleteContents { get; set; }
 
+    public bool Emulate { get; set; }
+
     public bool ExportContributors { get; set; }
 
     public bool Recreate { get; set; }

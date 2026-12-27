@@ -141,7 +141,11 @@ public sealed class WorkflowsSynchronizer(ILogger log) : ISynchronizer
                 continue;
             }
 
-            MapSchemas(workflow, schemaMap);
+            // New schemas do not exist if the changes are emulated.
+            if (!options.Emulate)
+            {
+                MapSchemas(workflow, schemaMap);
+            }
 
             await log.DoSafeAsync($"Workflow '{workflow.Name}' updating", async () =>
             {

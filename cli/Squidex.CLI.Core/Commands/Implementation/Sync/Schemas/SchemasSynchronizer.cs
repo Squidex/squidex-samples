@@ -143,12 +143,12 @@ public sealed class SchemasSynchronizer(ILogger log) : ISynchronizer
         var models =
             GetSchemaFiles(sync.FileSystem)
                 .Select(x => sync.Read<SchemaModel>(x, log))
+                .Where(x => schemasByName.ContainsKey(x.Name))
                 .ToList();
 
         foreach (var model in models)
         {
             await model.Schema.MapReferencesAsync(schemaMap);
-            await model.Schema.MapFoldersAsync(sync.Folders, false);
 
             model.Schema.NoFieldDeletion |= !options.Delete;
             model.Schema.NoFieldRecreation |= !options.Recreate;
@@ -157,6 +157,8 @@ public sealed class SchemasSynchronizer(ILogger log) : ISynchronizer
 
             await log.DoVersionedAsync($"Schema {model.Name} updating", version, async () =>
             {
+                await model.Schema.MapFoldersAsync(sync.Folders, false);
+
                 var result = await session.Client.Schemas.PutSchemaSyncAsync(model.Name, model.Schema);
 
                 return result.Version;

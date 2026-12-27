@@ -43,7 +43,7 @@ public sealed class ContentsImporter(ISyncService sync, SyncOptions options, ISe
                     Jobs = [.. model.Contents.Select(x => x.ToUpsert(schemas, schemaMap, options.ContentAction))],
                 };
 
-                var results = await client.BulkUpdateAsync(request);
+                var results = options.Emulate ? [] : await client.BulkUpdateAsync(request);
 
                 await HandleResultsAsync(file, model, client, results, batchIndex);
             }
@@ -100,7 +100,7 @@ public sealed class ContentsImporter(ISyncService sync, SyncOptions options, ISe
             }
             else
             {
-                log.StepSkipped("Unknown Reason");
+                log.StepSkipped(options.Emulate ? "Emulated" : "Unknown Reason");
             }
 
             contentIndex++;
@@ -127,7 +127,7 @@ public sealed class ContentsImporter(ISyncService sync, SyncOptions options, ISe
 
     private async Task<IReadOnlySet<string>?> GetPartitionedFieldsAsync(string schemaName)
     {
-        if (options.Languages is not { Length: > 0 })
+        if (options.Emulate || options.Languages is not { Length: > 0 })
         {
             return null;
         }
@@ -166,7 +166,7 @@ public sealed class ContentsImporter(ISyncService sync, SyncOptions options, ISe
                 continue;
             }
 
-            await new ContentVersions(session.Client.DynamicContents(schemaName), log).DeleteOthersAsync(ids);
+            await new ContentVersions(session.Client.DynamicContents(schemaName), log, options.Emulate).DeleteOthersAsync(ids);
         }
     }
 }

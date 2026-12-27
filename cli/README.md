@@ -70,6 +70,14 @@ Nothing is deleted by default:
 | `--delete-contents` | Contents. Only use it with full exports. |
 | `--delete-assets`   | Assets. Only use it with full exports.   |
 
+Add `--emulate` to see what an import would do, without changing anything on the server:
+
+```bash
+sq sync in ./my-app --app my-app-staging --emulate
+```
+
+Each planned change is listed as `skipped: Emulated`. New entities are only listed as created. Most existing entities are listed as updated, even if they have not changed. With `--delete` and `--delete-assets`, roles and folders that are still in use are not listed, even if the import would make them unused.
+
 Choose parts of your app with `-t`, for example `sq sync out ./my-app -t schemas -t workflows`. `sq sync targets` lists all parts.
 
 ## Import and export content

@@ -11,6 +11,8 @@ namespace Squidex.CLI.Configuration;
 
 public sealed class GetOnlyHttpMessageHandler : DelegatingHandler
 {
+    private const string TokenUrl = "/identity-server/connect/token";
+
     protected override HttpResponseMessage Send(HttpRequestMessage request,
         CancellationToken cancellationToken)
     {
@@ -27,9 +29,15 @@ public sealed class GetOnlyHttpMessageHandler : DelegatingHandler
 
     private static void EnsureGetOnly(HttpRequestMessage request)
     {
+        // The access token is also needed to read the current state.
+        if (request.RequestUri?.AbsolutePath.EndsWith(TokenUrl, StringComparison.OrdinalIgnoreCase) == true)
+        {
+            return;
+        }
+
         if (request.Method != HttpMethod.Get)
         {
-            throw new CLIException("Emulated");
+            throw new EmulatedException();
         }
     }
 }

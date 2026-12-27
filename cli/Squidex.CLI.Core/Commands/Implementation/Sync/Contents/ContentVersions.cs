@@ -9,7 +9,7 @@ using Squidex.ClientLibrary;
 
 namespace Squidex.CLI.Commands.Implementation.Sync.Contents;
 
-public sealed class ContentVersions(IContentsClient<DynamicContent, DynamicData> client, ILogger log)
+public sealed class ContentVersions(IContentsClient<DynamicContent, DynamicData> client, ILogger log, bool emulate = false)
 {
     public async Task ResolvePublishedAsync(List<ContentModel> contents, Dictionary<string, string> schemaMap, QueryContext context)
     {
@@ -136,7 +136,7 @@ public sealed class ContentVersions(IContentsClient<DynamicContent, DynamicData>
             Jobs = jobs,
         };
 
-        var results = await client.BulkUpdateAsync(request);
+        var results = emulate ? [] : await client.BulkUpdateAsync(request);
 
         for (var i = 0; i < jobs.Count; i++)
         {
@@ -154,7 +154,7 @@ public sealed class ContentVersions(IContentsClient<DynamicContent, DynamicData>
             }
             else
             {
-                log.StepSkipped("Unknown Reason");
+                log.StepSkipped(emulate ? "Emulated" : "Unknown Reason");
             }
         }
     }

@@ -30,7 +30,7 @@ public abstract class SynchronizerTestBase : IDisposable
 
     protected ILogger Log { get; } = A.Fake<ILogger>();
 
-    protected Session Session { get; }
+    protected ISession Session { get; set; }
 
     protected SynchronizerTestBase()
     {

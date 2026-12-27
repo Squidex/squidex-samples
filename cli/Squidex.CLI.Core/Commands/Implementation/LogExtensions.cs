@@ -120,6 +120,12 @@ public static class LogExtensions
 
     public static void StepFailed(this ILogger log, Exception ex)
     {
+        if (ex is EmulatedException)
+        {
+            log.StepSkipped(ex.Message);
+            return;
+        }
+
         HandleException(ex, log.StepFailed);
     }
 

@@ -142,6 +142,12 @@ public sealed class AssetsSynchronizer(ILogger log) : ISynchronizer
                     await uploader.CompleteAsync();
                 }
 
+                // The other requests depend on the uploaded assets.
+                if (options.Emulate)
+                {
+                    continue;
+                }
+
                 // Use separate batches to not cause issues with older Squidex version.
                 var annotateBatch = new BulkUpdateAssetsDto
                 {

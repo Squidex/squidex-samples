@@ -56,7 +56,7 @@ public sealed partial class App
 
             await synchronizer.ImportAsync(arguments.Folder, arguments.ToOptions(), session);
 
-            log.Completed("Import from folder completed.");
+            log.Completed(arguments.Emulate ? "Import emulated. Nothing has been changed." : "Import from folder completed.");
         }
 
         [Command("describe", Description = "Describe the synced folder.")]
@@ -131,7 +131,7 @@ public sealed partial class App
             [Option("update-current-client", Description = "Also update the client that is used during the sync process.")]
             public bool UpdateCurrentClient { get; set; }
 
-            [Option("emulate", Description = "Use this flag to not make any updates and to emulate the changes.")]
+            [Option("emulate", Description = "Use this flag to list the planned changes without making them.")]
             public bool Emulate { get; set; }
 
             public SyncOptions ToOptions()
