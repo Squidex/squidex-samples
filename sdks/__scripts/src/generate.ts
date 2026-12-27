@@ -10,7 +10,11 @@ const GENERATORS = {
   php: { version: 'v7.9.0', generator: 'php', output: 'php' },
   java: { version: 'v7.9.0', generator: 'java', output: 'java' },
   python: { version: 'v7.22.0', generator: 'python', output: 'python' },
+  go: { version: 'v7.22.0', generator: 'go', output: 'go' },
 };
+
+const GO_IMAGE = 'golang:1.25';
+const GO_IMPORTS_VERSION = 'v0.38.0';
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,
@@ -33,19 +37,17 @@ for (const name of parseSdks(positionals)) {
   if (name === 'python') {
     improvePythonTypes(join(SDKS_FOLDER, name, 'squidex'));
   }
+
+  if (name === 'go') {
+    improveGoTypes(join(SDKS_FOLDER, name));
+    formatGo();
+  }
 }
 
 function generate(name: keyof typeof GENERATORS) {
   const { generator, output, version } = GENERATORS[name];
 
-  const args = ['run', '--rm', '-v', `${SDKS_FOLDER}:/local`];
-
-  // Without the user, the generated files belong to root on Linux.
-  if (process.getuid && process.getgid) {
-    args.push('--user', `${process.getuid()}:${process.getgid()}`);
-  }
-
-  args.push(`openapitools/openapi-generator-cli:${version}`, 'generate');
+  const args = ['generate'];
   args.push('-i', '/local/__generator/openapi.json');
   args.push('-g', generator);
   args.push('-c', `/local/${name}/openapi-config.yml`);
@@ -55,7 +57,7 @@ function generate(name: keyof typeof GENERATORS) {
   const folder = join(SDKS_FOLDER, output);
   const filesBefore = getGeneratedFiles(folder);
 
-  execute('docker', args, SDKS_FOLDER);
+  executeDocker(`openapitools/openapi-generator-cli:${version}`, args);
 
   // The generator does not delete the files of types that have been removed from the API.
   const files = new Set(getGeneratedFiles(folder));
@@ -80,6 +82,42 @@ function improvePythonTypes(folder: string) {
 
     writeFileSync(path, code);
   }
+}
+
+function improveGoTypes(folder: string) {
+  for (const file of readdirSync(folder).filter((x) => /^model_.*\.go$/.test(x))) {
+    const path = join(folder, file);
+
+    let code = readFileSync(path, 'utf8')
+      // The generator ignores that these values can be null.
+      .replace(/\bDefaultValues map\[string\](bool|float64|time\.Time)/, 'DefaultValues map[string]*$1');
+
+    if (file === 'model_content_dto.go') {
+      // The type of the data depends on the schema, therefore it is decoded later.
+      code = code.replace(/\bData interface\{\}/, 'Data json.RawMessage');
+    }
+
+    writeFileSync(path, code);
+  }
+}
+
+function formatGo() {
+  const command = `cd /local/go && gofmt -w -r 'interface{} -> any' *.go && go run golang.org/x/tools/cmd/goimports@${GO_IMPORTS_VERSION} -w .`;
+
+  // This also adds the missing imports.
+  executeDocker(GO_IMAGE, ['sh', '-c', command]);
+}
+
+function executeDocker(image: string, args: string[]) {
+  // The home folder is needed for the cache of Go.
+  const options = ['--rm', '-v', `${SDKS_FOLDER}:/local`, '-e', 'HOME=/tmp'];
+
+  // Without the user, the generated files belong to root on Linux.
+  if (process.getuid && process.getgid) {
+    options.push('--user', `${process.getuid()}:${process.getgid()}`);
+  }
+
+  execute('docker', ['run', ...options, image, ...args], SDKS_FOLDER);
 }
 
 function getGeneratedFiles(folder: string) {

@@ -1,0 +1,19 @@
+{{#description}}
+// {{{.}}}
+{{/description}}
+type {{classname}} struct {
+{{#allVars}}
+{{^isDiscriminator}}
+{{#description}}
+	// {{{.}}}
+{{/description}}
+{{#deprecated}}
+{{#description}}
+	//
+{{/description}}
+	// Deprecated: Do not use this property for new code.
+{{/deprecated}}
+	{{name}} {{>type_optional}} `json:"{{{baseName}}}{{^required}},omitzero{{/required}}"`
+{{/isDiscriminator}}
+{{/allVars}}
+}

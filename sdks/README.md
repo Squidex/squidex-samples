@@ -7,6 +7,7 @@
 | `php`        | `php-v1.2.3`         | `php/VERSION`                  | Packagist     | [sdk-php](https://github.com/Squidex/sdk-php)          |
 | `java`       | `java-v1.2.3`        | `java/build.gradle`            | Maven Central | [sdk-java](https://github.com/Squidex/sdk-java)        |
 | `python`     | `python-v1.2.3`      | `python/pyproject.toml`        | PyPI          | [sdk-python](https://github.com/Squidex/sdk-python)    |
+| `go`         | `go-v1.2.3`          | `go/VERSION`                   | pkg.go.dev    | [sdk-go](https://github.com/Squidex/sdk-go)            |
 
 The other folders are not SDKs:
 
@@ -81,9 +82,17 @@ The Python tests also run without a local Python, in the network of the proxy:
 docker run --rm --network container:squidex-sdks-squidex_proxy1-1 -e CONFIG__SERVER__URL=http://localhost:8080 -v ./python:/sdk -w /sdk python:3.13 sh -c "pip install -q -e .[dev] && mypy && pytest"
 ```
 
+The same for Go:
+
+```
+docker run --rm --network container:squidex-sdks-squidex_proxy1-1 -e CONFIG__SERVER__URL=http://localhost:8080 -v ./go:/sdk -w /sdk golang:1.25 sh -c "go vet ./... && go test ./..."
+```
+
 ## Mirrors
 
-The mirror repositories are read-only copies. Each release replaces their content and creates a tag with the plain version, for example `1.3.0`. Packagist reads the PHP versions from these tags.
+The mirror repositories are read-only copies. Each release replaces their content and creates a tag with the plain version, for example `1.3.0`. Packagist reads the PHP versions from these tags. The tags for Go start with a `v`, for example `v1.3.0`, because Go only accepts this format.
+
+Go expects a new module path for each major version from 2 on. Before you release such a version, add it to the path in `go/go.mod` and the documentation, for example `github.com/squidex/sdk-go/v2`.
 
 To update only the README of a mirror without a release, run this command with your own GitHub login:
 
@@ -97,7 +106,7 @@ The mirror of the specification has no versions. The workflow **Mirror specifica
 
 | Setting                                | Purpose                                                                                                          |
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Secret `MIRROR_TOKEN`                  | Fine-grained token with write access to contents and workflows of the six mirrors                                |
+| Secret `MIRROR_TOKEN`                  | Fine-grained token with write access to contents and workflows of the seven mirrors                                |
 | Secret `NUGET_USER`                    | NuGet user for trusted publishing with the workflow `sdk.yml`                                                    |
 | Trusted publisher on npm               | Repository `Squidex/squidex-samples`, workflow `sdk.yml`                                                         |
 | Trusted publisher on PyPI              | Project `squidex`, repository `Squidex/squidex-samples`, workflow `sdk.yml`, no environment                      |

@@ -15,6 +15,7 @@
 | PHP        | [Packagist](https://packagist.org/packages/squidex/squidex)               | [sdk-php](https://github.com/Squidex/sdk-php)       |
 | Java       | [Maven Central](https://central.sonatype.com/artifact/io.squidex/squidex) | [sdk-java](https://github.com/Squidex/sdk-java)     |
 | Python     | [PyPI](https://pypi.org/project/squidex/)                                 | [sdk-python](https://github.com/Squidex/sdk-python) |
+| Go         | [pkg.go.dev](https://pkg.go.dev/github.com/squidex/sdk-go)                | [sdk-go](https://github.com/Squidex/sdk-go)         |
 
 ## Contributing
 

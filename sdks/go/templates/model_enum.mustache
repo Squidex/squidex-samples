@@ -1,0 +1,12 @@
+{{#description}}
+// {{{.}}}
+{{/description}}
+type {{classname}} {{dataType}}
+
+const (
+{{#allowableValues}}
+{{#enumVars}}
+	{{classname}}{{#lambda.pascalcase}}{{{value}}}{{/lambda.pascalcase}} {{classname}} = {{{value}}}
+{{/enumVars}}
+{{/allowableValues}}
+)

@@ -24,7 +24,13 @@
       "Bash(npm test:*)",
       "Bash(composer install:*)",
       "Bash(vendor/bin/phpunit:*)",
-      "Bash(bash ./gradlew test:*)"
+      "Bash(bash ./gradlew test:*)",
+      "Bash(pip install -e .[dev])",
+      "Bash(mypy:*)",
+      "Bash(pytest:*)",
+      "Bash(gofmt:*)",
+      "Bash(go vet:*)",
+      "Bash(go test:*)"
     ]
   }
 }

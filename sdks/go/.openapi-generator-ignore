@@ -1,0 +1,14 @@
+# These files are written by hand or not needed.
+.gitignore
+.travis.yml
+README.md
+api/
+client.go
+configuration.go
+git_push.sh
+go.mod
+go.sum
+response.go
+utils.go
+# Abstract classes between a union and its types.
+model_*_base_event_dto.go

@@ -1,7 +1,7 @@
 import { appendFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { readOutput } from './process.ts';
-import { getVersion, parseSdks, SDK_NAMES, type SdkName, SDKS } from './sdks.ts';
+import { getMirrorTag, getVersion, parseSdks, SDK_NAMES, type SdkName, SDKS } from './sdks.ts';
 
 const { positionals, values } = parseArgs({ allowPositionals: true, options: { tag: { type: 'string' } } });
 
@@ -34,7 +34,8 @@ function planNewVersions(names: SdkName[]) {
 
   return names.map(createRelease).filter(({ mirror, name, tag, version }) => {
     // Versions from the time before the SDKs were moved exist only in the mirrors.
-    const isReleased = tags.has(tag.toLowerCase()) || getTags(`https://github.com/Squidex/${mirror}.git`).has(version.toLowerCase());
+    const isReleased =
+      tags.has(tag.toLowerCase()) || getTags(`https://github.com/Squidex/${mirror}.git`).has(getMirrorTag(name).toLowerCase());
     if (isReleased) {
       console.error(`${name} ${version} has already been released.`);
     }

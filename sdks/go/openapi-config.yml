@@ -1,0 +1,20 @@
+globalProperties:
+  apiDocs: false
+  apiTests: false
+  modelDocs: false
+  modelTests: false
+
+additionalProperties:
+  hideGenerationTimestamp: true
+  packageName: squidex
+
+typeMappings:
+  number: float64
+
+removeOperationIdPrefix: true
+
+operationIdNameMappings:
+  ContentsShared_GetGraphQL: GetGraphQL
+  ContentsShared_GetGraphQLBatch: GetGraphQLBatch
+  ContentsShared_PostGraphQL: PostGraphQL
+  ContentsShared_PostGraphQLBatch: PostGraphQLBatch

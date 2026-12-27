@@ -5,6 +5,7 @@ import { bumpVersion } from './versions.ts';
 interface Sdk {
   tagPrefix: string;
   mirror: string;
+  mirrorTagPrefix?: string;
   versionFile: string;
   // The groups are the text before the version, the version and the text after it.
   versionPattern: RegExp;
@@ -43,6 +44,14 @@ export const SDKS = {
     versionFile: 'python/pyproject.toml',
     versionPattern: /^(version = ")([^"]+)(")/m,
   },
+  go: {
+    tagPrefix: 'go-v',
+    mirror: 'sdk-go',
+    // Go reads the versions from the tags of the mirror and only accepts this format.
+    mirrorTagPrefix: 'v',
+    versionFile: 'go/VERSION',
+    versionPattern: /^()(\S+)()/,
+  },
 } satisfies Record<string, Sdk>;
 
 export type SdkName = keyof typeof SDKS;
@@ -75,6 +84,12 @@ export function getVersion(name: SdkName) {
   }
 
   return version;
+}
+
+export function getMirrorTag(name: SdkName) {
+  const { mirrorTagPrefix = '' }: Sdk = SDKS[name];
+
+  return `${mirrorTagPrefix}${getVersion(name)}`;
 }
 
 export function changeVersion(name: SdkName, change: string) {

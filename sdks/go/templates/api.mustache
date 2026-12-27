@@ -1,0 +1,71 @@
+{{>partial_header}}
+package {{packageName}}
+
+{{#operations}}
+type {{classname}} struct {
+	client *Client
+}
+{{#operation}}
+
+{{#hasOptionalParams}}
+// {{baseName}}{{operationId}}Options contains the optional parameters of [{{classname}}.{{operationId}}].
+type {{baseName}}{{operationId}}Options struct {
+{{#allParams}}
+{{^required}}
+{{^isBodyParam}}
+{{#description}}
+	// {{{.}}}
+{{/description}}
+	{{vendorExtensions.x-export-param-name}} {{#isFile}}*File{{/isFile}}{{^isFile}}{{^isContainer}}*{{/isContainer}}{{{dataType}}}{{/isFile}}
+{{/isBodyParam}}
+{{/required}}
+{{/allParams}}
+}
+
+{{/hasOptionalParams}}
+// {{operationId}}: {{{summary}}}
+{{#isDeprecated}}
+//
+// Deprecated: Do not use this endpoint for new code.
+{{/isDeprecated}}
+func (a *{{classname}}) {{operationId}}(ctx context.Context{{#allParams}}{{#isBodyParam}}, {{paramName}} {{{dataType}}}{{/isBodyParam}}{{^isBodyParam}}{{#required}}, {{paramName}} {{#isFile}}File{{/isFile}}{{^isFile}}{{{dataType}}}{{/isFile}}{{/required}}{{/isBodyParam}}{{/allParams}}{{#hasOptionalParams}}, options *{{baseName}}{{operationId}}Options{{/hasOptionalParams}}) {{#returnType}}({{#isResponseFile}}io.ReadCloser{{/isResponseFile}}{{^isResponseFile}}{{>return_type}}{{/isResponseFile}}, error){{/returnType}}{{^returnType}}error{{/returnType}} {
+	r := newRequest(http.Method{{httpMethod}}, "{{{path}}}")
+{{#hasOptionalParams}}
+	if options == nil {
+		options = &{{baseName}}{{operationId}}Options{}
+	}
+
+{{/hasOptionalParams}}
+{{#pathParams}}
+	r.setPath("{{{baseName}}}", {{paramName}})
+{{/pathParams}}
+{{#queryParams}}
+	r.addQuery("{{{baseName}}}", {{^required}}options.{{vendorExtensions.x-export-param-name}}{{/required}}{{#required}}{{paramName}}{{/required}})
+{{/queryParams}}
+{{#headerParams}}
+	r.setHeader("{{{baseName}}}", {{^required}}options.{{vendorExtensions.x-export-param-name}}{{/required}}{{#required}}{{paramName}}{{/required}})
+{{/headerParams}}
+{{#formParams}}
+	r.addForm("{{{baseName}}}", {{^required}}options.{{vendorExtensions.x-export-param-name}}{{/required}}{{#required}}{{paramName}}{{/required}})
+{{/formParams}}
+{{#bodyParam}}
+	r.body = {{paramName}}
+{{/bodyParam}}
+{{#returnType}}
+{{#isResponseFile}}
+
+	return a.client.download(ctx, r)
+{{/isResponseFile}}
+{{^isResponseFile}}
+
+	return send[{{>return_type}}](ctx, a.client, r)
+{{/isResponseFile}}
+{{/returnType}}
+{{^returnType}}
+
+	_, err := send[any](ctx, a.client, r)
+	return err
+{{/returnType}}
+}
+{{/operation}}
+{{/operations}}

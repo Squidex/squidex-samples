@@ -7,7 +7,7 @@ on:
         description: 'SDK to release. All releases every SDK with a new version.'
         type: choice
         default: all
-        options: [all, dotnet, typescript, php, java, python]
+        options: [all, dotnet, typescript, php, java, python, go]
       dry_run:
         description: 'Only build and test, do not publish anything.'
         type: boolean
@@ -19,6 +19,7 @@ on:
       - 'php-v*'
       - 'java-v*'
       - 'python-v*'
+      - 'go-v*'
 
 concurrency: sdk-release
 
@@ -173,7 +174,7 @@ jobs:
         packages-dir: sdks/python/dist
         skip-existing: true
 
-    # Packagist reads the PHP versions from the tags of the mirror.
+    # Packagist and Go read the versions from the tags of the mirror.
     - name: update mirror
       env:
         MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
@@ -183,6 +184,11 @@ jobs:
         git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
         git config --global credential.https://github.com.helper '!f() { echo username=x-access-token; echo "password=$MIRROR_TOKEN"; }; f'
         node sdks/__scripts/src/mirror.ts "$SDK"
+
+    # The first request adds the version to pkg.go.dev.
+    - name: publish to pkg.go.dev
+      if: matrix.name == 'go'
+      run: curl -sSf --retry 5 --retry-all-errors "https://proxy.golang.org/github.com/squidex/sdk-go/@v/v$VERSION.info"
 
     - name: create GitHub release
       env:

@@ -33,5 +33,12 @@
         "documentation": "https://docs.squidex.io/02-documentation/software-development-kits/python",
         "instructions": "### Install the SDK\n\nThe SDK is available on [PyPI](https://pypi.org/project/squidex/). You can install it with:\n\n```\npip install squidex\n```\n\n### Create a client\n\n```python\nfrom squidex import SquidexClient\n\nclient = SquidexClient(\n    app_name=\"<APP_NAME>\",\n    client_id=\"<CLIENT_ID>\",\n    client_secret=\"<CLIENT_SECRET>\",\n    url=\"<URL>\",\n)\n```\n\nThe URL is optional if you are using Squidex Cloud.",
         "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\">\n    <rect width=\"128\" height=\"128\" fill=\"#3776ab\" rx=\"6\" />\n    <text x=\"64\" y=\"86\" fill=\"#ffd43b\" font-family=\"sans-serif\" font-size=\"64\" font-weight=\"bold\" text-anchor=\"middle\">Py</text>\n</svg>"
+    },
+    "go": {
+        "name": "Go",
+        "repository": "https://github.com/Squidex/squidex-samples/tree/master/sdks/go",
+        "documentation": "https://docs.squidex.io/02-documentation/software-development-kits/go",
+        "instructions": "### Install the SDK\n\nThe SDK is available on [pkg.go.dev](https://pkg.go.dev/github.com/squidex/sdk-go). You can install it with:\n\n```\ngo get github.com/squidex/sdk-go\n```\n\n### Create a client\n\n```go\nimport squidex \"github.com/squidex/sdk-go\"\n\nclient, err := squidex.NewClient(squidex.Options{\n    AppName:      \"<APP_NAME>\",\n    ClientID:     \"<CLIENT_ID>\",\n    ClientSecret: \"<CLIENT_SECRET>\",\n    URL:          \"<URL>\",\n})\n```\n\nThe URL is optional if you are using Squidex Cloud.",
+        "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\">\n    <rect width=\"128\" height=\"128\" fill=\"#00add8\" rx=\"6\" />\n    <text x=\"64\" y=\"86\" fill=\"#ffffff\" font-family=\"sans-serif\" font-size=\"64\" font-weight=\"bold\" text-anchor=\"middle\">Go</text>\n</svg>"
     }
 }

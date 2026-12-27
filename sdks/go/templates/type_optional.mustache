@@ -1,0 +1,1 @@
+{{^isContainer}}{{^isAnyType}}{{^required}}*{{/required}}{{#required}}{{#isNullable}}*{{/isNullable}}{{/required}}{{/isAnyType}}{{/isContainer}}{{#vendorExtensions.x-go-base-type}}{{{.}}}{{/vendorExtensions.x-go-base-type}}{{^vendorExtensions.x-go-base-type}}{{{dataType}}}{{/vendorExtensions.x-go-base-type}}

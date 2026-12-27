@@ -45,7 +45,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sdk: ${{ fromJSON(inputs.sdks || '["dotnet", "typescript", "php", "java", "python"]') }}
+        sdk: ${{ fromJSON(inputs.sdks || '["dotnet", "typescript", "php", "java", "python", "go"]') }}
 
     env:
       CONFIG__WAIT: 60
@@ -116,6 +116,21 @@ jobs:
         pip install -e .[dev]
         mypy
         pytest
+
+    - name: setup go
+      if: matrix.sdk == 'go'
+      uses: actions/setup-go@v6
+      with:
+        go-version-file: sdks/go/go.mod
+        cache: false
+
+    - name: test go
+      if: matrix.sdk == 'go'
+      working-directory: sdks/go
+      run: |
+        test -z "$(gofmt -l .)" || (gofmt -d . && exit 1)
+        go vet ./...
+        go test -race ./...
 
     - name: show Squidex logs
       if: failure() && matrix.sdk != 'dotnet'

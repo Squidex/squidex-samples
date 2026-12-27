@@ -3,14 +3,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { readOutput } from './process.ts';
-import { getVersion, parseSdk, SDKS, SDKS_FOLDER } from './sdks.ts';
+import { getMirrorTag, getVersion, parseSdk, SDKS, SDKS_FOLDER } from './sdks.ts';
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,
   options: { 'dry-run': { type: 'boolean' }, readme: { type: 'boolean' }, url: { type: 'string' } },
 });
 
-const { folder, mirror, version } = getSource(positionals[0]);
+const { folder, mirror, tag, version } = getSource(positionals[0]);
 const message = version ? `Release ${version}` : 'Update specification';
 
 const source = join(SDKS_FOLDER, folder);
@@ -21,11 +21,11 @@ readOutput('git', ['clone', '--quiet', values.url ?? `https://github.com/Squidex
 if (values.readme) {
   cpSync(join(source, 'README.md'), join(target, 'README.md'));
   publish('Update README');
-} else if (version && git('tag', '--list', version)) {
-  console.log(`${mirror} already has the tag ${version}.`);
+} else if (tag && git('tag', '--list', tag)) {
+  console.log(`${mirror} already has the tag ${tag}.`);
 } else {
   replaceContent();
-  publish(message, version);
+  publish(message, tag);
 }
 
 function getSource(name: string | undefined) {
@@ -36,7 +36,7 @@ function getSource(name: string | undefined) {
 
   const sdk = parseSdk(name);
 
-  return { folder: sdk, mirror: SDKS[sdk].mirror, version: getVersion(sdk) };
+  return { folder: sdk, mirror: SDKS[sdk].mirror, tag: getMirrorTag(sdk), version: getVersion(sdk) };
 }
 
 function publish(message: string, tag?: string) {

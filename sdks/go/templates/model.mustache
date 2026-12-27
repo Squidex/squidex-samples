@@ -1,0 +1,23 @@
+{{>partial_header}}
+package {{packageName}}
+
+{{#models}}
+{{#model}}
+{{#isEnum}}
+{{>model_enum}}
+{{/isEnum}}
+{{^isEnum}}
+{{#hasChildren}}
+{{#discriminator}}
+{{>model_union}}
+{{/discriminator}}
+{{^discriminator}}
+{{>model_simple}}
+{{/discriminator}}
+{{/hasChildren}}
+{{^hasChildren}}
+{{>model_simple}}
+{{/hasChildren}}
+{{/isEnum}}
+{{/model}}
+{{/models}}

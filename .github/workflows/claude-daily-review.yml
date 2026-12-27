@@ -64,6 +64,17 @@ jobs:
           java-version: '11'
           distribution: microsoft
 
+      - uses: actions/setup-python@v6
+        if: steps.focus.outputs.area == 'sdks'
+        with:
+          python-version: '3.13'
+
+      - uses: actions/setup-go@v6
+        if: steps.focus.outputs.area == 'sdks'
+        with:
+          go-version-file: sdks/go/go.mod
+          cache: false
+
       - name: Start Squidex for the SDK tests
         if: steps.focus.outputs.area == 'sdks'
         run: docker compose -f sdks/__scripts/docker-compose.yml up -d
@@ -79,7 +90,7 @@ jobs:
             and custom editors for Squidex).
             Today's focus area is: ${{ steps.focus.outputs.area }}
             - cli      = `cli` (.NET command line tool)
-            - sdks     = `sdks` (.NET, TypeScript, PHP and Java SDKs and their scripts)
+            - sdks     = `sdks` (.NET, TypeScript, PHP, Java, Python and Go SDKs and their scripts)
             - starters = `starters` (websites that people copy for their own projects)
             - editors  = `editors` (custom editors, used by customers in production)
             Only look at and change code in today's focus area. Never change `old`.
@@ -114,6 +125,8 @@ jobs:
                  - typescript: `npm ci`, `npm run build` and `npm test`.
                  - php: `composer install` and `vendor/bin/phpunit`.
                  - java: `bash ./gradlew test`.
+                 - python: `pip install -e .[dev]`, `mypy` and `pytest`.
+                 - go: `gofmt -l .`, `go vet ./...` and `go test ./...`.
                  - __scripts: `npm ci`, `npm run lint` and `npm test`.
                - starters: `npm ci`, `npm run lint`, `npm run format:check` and `npm run typecheck`, or `dotnet csharpier check .` and `dotnet build`.
                - editors: `npm ci` and `npm run build-editor` for markdown and richtext.

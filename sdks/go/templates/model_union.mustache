@@ -1,0 +1,47 @@
+// {{classname}} contains one of the types that implement {{classname}}Value.
+type {{classname}} struct {
+	Value {{classname}}Value
+}
+
+// {{classname}}Value is implemented by the following types. If the server is newer than the SDK, the value can also be [*UnknownValue].
+{{#discriminator.mappedModels}}
+{{#explicitMapping}}
+//   - [*{{modelName}}]
+{{/explicitMapping}}
+{{/discriminator.mappedModels}}
+type {{classname}}Value interface {
+	type{{classname}}() string
+}
+
+{{#discriminator.mappedModels}}
+{{#explicitMapping}}
+func (*{{modelName}}) type{{classname}}() string { return "{{{mappingName}}}" }
+{{/explicitMapping}}
+{{/discriminator.mappedModels}}
+func (u *UnknownValue) type{{classname}}() string { return u.Type }
+
+func (u {{classname}}) MarshalJSON() ([]byte, error) {
+	if u.Value == nil {
+		return []byte("null"), nil
+	}
+
+	return marshalUnion("{{{discriminator.propertyBaseName}}}", u.Value.type{{classname}}(), u.Value)
+}
+
+func (u *{{classname}}) UnmarshalJSON(data []byte) error {
+	value, err := unmarshalUnion("{{{discriminator.propertyBaseName}}}", data, func(name string) {{classname}}Value {
+		switch name {
+{{#discriminator.mappedModels}}
+{{#explicitMapping}}
+		case "{{{mappingName}}}":
+			return &{{modelName}}{}
+{{/explicitMapping}}
+{{/discriminator.mappedModels}}
+		default:
+			return &UnknownValue{Type: name}
+		}
+	})
+
+	u.Value = value
+	return err
+}
