@@ -98,6 +98,11 @@ jobs:
                public types, methods, parameters, commands, options or editor files. Do not
                add new required parameters. If the problem can only be fixed with a breaking
                change, pick another problem instead.
+               A starter can exist for several frameworks and there is an SDK for each
+               language. Check whether the other versions of the starter or the other SDKs
+               have the same problem and fix it in all of them, if possible. If this would
+               exceed the size limit or a version cannot be fixed, list the missing ones in
+               the PR description.
                Never edit generated code. Change the templates instead and describe in the
                PR that the SDK must be generated again. Do not change the versions of the
                SDKs, the files in `sdks/__spec` or the workflows.
