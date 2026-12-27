@@ -1,0 +1,94 @@
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource/young-serif';
+@import 'tailwindcss';
+@plugin 'daisyui' {
+    themes: false;
+}
+
+@plugin 'daisyui/theme' {
+    name: 'compose';
+    default: true;
+    color-scheme: light;
+    --color-base-100: #fbfcfb;
+    --color-base-200: #eef2f0;
+    --color-base-300: #d8dfdb;
+    --color-base-content: #1b2823;
+    --color-primary: #1d5a45;
+    --color-primary-content: #f4faf7;
+    --color-secondary: #87492b;
+    --color-secondary-content: #fdf6f2;
+    --color-accent: #2a7f83;
+    --color-accent-content: #f1fbfb;
+    --color-neutral: #24332d;
+    --color-neutral-content: #eaf1ed;
+    --color-info: #2c6c92;
+    --color-info-content: #f2f9fd;
+    --color-success: #2c7048;
+    --color-success-content: #f2fbf5;
+    --color-warning: #e2b04a;
+    --color-warning-content: #2e2208;
+    --color-error: #ab3326;
+    --color-error-content: #fff5f3;
+    --radius-selector: 1rem;
+    --radius-field: 0.25rem;
+    --radius-box: 0.25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+}
+
+@theme {
+    --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+    --font-display: 'Young Serif', Georgia, serif;
+}
+
+@layer base {
+    body {
+        @apply text-[1.0625rem] leading-relaxed;
+    }
+}
+
+@utility container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+@utility heading {
+    @apply font-display leading-tight text-balance;
+}
+
+/* Used by the components of the page builder. Inside of columns they have no own padding. */
+@utility section {
+    @apply container-page py-10;
+}
+
+@layer components {
+    .text-content {
+        @apply text-lg;
+
+        h2 {
+            @apply heading mt-8 mb-3 text-3xl first:mt-0;
+        }
+
+        h3 {
+            @apply heading mt-6 mb-2 text-2xl first:mt-0;
+        }
+
+        p,
+        ul,
+        ol {
+            @apply mb-4 last:mb-0;
+        }
+
+        ul {
+            @apply list-disc pl-6;
+        }
+
+        ol {
+            @apply list-decimal pl-6;
+        }
+
+        a {
+            @apply link;
+        }
+    }
+}

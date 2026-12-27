@@ -26,7 +26,7 @@ The SDKs are developed and released here. Read [how it works](sdks/README.md).
 
 ## Starters
 
-Complete websites that you can use as a starting point for your project.
+Complete projects that you can use as a starting point.
 
 <table>
     <tr>
@@ -73,6 +73,37 @@ Complete websites that you can use as a starting point for your project.
             <p><a href="starters/profile/nextjs">Next.js</a> · <a href="starters/profile/react">React</a> · <a href="starters/profile/angular">Angular</a> · <a href="starters/profile/vue">Vue</a> · <a href="starters/profile/csharp-controller">ASP.NET Core MVC</a> · <a href="starters/profile/csharp-pages">ASP.NET Core Razor Pages</a></p>
         </td>
     </tr>
+    <tr>
+        <td width="50%">
+            <a href="starters/compose"><img src="starters/compose/screenshot.jpg" alt="Screenshot of the compose starter" /></a>
+        </td>
+        <td valign="top">
+            <h3><a href="starters/compose">Compose</a></h3>
+            <p>Landing pages that editors build with drag and drop inside of Squidex.</p>
+            <ul>
+                <li>Page builder as custom editor, based on Puck</li>
+                <li>Same components in the editor and on the website</li>
+                <li>Hotels and photos from the dialogs of Squidex</li>
+                <li>Script that keeps references up to date</li>
+                <li>Page and references with one GraphQL query</li>
+            </ul>
+            <p><a href="starters/compose/react">React</a></p>
+        </td>
+    </tr>
+    <tr>
+        <td width="50%">
+            <a href="starters/editor"><img src="starters/editor/screenshot.jpg" alt="Screenshot of the editor starter" /></a>
+        </td>
+        <td valign="top">
+            <h3><a href="starters/editor">Editor</a></h3>
+            <p>Minimal custom editor for your own ideas.</p>
+            <ul>
+                <li>Value, validation and disabled state</li>
+                <li>Light and dark theme</li>
+            </ul>
+            <p><a href="starters/editor/angular">Angular</a></p>
+        </td>
+    </tr>
 </table>
 
 ## Custom Editors
@@ -90,6 +121,6 @@ These samples are not maintained anymore. Use the [starters](#starters) for new 
 
 * .NET: [Blog](old/dotnet/Sample.Blog), [Browser client](old/dotnet/Sample.Jscript), [Localize integration](old/dotnet/Integration.Localize)
 * Next.js: [Blog](old/nextjs/sample-blog)
-* React: [Blog](old/react/sample-blog), [Hotels](old/react/sample-hotels), [Compose](old/react/sample-compose), [GraphQL codegen](old/react/sample-graphql-codegen)
-* Angular: [Blog](old/angular/sample-blog), [Editor](old/angular/editor)
+* React: [Blog](old/react/sample-blog), [Hotels](old/react/sample-hotels), [GraphQL codegen](old/react/sample-graphql-codegen)
+* Angular: [Blog](old/angular/sample-blog)
 * Vue.js: [Blog](old/vue/sample-blog)

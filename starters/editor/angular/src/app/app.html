@@ -1,0 +1,10 @@
+<input
+    #input
+    aria-label="Value"
+    [disabled]="field.isDisabled()"
+    [value]="field.value()"
+    (blur)="field.touch()"
+    (input)="field.changeValue(input.value)"
+/>
+
+<p>{{ field.value().length }} characters</p>
