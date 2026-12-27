@@ -68,6 +68,34 @@ created, err := squidex.ContentsOf[Post](client, "blog").Create(ctx, post, &squi
 
 Use `Headers` to send additional headers with each request and `HTTPClient` to configure a timeout or a proxy. Without it, only the context limits the duration of a request.
 
+GraphQL returns contents with their references in one request:
+
+```go
+type Result struct {
+	Posts []struct {
+		FlatData struct {
+			Title string `json:"title"`
+		} `json:"flatData"`
+	} `json:"posts"`
+}
+
+query := "query($top: Int!) { posts: queryBlogContents(top: $top) { flatData { title } } }"
+variables := map[string]any{"top": 5}
+
+result, err := squidex.GraphQL[Result](ctx, client, query, variables, &squidex.ContentsPostGraphQLOptions{
+	Languages: squidex.Ptr("en"),
+})
+if err != nil {
+	return err
+}
+
+for _, post := range result.Posts {
+	fmt.Println(post.FlatData.Title)
+}
+```
+
+Errors in the query are returned as `*squidex.GraphQLError`. Set `Unpublished` to get drafts.
+
 ## Fields, triggers and flow steps
 
 There is one struct for each type of field, rule trigger and flow step. The type is set automatically:

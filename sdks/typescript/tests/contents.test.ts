@@ -69,4 +69,31 @@ describe("Contents", () => {
         expect(content.lastModifiedBy).toBeDefined();
         expect(content.status).toEqual("Draft");
     });
+
+    it("should query with graphql", async () => {
+        // The language already exists, if the tests have been executed before.
+        await client.apps.postLanguage({ language: "de" }).catch(() => {});
+
+        const number = Date.now();
+
+        await client.schemas.postSchema({
+            name: `graphql${number}`,
+            fields: [{ name: "title", partitioning: "language", properties: { fieldType: "String" } }],
+            isPublished: true,
+        });
+
+        const data = { title: { en: "Hello", de: "Hallo" } };
+        const createdContent = await client.contents.postContent(`graphql${number}`, data);
+
+        const body = {
+            query: `query($id: String!) { item: findGraphql${number}Content(id: $id) { flatData { title } } }`,
+            variables: { id: createdContent.id },
+        };
+
+        const published = await client.contents.postGraphQL({ body });
+        expect(published.data.item).toBeNull();
+
+        const draft = await client.contents.postGraphQL({ body, languages: "de", unpublished: true });
+        expect(draft.data.item.flatData.title).toEqual("Hallo");
+    });
 });

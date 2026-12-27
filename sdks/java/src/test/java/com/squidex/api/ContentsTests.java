@@ -1,5 +1,6 @@
 package com.squidex.api;
 
+import com.squidex.api.core.ApiException;
 import com.squidex.api.types.*;
 
 import org.junit.jupiter.api.BeforeAll;
@@ -85,5 +86,49 @@ public class ContentsTests extends TestBase {
         assertNotNull(contentItem.getLastModified());
         assertNotNull(contentItem.getLastModifiedBy());
         assertEquals("Draft", contentItem.getStatus());
+    }
+
+    @Test
+    public void should_query_with_graphql() {
+        createLanguage("de");
+
+        String id = String.valueOf(System.nanoTime());
+
+        CreateSchemaDto request = new CreateSchemaDto()
+            .name("graphql" + id)
+            .fields(Collections.singletonList(
+                new UpsertSchemaFieldDto()
+                    .name("title")
+                    .partitioning("language")
+                    .properties(new StringFieldPropertiesDto())))
+            .isPublished(true);
+
+        client.schemas().postSchema(request).execute();
+
+        Map<String, Map<String, Object>> dataItem = Map.of("title", Map.of("en", "Hello", "de", "Hallo"));
+        ContentDto createdContent = client.contents().postContent(request.getName(), dataItem).execute();
+
+        Map<String, Object> query = Map.of(
+            "query", "query($id: String!) { item: findGraphql" + id + "Content(id: $id) { flatData { title } } }",
+            "variables", Map.of("id", createdContent.getId())
+        );
+
+        Object published = client.contents().postGraphQL().body(query).execute();
+        assertEquals(Collections.singletonMap("data", Collections.singletonMap("item", null)), withoutExtensions(published));
+
+        Object draft = client.contents().postGraphQL().body(query).languages("de").unpublished(true).execute();
+        assertEquals(Map.of("data", Map.of("item", Map.of("flatData", Map.of("title", "Hallo")))), withoutExtensions(draft));
+    }
+
+    private static Map<String, Object> withoutExtensions(Object result) {
+        return Collections.singletonMap("data", ((Map<String, Object>) result).get("data"));
+    }
+
+    private static void createLanguage(String language) {
+        try {
+            client.apps().postLanguage(new AddLanguageDto().language(language)).execute();
+        } catch (ApiException e) {
+            // The language already exists, if the tests have been executed before.
+        }
     }
 }

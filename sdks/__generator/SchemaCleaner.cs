@@ -104,6 +104,28 @@ internal static class SchemaCleaner
         }
     }
 
+    // Squidex supports this header, but the specification does not contain it.
+    public static void AddGraphQlLanguages(OpenApiDocument document)
+    {
+        foreach (var description in document.Operations)
+        {
+            if (!description.Path.Contains("/graphql", StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            // At the end, so that existing calls with positional arguments still work.
+            description.Operation.Parameters.Add(new OpenApiParameter
+            {
+                Description = "The list of languages to resolve (comma-separated).",
+                Kind = OpenApiParameterKind.Header,
+                Name = "X-Languages",
+                Position = description.Operation.Parameters.Count + 1,
+                Schema = new JsonSchema { Type = JsonObjectType.String },
+            });
+        }
+    }
+
     public static void RemoveUnusedSchemas(OpenApiDocument document)
     {
         var usedRefs = new Dictionary<JsonSchema, int>();

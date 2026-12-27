@@ -259,8 +259,8 @@ func (a *AssetsAPI) GetAssets(ctx context.Context, options *AssetsGetAssetsOptio
 	r.addQuery("$skip", options.Skip)
 	r.addQuery("$orderby", options.Orderby)
 	r.addQuery("$filter", options.Filter)
-	r.setHeader("noTotal", options.NoTotal)
-	r.setHeader("noSlowTotal", options.NoSlowTotal)
+	r.setHeader("X-NoTotal", options.NoTotal)
+	r.setHeader("X-NoSlowTotal", options.NoSlowTotal)
 
 	return send[*AssetsDto](ctx, a.client, r)
 }
@@ -280,8 +280,8 @@ func (a *AssetsAPI) GetAssetsPost(ctx context.Context, queryDto QueryDto, option
 		options = &AssetsGetAssetsPostOptions{}
 	}
 
-	r.setHeader("noTotal", options.NoTotal)
-	r.setHeader("noSlowTotal", options.NoSlowTotal)
+	r.setHeader("X-NoTotal", options.NoTotal)
+	r.setHeader("X-NoSlowTotal", options.NoSlowTotal)
 	r.body = queryDto
 
 	return send[*AssetsDto](ctx, a.client, r)

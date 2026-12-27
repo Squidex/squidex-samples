@@ -24860,13 +24860,13 @@ namespace Squidex.ClientLibrary
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// Determines if the user is locked.
+        /// Determines if the user is locked. Only available for user managers and the user itself.
         /// </summary>
         [Newtonsoft.Json.JsonProperty("isLocked", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public bool IsLocked { get; set; }
 
         /// <summary>
-        /// Additional permissions for the user.
+        /// Additional permissions for the user. Only available for user managers and the user itself.
         /// </summary>
         [Newtonsoft.Json.JsonProperty("permissions", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         [System.ComponentModel.DataAnnotations.Required]
@@ -31101,7 +31101,7 @@ namespace Squidex.ClientLibrary
         public string Id { get; set; }
 
         /// <summary>
-        /// The client secret.
+        /// The client secret. Empty, if the client has more permissions than the current user.
         /// </summary>
         [Newtonsoft.Json.JsonProperty("secret", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]

@@ -21,7 +21,7 @@ type localized[T any] map[string]T
 
 type post struct {
 	Title localized[string]   `json:"title"`
-	Stars localized[int64]    `json:"stars"`
+	Stars localized[int64]    `json:"stars,omitempty"`
 	Tags  localized[[]string] `json:"tags,omitempty"`
 }
 
@@ -151,6 +151,59 @@ func TestShouldUseTypedContents(t *testing.T) {
 	}
 	_, err := posts.Get(t.Context(), created.Id, nil)
 	assertStatus(t, err, http.StatusNotFound)
+}
+
+func TestShouldQueryWithGraphQL(t *testing.T) {
+	client := createClient(t)
+
+	// The language already exists, if the tests have been executed before.
+	client.Apps.PostLanguage(t.Context(), AddLanguageDto{Language: "de"})
+
+	name := fmt.Sprintf("graphql%d", time.Now().UnixNano())
+	field := UpsertSchemaFieldDto{Name: "title", Partitioning: Ptr("language"), Properties: FieldPropertiesDto{&StringFieldPropertiesDto{}}}
+	must(client.Schemas.PostSchema(t.Context(), CreateSchemaDto{Name: name, IsPublished: Ptr(true), Fields: []UpsertSchemaFieldDto{field}}))(t)
+
+	data := post{Title: localized[string]{"en": "Hello", "de": "Hallo"}}
+	created := must(ContentsOf[post](client, name).Create(t.Context(), data, nil))(t)
+
+	type result struct {
+		Item *struct {
+			FlatData struct {
+				Title string `json:"title"`
+			} `json:"flatData"`
+		} `json:"item"`
+	}
+
+	query := fmt.Sprintf("query($id: String!) { item: findGraphql%sContent(id: $id) { flatData { title } } }", strings.TrimPrefix(name, "graphql"))
+	variables := map[string]any{"id": created.Id}
+
+	published := must(GraphQL[result](t.Context(), client, query, variables, nil))(t)
+	assertEqual(t, published.Item == nil, true)
+
+	options := &ContentsPostGraphQLOptions{Languages: Ptr("de"), Unpublished: Ptr(true)}
+	draft := must(GraphQL[result](t.Context(), client, query, variables, options))(t)
+	assertEqual(t, draft.Item.FlatData.Title, "Hallo")
+
+	_, err := GraphQL[result](t.Context(), client, "{ unknown }", nil, nil)
+	var graphError *GraphQLError
+	if !errors.As(err, &graphError) {
+		t.Fatalf("got error %v", err)
+	}
+}
+
+func TestShouldFlattenData(t *testing.T) {
+	client := createClient(t)
+
+	schema := createSchema(t, client, createField("title", &StringFieldPropertiesDto{}))
+	data := post{Title: localized[string]{"iv": "Hello"}}
+	created := must(ContentsOf[post](client, schema.Name).Create(t.Context(), data, &ContentsPostContentOptions{Publish: Ptr(true)}))(t)
+
+	type flatPost struct {
+		Title string `json:"title"`
+	}
+
+	content := must(ContentsOf[flatPost](client, schema.Name).Get(t.Context(), created.Id, &ContentsGetContentOptions{Flatten: Ptr(true)}))(t)
+	assertEqual(t, content.Data.Title, "Hello")
 }
 
 func TestShouldUploadAndDownloadAsset(t *testing.T) {

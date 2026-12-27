@@ -50,14 +50,15 @@ func TestShouldFormatParameters(t *testing.T) {
 	var actual *http.Request
 	client, _ := createFakeServer(t, func(w http.ResponseWriter, r *http.Request) { actual = r })
 
-	options := &ContentsGetContentsOptions{Top: Ptr(20000000.0), Filter: Ptr("a eq 'ä&b'"), Unpublished: Ptr(true)}
+	options := &ContentsGetContentsOptions{Top: Ptr(20000000.0), Filter: Ptr("a eq 'ä&b'"), Languages: Ptr("de"), Unpublished: Ptr(true)}
 	if _, err := client.Contents.GetContents(t.Context(), "my/schema", options); err != nil {
 		t.Fatal(err)
 	}
 
 	assertEqual(t, actual.URL.EscapedPath(), "/api/content/my%20app/my%2Fschema")
 	assertEqual(t, actual.URL.Query().Encode(), "%24filter=a+eq+%27%C3%A4%26b%27&%24top=20000000")
-	assertEqual(t, actual.Header.Get("unpublished"), "true")
+	assertEqual(t, actual.Header.Get("X-Languages"), "de")
+	assertEqual(t, actual.Header.Get("X-Unpublished"), "true")
 	assertEqual(t, actual.Header.Get("X-Custom"), "1")
 }
 

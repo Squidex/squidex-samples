@@ -43,7 +43,7 @@ func (a *{{classname}}) {{operationId}}(ctx context.Context{{#allParams}}{{#isBo
 	r.addQuery("{{{baseName}}}", {{^required}}options.{{vendorExtensions.x-export-param-name}}{{/required}}{{#required}}{{paramName}}{{/required}})
 {{/queryParams}}
 {{#headerParams}}
-	r.setHeader("{{{baseName}}}", {{^required}}options.{{vendorExtensions.x-export-param-name}}{{/required}}{{#required}}{{paramName}}{{/required}})
+	r.setHeader("{{vendorExtensions.x-header-name}}", {{^required}}options.{{vendorExtensions.x-export-param-name}}{{/required}}{{#required}}{{paramName}}{{/required}})
 {{/headerParams}}
 {{#formParams}}
 	r.addForm("{{{baseName}}}", {{^required}}options.{{vendorExtensions.x-export-param-name}}{{/required}}{{#required}}{{paramName}}{{/required}})

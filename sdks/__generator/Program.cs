@@ -24,6 +24,7 @@ public static class Program
         // This version is public, the other version contains extensions for the templates.
         await File.WriteAllTextAsync(Path.Combine(sdksFolder, "__spec/openapi.json"), document.ToJson().UseCloudUrl(serverUrl));
 
+        SchemaCleaner.AddGraphQlLanguages(document);
         SchemaCleaner.AddExtensions(document);
         SchemaCleaner.AddDeprecations(document);
 

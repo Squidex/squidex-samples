@@ -54,6 +54,18 @@ for (ContentDto post : posts.getItems()) {
 
 The default URL is `https://cloud.squidex.io`. Set the URL if you host Squidex yourself.
 
+GraphQL returns contents with their references in one request:
+
+```java
+Map<String, Object> query = Map.of(
+    "query", "query($top: Int!) { queryBlogContents(top: $top) { id flatData { title } } }",
+    "variables", Map.of("top", 5));
+
+Object result = client.contents().postGraphQL().body(query).languages("en").execute();
+```
+
+The result consists of maps and lists. Convert it with Gson if you want to use your own classes. Errors in the query do not throw an exception. They are returned as `errors`. Use `unpublished(true)` to get drafts.
+
 ## Handling errors
 
 The SDK throws an `ApiException` when the API returns an error:

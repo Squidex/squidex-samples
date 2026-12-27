@@ -95,5 +95,6 @@ func toData(value any) (map[string]map[string]any, error) {
 	decoder.UseNumber()
 
 	var result map[string]map[string]any
-	return result, decoder.Decode(&result)
+	err = decoder.Decode(&result)
+	return result, err
 }

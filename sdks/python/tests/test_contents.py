@@ -1,8 +1,12 @@
+import time
+from contextlib import suppress
 from uuid import uuid4
 
 import pytest
 
 from squidex import (
+    AddLanguageDto,
+    ApiException,
     BulkUpdateContentsDto,
     BulkUpdateContentsJobDto,
     BulkUpdateContentType,
@@ -74,6 +78,23 @@ def test_should_update_contents_with_bulk(client: SquidexClient, schema: str) ->
 
 
 def test_should_query_with_graphql(client: SquidexClient) -> None:
-    result = client.contents.post_graphql(body={"query": "{ __typename }"})
+    # The language already exists, if the tests have been executed before.
+    with suppress(ApiException):
+        client.apps.post_language(AddLanguageDto(language="de"))
 
-    assert result["data"]["__typename"]
+    number = time.time_ns()
+    field = UpsertSchemaFieldDto(name="title", partitioning="language", properties=StringFieldPropertiesDto())
+    client.schemas.post_schema(CreateSchemaDto(name=f"graphql{number}", is_published=True, fields=[field]))
+
+    created = client.contents.post_content(f"graphql{number}", {"title": {"en": "Hello", "de": "Hallo"}})
+
+    query = {
+        "query": f"query($id: String!) {{ item: findGraphql{number}Content(id: $id) {{ flatData {{ title }} }} }}",
+        "variables": {"id": created.id},
+    }
+
+    published = client.contents.post_graphql(body=query)
+    assert published["data"]["item"] is None
+
+    draft = client.contents.post_graphql(body=query, languages="de", unpublished=True)
+    assert draft["data"]["item"]["flatData"]["title"] == "Hallo"

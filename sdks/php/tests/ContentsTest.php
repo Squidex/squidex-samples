@@ -4,6 +4,7 @@ namespace Squidex\Client\Test;
 use PHPUnit\Framework\TestCase;
 use Squidex\Client\ApiException;
 use Squidex\Client\Configuration;
+use Squidex\Client\Model\AddLanguageDto;
 use Squidex\Client\Model\CreateSchemaDto;
 use Squidex\Client\Model\StringFieldPropertiesDto;
 use Squidex\Client\Model\UpsertSchemaFieldDto;
@@ -86,5 +87,49 @@ class ContentsTest extends TestBase
 
         $contents = $this->client->contents()->getContents(static::$schema->getName(), ids: $createdContent->getId(), unpublished: false);
         $this->assertEmpty($contents->getItems());
+    }
+
+    public function testQueryWithGraphQL()
+    {
+        $this->createLanguage('de');
+
+        $field = new UpsertSchemaFieldDto();
+        $field->setName('title');
+        $field->setPartitioning('language');
+        $field->setProperties(new StringFieldPropertiesDto());
+
+        $id = hrtime(true);
+
+        $request = new CreateSchemaDto();
+        $request->setName("graphql$id");
+        $request->setIsPublished(true);
+        $request->setFields([$field]);
+
+        $this->client->schemas()->postSchema($request);
+
+        $createdContent = $this->client->contents()->postContent("graphql$id", ['title' => ['en' => 'Hello', 'de' => 'Hallo']]);
+
+        $query = [
+            'query' => "query(\$id: String!) { item: findGraphql{$id}Content(id: \$id) { flatData { title } } }",
+            'variables' => ['id' => $createdContent->getId()]
+        ];
+
+        $published = $this->client->contents()->postGraphQL(body: $query);
+        $this->assertNull($published->data->item);
+
+        $draft = $this->client->contents()->postGraphQL(unpublished: true, body: $query, languages: 'de');
+        $this->assertEquals('Hallo', $draft->data->item->flatData->title);
+    }
+
+    private function createLanguage($language)
+    {
+        $request = new AddLanguageDto();
+        $request->setLanguage($language);
+
+        try {
+            $this->client->apps()->postLanguage($request);
+        } catch (ApiException) {
+            // The language already exists, if the tests have been executed before.
+        }
     }
 }

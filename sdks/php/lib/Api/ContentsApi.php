@@ -8897,15 +8897,16 @@ class ContentsApi
      * @param  string $variables The optional operation variables. (optional)
      * @param  string $operation_name The optional operation name. (optional)
      * @param  bool $unpublished Return unpublished content items. (optional)
+     * @param  string $languages The list of languages to resolve (comma-separated). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGraphQL'] to see the possible values for this operation
      *
      * @throws \Squidex\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return mixed|\Squidex\Client\Model\ErrorDto
      */
-    public function getGraphQL($the_query_string = null, $variables = null, $operation_name = null, $unpublished = null, string $contentType = self::contentTypes['getGraphQL'][0])
+    public function getGraphQL($the_query_string = null, $variables = null, $operation_name = null, $unpublished = null, $languages = null, string $contentType = self::contentTypes['getGraphQL'][0])
     {
-        list($response) = $this->getGraphQLWithHttpInfo($the_query_string, $variables, $operation_name, $unpublished, $contentType);
+        list($response) = $this->getGraphQLWithHttpInfo($the_query_string, $variables, $operation_name, $unpublished, $languages, $contentType);
         return $response;
     }
 
@@ -8918,15 +8919,16 @@ class ContentsApi
      * @param  string $variables The optional operation variables. (optional)
      * @param  string $operation_name The optional operation name. (optional)
      * @param  bool $unpublished Return unpublished content items. (optional)
+     * @param  string $languages The list of languages to resolve (comma-separated). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGraphQL'] to see the possible values for this operation
      *
      * @throws \Squidex\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of mixed|\Squidex\Client\Model\ErrorDto, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getGraphQLWithHttpInfo($the_query_string = null, $variables = null, $operation_name = null, $unpublished = null, string $contentType = self::contentTypes['getGraphQL'][0])
+    public function getGraphQLWithHttpInfo($the_query_string = null, $variables = null, $operation_name = null, $unpublished = null, $languages = null, string $contentType = self::contentTypes['getGraphQL'][0])
     {
-        $request = $this->getGraphQLRequest($the_query_string, $variables, $operation_name, $unpublished, $contentType);
+        $request = $this->getGraphQLRequest($the_query_string, $variables, $operation_name, $unpublished, $languages, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -9044,14 +9046,15 @@ class ContentsApi
      * @param  string $variables The optional operation variables. (optional)
      * @param  string $operation_name The optional operation name. (optional)
      * @param  bool $unpublished Return unpublished content items. (optional)
+     * @param  string $languages The list of languages to resolve (comma-separated). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGraphQL'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getGraphQLAsync($the_query_string = null, $variables = null, $operation_name = null, $unpublished = null, string $contentType = self::contentTypes['getGraphQL'][0])
+    public function getGraphQLAsync($the_query_string = null, $variables = null, $operation_name = null, $unpublished = null, $languages = null, string $contentType = self::contentTypes['getGraphQL'][0])
     {
-        return $this->getGraphQLAsyncWithHttpInfo($the_query_string, $variables, $operation_name, $unpublished, $contentType)
+        return $this->getGraphQLAsyncWithHttpInfo($the_query_string, $variables, $operation_name, $unpublished, $languages, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -9068,15 +9071,16 @@ class ContentsApi
      * @param  string $variables The optional operation variables. (optional)
      * @param  string $operation_name The optional operation name. (optional)
      * @param  bool $unpublished Return unpublished content items. (optional)
+     * @param  string $languages The list of languages to resolve (comma-separated). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGraphQL'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getGraphQLAsyncWithHttpInfo($the_query_string = null, $variables = null, $operation_name = null, $unpublished = null, string $contentType = self::contentTypes['getGraphQL'][0])
+    public function getGraphQLAsyncWithHttpInfo($the_query_string = null, $variables = null, $operation_name = null, $unpublished = null, $languages = null, string $contentType = self::contentTypes['getGraphQL'][0])
     {
         $returnType = 'mixed';
-        $request = $this->getGraphQLRequest($the_query_string, $variables, $operation_name, $unpublished, $contentType);
+        $request = $this->getGraphQLRequest($the_query_string, $variables, $operation_name, $unpublished, $languages, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -9121,13 +9125,15 @@ class ContentsApi
      * @param  string $variables The optional operation variables. (optional)
      * @param  string $operation_name The optional operation name. (optional)
      * @param  bool $unpublished Return unpublished content items. (optional)
+     * @param  string $languages The list of languages to resolve (comma-separated). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGraphQL'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getGraphQLRequest($the_query_string = null, $variables = null, $operation_name = null, $unpublished = null, string $contentType = self::contentTypes['getGraphQL'][0])
+    public function getGraphQLRequest($the_query_string = null, $variables = null, $operation_name = null, $unpublished = null, $languages = null, string $contentType = self::contentTypes['getGraphQL'][0])
     {
+
 
 
 
@@ -9172,6 +9178,10 @@ class ContentsApi
         // header params
         if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
+        }
+        // header params
+        if ($languages !== null) {
+            $headerParams['X-Languages'] = ObjectSerializer::toHeaderValue($languages);
         }
 
         $app = $this->config->getAppName();
@@ -9244,15 +9254,16 @@ class ContentsApi
      * @param  string $variables The optional operation variables. (optional)
      * @param  string $operation_name The optional operation name. (optional)
      * @param  bool $unpublished Return unpublished content items. (optional)
+     * @param  string $languages The list of languages to resolve (comma-separated). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGraphQLBatch'] to see the possible values for this operation
      *
      * @throws \Squidex\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return mixed|\Squidex\Client\Model\ErrorDto
      */
-    public function getGraphQLBatch($the_query_string = null, $variables = null, $operation_name = null, $unpublished = null, string $contentType = self::contentTypes['getGraphQLBatch'][0])
+    public function getGraphQLBatch($the_query_string = null, $variables = null, $operation_name = null, $unpublished = null, $languages = null, string $contentType = self::contentTypes['getGraphQLBatch'][0])
     {
-        list($response) = $this->getGraphQLBatchWithHttpInfo($the_query_string, $variables, $operation_name, $unpublished, $contentType);
+        list($response) = $this->getGraphQLBatchWithHttpInfo($the_query_string, $variables, $operation_name, $unpublished, $languages, $contentType);
         return $response;
     }
 
@@ -9265,15 +9276,16 @@ class ContentsApi
      * @param  string $variables The optional operation variables. (optional)
      * @param  string $operation_name The optional operation name. (optional)
      * @param  bool $unpublished Return unpublished content items. (optional)
+     * @param  string $languages The list of languages to resolve (comma-separated). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGraphQLBatch'] to see the possible values for this operation
      *
      * @throws \Squidex\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of mixed|\Squidex\Client\Model\ErrorDto, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getGraphQLBatchWithHttpInfo($the_query_string = null, $variables = null, $operation_name = null, $unpublished = null, string $contentType = self::contentTypes['getGraphQLBatch'][0])
+    public function getGraphQLBatchWithHttpInfo($the_query_string = null, $variables = null, $operation_name = null, $unpublished = null, $languages = null, string $contentType = self::contentTypes['getGraphQLBatch'][0])
     {
-        $request = $this->getGraphQLBatchRequest($the_query_string, $variables, $operation_name, $unpublished, $contentType);
+        $request = $this->getGraphQLBatchRequest($the_query_string, $variables, $operation_name, $unpublished, $languages, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -9391,14 +9403,15 @@ class ContentsApi
      * @param  string $variables The optional operation variables. (optional)
      * @param  string $operation_name The optional operation name. (optional)
      * @param  bool $unpublished Return unpublished content items. (optional)
+     * @param  string $languages The list of languages to resolve (comma-separated). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGraphQLBatch'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getGraphQLBatchAsync($the_query_string = null, $variables = null, $operation_name = null, $unpublished = null, string $contentType = self::contentTypes['getGraphQLBatch'][0])
+    public function getGraphQLBatchAsync($the_query_string = null, $variables = null, $operation_name = null, $unpublished = null, $languages = null, string $contentType = self::contentTypes['getGraphQLBatch'][0])
     {
-        return $this->getGraphQLBatchAsyncWithHttpInfo($the_query_string, $variables, $operation_name, $unpublished, $contentType)
+        return $this->getGraphQLBatchAsyncWithHttpInfo($the_query_string, $variables, $operation_name, $unpublished, $languages, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -9415,15 +9428,16 @@ class ContentsApi
      * @param  string $variables The optional operation variables. (optional)
      * @param  string $operation_name The optional operation name. (optional)
      * @param  bool $unpublished Return unpublished content items. (optional)
+     * @param  string $languages The list of languages to resolve (comma-separated). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGraphQLBatch'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getGraphQLBatchAsyncWithHttpInfo($the_query_string = null, $variables = null, $operation_name = null, $unpublished = null, string $contentType = self::contentTypes['getGraphQLBatch'][0])
+    public function getGraphQLBatchAsyncWithHttpInfo($the_query_string = null, $variables = null, $operation_name = null, $unpublished = null, $languages = null, string $contentType = self::contentTypes['getGraphQLBatch'][0])
     {
         $returnType = 'mixed';
-        $request = $this->getGraphQLBatchRequest($the_query_string, $variables, $operation_name, $unpublished, $contentType);
+        $request = $this->getGraphQLBatchRequest($the_query_string, $variables, $operation_name, $unpublished, $languages, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -9468,13 +9482,15 @@ class ContentsApi
      * @param  string $variables The optional operation variables. (optional)
      * @param  string $operation_name The optional operation name. (optional)
      * @param  bool $unpublished Return unpublished content items. (optional)
+     * @param  string $languages The list of languages to resolve (comma-separated). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getGraphQLBatch'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getGraphQLBatchRequest($the_query_string = null, $variables = null, $operation_name = null, $unpublished = null, string $contentType = self::contentTypes['getGraphQLBatch'][0])
+    public function getGraphQLBatchRequest($the_query_string = null, $variables = null, $operation_name = null, $unpublished = null, $languages = null, string $contentType = self::contentTypes['getGraphQLBatch'][0])
     {
+
 
 
 
@@ -9519,6 +9535,10 @@ class ContentsApi
         // header params
         if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
+        }
+        // header params
+        if ($languages !== null) {
+            $headerParams['X-Languages'] = ObjectSerializer::toHeaderValue($languages);
         }
 
         $app = $this->config->getAppName();
@@ -9588,6 +9608,7 @@ class ContentsApi
      * GraphQL endpoint.
      *
      * @param  bool $unpublished Return unpublished content items. (optional)
+     * @param  string $languages The list of languages to resolve (comma-separated). (optional)
      * @param  mixed $body The graphql request. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postGraphQL'] to see the possible values for this operation
      *
@@ -9595,9 +9616,9 @@ class ContentsApi
      * @throws \InvalidArgumentException
      * @return mixed|\Squidex\Client\Model\ErrorDto|\Squidex\Client\Model\ErrorDto
      */
-    public function postGraphQL($unpublished = null, $body = null, string $contentType = self::contentTypes['postGraphQL'][0])
+    public function postGraphQL($unpublished = null, $body = null, $languages = null, string $contentType = self::contentTypes['postGraphQL'][0])
     {
-        list($response) = $this->postGraphQLWithHttpInfo($unpublished, $body, $contentType);
+        list($response) = $this->postGraphQLWithHttpInfo($unpublished, $body, $languages, $contentType);
         return $response;
     }
 
@@ -9607,6 +9628,7 @@ class ContentsApi
      * GraphQL endpoint.
      *
      * @param  bool $unpublished Return unpublished content items. (optional)
+     * @param  string $languages The list of languages to resolve (comma-separated). (optional)
      * @param  mixed $body The graphql request. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postGraphQL'] to see the possible values for this operation
      *
@@ -9614,9 +9636,9 @@ class ContentsApi
      * @throws \InvalidArgumentException
      * @return array of mixed|\Squidex\Client\Model\ErrorDto|\Squidex\Client\Model\ErrorDto, HTTP status code, HTTP response headers (array of strings)
      */
-    public function postGraphQLWithHttpInfo($unpublished = null, $body = null, string $contentType = self::contentTypes['postGraphQL'][0])
+    public function postGraphQLWithHttpInfo($unpublished = null, $body = null, $languages = null, string $contentType = self::contentTypes['postGraphQL'][0])
     {
-        $request = $this->postGraphQLRequest($unpublished, $body, $contentType);
+        $request = $this->postGraphQLRequest($unpublished, $body, $languages, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -9754,15 +9776,16 @@ class ContentsApi
      * GraphQL endpoint.
      *
      * @param  bool $unpublished Return unpublished content items. (optional)
+     * @param  string $languages The list of languages to resolve (comma-separated). (optional)
      * @param  mixed $body The graphql request. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postGraphQL'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function postGraphQLAsync($unpublished = null, $body = null, string $contentType = self::contentTypes['postGraphQL'][0])
+    public function postGraphQLAsync($unpublished = null, $body = null, $languages = null, string $contentType = self::contentTypes['postGraphQL'][0])
     {
-        return $this->postGraphQLAsyncWithHttpInfo($unpublished, $body, $contentType)
+        return $this->postGraphQLAsyncWithHttpInfo($unpublished, $body, $languages, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -9776,16 +9799,17 @@ class ContentsApi
      * GraphQL endpoint.
      *
      * @param  bool $unpublished Return unpublished content items. (optional)
+     * @param  string $languages The list of languages to resolve (comma-separated). (optional)
      * @param  mixed $body The graphql request. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postGraphQL'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function postGraphQLAsyncWithHttpInfo($unpublished = null, $body = null, string $contentType = self::contentTypes['postGraphQL'][0])
+    public function postGraphQLAsyncWithHttpInfo($unpublished = null, $body = null, $languages = null, string $contentType = self::contentTypes['postGraphQL'][0])
     {
         $returnType = 'mixed';
-        $request = $this->postGraphQLRequest($unpublished, $body, $contentType);
+        $request = $this->postGraphQLRequest($unpublished, $body, $languages, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -9827,14 +9851,16 @@ class ContentsApi
      * Create request for operation 'postGraphQL'
      *
      * @param  bool $unpublished Return unpublished content items. (optional)
+     * @param  string $languages The list of languages to resolve (comma-separated). (optional)
      * @param  mixed $body The graphql request. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postGraphQL'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function postGraphQLRequest($unpublished = null, $body = null, string $contentType = self::contentTypes['postGraphQL'][0])
+    public function postGraphQLRequest($unpublished = null, $body = null, $languages = null, string $contentType = self::contentTypes['postGraphQL'][0])
     {
+
 
 
 
@@ -9850,6 +9876,10 @@ class ContentsApi
         // header params
         if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
+        }
+        // header params
+        if ($languages !== null) {
+            $headerParams['X-Languages'] = ObjectSerializer::toHeaderValue($languages);
         }
 
         $app = $this->config->getAppName();
@@ -9926,6 +9956,7 @@ class ContentsApi
      * GraphQL batch endpoint.
      *
      * @param  bool $unpublished Return unpublished content items. (optional)
+     * @param  string $languages The list of languages to resolve (comma-separated). (optional)
      * @param  mixed $body The graphql request. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postGraphQLBatch'] to see the possible values for this operation
      *
@@ -9933,9 +9964,9 @@ class ContentsApi
      * @throws \InvalidArgumentException
      * @return mixed|\Squidex\Client\Model\ErrorDto|\Squidex\Client\Model\ErrorDto
      */
-    public function postGraphQLBatch($unpublished = null, $body = null, string $contentType = self::contentTypes['postGraphQLBatch'][0])
+    public function postGraphQLBatch($unpublished = null, $body = null, $languages = null, string $contentType = self::contentTypes['postGraphQLBatch'][0])
     {
-        list($response) = $this->postGraphQLBatchWithHttpInfo($unpublished, $body, $contentType);
+        list($response) = $this->postGraphQLBatchWithHttpInfo($unpublished, $body, $languages, $contentType);
         return $response;
     }
 
@@ -9945,6 +9976,7 @@ class ContentsApi
      * GraphQL batch endpoint.
      *
      * @param  bool $unpublished Return unpublished content items. (optional)
+     * @param  string $languages The list of languages to resolve (comma-separated). (optional)
      * @param  mixed $body The graphql request. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postGraphQLBatch'] to see the possible values for this operation
      *
@@ -9952,9 +9984,9 @@ class ContentsApi
      * @throws \InvalidArgumentException
      * @return array of mixed|\Squidex\Client\Model\ErrorDto|\Squidex\Client\Model\ErrorDto, HTTP status code, HTTP response headers (array of strings)
      */
-    public function postGraphQLBatchWithHttpInfo($unpublished = null, $body = null, string $contentType = self::contentTypes['postGraphQLBatch'][0])
+    public function postGraphQLBatchWithHttpInfo($unpublished = null, $body = null, $languages = null, string $contentType = self::contentTypes['postGraphQLBatch'][0])
     {
-        $request = $this->postGraphQLBatchRequest($unpublished, $body, $contentType);
+        $request = $this->postGraphQLBatchRequest($unpublished, $body, $languages, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -10092,15 +10124,16 @@ class ContentsApi
      * GraphQL batch endpoint.
      *
      * @param  bool $unpublished Return unpublished content items. (optional)
+     * @param  string $languages The list of languages to resolve (comma-separated). (optional)
      * @param  mixed $body The graphql request. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postGraphQLBatch'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function postGraphQLBatchAsync($unpublished = null, $body = null, string $contentType = self::contentTypes['postGraphQLBatch'][0])
+    public function postGraphQLBatchAsync($unpublished = null, $body = null, $languages = null, string $contentType = self::contentTypes['postGraphQLBatch'][0])
     {
-        return $this->postGraphQLBatchAsyncWithHttpInfo($unpublished, $body, $contentType)
+        return $this->postGraphQLBatchAsyncWithHttpInfo($unpublished, $body, $languages, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -10114,16 +10147,17 @@ class ContentsApi
      * GraphQL batch endpoint.
      *
      * @param  bool $unpublished Return unpublished content items. (optional)
+     * @param  string $languages The list of languages to resolve (comma-separated). (optional)
      * @param  mixed $body The graphql request. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postGraphQLBatch'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function postGraphQLBatchAsyncWithHttpInfo($unpublished = null, $body = null, string $contentType = self::contentTypes['postGraphQLBatch'][0])
+    public function postGraphQLBatchAsyncWithHttpInfo($unpublished = null, $body = null, $languages = null, string $contentType = self::contentTypes['postGraphQLBatch'][0])
     {
         $returnType = 'mixed';
-        $request = $this->postGraphQLBatchRequest($unpublished, $body, $contentType);
+        $request = $this->postGraphQLBatchRequest($unpublished, $body, $languages, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -10165,14 +10199,16 @@ class ContentsApi
      * Create request for operation 'postGraphQLBatch'
      *
      * @param  bool $unpublished Return unpublished content items. (optional)
+     * @param  string $languages The list of languages to resolve (comma-separated). (optional)
      * @param  mixed $body The graphql request. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postGraphQLBatch'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function postGraphQLBatchRequest($unpublished = null, $body = null, string $contentType = self::contentTypes['postGraphQLBatch'][0])
+    public function postGraphQLBatchRequest($unpublished = null, $body = null, $languages = null, string $contentType = self::contentTypes['postGraphQLBatch'][0])
     {
+
 
 
 
@@ -10188,6 +10224,10 @@ class ContentsApi
         // header params
         if ($unpublished) {
             $headerParams['X-Unpublished'] = ObjectSerializer::toHeaderValue($unpublished);
+        }
+        // header params
+        if ($languages !== null) {
+            $headerParams['X-Languages'] = ObjectSerializer::toHeaderValue($languages);
         }
 
         $app = $this->config->getAppName();

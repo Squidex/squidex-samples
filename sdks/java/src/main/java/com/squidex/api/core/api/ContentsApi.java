@@ -5517,7 +5517,7 @@ public class ContentsApi {
     public APIcontentsSharedGetAllContentsPostRequest getAllContentsPost(AllContentsByPostDto allContentsByPostDto) {
         return new APIcontentsSharedGetAllContentsPostRequest(allContentsByPostDto);
     }
-    private okhttp3.Call getGraphQLCall(String theQueryString, String variables, String operationName, Boolean unpublished, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getGraphQLCall(String theQueryString, String variables, String operationName, Boolean unpublished, String languages, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -5558,6 +5558,10 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 
+        if (languages != null) {
+            localVarHeaderParams.put("X-Languages", localVarApiClient.parameterToString(languages));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -5578,21 +5582,21 @@ public class ContentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getGraphQLValidateBeforeCall(String theQueryString, String variables, String operationName, Boolean unpublished, final ApiCallback _callback) throws ApiException {
-        return getGraphQLCall(theQueryString, variables, operationName, unpublished, _callback);
+    private okhttp3.Call getGraphQLValidateBeforeCall(String theQueryString, String variables, String operationName, Boolean unpublished, String languages, final ApiCallback _callback) throws ApiException {
+        return getGraphQLCall(theQueryString, variables, operationName, unpublished, languages, _callback);
 
     }
 
 
-    private ApiResponse<Object> getGraphQLWithHttpInfo(String theQueryString, String variables, String operationName, Boolean unpublished) throws ApiException {
-        okhttp3.Call localVarCall = getGraphQLValidateBeforeCall(theQueryString, variables, operationName, unpublished, null);
+    private ApiResponse<Object> getGraphQLWithHttpInfo(String theQueryString, String variables, String operationName, Boolean unpublished, String languages) throws ApiException {
+        okhttp3.Call localVarCall = getGraphQLValidateBeforeCall(theQueryString, variables, operationName, unpublished, languages, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call getGraphQLAsync(String theQueryString, String variables, String operationName, Boolean unpublished, final ApiCallback<Object> _callback) throws ApiException {
+    private okhttp3.Call getGraphQLAsync(String theQueryString, String variables, String operationName, Boolean unpublished, String languages, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getGraphQLValidateBeforeCall(theQueryString, variables, operationName, unpublished, _callback);
+        okhttp3.Call localVarCall = getGraphQLValidateBeforeCall(theQueryString, variables, operationName, unpublished, languages, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -5603,6 +5607,7 @@ public class ContentsApi {
         private String variables;
         private String operationName;
         private Boolean unpublished;
+        private String languages;
 
         private APIcontentsSharedGetGraphQLRequest() {
         }
@@ -5648,6 +5653,16 @@ public class ContentsApi {
         }
 
         /**
+         * Set languages
+         * @param languages The list of languages to resolve (comma-separated). (optional)
+         * @return APIcontentsSharedGetGraphQLRequest
+         */
+        public APIcontentsSharedGetGraphQLRequest languages(String languages) {
+            this.languages = languages;
+            return this;
+        }
+
+        /**
          * Build call for getGraphQL
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -5661,7 +5676,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return getGraphQLCall(theQueryString, variables, operationName, unpublished, _callback);
+            return getGraphQLCall(theQueryString, variables, operationName, unpublished, languages, _callback);
         }
 
         /**
@@ -5677,7 +5692,7 @@ public class ContentsApi {
          </table>
          */
         public Object execute() throws ApiException {
-            ApiResponse<Object> localVarResp = getGraphQLWithHttpInfo(theQueryString, variables, operationName, unpublished);
+            ApiResponse<Object> localVarResp = getGraphQLWithHttpInfo(theQueryString, variables, operationName, unpublished, languages);
             return localVarResp.getData();
         }
 
@@ -5694,7 +5709,7 @@ public class ContentsApi {
          </table>
          */
         public ApiResponse<Object> executeWithHttpInfo() throws ApiException {
-            return getGraphQLWithHttpInfo(theQueryString, variables, operationName, unpublished);
+            return getGraphQLWithHttpInfo(theQueryString, variables, operationName, unpublished, languages);
         }
 
         /**
@@ -5711,7 +5726,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<Object> _callback) throws ApiException {
-            return getGraphQLAsync(theQueryString, variables, operationName, unpublished, _callback);
+            return getGraphQLAsync(theQueryString, variables, operationName, unpublished, languages, _callback);
         }
     }
 
@@ -5730,7 +5745,7 @@ public class ContentsApi {
     public APIcontentsSharedGetGraphQLRequest getGraphQL() {
         return new APIcontentsSharedGetGraphQLRequest();
     }
-    private okhttp3.Call getGraphQLBatchCall(String theQueryString, String variables, String operationName, Boolean unpublished, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getGraphQLBatchCall(String theQueryString, String variables, String operationName, Boolean unpublished, String languages, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -5771,6 +5786,10 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 
+        if (languages != null) {
+            localVarHeaderParams.put("X-Languages", localVarApiClient.parameterToString(languages));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -5791,21 +5810,21 @@ public class ContentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getGraphQLBatchValidateBeforeCall(String theQueryString, String variables, String operationName, Boolean unpublished, final ApiCallback _callback) throws ApiException {
-        return getGraphQLBatchCall(theQueryString, variables, operationName, unpublished, _callback);
+    private okhttp3.Call getGraphQLBatchValidateBeforeCall(String theQueryString, String variables, String operationName, Boolean unpublished, String languages, final ApiCallback _callback) throws ApiException {
+        return getGraphQLBatchCall(theQueryString, variables, operationName, unpublished, languages, _callback);
 
     }
 
 
-    private ApiResponse<Object> getGraphQLBatchWithHttpInfo(String theQueryString, String variables, String operationName, Boolean unpublished) throws ApiException {
-        okhttp3.Call localVarCall = getGraphQLBatchValidateBeforeCall(theQueryString, variables, operationName, unpublished, null);
+    private ApiResponse<Object> getGraphQLBatchWithHttpInfo(String theQueryString, String variables, String operationName, Boolean unpublished, String languages) throws ApiException {
+        okhttp3.Call localVarCall = getGraphQLBatchValidateBeforeCall(theQueryString, variables, operationName, unpublished, languages, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call getGraphQLBatchAsync(String theQueryString, String variables, String operationName, Boolean unpublished, final ApiCallback<Object> _callback) throws ApiException {
+    private okhttp3.Call getGraphQLBatchAsync(String theQueryString, String variables, String operationName, Boolean unpublished, String languages, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getGraphQLBatchValidateBeforeCall(theQueryString, variables, operationName, unpublished, _callback);
+        okhttp3.Call localVarCall = getGraphQLBatchValidateBeforeCall(theQueryString, variables, operationName, unpublished, languages, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -5816,6 +5835,7 @@ public class ContentsApi {
         private String variables;
         private String operationName;
         private Boolean unpublished;
+        private String languages;
 
         private APIcontentsSharedGetGraphQLBatchRequest() {
         }
@@ -5861,6 +5881,16 @@ public class ContentsApi {
         }
 
         /**
+         * Set languages
+         * @param languages The list of languages to resolve (comma-separated). (optional)
+         * @return APIcontentsSharedGetGraphQLBatchRequest
+         */
+        public APIcontentsSharedGetGraphQLBatchRequest languages(String languages) {
+            this.languages = languages;
+            return this;
+        }
+
+        /**
          * Build call for getGraphQLBatch
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -5874,7 +5904,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return getGraphQLBatchCall(theQueryString, variables, operationName, unpublished, _callback);
+            return getGraphQLBatchCall(theQueryString, variables, operationName, unpublished, languages, _callback);
         }
 
         /**
@@ -5890,7 +5920,7 @@ public class ContentsApi {
          </table>
          */
         public Object execute() throws ApiException {
-            ApiResponse<Object> localVarResp = getGraphQLBatchWithHttpInfo(theQueryString, variables, operationName, unpublished);
+            ApiResponse<Object> localVarResp = getGraphQLBatchWithHttpInfo(theQueryString, variables, operationName, unpublished, languages);
             return localVarResp.getData();
         }
 
@@ -5907,7 +5937,7 @@ public class ContentsApi {
          </table>
          */
         public ApiResponse<Object> executeWithHttpInfo() throws ApiException {
-            return getGraphQLBatchWithHttpInfo(theQueryString, variables, operationName, unpublished);
+            return getGraphQLBatchWithHttpInfo(theQueryString, variables, operationName, unpublished, languages);
         }
 
         /**
@@ -5924,7 +5954,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<Object> _callback) throws ApiException {
-            return getGraphQLBatchAsync(theQueryString, variables, operationName, unpublished, _callback);
+            return getGraphQLBatchAsync(theQueryString, variables, operationName, unpublished, languages, _callback);
         }
     }
 
@@ -5943,7 +5973,7 @@ public class ContentsApi {
     public APIcontentsSharedGetGraphQLBatchRequest getGraphQLBatch() {
         return new APIcontentsSharedGetGraphQLBatchRequest();
     }
-    private okhttp3.Call postGraphQLCall(Boolean unpublished, Object body, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call postGraphQLCall(Boolean unpublished, String languages, Object body, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -5972,6 +6002,10 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 
+        if (languages != null) {
+            localVarHeaderParams.put("X-Languages", localVarApiClient.parameterToString(languages));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -5993,21 +6027,21 @@ public class ContentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call postGraphQLValidateBeforeCall(Boolean unpublished, Object body, final ApiCallback _callback) throws ApiException {
-        return postGraphQLCall(unpublished, body, _callback);
+    private okhttp3.Call postGraphQLValidateBeforeCall(Boolean unpublished, String languages, Object body, final ApiCallback _callback) throws ApiException {
+        return postGraphQLCall(unpublished, languages, body, _callback);
 
     }
 
 
-    private ApiResponse<Object> postGraphQLWithHttpInfo(Boolean unpublished, Object body) throws ApiException {
-        okhttp3.Call localVarCall = postGraphQLValidateBeforeCall(unpublished, body, null);
+    private ApiResponse<Object> postGraphQLWithHttpInfo(Boolean unpublished, String languages, Object body) throws ApiException {
+        okhttp3.Call localVarCall = postGraphQLValidateBeforeCall(unpublished, languages, body, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call postGraphQLAsync(Boolean unpublished, Object body, final ApiCallback<Object> _callback) throws ApiException {
+    private okhttp3.Call postGraphQLAsync(Boolean unpublished, String languages, Object body, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = postGraphQLValidateBeforeCall(unpublished, body, _callback);
+        okhttp3.Call localVarCall = postGraphQLValidateBeforeCall(unpublished, languages, body, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -6015,6 +6049,7 @@ public class ContentsApi {
 
     public class APIcontentsSharedPostGraphQLRequest {
         private Boolean unpublished;
+        private String languages;
         private Object body;
 
         private APIcontentsSharedPostGraphQLRequest() {
@@ -6027,6 +6062,16 @@ public class ContentsApi {
          */
         public APIcontentsSharedPostGraphQLRequest unpublished(Boolean unpublished) {
             this.unpublished = unpublished;
+            return this;
+        }
+
+        /**
+         * Set languages
+         * @param languages The list of languages to resolve (comma-separated). (optional)
+         * @return APIcontentsSharedPostGraphQLRequest
+         */
+        public APIcontentsSharedPostGraphQLRequest languages(String languages) {
+            this.languages = languages;
             return this;
         }
 
@@ -6055,7 +6100,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return postGraphQLCall(unpublished, body, _callback);
+            return postGraphQLCall(unpublished, languages, body, _callback);
         }
 
         /**
@@ -6072,7 +6117,7 @@ public class ContentsApi {
          </table>
          */
         public Object execute() throws ApiException {
-            ApiResponse<Object> localVarResp = postGraphQLWithHttpInfo(unpublished, body);
+            ApiResponse<Object> localVarResp = postGraphQLWithHttpInfo(unpublished, languages, body);
             return localVarResp.getData();
         }
 
@@ -6090,7 +6135,7 @@ public class ContentsApi {
          </table>
          */
         public ApiResponse<Object> executeWithHttpInfo() throws ApiException {
-            return postGraphQLWithHttpInfo(unpublished, body);
+            return postGraphQLWithHttpInfo(unpublished, languages, body);
         }
 
         /**
@@ -6108,7 +6153,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<Object> _callback) throws ApiException {
-            return postGraphQLAsync(unpublished, body, _callback);
+            return postGraphQLAsync(unpublished, languages, body, _callback);
         }
     }
 
@@ -6128,7 +6173,7 @@ public class ContentsApi {
     public APIcontentsSharedPostGraphQLRequest postGraphQL() {
         return new APIcontentsSharedPostGraphQLRequest();
     }
-    private okhttp3.Call postGraphQLBatchCall(Boolean unpublished, Object body, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call postGraphQLBatchCall(Boolean unpublished, String languages, Object body, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -6157,6 +6202,10 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
 
+        if (languages != null) {
+            localVarHeaderParams.put("X-Languages", localVarApiClient.parameterToString(languages));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -6178,21 +6227,21 @@ public class ContentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call postGraphQLBatchValidateBeforeCall(Boolean unpublished, Object body, final ApiCallback _callback) throws ApiException {
-        return postGraphQLBatchCall(unpublished, body, _callback);
+    private okhttp3.Call postGraphQLBatchValidateBeforeCall(Boolean unpublished, String languages, Object body, final ApiCallback _callback) throws ApiException {
+        return postGraphQLBatchCall(unpublished, languages, body, _callback);
 
     }
 
 
-    private ApiResponse<Object> postGraphQLBatchWithHttpInfo(Boolean unpublished, Object body) throws ApiException {
-        okhttp3.Call localVarCall = postGraphQLBatchValidateBeforeCall(unpublished, body, null);
+    private ApiResponse<Object> postGraphQLBatchWithHttpInfo(Boolean unpublished, String languages, Object body) throws ApiException {
+        okhttp3.Call localVarCall = postGraphQLBatchValidateBeforeCall(unpublished, languages, body, null);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call postGraphQLBatchAsync(Boolean unpublished, Object body, final ApiCallback<Object> _callback) throws ApiException {
+    private okhttp3.Call postGraphQLBatchAsync(Boolean unpublished, String languages, Object body, final ApiCallback<Object> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = postGraphQLBatchValidateBeforeCall(unpublished, body, _callback);
+        okhttp3.Call localVarCall = postGraphQLBatchValidateBeforeCall(unpublished, languages, body, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -6200,6 +6249,7 @@ public class ContentsApi {
 
     public class APIcontentsSharedPostGraphQLBatchRequest {
         private Boolean unpublished;
+        private String languages;
         private Object body;
 
         private APIcontentsSharedPostGraphQLBatchRequest() {
@@ -6212,6 +6262,16 @@ public class ContentsApi {
          */
         public APIcontentsSharedPostGraphQLBatchRequest unpublished(Boolean unpublished) {
             this.unpublished = unpublished;
+            return this;
+        }
+
+        /**
+         * Set languages
+         * @param languages The list of languages to resolve (comma-separated). (optional)
+         * @return APIcontentsSharedPostGraphQLBatchRequest
+         */
+        public APIcontentsSharedPostGraphQLBatchRequest languages(String languages) {
+            this.languages = languages;
             return this;
         }
 
@@ -6240,7 +6300,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return postGraphQLBatchCall(unpublished, body, _callback);
+            return postGraphQLBatchCall(unpublished, languages, body, _callback);
         }
 
         /**
@@ -6257,7 +6317,7 @@ public class ContentsApi {
          </table>
          */
         public Object execute() throws ApiException {
-            ApiResponse<Object> localVarResp = postGraphQLBatchWithHttpInfo(unpublished, body);
+            ApiResponse<Object> localVarResp = postGraphQLBatchWithHttpInfo(unpublished, languages, body);
             return localVarResp.getData();
         }
 
@@ -6275,7 +6335,7 @@ public class ContentsApi {
          </table>
          */
         public ApiResponse<Object> executeWithHttpInfo() throws ApiException {
-            return postGraphQLBatchWithHttpInfo(unpublished, body);
+            return postGraphQLBatchWithHttpInfo(unpublished, languages, body);
         }
 
         /**
@@ -6293,7 +6353,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<Object> _callback) throws ApiException {
-            return postGraphQLBatchAsync(unpublished, body, _callback);
+            return postGraphQLBatchAsync(unpublished, languages, body, _callback);
         }
     }
 

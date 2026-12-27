@@ -49,7 +49,7 @@ test {
 mavenPublishing {
   publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL)
 
-  coordinates("io.squidex", "squidex", "2.0.1")
+  coordinates("io.squidex", "squidex", "2.1.0")
 
   pom {
     name = "Squidex SDK"

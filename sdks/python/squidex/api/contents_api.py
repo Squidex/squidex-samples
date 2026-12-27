@@ -4733,6 +4733,7 @@ class ContentsApi:
         variables: Annotated[Optional[StrictStr], Field(description="The optional operation variables.")] = None,
         operation_name: Annotated[Optional[StrictStr], Field(description="The optional operation name.")] = None,
         unpublished: Annotated[Optional[StrictBool], Field(description="Return unpublished content items.")] = None,
+        languages: Annotated[Optional[StrictStr], Field(description="The list of languages to resolve (comma-separated).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4758,6 +4759,8 @@ class ContentsApi:
         :type operation_name: str
         :param unpublished: Return unpublished content items.
         :type unpublished: bool
+        :param languages: The list of languages to resolve (comma-separated).
+        :type languages: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4785,6 +4788,7 @@ class ContentsApi:
             variables=variables,
             operation_name=operation_name,
             unpublished=unpublished,
+            languages=languages,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4814,6 +4818,7 @@ class ContentsApi:
         variables: Annotated[Optional[StrictStr], Field(description="The optional operation variables.")] = None,
         operation_name: Annotated[Optional[StrictStr], Field(description="The optional operation name.")] = None,
         unpublished: Annotated[Optional[StrictBool], Field(description="Return unpublished content items.")] = None,
+        languages: Annotated[Optional[StrictStr], Field(description="The list of languages to resolve (comma-separated).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4839,6 +4844,8 @@ class ContentsApi:
         :type operation_name: str
         :param unpublished: Return unpublished content items.
         :type unpublished: bool
+        :param languages: The list of languages to resolve (comma-separated).
+        :type languages: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4866,6 +4873,7 @@ class ContentsApi:
             variables=variables,
             operation_name=operation_name,
             unpublished=unpublished,
+            languages=languages,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4895,6 +4903,7 @@ class ContentsApi:
         variables: Annotated[Optional[StrictStr], Field(description="The optional operation variables.")] = None,
         operation_name: Annotated[Optional[StrictStr], Field(description="The optional operation name.")] = None,
         unpublished: Annotated[Optional[StrictBool], Field(description="Return unpublished content items.")] = None,
+        languages: Annotated[Optional[StrictStr], Field(description="The list of languages to resolve (comma-separated).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4920,6 +4929,8 @@ class ContentsApi:
         :type operation_name: str
         :param unpublished: Return unpublished content items.
         :type unpublished: bool
+        :param languages: The list of languages to resolve (comma-separated).
+        :type languages: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4947,6 +4958,7 @@ class ContentsApi:
             variables=variables,
             operation_name=operation_name,
             unpublished=unpublished,
+            languages=languages,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4971,6 +4983,7 @@ class ContentsApi:
         variables,
         operation_name,
         unpublished,
+        languages,
         _request_auth,
         _content_type,
         _headers,
@@ -5009,6 +5022,8 @@ class ContentsApi:
         # Squidex only checks whether the header exists, not the value.
         if unpublished:
             _header_params['X-Unpublished'] = 'true'
+        if languages is not None:
+            _header_params['X-Languages'] = languages
         # process the form parameters
         # process the body parameter
 
@@ -5051,6 +5066,7 @@ class ContentsApi:
         variables: Annotated[Optional[StrictStr], Field(description="The optional operation variables.")] = None,
         operation_name: Annotated[Optional[StrictStr], Field(description="The optional operation name.")] = None,
         unpublished: Annotated[Optional[StrictBool], Field(description="Return unpublished content items.")] = None,
+        languages: Annotated[Optional[StrictStr], Field(description="The list of languages to resolve (comma-separated).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5076,6 +5092,8 @@ class ContentsApi:
         :type operation_name: str
         :param unpublished: Return unpublished content items.
         :type unpublished: bool
+        :param languages: The list of languages to resolve (comma-separated).
+        :type languages: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5103,6 +5121,7 @@ class ContentsApi:
             variables=variables,
             operation_name=operation_name,
             unpublished=unpublished,
+            languages=languages,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5132,6 +5151,7 @@ class ContentsApi:
         variables: Annotated[Optional[StrictStr], Field(description="The optional operation variables.")] = None,
         operation_name: Annotated[Optional[StrictStr], Field(description="The optional operation name.")] = None,
         unpublished: Annotated[Optional[StrictBool], Field(description="Return unpublished content items.")] = None,
+        languages: Annotated[Optional[StrictStr], Field(description="The list of languages to resolve (comma-separated).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5157,6 +5177,8 @@ class ContentsApi:
         :type operation_name: str
         :param unpublished: Return unpublished content items.
         :type unpublished: bool
+        :param languages: The list of languages to resolve (comma-separated).
+        :type languages: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5184,6 +5206,7 @@ class ContentsApi:
             variables=variables,
             operation_name=operation_name,
             unpublished=unpublished,
+            languages=languages,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5213,6 +5236,7 @@ class ContentsApi:
         variables: Annotated[Optional[StrictStr], Field(description="The optional operation variables.")] = None,
         operation_name: Annotated[Optional[StrictStr], Field(description="The optional operation name.")] = None,
         unpublished: Annotated[Optional[StrictBool], Field(description="Return unpublished content items.")] = None,
+        languages: Annotated[Optional[StrictStr], Field(description="The list of languages to resolve (comma-separated).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5238,6 +5262,8 @@ class ContentsApi:
         :type operation_name: str
         :param unpublished: Return unpublished content items.
         :type unpublished: bool
+        :param languages: The list of languages to resolve (comma-separated).
+        :type languages: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5265,6 +5291,7 @@ class ContentsApi:
             variables=variables,
             operation_name=operation_name,
             unpublished=unpublished,
+            languages=languages,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5289,6 +5316,7 @@ class ContentsApi:
         variables,
         operation_name,
         unpublished,
+        languages,
         _request_auth,
         _content_type,
         _headers,
@@ -5327,6 +5355,8 @@ class ContentsApi:
         # Squidex only checks whether the header exists, not the value.
         if unpublished:
             _header_params['X-Unpublished'] = 'true'
+        if languages is not None:
+            _header_params['X-Languages'] = languages
         # process the form parameters
         # process the body parameter
 
@@ -7233,6 +7263,7 @@ class ContentsApi:
         self,
         unpublished: Annotated[Optional[StrictBool], Field(description="Return unpublished content items.")] = None,
         body: Annotated[Optional[Any], Field(description="The graphql request.")] = None,
+        languages: Annotated[Optional[StrictStr], Field(description="The list of languages to resolve (comma-separated).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7252,6 +7283,8 @@ class ContentsApi:
 
         :param unpublished: Return unpublished content items.
         :type unpublished: bool
+        :param languages: The list of languages to resolve (comma-separated).
+        :type languages: str
         :param body: The graphql request.
         :type body: object
         :param _request_timeout: timeout setting for this request. If one
@@ -7278,6 +7311,7 @@ class ContentsApi:
 
         _param = self._post_graphql_serialize(
             unpublished=unpublished,
+            languages=languages,
             body=body,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -7307,6 +7341,7 @@ class ContentsApi:
         self,
         unpublished: Annotated[Optional[StrictBool], Field(description="Return unpublished content items.")] = None,
         body: Annotated[Optional[Any], Field(description="The graphql request.")] = None,
+        languages: Annotated[Optional[StrictStr], Field(description="The list of languages to resolve (comma-separated).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7326,6 +7361,8 @@ class ContentsApi:
 
         :param unpublished: Return unpublished content items.
         :type unpublished: bool
+        :param languages: The list of languages to resolve (comma-separated).
+        :type languages: str
         :param body: The graphql request.
         :type body: object
         :param _request_timeout: timeout setting for this request. If one
@@ -7352,6 +7389,7 @@ class ContentsApi:
 
         _param = self._post_graphql_serialize(
             unpublished=unpublished,
+            languages=languages,
             body=body,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -7381,6 +7419,7 @@ class ContentsApi:
         self,
         unpublished: Annotated[Optional[StrictBool], Field(description="Return unpublished content items.")] = None,
         body: Annotated[Optional[Any], Field(description="The graphql request.")] = None,
+        languages: Annotated[Optional[StrictStr], Field(description="The list of languages to resolve (comma-separated).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7400,6 +7439,8 @@ class ContentsApi:
 
         :param unpublished: Return unpublished content items.
         :type unpublished: bool
+        :param languages: The list of languages to resolve (comma-separated).
+        :type languages: str
         :param body: The graphql request.
         :type body: object
         :param _request_timeout: timeout setting for this request. If one
@@ -7426,6 +7467,7 @@ class ContentsApi:
 
         _param = self._post_graphql_serialize(
             unpublished=unpublished,
+            languages=languages,
             body=body,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -7449,6 +7491,7 @@ class ContentsApi:
     def _post_graphql_serialize(
         self,
         unpublished,
+        languages,
         body,
         _request_auth,
         _content_type,
@@ -7476,6 +7519,8 @@ class ContentsApi:
         # Squidex only checks whether the header exists, not the value.
         if unpublished:
             _header_params['X-Unpublished'] = 'true'
+        if languages is not None:
+            _header_params['X-Languages'] = languages
         # process the form parameters
         # process the body parameter
         if body is not None:
@@ -7531,6 +7576,7 @@ class ContentsApi:
         self,
         unpublished: Annotated[Optional[StrictBool], Field(description="Return unpublished content items.")] = None,
         body: Annotated[Optional[Any], Field(description="The graphql request.")] = None,
+        languages: Annotated[Optional[StrictStr], Field(description="The list of languages to resolve (comma-separated).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7550,6 +7596,8 @@ class ContentsApi:
 
         :param unpublished: Return unpublished content items.
         :type unpublished: bool
+        :param languages: The list of languages to resolve (comma-separated).
+        :type languages: str
         :param body: The graphql request.
         :type body: object
         :param _request_timeout: timeout setting for this request. If one
@@ -7576,6 +7624,7 @@ class ContentsApi:
 
         _param = self._post_graphql_batch_serialize(
             unpublished=unpublished,
+            languages=languages,
             body=body,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -7605,6 +7654,7 @@ class ContentsApi:
         self,
         unpublished: Annotated[Optional[StrictBool], Field(description="Return unpublished content items.")] = None,
         body: Annotated[Optional[Any], Field(description="The graphql request.")] = None,
+        languages: Annotated[Optional[StrictStr], Field(description="The list of languages to resolve (comma-separated).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7624,6 +7674,8 @@ class ContentsApi:
 
         :param unpublished: Return unpublished content items.
         :type unpublished: bool
+        :param languages: The list of languages to resolve (comma-separated).
+        :type languages: str
         :param body: The graphql request.
         :type body: object
         :param _request_timeout: timeout setting for this request. If one
@@ -7650,6 +7702,7 @@ class ContentsApi:
 
         _param = self._post_graphql_batch_serialize(
             unpublished=unpublished,
+            languages=languages,
             body=body,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -7679,6 +7732,7 @@ class ContentsApi:
         self,
         unpublished: Annotated[Optional[StrictBool], Field(description="Return unpublished content items.")] = None,
         body: Annotated[Optional[Any], Field(description="The graphql request.")] = None,
+        languages: Annotated[Optional[StrictStr], Field(description="The list of languages to resolve (comma-separated).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7698,6 +7752,8 @@ class ContentsApi:
 
         :param unpublished: Return unpublished content items.
         :type unpublished: bool
+        :param languages: The list of languages to resolve (comma-separated).
+        :type languages: str
         :param body: The graphql request.
         :type body: object
         :param _request_timeout: timeout setting for this request. If one
@@ -7724,6 +7780,7 @@ class ContentsApi:
 
         _param = self._post_graphql_batch_serialize(
             unpublished=unpublished,
+            languages=languages,
             body=body,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -7747,6 +7804,7 @@ class ContentsApi:
     def _post_graphql_batch_serialize(
         self,
         unpublished,
+        languages,
         body,
         _request_auth,
         _content_type,
@@ -7774,6 +7832,8 @@ class ContentsApi:
         # Squidex only checks whether the header exists, not the value.
         if unpublished:
             _header_params['X-Unpublished'] = 'true'
+        if languages is not None:
+            _header_params['X-Languages'] = languages
         # process the form parameters
         # process the body parameter
         if body is not None:

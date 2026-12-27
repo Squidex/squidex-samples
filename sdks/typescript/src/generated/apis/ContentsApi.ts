@@ -415,6 +415,7 @@ export interface ContentsSharedGetGraphQLRequest {
     variables?: string | null;
     operationName?: string | null;
     unpublished?: boolean;
+    languages?: string;
 }
 
 export interface ContentsSharedGetGraphQLRequestRaw {
@@ -422,6 +423,7 @@ export interface ContentsSharedGetGraphQLRequestRaw {
     variables?: string | null;
     operationName?: string | null;
     unpublished?: boolean;
+    languages?: string;
 }
 
 export interface ContentsSharedGetGraphQLBatchRequest {
@@ -429,6 +431,7 @@ export interface ContentsSharedGetGraphQLBatchRequest {
     variables?: string | null;
     operationName?: string | null;
     unpublished?: boolean;
+    languages?: string;
 }
 
 export interface ContentsSharedGetGraphQLBatchRequestRaw {
@@ -436,25 +439,30 @@ export interface ContentsSharedGetGraphQLBatchRequestRaw {
     variables?: string | null;
     operationName?: string | null;
     unpublished?: boolean;
+    languages?: string;
 }
 
 export interface ContentsSharedPostGraphQLRequest {
     unpublished?: boolean;
+    languages?: string;
     body?: any | null;
 }
 
 export interface ContentsSharedPostGraphQLRequestRaw {
     unpublished?: boolean;
+    languages?: string;
     body?: any | null;
 }
 
 export interface ContentsSharedPostGraphQLBatchRequest {
     unpublished?: boolean;
+    languages?: string;
     body?: any | null;
 }
 
 export interface ContentsSharedPostGraphQLBatchRequestRaw {
     unpublished?: boolean;
+    languages?: string;
     body?: any | null;
 }
 
@@ -955,6 +963,7 @@ export interface ContentsApiInterface {
      * @param {string} [variables] The optional operation variables.
      * @param {string} [operationName] The optional operation name.
      * @param {boolean} [unpublished] Return unpublished content items.
+     * @param {string} [languages] The list of languages to resolve (comma-separated).
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ContentsApiInterface
@@ -974,6 +983,7 @@ export interface ContentsApiInterface {
      * @param {string} [variables] The optional operation variables.
      * @param {string} [operationName] The optional operation name.
      * @param {boolean} [unpublished] Return unpublished content items.
+     * @param {string} [languages] The list of languages to resolve (comma-separated).
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ContentsApiInterface
@@ -990,6 +1000,7 @@ export interface ContentsApiInterface {
      * You can read the generated documentation for your app at /api/content/{appName}/docs.
      * @summary GraphQL endpoint.
      * @param {boolean} [unpublished] Return unpublished content items.
+     * @param {string} [languages] The list of languages to resolve (comma-separated).
      * @param {any} [body] The graphql request.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -1007,6 +1018,7 @@ export interface ContentsApiInterface {
      * You can read the generated documentation for your app at /api/content/{appName}/docs.
      * @summary GraphQL batch endpoint.
      * @param {boolean} [unpublished] Return unpublished content items.
+     * @param {string} [languages] The list of languages to resolve (comma-separated).
      * @param {any} [body] The graphql request.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -2583,6 +2595,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
         const _variables = requestParameters?.['variables'];
         const _operationName = requestParameters?.['operationName'];
         const _unpublished = requestParameters?.['unpublished'];
+        const _languages = requestParameters?.['languages'];
 
         const queryParameters: any = {};
 
@@ -2602,6 +2615,10 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
+        }
+
+        if (_languages != null) {
+            headerParameters['X-Languages'] = String(_languages);
         }
 
         const response = await this.request({
@@ -2636,6 +2653,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
         const _variables = requestParameters?.['variables'];
         const _operationName = requestParameters?.['operationName'];
         const _unpublished = requestParameters?.['unpublished'];
+        const _languages = requestParameters?.['languages'];
 
         const queryParameters: any = {};
 
@@ -2655,6 +2673,10 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
+        }
+
+        if (_languages != null) {
+            headerParameters['X-Languages'] = String(_languages);
         }
 
         const response = await this.request({
@@ -2686,6 +2708,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
      */
     async postGraphQLRaw(requestParameters: ContentsSharedPostGraphQLRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>> {
         const _unpublished = requestParameters?.['unpublished'];
+        const _languages = requestParameters?.['languages'];
         const _body = requestParameters?.['body'];
 
         const queryParameters: any = {};
@@ -2696,6 +2719,10 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
+        }
+
+        if (_languages != null) {
+            headerParameters['X-Languages'] = String(_languages);
         }
 
         const response = await this.request({
@@ -2728,6 +2755,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
      */
     async postGraphQLBatchRaw(requestParameters: ContentsSharedPostGraphQLBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>> {
         const _unpublished = requestParameters?.['unpublished'];
+        const _languages = requestParameters?.['languages'];
         const _body = requestParameters?.['body'];
 
         const queryParameters: any = {};
@@ -2738,6 +2766,10 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         if (_unpublished) {
             headerParameters['X-Unpublished'] = String(_unpublished);
+        }
+
+        if (_languages != null) {
+            headerParameters['X-Languages'] = String(_languages);
         }
 
         const response = await this.request({

@@ -60,9 +60,9 @@ func (a *ContentsAPI) CreateDraft(ctx context.Context, schema string, id string,
 
 	r.setPath("schema", schema)
 	r.setPath("id", id)
-	r.setHeader("unpublished", options.Unpublished)
-	r.setHeader("languages", options.Languages)
-	r.setHeader("partitions", options.Partitions)
+	r.setHeader("X-Unpublished", options.Unpublished)
+	r.setHeader("X-Languages", options.Languages)
+	r.setHeader("X-Partitions", options.Partitions)
 
 	return send[*ContentDto](ctx, a.client, r)
 }
@@ -110,9 +110,9 @@ func (a *ContentsAPI) DeleteContentStatus(ctx context.Context, schema string, id
 
 	r.setPath("schema", schema)
 	r.setPath("id", id)
-	r.setHeader("unpublished", options.Unpublished)
-	r.setHeader("languages", options.Languages)
-	r.setHeader("partitions", options.Partitions)
+	r.setHeader("X-Unpublished", options.Unpublished)
+	r.setHeader("X-Languages", options.Languages)
+	r.setHeader("X-Partitions", options.Partitions)
 
 	return send[*ContentDto](ctx, a.client, r)
 }
@@ -136,9 +136,9 @@ func (a *ContentsAPI) DeleteVersion(ctx context.Context, schema string, id strin
 
 	r.setPath("schema", schema)
 	r.setPath("id", id)
-	r.setHeader("unpublished", options.Unpublished)
-	r.setHeader("languages", options.Languages)
-	r.setHeader("partitions", options.Partitions)
+	r.setHeader("X-Unpublished", options.Unpublished)
+	r.setHeader("X-Languages", options.Languages)
+	r.setHeader("X-Partitions", options.Partitions)
 
 	return send[*ContentDto](ctx, a.client, r)
 }
@@ -186,13 +186,13 @@ func (a *ContentsAPI) GetAllContents(ctx context.Context, options *ContentsGetAl
 	r.addQuery("referencing", options.Referencing)
 	r.addQuery("references", options.References)
 	r.addQuery("q", options.Q)
-	r.setHeader("fields", options.Fields)
-	r.setHeader("flatten", options.Flatten)
-	r.setHeader("languages", options.Languages)
-	r.setHeader("partitions", options.Partitions)
-	r.setHeader("noSlowTotal", options.NoSlowTotal)
-	r.setHeader("noTotal", options.NoTotal)
-	r.setHeader("unpublished", options.Unpublished)
+	r.setHeader("X-Fields", options.Fields)
+	r.setHeader("X-Flatten", options.Flatten)
+	r.setHeader("X-Languages", options.Languages)
+	r.setHeader("X-Partitions", options.Partitions)
+	r.setHeader("X-NoSlowTotal", options.NoSlowTotal)
+	r.setHeader("X-NoTotal", options.NoTotal)
+	r.setHeader("X-Unpublished", options.Unpublished)
 
 	return send[*ContentsDto](ctx, a.client, r)
 }
@@ -222,13 +222,13 @@ func (a *ContentsAPI) GetAllContentsPost(ctx context.Context, allContentsByPostD
 		options = &ContentsGetAllContentsPostOptions{}
 	}
 
-	r.setHeader("fields", options.Fields)
-	r.setHeader("flatten", options.Flatten)
-	r.setHeader("languages", options.Languages)
-	r.setHeader("partitions", options.Partitions)
-	r.setHeader("noSlowTotal", options.NoSlowTotal)
-	r.setHeader("noTotal", options.NoTotal)
-	r.setHeader("unpublished", options.Unpublished)
+	r.setHeader("X-Fields", options.Fields)
+	r.setHeader("X-Flatten", options.Flatten)
+	r.setHeader("X-Languages", options.Languages)
+	r.setHeader("X-Partitions", options.Partitions)
+	r.setHeader("X-NoSlowTotal", options.NoSlowTotal)
+	r.setHeader("X-NoTotal", options.NoTotal)
+	r.setHeader("X-Unpublished", options.Unpublished)
 	r.body = allContentsByPostDto
 
 	return send[*ContentsDto](ctx, a.client, r)
@@ -260,11 +260,11 @@ func (a *ContentsAPI) GetContent(ctx context.Context, schema string, id string, 
 	r.setPath("schema", schema)
 	r.setPath("id", id)
 	r.addQuery("version", options.Version)
-	r.setHeader("fields", options.Fields)
-	r.setHeader("flatten", options.Flatten)
-	r.setHeader("languages", options.Languages)
-	r.setHeader("partitions", options.Partitions)
-	r.setHeader("unpublished", options.Unpublished)
+	r.setHeader("X-Fields", options.Fields)
+	r.setHeader("X-Flatten", options.Flatten)
+	r.setHeader("X-Languages", options.Languages)
+	r.setHeader("X-Partitions", options.Partitions)
+	r.setHeader("X-Unpublished", options.Unpublished)
 
 	return send[*ContentDto](ctx, a.client, r)
 }
@@ -301,9 +301,9 @@ func (a *ContentsAPI) GetContentVersion(ctx context.Context, schema string, id s
 	r.setPath("schema", schema)
 	r.setPath("id", id)
 	r.setPath("version", version)
-	r.setHeader("unpublished", options.Unpublished)
-	r.setHeader("languages", options.Languages)
-	r.setHeader("partitions", options.Partitions)
+	r.setHeader("X-Unpublished", options.Unpublished)
+	r.setHeader("X-Languages", options.Languages)
+	r.setHeader("X-Partitions", options.Partitions)
 
 	return a.client.download(ctx, r)
 }
@@ -355,13 +355,13 @@ func (a *ContentsAPI) GetContents(ctx context.Context, schema string, options *C
 	r.addQuery("$skip", options.Skip)
 	r.addQuery("$orderby", options.Orderby)
 	r.addQuery("$filter", options.Filter)
-	r.setHeader("fields", options.Fields)
-	r.setHeader("flatten", options.Flatten)
-	r.setHeader("languages", options.Languages)
-	r.setHeader("partitions", options.Partitions)
-	r.setHeader("noSlowTotal", options.NoSlowTotal)
-	r.setHeader("noTotal", options.NoTotal)
-	r.setHeader("unpublished", options.Unpublished)
+	r.setHeader("X-Fields", options.Fields)
+	r.setHeader("X-Flatten", options.Flatten)
+	r.setHeader("X-Languages", options.Languages)
+	r.setHeader("X-Partitions", options.Partitions)
+	r.setHeader("X-NoSlowTotal", options.NoSlowTotal)
+	r.setHeader("X-NoTotal", options.NoTotal)
+	r.setHeader("X-Unpublished", options.Unpublished)
 
 	return send[*ContentsDto](ctx, a.client, r)
 }
@@ -392,13 +392,13 @@ func (a *ContentsAPI) GetContentsPost(ctx context.Context, schema string, queryD
 	}
 
 	r.setPath("schema", schema)
-	r.setHeader("fields", options.Fields)
-	r.setHeader("flatten", options.Flatten)
-	r.setHeader("languages", options.Languages)
-	r.setHeader("partitions", options.Partitions)
-	r.setHeader("noSlowTotal", options.NoSlowTotal)
-	r.setHeader("noTotal", options.NoTotal)
-	r.setHeader("unpublished", options.Unpublished)
+	r.setHeader("X-Fields", options.Fields)
+	r.setHeader("X-Flatten", options.Flatten)
+	r.setHeader("X-Languages", options.Languages)
+	r.setHeader("X-Partitions", options.Partitions)
+	r.setHeader("X-NoSlowTotal", options.NoSlowTotal)
+	r.setHeader("X-NoTotal", options.NoTotal)
+	r.setHeader("X-Unpublished", options.Unpublished)
 	r.body = queryDto
 
 	return send[*ContentsDto](ctx, a.client, r)
@@ -414,6 +414,8 @@ type ContentsGetGraphQLOptions struct {
 	OperationName *string
 	// Return unpublished content items.
 	Unpublished *bool
+	// The list of languages to resolve (comma-separated).
+	Languages *string
 }
 
 // GetGraphQL: GraphQL endpoint.
@@ -426,7 +428,8 @@ func (a *ContentsAPI) GetGraphQL(ctx context.Context, options *ContentsGetGraphQ
 	r.addQuery("The query string", options.TheQueryString)
 	r.addQuery("variables", options.Variables)
 	r.addQuery("operationName", options.OperationName)
-	r.setHeader("unpublished", options.Unpublished)
+	r.setHeader("X-Unpublished", options.Unpublished)
+	r.setHeader("X-Languages", options.Languages)
 
 	return send[any](ctx, a.client, r)
 }
@@ -441,6 +444,8 @@ type ContentsGetGraphQLBatchOptions struct {
 	OperationName *string
 	// Return unpublished content items.
 	Unpublished *bool
+	// The list of languages to resolve (comma-separated).
+	Languages *string
 }
 
 // GetGraphQLBatch: GraphQL batch endpoint.
@@ -453,7 +458,8 @@ func (a *ContentsAPI) GetGraphQLBatch(ctx context.Context, options *ContentsGetG
 	r.addQuery("The query string", options.TheQueryString)
 	r.addQuery("variables", options.Variables)
 	r.addQuery("operationName", options.OperationName)
-	r.setHeader("unpublished", options.Unpublished)
+	r.setHeader("X-Unpublished", options.Unpublished)
+	r.setHeader("X-Languages", options.Languages)
 
 	return send[any](ctx, a.client, r)
 }
@@ -488,13 +494,13 @@ func (a *ContentsAPI) GetReferences(ctx context.Context, schema string, id strin
 	r.setPath("schema", schema)
 	r.setPath("id", id)
 	r.addQuery("q", options.Q)
-	r.setHeader("fields", options.Fields)
-	r.setHeader("flatten", options.Flatten)
-	r.setHeader("languages", options.Languages)
-	r.setHeader("partitions", options.Partitions)
-	r.setHeader("unpublished", options.Unpublished)
-	r.setHeader("noSlowTotal", options.NoSlowTotal)
-	r.setHeader("noTotal", options.NoTotal)
+	r.setHeader("X-Fields", options.Fields)
+	r.setHeader("X-Flatten", options.Flatten)
+	r.setHeader("X-Languages", options.Languages)
+	r.setHeader("X-Partitions", options.Partitions)
+	r.setHeader("X-Unpublished", options.Unpublished)
+	r.setHeader("X-NoSlowTotal", options.NoSlowTotal)
+	r.setHeader("X-NoTotal", options.NoTotal)
 
 	return send[*ContentsDto](ctx, a.client, r)
 }
@@ -529,13 +535,13 @@ func (a *ContentsAPI) GetReferencing(ctx context.Context, schema string, id stri
 	r.setPath("schema", schema)
 	r.setPath("id", id)
 	r.addQuery("q", options.Q)
-	r.setHeader("fields", options.Fields)
-	r.setHeader("flatten", options.Flatten)
-	r.setHeader("languages", options.Languages)
-	r.setHeader("partitions", options.Partitions)
-	r.setHeader("unpublished", options.Unpublished)
-	r.setHeader("noSlowTotal", options.NoSlowTotal)
-	r.setHeader("noTotal", options.NoTotal)
+	r.setHeader("X-Fields", options.Fields)
+	r.setHeader("X-Flatten", options.Flatten)
+	r.setHeader("X-Languages", options.Languages)
+	r.setHeader("X-Partitions", options.Partitions)
+	r.setHeader("X-Unpublished", options.Unpublished)
+	r.setHeader("X-NoSlowTotal", options.NoSlowTotal)
+	r.setHeader("X-NoTotal", options.NoTotal)
 
 	return send[*ContentsDto](ctx, a.client, r)
 }
@@ -559,9 +565,9 @@ func (a *ContentsAPI) PatchContent(ctx context.Context, schema string, id string
 
 	r.setPath("schema", schema)
 	r.setPath("id", id)
-	r.setHeader("unpublished", options.Unpublished)
-	r.setHeader("languages", options.Languages)
-	r.setHeader("partitions", options.Partitions)
+	r.setHeader("X-Unpublished", options.Unpublished)
+	r.setHeader("X-Languages", options.Languages)
+	r.setHeader("X-Partitions", options.Partitions)
 	r.body = requestBody
 
 	return send[*ContentDto](ctx, a.client, r)
@@ -594,9 +600,9 @@ func (a *ContentsAPI) PostContent(ctx context.Context, schema string, requestBod
 	r.addQuery("status", options.Status)
 	r.addQuery("id", options.Id)
 	r.addQuery("publish", options.Publish)
-	r.setHeader("unpublished", options.Unpublished)
-	r.setHeader("languages", options.Languages)
-	r.setHeader("partitions", options.Partitions)
+	r.setHeader("X-Unpublished", options.Unpublished)
+	r.setHeader("X-Languages", options.Languages)
+	r.setHeader("X-Partitions", options.Partitions)
 	r.body = requestBody
 
 	return send[*ContentDto](ctx, a.client, r)
@@ -617,6 +623,8 @@ func (a *ContentsAPI) PostContents(ctx context.Context, schema string, importCon
 type ContentsPostGraphQLOptions struct {
 	// Return unpublished content items.
 	Unpublished *bool
+	// The list of languages to resolve (comma-separated).
+	Languages *string
 }
 
 // PostGraphQL: GraphQL endpoint.
@@ -626,7 +634,8 @@ func (a *ContentsAPI) PostGraphQL(ctx context.Context, body any, options *Conten
 		options = &ContentsPostGraphQLOptions{}
 	}
 
-	r.setHeader("unpublished", options.Unpublished)
+	r.setHeader("X-Unpublished", options.Unpublished)
+	r.setHeader("X-Languages", options.Languages)
 	r.body = body
 
 	return send[any](ctx, a.client, r)
@@ -636,6 +645,8 @@ func (a *ContentsAPI) PostGraphQL(ctx context.Context, body any, options *Conten
 type ContentsPostGraphQLBatchOptions struct {
 	// Return unpublished content items.
 	Unpublished *bool
+	// The list of languages to resolve (comma-separated).
+	Languages *string
 }
 
 // PostGraphQLBatch: GraphQL batch endpoint.
@@ -645,7 +656,8 @@ func (a *ContentsAPI) PostGraphQLBatch(ctx context.Context, body any, options *C
 		options = &ContentsPostGraphQLBatchOptions{}
 	}
 
-	r.setHeader("unpublished", options.Unpublished)
+	r.setHeader("X-Unpublished", options.Unpublished)
+	r.setHeader("X-Languages", options.Languages)
 	r.body = body
 
 	return send[any](ctx, a.client, r)
@@ -682,9 +694,9 @@ func (a *ContentsAPI) PostUpsertContent(ctx context.Context, schema string, id s
 	r.addQuery("patch", options.Patch)
 	r.addQuery("enrichDefaults", options.EnrichDefaults)
 	r.addQuery("publish", options.Publish)
-	r.setHeader("unpublished", options.Unpublished)
-	r.setHeader("languages", options.Languages)
-	r.setHeader("partitions", options.Partitions)
+	r.setHeader("X-Unpublished", options.Unpublished)
+	r.setHeader("X-Languages", options.Languages)
+	r.setHeader("X-Partitions", options.Partitions)
 	r.body = requestBody
 
 	return send[*ContentDto](ctx, a.client, r)
@@ -712,9 +724,9 @@ func (a *ContentsAPI) PutContent(ctx context.Context, schema string, id string, 
 	r.setPath("schema", schema)
 	r.setPath("id", id)
 	r.addQuery("enrichDefaults", options.EnrichDefaults)
-	r.setHeader("unpublished", options.Unpublished)
-	r.setHeader("languages", options.Languages)
-	r.setHeader("partitions", options.Partitions)
+	r.setHeader("X-Unpublished", options.Unpublished)
+	r.setHeader("X-Languages", options.Languages)
+	r.setHeader("X-Partitions", options.Partitions)
 	r.body = requestBody
 
 	return send[*ContentDto](ctx, a.client, r)
@@ -742,9 +754,9 @@ func (a *ContentsAPI) PutContentDefaults(ctx context.Context, schema string, id 
 	r.setPath("schema", schema)
 	r.setPath("id", id)
 	r.addQuery("enrichRequiredFields", options.EnrichRequiredFields)
-	r.setHeader("unpublished", options.Unpublished)
-	r.setHeader("languages", options.Languages)
-	r.setHeader("partitions", options.Partitions)
+	r.setHeader("X-Unpublished", options.Unpublished)
+	r.setHeader("X-Languages", options.Languages)
+	r.setHeader("X-Partitions", options.Partitions)
 
 	return send[*ContentDto](ctx, a.client, r)
 }
@@ -768,9 +780,9 @@ func (a *ContentsAPI) PutContentStatus(ctx context.Context, schema string, id st
 
 	r.setPath("schema", schema)
 	r.setPath("id", id)
-	r.setHeader("unpublished", options.Unpublished)
-	r.setHeader("languages", options.Languages)
-	r.setHeader("partitions", options.Partitions)
+	r.setHeader("X-Unpublished", options.Unpublished)
+	r.setHeader("X-Languages", options.Languages)
+	r.setHeader("X-Partitions", options.Partitions)
 	r.body = changeStatusDto
 
 	return send[*ContentDto](ctx, a.client, r)

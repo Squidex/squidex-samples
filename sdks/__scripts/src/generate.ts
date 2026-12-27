@@ -34,6 +34,10 @@ for (const name of parseSdks(positionals)) {
     executeNpm('run format:source', join(SDKS_FOLDER, name));
   }
 
+  if (name === 'php') {
+    improvePhpParameters(join(SDKS_FOLDER, name));
+  }
+
   if (name === 'python') {
     improvePythonTypes(join(SDKS_FOLDER, name, 'squidex'));
   }
@@ -68,11 +72,24 @@ function generate(name: keyof typeof GENERATORS) {
   }
 }
 
+// The generator adds optional bodies at the end, but new parameters must not change the position of existing parameters.
+function improvePhpParameters(folder: string) {
+  const path = join(folder, 'lib/Api/ContentsApi.php');
+
+  const code = readFileSync(path, 'utf8')
+    .replaceAll('$languages = null, $body = null', '$body = null, $languages = null')
+    .replaceAll('$languages, $body', '$body, $languages');
+
+  writeFileSync(path, code);
+}
+
 function improvePythonTypes(folder: string) {
   for (const file of readdirSync(folder, { encoding: 'utf8', recursive: true }).filter((x) => /^(api|models)[\\/].*\.py$/.test(x))) {
     const path = join(folder, file);
 
     const code = readFileSync(path, 'utf8')
+      // Same as for PHP.
+      .replace(/^( +languages: .*= None,\n)( +body: .*= None,\n)/gm, '$2$1')
       // With a normal alias, type checkers and editors only accept the JSON name in constructors.
       .replace(/\balias=("[^"]+")\)$/gm, 'validation_alias=$1, serialization_alias=$1)')
       // Dynamic values cannot be used without a cast, if they are typed as object or optional.

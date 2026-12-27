@@ -40,6 +40,24 @@ The access token is kept in memory. Use the `tokenStore` option with `new Storag
 
 The default URL is `https://cloud.squidex.io`. Set the URL if you host Squidex yourself.
 
+GraphQL returns contents with their references in one request:
+
+```typescript
+const result = await client.contents.postGraphQL({
+    body: {
+        query: 'query($top: Int!) { queryBlogContents(top: $top) { id flatData { title } } }',
+        variables: { top: 5 },
+    },
+    languages: 'en',
+});
+
+for (const post of result.data.queryBlogContents) {
+    console.log(post.flatData.title);
+}
+```
+
+Errors in the query do not throw an exception. They are returned as `errors`. Use `unpublished: true` to get drafts.
+
 ## Handling errors
 
 The SDK throws a `SquidexError` when the API returns an error:

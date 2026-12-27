@@ -43,6 +43,23 @@ client.contents.post_content("blog", {"title": {"iv": "Hello Python"}}, publish=
 
 Use `custom_headers` to send additional headers with each request and `timeout` to limit the seconds per request.
 
+GraphQL returns contents with their references in one request:
+
+```python
+result = client.contents.post_graphql(
+    body={
+        "query": "query($top: Int!) { queryBlogContents(top: $top) { id flatData { title } } }",
+        "variables": {"top": 5},
+    },
+    languages="en",
+)
+
+for post in result["data"]["queryBlogContents"]:
+    print(post["flatData"]["title"])
+```
+
+Errors in the query do not raise an exception. They are returned as `errors`. Use `unpublished=True` to get drafts.
+
 ## Fields, triggers and flow steps
 
 There is one class for each type of field, rule trigger and flow step. The type is set automatically:
