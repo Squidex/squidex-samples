@@ -1,6 +1,6 @@
 github.com/joho/godotenv v1.5.1 h1:7eLL/+HRGLY0ldzfGMeQkb7vMd0as4CfYvUVzLqw0N0=
 github.com/joho/godotenv v1.5.1/go.mod h1:f4LDr5Voq0i2e/R5DDNOoa2zzDfwtkZa6DnEwAbqwq4=
-github.com/squidex/sdk-go v0.2.0 h1:GmD1raTyTOZ6gMpcVOG8RpEZxx1ZAc53hO2MCW+afSM=
-github.com/squidex/sdk-go v0.2.0/go.mod h1:5BKq0APOx+eziIcgWcRs/uoFlG2f0FvCChFI76Spy1g=
+github.com/squidex/sdk-go v1.0.0 h1:mXQ/W1o9UMn5uptboOHJs2DZN/V+Ivu+S5TIJqGNfyI=
+github.com/squidex/sdk-go v1.0.0/go.mod h1:5BKq0APOx+eziIcgWcRs/uoFlG2f0FvCChFI76Spy1g=
 golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
 golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=

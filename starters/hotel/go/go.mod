@@ -6,7 +6,7 @@ require (
 	github.com/coder/websocket v1.8.17
 	github.com/joho/godotenv v1.5.1
 	github.com/microcosm-cc/bluemonday v1.0.27
-	github.com/squidex/sdk-go v0.2.0
+	github.com/squidex/sdk-go v1.0.0
 	golang.org/x/net v0.65.0
 	golang.org/x/text v0.45.0
 )
