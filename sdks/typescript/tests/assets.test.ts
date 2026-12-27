@@ -1,5 +1,5 @@
 import fs from "fs/promises";
-import { getClient } from "./_utils";
+import { getClient, getEnvironment } from "./_utils";
 
 describe("Assets", () => {
     const { client } = getClient();
@@ -34,9 +34,12 @@ describe("Assets", () => {
 
     it("should upload and fetch asset from url", async () => {
         const fileName = "logo.png";
-        const fileUrl = "https://raw.githubusercontent.com/Squidex/squidex/master/media/logo-squared.png";
+        const filesUrl = getEnvironment(
+            "CONFIG__FILES__URL",
+            "https://raw.githubusercontent.com/Squidex/squidex-samples/master/sdks/typescript/tests/assets",
+        );
 
-        const createdAsset = await client.assets.postAsset({ name: fileName, url: fileUrl });
+        const createdAsset = await client.assets.postAsset({ name: fileName, url: `${filesUrl}/logo-wide.png` });
 
         const asset = await client.assets.getAsset(createdAsset.id);
         expect(asset.id).toEqual(createdAsset.id);

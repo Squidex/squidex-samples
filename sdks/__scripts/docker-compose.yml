@@ -26,12 +26,22 @@ services:
       - STORE__MONGODB__DATABASE=squidex1
       - STORE__MONGODB__CONTENTDATABASE=squidex1_content
       - STORE__TYPE=MongoDB
+      # Allows the tests to upload assets from this internal address.
+      - SSRF__WHITELISTEDHOSTS__0=files
       - TEMPLATES__LOCALURL=http://localhost:5000
       - ASPNETCORE_URLS=http://+:5000
     networks:
       - internal
     depends_on:
       - mongo
+
+  files:
+    image: caddy:2-alpine
+    command: caddy file-server --root /srv --listen :80
+    volumes:
+      - ../typescript/tests/assets:/srv:ro
+    networks:
+      - internal
 
   resizer:
     image: squidex/resizer:dev-40

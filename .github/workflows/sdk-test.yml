@@ -49,6 +49,7 @@ jobs:
 
     env:
       CONFIG__WAIT: 60
+      CONFIG__FILES__URL: http://files
       CONFIG__SERVER__URL: http://localhost:8080
 
     steps:

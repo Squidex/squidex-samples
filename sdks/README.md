@@ -73,7 +73,7 @@ The default address is `https://localhost:5001`. If you pass names without `dotn
 docker compose -f __scripts/docker-compose.yml up -d
 ```
 
-This starts Squidex at `http://localhost:8080`. Set `CONFIG__SERVER__URL=http://localhost:8080` and run the tests of the SDK, for example with `npm test`.
+This starts Squidex at `http://localhost:8080`. Set `CONFIG__SERVER__URL=http://localhost:8080` and `CONFIG__FILES__URL=http://files` and run the tests of the SDK, for example with `npm test`.
 
 The Python tests also run without a local Python, in the network of the proxy:
 
