@@ -10,12 +10,12 @@ Please join our community forum: https://support.squidex.io
 
 ## SDKs
 
-| SDK                             | Package                                                                         |
-| ------------------------------- | ------------------------------------------------------------------------------- |
-| [.NET](sdks/dotnet)             | [Squidex.ClientLibrary](https://www.nuget.org/packages/Squidex.ClientLibrary/)  |
-| [TypeScript](sdks/typescript)   | [@squidex/squidex](https://www.npmjs.com/package/@squidex/squidex)              |
-| [PHP](sdks/php)                 | [squidex/squidex](https://packagist.org/packages/squidex/squidex)               |
-| [Java](sdks/java)               | [io.squidex:squidex](https://central.sonatype.com/artifact/io.squidex/squidex)  |
+| SDK | Version | Mirror |
+| --- | --- | --- |
+| [.NET](sdks/dotnet) | [![NuGet](https://img.shields.io/nuget/v/Squidex.ClientLibrary)](https://www.nuget.org/packages/Squidex.ClientLibrary) | [sdk-dotnet](https://github.com/Squidex/sdk-dotnet) |
+| [TypeScript](sdks/typescript) | [![npm](https://img.shields.io/npm/v/@squidex/squidex)](https://www.npmjs.com/package/@squidex/squidex) | [sdk-node](https://github.com/Squidex/sdk-node) |
+| [PHP](sdks/php) | [![Packagist](https://img.shields.io/packagist/v/squidex/squidex)](https://packagist.org/packages/squidex/squidex) | [sdk-php](https://github.com/Squidex/sdk-php) |
+| [Java](sdks/java) | [![Maven Central](https://img.shields.io/maven-central/v/io.squidex/squidex)](https://central.sonatype.com/artifact/io.squidex/squidex) | [sdk-java](https://github.com/Squidex/sdk-java) |
 
 The SDKs are developed and released here. Read [how it works](sdks/README.md).
 
@@ -29,6 +29,8 @@ Complete websites that you can use as a starting point for your project.
 
 * [Hotel](starters/hotel): Website for a hotel group with a journal (Next.js)
 * [Profile](starters/profile): Personal profile (ASP.NET Core)
+
+[![Home page of the hotel starter](starters/hotel/screenshot.jpg)](starters/hotel)
 
 ## Custom Editors
 
