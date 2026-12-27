@@ -7,21 +7,25 @@ import { getVersion, parseSdk, SDKS, SDKS_FOLDER } from './sdks.ts';
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,
-  options: { 'dry-run': { type: 'boolean' }, url: { type: 'string' } },
+  options: { 'dry-run': { type: 'boolean' }, readme: { type: 'boolean' }, url: { type: 'string' } },
 });
 
 const { folder, mirror, version } = getSource(positionals[0]);
+const message = version ? `Release ${version}` : 'Update specification';
 
 const source = join(SDKS_FOLDER, folder);
 const target = mkdtempSync(join(tmpdir(), `${mirror}-`));
 
 readOutput('git', ['clone', '--quiet', values.url ?? `https://github.com/Squidex/${mirror}.git`, target]);
 
-if (version && git('tag', '--list', version)) {
+if (values.readme) {
+  cpSync(join(source, 'README.md'), join(target, 'README.md'));
+  publish('Update README');
+} else if (version && git('tag', '--list', version)) {
   console.log(`${mirror} already has the tag ${version}.`);
 } else {
   replaceContent();
-  publish();
+  publish(message, version);
 }
 
 function getSource(name: string | undefined) {
@@ -35,22 +39,22 @@ function getSource(name: string | undefined) {
   return { folder: sdk, mirror: SDKS[sdk].mirror, version: getVersion(sdk) };
 }
 
-function publish() {
+function publish(message: string, tag?: string) {
   git('add', '--all', '--force');
 
   const hasChanges = git('status', '--porcelain') !== '';
-  if (!hasChanges && !version) {
+  if (!hasChanges && !tag) {
     console.log(`${mirror} is up to date.`);
     return;
   }
 
   const refs = ['HEAD'];
 
-  git('commit', '--quiet', '--allow-empty', '--message', version ? `Release ${version}` : 'Update specification');
+  git('commit', '--quiet', '--allow-empty', '--message', message);
 
-  if (version) {
-    git('tag', version);
-    refs.push(`refs/tags/${version}`);
+  if (tag) {
+    git('tag', tag);
+    refs.push(`refs/tags/${tag}`);
   }
 
   console.log(git('show', '--shortstat', '--format=%s'));

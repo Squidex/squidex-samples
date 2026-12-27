@@ -78,6 +78,12 @@ This starts Squidex at `http://localhost:8080`. Set `CONFIG__SERVER__URL=http://
 
 The mirror repositories are read-only copies. Each release replaces their content and creates a tag with the plain version, for example `1.3.0`. Packagist reads the PHP versions from these tags.
 
+To update only the README of a mirror without a release, run this command with your own GitHub login:
+
+```
+node __scripts/src/mirror.ts php --readme
+```
+
 The mirror of the specification has no versions. The workflow **Mirror specification** updates it when `__spec` changes on `master`. Do not rename `sdks.json`, because the Squidex frontend loads it from there.
 
 ## Setup

@@ -1,88 +1,94 @@
-# Squidex Java Library
+# Squidex Java SDK
 
-> This SDK is developed in [squidex-samples](https://github.com/Squidex/squidex-samples/tree/master/sdks/java). Please open issues and pull requests there. The repository with only this SDK is a read-only copy.
+> [!NOTE]
+> **[Squidex/sdk-java](https://github.com/Squidex/sdk-java) is a read-only mirror.** The SDK is developed in the main repository [Squidex/squidex-samples](https://github.com/Squidex/squidex-samples), in the folder [sdks/java](https://github.com/Squidex/squidex-samples/tree/master/sdks/java). Please open issues and pull requests there.
 
 [![Maven Central](https://img.shields.io/maven-central/v/io.squidex/squidex)](https://central.sonatype.com/artifact/io.squidex/squidex)
 
-The Squidex Java SDK provides convenient access to the Squidex API from Java. 
-
-## Documentation
-
-API reference documentation is available [here](https://docs.squidex.io/02-documentation/software-development-kits/java).
+The official Java SDK for [Squidex](https://squidex.io), the open source headless CMS. Requires Java 11 or newer.
 
 ## Installation
 
-### Gradle
+Replace `VERSION` with the version from [Maven Central](https://central.sonatype.com/artifact/io.squidex/squidex).
 
-Add the dependency in your `build.gradle`:
+Gradle:
 
 ```groovy
 dependencies {
-    implementation 'io.squidex:squidex:1.0.0'
+    implementation 'io.squidex:squidex:VERSION'
 }
 ```
 
-### Maven
-
-Add the dependency in your `pom.xml`:
+Maven:
 
 ```xml
 <dependency>
     <groupId>io.squidex</groupId>
     <artifactId>squidex</artifactId>
-    <version>1.0.0</version>
+    <version>VERSION</version>
 </dependency>
 ```
 
 ## Usage
 
+Create a client in the settings of your app and use its ID and secret:
+
 ```java
-SquidexClient squidex = SquidexClient.builder()
+import com.squidex.api.SquidexClient;
+import com.squidex.api.types.ContentDto;
+import com.squidex.api.types.ContentsDto;
+
+SquidexClient client = SquidexClient.builder()
     .appName("my-app")
-    .clientId("your-app:default")
-    .clientSecret("xxx")
-    .url("https://your.squidex-deployment")
+    .clientId("my-app:default")
+    .clientSecret("client-secret")
+    // .url("https://your.squidex-deployment")
     .build();
 
-RulesDto rules = squidex.rules().getRules();
+ContentsDto posts = client.contents().getContents("blog").execute();
 
-System.out.println("Received response from Squidex: " + rules);
+for (ContentDto post : posts.getItems()) {
+    System.out.println(post.getId());
+}
 ```
 
-## Staged Builders (v1.X)
+The default URL is `https://cloud.squidex.io`. Set the URL if you host Squidex yourself.
 
-The generated builders all follow the staged builder pattern. Read more [here](https://immutables.github.io/immutable.html#staged-builder). 
-Staged builders only allow you to build the object once all required properties have been specified.
+## Handling errors
 
-## Major changes in 2.0
+The SDK throws an `ApiException` when the API returns an error:
 
-This SDK is mainly based on code generation, based on the OpenAPI specification from the Squidex API.
+```java
+import com.squidex.api.core.ApiException;
 
-The initial version was built with fern: https://www.buildwithfern.com/. The main reason was the overall code quality and the support for discriminators. When the 1.0 version was released fern has not defined the pricing yet and unfortunately the current pricing is too expensive.
+try {
+    client.schemas().getSchema("blog").execute();
+} catch (ApiException e) {
+    System.out.println(e.getCode() + ": " + e.getMessage());
+}
+```
 
-Therefore the SDK code generation was moved to OpenAPI Generator: (https://openapi-generator.tech/). The goal was to be as close to the previous version as possible without doing too much changes to the code generation templates. It was not possible to provide the same method signatures.
+## Documentation
 
-## Custom Templates
+* [Java SDK](https://docs.squidex.io/02-documentation/software-development-kits/java)
+* [API reference](https://cloud.squidex.io/api/docs)
 
-### `api.mustache`
+## Changes in 2.0
 
-* Use `vendorExtensions.x-method-name` for the actual method name.
-* Use `vendorExtensions.f-field-name` for the actual header name.
+Version 1.x was generated with Fern. Since version 2.0 the SDK is generated with the [OpenAPI Generator](https://openapi-generator.tech), therefore some method signatures are different.
 
-### `models.mustache`
+## Custom templates
 
-* Remove all code where properties for the discriminator is generated.
+The folder `templates` contains changed templates of the OpenAPI Generator:
 
-### `JSON.mustache`
-
-* Fix the serialization with `registerTypeSelector` to select the type based on the discriminator mapping.
-* Fix the serialization with `registerPostProcessor` to add the discriminator properties to the generated JSON.
+* `api.mustache`: Uses `x-method-name` and `x-header-name` for the names of methods and headers.
+* `pojo.mustache`: Has no properties for discriminators and ignores unknown fields.
+* `JSON.mustache`: Selects the type with the discriminator and writes the discriminator to the JSON.
 
 ## Contributing
 
-While we value open-source contributions to this SDK, this library is generated programmatically.
-Additions made directly to this library would have to be moved over to our generation code, otherwise 
-they would be overwritten upon the next generated release. Feel free to open a PR as a proof of concept, 
-but know that we will not be able to merge it as-is. We suggest opening an issue first to discuss with us!
+Most of the code is generated from the [OpenAPI specification](https://github.com/Squidex/sdk-specs) of Squidex. Read [how the SDKs are generated, tested and released](https://github.com/Squidex/squidex-samples/tree/master/sdks#readme) and open your pull request in [squidex-samples](https://github.com/Squidex/squidex-samples).
 
-On the other hand, contributions to the README are always very welcome!
+## License
+
+[MIT](LICENSE)

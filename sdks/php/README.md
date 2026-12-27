@@ -1,66 +1,74 @@
-# Squidex PHP Library
+# Squidex PHP SDK
 
-> This SDK is developed in [squidex-samples](https://github.com/Squidex/squidex-samples/tree/master/sdks/php). Please open issues and pull requests there. The repository with only this SDK is a read-only copy.
+> [!NOTE]
+> **[Squidex/sdk-php](https://github.com/Squidex/sdk-php) is a read-only mirror.** The SDK is developed in the main repository [Squidex/squidex-samples](https://github.com/Squidex/squidex-samples), in the folder [sdks/php](https://github.com/Squidex/squidex-samples/tree/master/sdks/php). Please open issues and pull requests there.
 
-The Squidex PHP library provides access to the Squidex API from PHP.
+[![Packagist](https://img.shields.io/packagist/v/squidex/squidex)](https://packagist.org/packages/squidex/squidex)
 
-Requires **PHP 7** or higher.
-
-
-## Status
-
-[![Version Shield](https://img.shields.io/packagist/v/squidex/squidex)](https://packagist.org/packages/squidex/squidex)
-![Packagist PHP Version](https://img.shields.io/packagist/dependency-v/squidex/squidex/php)
-
-## Documentation
-
-API reference documentation is available [here](https://cloud.squidex.io/api/docs).
+The official PHP SDK for [Squidex](https://squidex.io), the open source headless CMS. Requires PHP 7.4 or newer.
 
 ## Installation
 
 ```bash
-composer install @squidex/squidex
+composer require squidex/squidex
 ```
 
 ## Usage
+
+Create a client in the settings of your app and use its ID and secret:
 
 ```php
 use Squidex\Client\Configuration;
 use Squidex\Client\SquidexClient;
 
-require_once __DIR__ . '/../vendor/autoload.php';
+require_once __DIR__ . '/vendor/autoload.php';
 
 $config = new Configuration();
-$config->setClientId('client-id');
-$config->setClientSecret('client-secret');
 $config->setAppName('my-app');
+$config->setClientId('my-app:default');
+$config->setClientSecret('client-secret');
 // $config->setHost('https://your.squidex-deployment');
 
 $client = new SquidexClient($config);
 
-$response = $client->rules()->runRule("rule-id", true);
+$posts = $client->contents()->getContents('blog');
 
-echo "Received response from Squidex!\n$response\n";
+foreach ($posts->getItems() as $post) {
+    echo $post->getId() . PHP_EOL;
+}
 ```
+
+The default URL is `https://cloud.squidex.io`. Set the URL if you host Squidex yourself.
 
 ## Handling errors
 
-When the API returns a non-success status code (4xx or 5xx response), a subclass of [ApiException](https://github.com/Squidex/sdk-php/blob/main/lib/ApiException.php) will be thrown:
+The SDK throws an `ApiException` when the API returns an error:
 
 ```php
 use Squidex\Client\ApiException;
 
 try {
-    $response = $client->rules()->runRule("rule-id", true);
-} catch (err) {
-  if (ApiException $) {
-    echo $e->getMessage();
-  }
+    $client->schemas()->getSchema('blog');
+} catch (ApiException $e) {
+    echo $e->getCode() . ': ' . $e->getMessage() . PHP_EOL;
 }
 ```
 
+## Documentation
+
+* [PHP SDK](https://docs.squidex.io/02-documentation/software-development-kits/php)
+* [API reference](https://cloud.squidex.io/api/docs)
+
+## Changes in 2.0
+
+* Many methods to query contents have the new parameter `partitions`. Check calls that pass the parameters after `languages` by position.
+* The methods `comments` and `notifications` have been removed, because Squidex does not have these endpoints anymore.
+* The method `TeamsApi` has been renamed to `teams`.
+
 ## Contributing
 
-While we value open-source contributions to this SDK, this library is generated programmatically. Additions made directly to this library would have to be moved over to our generation code, otherwise they would be overwritten upon the next generated release. Feel free to open a PR as a proof of concept, but know that we will not be able to merge it as-is. We suggest opening an issue first to discuss with us!
+Most of the code is generated from the [OpenAPI specification](https://github.com/Squidex/sdk-specs) of Squidex. Read [how the SDKs are generated, tested and released](https://github.com/Squidex/squidex-samples/tree/master/sdks#readme) and open your pull request in [squidex-samples](https://github.com/Squidex/squidex-samples).
 
-On the other hand, contributions to the README are always very welcome!
+## License
+
+[MIT](LICENSE)
