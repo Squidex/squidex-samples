@@ -33,7 +33,15 @@
 
     <app-post-list [posts]="section.posts" [locale]="locale()" />
 </section>
-} @case ('photo-notes') {
+} @case ('offer-list') { @if (section.offers.length > 0) {
+<section>
+    @if (section.title) {
+    <h2 class="mb-8 text-3xl">{{ section.title }}</h2>
+    }
+
+    <ul [appOffers]="section.offers" [hotels]="section.hotels" [locale]="locale()"></ul>
+</section>
+} } @case ('photo-notes') {
 <section [appPhotoNotes]="section.notes" [title]="section.title" [image]="section.image" [locale]="locale()"></section>
 } @case ('quote') {
 <figure class="max-w-[40rem] border-l-2 border-secondary pl-6 md:pl-10">

@@ -1,0 +1,76 @@
+@if (state().status === 'success') {
+<p role="status" class="alert alert-success text-base">{{ messages().success }}</p>
+} @else {
+<form novalidate class="grid gap-5" (submit)="submit($event)">
+    <label class="block">
+        <span class="mb-1 block">{{ messages().name }}</span>
+
+        <input
+            name="name"
+            required
+            autocomplete="name"
+            maxlength="100"
+            [attr.aria-invalid]="hasError().name"
+            [attr.aria-describedby]="hasError().name ? 'review-name-error' : null"
+            [class.input-error]="hasError().name"
+            class="input input-lg w-full text-base"
+        />
+
+        @if (hasError().name) {
+        <span id="review-name-error" class="mt-1 block text-base text-error">{{ messages().errors.name }}</span>
+        }
+    </label>
+
+    <fieldset>
+        <legend class="mb-1">{{ messages().rating }}</legend>
+
+        <div class="rating rating-lg">
+            <input type="radio" name="rating" value="" checked aria-hidden="true" class="rating-hidden" />
+
+            @for (value of [1, 2, 3, 4, 5]; track value) {
+            <input
+                type="radio"
+                name="rating"
+                [value]="value"
+                [attr.aria-label]="value + ' ' + messages().stars"
+                class="mask mask-star-2 bg-warning"
+            />
+            }
+        </div>
+
+        @if (hasError().rating) {
+        <span class="mt-1 block text-base text-error">{{ messages().errors.rating }}</span>
+        }
+    </fieldset>
+
+    <label class="block">
+        <span class="mb-1 block">{{ messages().text }}</span>
+
+        <textarea
+            name="text"
+            rows="4"
+            required
+            maxlength="1000"
+            [attr.aria-invalid]="hasError().text"
+            [attr.aria-describedby]="hasError().text ? 'review-text-error' : null"
+            [class.textarea-error]="hasError().text"
+            class="textarea textarea-lg w-full text-base"
+        ></textarea>
+
+        @if (hasError().text) {
+        <span id="review-text-error" class="mt-1 block text-base text-error">{{ messages().errors.text }}</span>
+        }
+    </label>
+
+    <!-- People do not see this field, so only bots fill it. -->
+    <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
+    @if (state().status === 'failed') {
+    <p role="alert" class="alert alert-error text-base">{{ messages().failed }}</p>
+    }
+
+    <button type="submit" [disabled]="isPending()" class="btn btn-primary btn-lg justify-self-start text-base">
+        {{ isPending() ? messages().sending : messages().send }}
+    </button>
+</form>
+}

@@ -4,6 +4,7 @@ import type { Locale } from '../lib/i18n';
 import Gallery from './Gallery.vue';
 import Hero from './Hero.vue';
 import HotelGrid from './HotelGrid.vue';
+import Offers from './Offers.vue';
 import PhotoNotes from './PhotoNotes.vue';
 import PostList from './PostList.vue';
 import RichText from './RichText.vue';
@@ -30,6 +31,14 @@ defineProps<{ sections: Section[]; locale: Locale }>();
 
                 <PostList :posts="section.posts" :locale="locale" />
             </section>
+
+            <template v-else-if="section.schemaName === 'offer-list'">
+                <section v-if="section.offers.length > 0">
+                    <h2 v-if="section.title" class="mb-8 text-3xl">{{ section.title }}</h2>
+
+                    <Offers :offers="section.offers" :hotels="section.hotels" :locale="locale" />
+                </section>
+            </template>
 
             <PhotoNotes
                 v-else-if="section.schemaName === 'photo-notes'"

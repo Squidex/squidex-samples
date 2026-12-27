@@ -1,0 +1,30 @@
+@model RoomTable
+@{
+    var texts = Site.Texts;
+}
+
+<div class="overflow-x-auto">
+    <table class="table text-base max-sm:[&_:is(td,th)]:px-2">
+        <thead class="text-base">
+            <tr>
+                <th class="pl-0">@texts["hotels.room"]</th>
+                <th class="max-sm:hidden">@texts["hotels.size"]</th>
+                <th>@texts["hotels.guests"]</th>
+                <th class="pr-0 text-right">@texts["hotels.price"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var room in Model.Rooms)
+            {
+                <tr squidex-token="@(Site.IsPreview ? room.EditToken : null)">
+                    <th class="pl-0">
+                        <a href="/@Site.Locale/hotels/@Model.HotelSlug/rooms/@room.Data.Slug" class="link">@room.Data.Name</a>
+                    </th>
+                    <td class="max-sm:hidden">@(room.Data.Size != null ? $"{room.Data.Size:0.##} m²" : null)</td>
+                    <td>@room.Data.Guests</td>
+                    <td class="pr-0 text-right tabular-nums">@Site.FormatPrice(room.Data.Price)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

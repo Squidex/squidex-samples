@@ -1,16 +1,19 @@
 import { useActionState } from 'react';
 import { requestBooking, type BookingState } from '../lib/booking';
-import type { Messages } from '../lib/i18n';
+import type { Locale, Messages } from '../lib/i18n';
+import { FormField } from './FormField';
 
 interface Props {
     hotelId: string;
+    roomId?: string;
+    locale: Locale;
     messages: Messages['booking'];
 }
 
 const INITIAL: BookingState = { status: 'initial', errors: [], values: {} };
 
-export function BookingForm({ hotelId, messages }: Props) {
-    const [state, action, isPending] = useActionState(requestBooking.bind(null, hotelId), INITIAL);
+export function BookingForm({ hotelId, roomId, locale, messages }: Props) {
+    const [state, action, isPending] = useActionState(requestBooking.bind(null, { hotelId, roomId, locale }), INITIAL);
 
     if (state.status === 'success') {
         return (
@@ -20,31 +23,15 @@ export function BookingForm({ hotelId, messages }: Props) {
         );
     }
 
-    const field = (name: keyof Messages['booking']['errors'], attributes: React.InputHTMLAttributes<HTMLInputElement>) => {
-        const hasError = state.errors.includes(name);
-
-        return (
-            <label className='block'>
-                <span className='mb-1 block'>{messages[name]}</span>
-
-                <input
-                    name={name}
-                    required
-                    defaultValue={state.values[name]}
-                    aria-invalid={hasError}
-                    aria-describedby={hasError ? `${name}-error` : undefined}
-                    className={`input input-lg w-full text-base ${hasError ? 'input-error' : ''}`}
-                    {...attributes}
-                />
-
-                {hasError && (
-                    <span id={`${name}-error`} className='mt-1 block text-base text-error'>
-                        {messages.errors[name]}
-                    </span>
-                )}
-            </label>
-        );
-    };
+    const field = (name: keyof Messages['booking']['errors'], attributes: React.InputHTMLAttributes<HTMLInputElement>) => (
+        <FormField
+            name={name}
+            label={messages[name]}
+            error={state.errors.includes(name) ? messages.errors[name] : undefined}
+            defaultValue={state.values[name]}
+            {...attributes}
+        />
+    );
 
     return (
         <form action={action} noValidate className='grid gap-5 sm:grid-cols-2'>

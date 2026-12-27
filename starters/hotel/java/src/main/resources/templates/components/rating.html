@@ -1,0 +1,5 @@
+<p class="flex flex-wrap items-center gap-x-3" data-testid="rating">
+    <th:block th:insert="~{components/stars}" th:with="stars=${rating.stars}, label=${null}"></th:block>
+
+    <span>[[${site.formatRating(rating.average)}]] [[#{reviews.stars}]], [[${rating.count}]] [[#{${rating.count == 1 ? 'reviews.count.one' : 'reviews.count.other'}}]]</span>
+</p>

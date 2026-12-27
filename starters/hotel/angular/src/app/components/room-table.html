@@ -1,0 +1,22 @@
+<table class="table text-base max-sm:[&_:is(td,th)]:px-2">
+    <thead class="text-base">
+        <tr>
+            <th class="pl-0">{{ messages().room }}</th>
+            <th class="max-sm:hidden">{{ messages().size }}</th>
+            <th>{{ messages().guests }}</th>
+            <th class="pr-0 text-right">{{ messages().price }}</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (room of rooms(); track room.id) {
+        <tr>
+            <th class="pl-0">
+                <a [routerLink]="['/', locale(), 'hotels', hotelSlug(), 'rooms', room.slug]" class="link">{{ room.name }}</a>
+            </th>
+            <td class="max-sm:hidden">{{ room.size ? room.size + ' m²' : '' }}</td>
+            <td>{{ room.guests }}</td>
+            <td class="pr-0 text-right tabular-nums">{{ formatPrice(room.price) }}</td>
+        </tr>
+        }
+    </tbody>
+</table>

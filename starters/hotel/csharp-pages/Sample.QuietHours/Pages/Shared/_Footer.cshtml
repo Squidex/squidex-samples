@@ -1,0 +1,32 @@
+@model SettingsData
+
+<footer class="mt-16 bg-neutral py-10 text-neutral-content">
+    <div class="container-page grid gap-8 sm:grid-cols-2 md:grid-cols-[2fr_1fr_1fr]">
+        <div class="sm:max-md:col-span-2">
+            <p class="font-display text-xl">@Model.Name</p>
+            <p class="mt-2">@Model.Footer</p>
+            <p class="mt-2">Content by <a href="https://squidex.io" class="link">Squidex</a></p>
+        </div>
+
+        <address class="not-italic">
+            <p class="whitespace-pre-line">@Model.Address</p>
+
+            @if (!string.IsNullOrEmpty(Model.Email))
+            {
+                <a href="mailto:@Model.Email" class="link mt-2 block">@Model.Email</a>
+            }
+
+            @if (!string.IsNullOrEmpty(Model.Phone))
+            {
+                <a href="tel:@Model.Phone.Replace(" ", string.Empty)" class="link link-hover block">@Model.Phone</a>
+            }
+        </address>
+
+        <ul>
+            @foreach (var (label, url) in Model.Links ?? [])
+            {
+                <li><a href="@url" class="link link-hover">@label</a></li>
+            }
+        </ul>
+    </div>
+</footer>

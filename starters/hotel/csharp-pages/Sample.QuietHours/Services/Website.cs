@@ -66,6 +66,11 @@ public sealed class Website
         return value.UtcDateTime.ToString(Locale == "de" ? "d. MMMM yyyy" : "MMMM d, yyyy", CultureInfo.GetCultureInfo(Locale));
     }
 
+    public string FormatRating(double value)
+    {
+        return value.ToString("N1", CultureInfo.GetCultureInfo(Locale));
+    }
+
     public string FormatPrice(decimal value)
     {
         var number = value.ToString("N0", CultureInfo.GetCultureInfo(Locale));

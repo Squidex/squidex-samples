@@ -1,4 +1,3 @@
-import logging
 from hashlib import sha256
 from typing import Any
 from urllib.parse import quote, urlencode
@@ -8,16 +7,12 @@ from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, HttpRes
 from django.shortcuts import render
 from django.utils import translation
 
-from .booking import BookingForm, create_booking
 from .cache import cached
-from .content import get_hotel, get_hotels, get_menu, get_posts
+from .content import get_destinations, get_menu, get_posts, get_settings
+from .destinations import get_destination, get_tree
 from .graphql import get_page, get_post
-from .richtext import get_text_parts
 from .site import get_site, get_texts
 
-logger = logging.getLogger(__name__)
-
-HOTEL_PRICES = [175, 200, 250]
 MAX_PAGE = 10_000
 MAX_SEARCH_LENGTH = 100
 POSTS_PER_PAGE = 4
@@ -26,7 +21,7 @@ POSTS_PER_PAGE = 4
 STYLE_VERSION = sha256((settings.BASE_DIR / "static/css/site.css").read_bytes()).hexdigest()
 
 
-@cached("hotels", "pages", "posts")
+@cached("hotels", "offers", "pages", "posts", "settings")
 def show_content(request: HttpRequest, locale: str, slug: str = "") -> HttpResponse:
     # The start page has its own address.
     if slug == "home":
@@ -39,70 +34,36 @@ def show_content(request: HttpRequest, locale: str, slug: str = "") -> HttpRespo
     return render_page(request, locale, "content", page["title"], page["description"], page=page)
 
 
-@cached("hotels", "pages")
-def show_hotels(request: HttpRequest, locale: str) -> HttpResponse:
-    texts = get_texts(locale)
+@cached("destinations", "pages", "settings")
+def show_destinations(request: HttpRequest, locale: str) -> HttpResponse:
+    texts = get_texts(locale)["destinations"]
+    tree = get_tree(get_destinations(get_site(request, locale)))
 
-    # Ignore unknown values, because they come from the address.
-    amenity = request.GET.get("amenity", "")
-    if amenity not in texts["amenities"]:
-        amenity = ""
-
-    max_price = to_int(request.GET.get("maxPrice"))
-    if max_price not in HOTEL_PRICES:
-        max_price = 0
-
-    return render_page(
-        request,
-        locale,
-        "hotels",
-        texts["hotels"]["title"],
-        texts["hotels"]["intro"],
-        amenity=amenity,
-        hotels=get_hotels(get_site(request, locale), amenity, max_price),
-        max_price=max_price,
-        prices=HOTEL_PRICES,
-    )
+    return render_page(request, locale, "destinations", texts["title"], texts["intro"], tree=tree)
 
 
-# The website has no login, therefore the form is not protected with a CSRF token.
-@cached("hotels", "pages")
-def show_hotel(request: HttpRequest, locale: str, slug: str) -> HttpResponse:
-    site = get_site(request, locale)
-
-    hotel = get_hotel(site, slug)
-    if hotel is None:
+@cached("destinations", "hotels", "pages", "posts", "settings")
+def show_destination(request: HttpRequest, locale: str, slug: str) -> HttpResponse:
+    destination = get_destination(get_site(request, locale), slug)
+    if destination is None:
         return show_not_found(request, locale)
 
-    form = BookingForm(request.POST if request.method == "POST" else None)
-    has_failed = False
-
-    if form.is_valid():
-        try:
-            create_booking(hotel, form)
-        except Exception:
-            logger.exception("Failed to create the booking request.")
-            has_failed = True
-        else:
-            # Redirect, so that the request is not sent again when the page is reloaded.
-            return HttpResponseRedirect(f"/{locale}/hotels/{quote(slug)}?sent=true#booking")
+    links = {"destinations": get_texts(locale)["destinations"]["title"]}
+    links |= {f"destinations/{parent['slug']}": parent["name"] for parent in destination["path"]}
 
     return render_page(
         request,
         locale,
-        "hotel",
-        hotel.name,
-        hotel.summary,
-        hotel.photo,
-        form=form,
-        has_failed=has_failed,
-        hotel=hotel,
-        is_sent=request.GET.get("sent") == "true",
-        parts=get_text_parts(site, hotel.description, []),
+        "destination",
+        destination["name"],
+        destination["summary"],
+        destination["photo"],
+        destination=destination,
+        links=links,
     )
 
 
-@cached("pages", "posts")
+@cached("pages", "posts", "settings")
 def show_journal(request: HttpRequest, locale: str) -> HttpResponse:
     texts = get_texts(locale)
 
@@ -142,7 +103,7 @@ def show_journal(request: HttpRequest, locale: str) -> HttpResponse:
     )
 
 
-@cached("authors", "hotels", "pages", "posts")
+@cached("authors", "hotels", "pages", "posts", "settings")
 def show_post(request: HttpRequest, locale: str, slug: str) -> HttpResponse:
     result = get_post(get_site(request, locale), slug)
     if result is None:
@@ -193,6 +154,7 @@ def render_page(
         "description": description,
         "image": image,
         "menu": get_menu(site),
+        "settings": get_settings(site),
         "site": site,
         "style_version": STYLE_VERSION,
         "texts": get_texts(locale),

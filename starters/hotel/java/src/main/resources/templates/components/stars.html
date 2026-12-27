@@ -1,0 +1,4 @@
+<!--/* Without label if the rating is also shown as text. */-->
+<span class="flex gap-0.5" th:role="${label != null ? 'img' : null}" th:aria-label="${label}" th:aria-hidden="${label == null ? 'true' : null}">
+    <span th:each="i : ${#numbers.sequence(1, 5)}" class="mask size-4 mask-star-2" th:classappend="${i > stars ? 'bg-base-300' : 'bg-warning'}"></span>
+</span>

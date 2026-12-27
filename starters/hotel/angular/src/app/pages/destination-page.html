@@ -1,0 +1,50 @@
+@if (destination.error(); as error) {
+<p role="alert">{{ error.message }}</p>
+} @else if (destination.hasValue()) { @let content = destination.value();
+
+<nav [appBreadcrumb]="links()" [label]="messages().path"></nav>
+
+<header class="grid items-end gap-8 md:grid-cols-[5fr_7fr] md:gap-12">
+    <div class="order-2 md:order-1 md:pb-4">
+        <h1 class="text-4xl md:text-5xl">{{ content.name }}</h1>
+        <p class="mt-4 text-xl">{{ content.summary }}</p>
+
+        @if (content.children.length > 0) {
+        <ul class="mt-6 flex flex-wrap gap-3">
+            @for (child of content.children; track child.id) {
+            <li>
+                <a [routerLink]="['/', locale(), 'destinations', child.slug]" class="btn text-base">{{ child.name }}</a>
+            </li>
+            }
+        </ul>
+        }
+    </div>
+
+    <img
+        [appPhoto]="content.photo?.[0]"
+        alt=""
+        [eager]="true"
+        sizes="(min-width: 768px) 60vw, 100vw"
+        class="order-1 aspect-3/2 rounded-box md:order-2"
+    />
+</header>
+
+<section class="mt-16">
+    <h2 class="mb-8 text-3xl">{{ messages().hotels }} {{ content.name }}</h2>
+
+    @if (content.hotels.length > 0) {
+    <app-hotel-grid [hotels]="content.hotels" [locale]="locale()" />
+    } @else {
+    <p>{{ messages().empty }}</p>
+    }
+</section>
+
+@if (content.posts.length > 0) {
+<section class="mt-16">
+    <h2 class="mb-8 text-3xl">{{ messages().posts }} {{ content.name }}</h2>
+
+    <app-post-list [posts]="content.posts" [locale]="locale()" />
+</section>
+} } @else if (destination.status() === 'resolved') {
+<app-not-found [locale]="locale()" />
+}

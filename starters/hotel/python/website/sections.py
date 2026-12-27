@@ -2,7 +2,8 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from .content import get_hotels_by_id, get_posts
-from .models import Hotel, Post
+from .hotels import get_offers
+from .models import Hotel, Offer, Post
 from .richtext import TextPart, get_text_parts
 from .site import Site
 
@@ -39,6 +40,11 @@ class HotelListSection(Section):
 @dataclass
 class LatestPostsSection(Section):
     posts: list[Post] = field(default_factory=list)
+
+
+@dataclass
+class OfferListSection(Section):
+    offers: list[Offer] = field(default_factory=list)
 
 
 @dataclass
@@ -98,6 +104,8 @@ def to_section(site: Site, source: dict[str, Any]) -> Section | None:
             posts, _ = get_posts(site, take=int(source["count"] or DEFAULT_POSTS_COUNT))
 
             return LatestPostsSection("sections/latest-posts.html", title, posts)
+        case "OfferListComponent":
+            return to_offer_list(site, title)
         case "PhotoNotesComponent":
             return to_photo_notes(site, title, source["photo"] or {})
         case "QuoteComponent":
@@ -109,6 +117,17 @@ def to_section(site: Site, source: dict[str, Any]) -> Section | None:
             return TextSection("sections/text.html", title, get_text_parts(site, content.get("text") or "", hotels))
         case _:
             return None
+
+
+def to_offer_list(site: Site, title: str) -> OfferListSection | None:
+    """The list is hidden, when there are no offers."""
+    offers = get_offers(site)
+    hotels = get_hotels_by_id(site, list({id for offer in offers for id in offer.hotels}))
+
+    for offer in offers:
+        offer.hotel_cards = [hotel for hotel in hotels if hotel.id in offer.hotels]
+
+    return OfferListSection("sections/offer-list.html", title, offers) if offers else None
 
 
 def to_photo_notes(site: Site, title: str, photo: dict[str, Any]) -> PhotoNotesSection:
@@ -150,6 +169,18 @@ def to_hotels(sources: list[dict[str, Any]] | None) -> list[Hotel]:
         values = {**data, "id": source["id"], "photos": to_ids(data["photos"])}
 
         result.append(Hotel(edit_token=source.get("editToken"), **values))
+
+    return result
+
+
+def to_posts(sources: list[dict[str, Any]] | None) -> list[Post]:
+    result = []
+
+    for source in sources or []:
+        data = source["flatData"]
+        values = {**data, "id": source["id"], "cover": to_ids(data["cover"])}
+
+        result.append(Post(edit_token=source.get("editToken"), **values))
 
     return result
 

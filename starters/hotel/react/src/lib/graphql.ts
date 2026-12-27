@@ -1,12 +1,12 @@
-import { getHotelsByIds, getPosts, type HotelSummary, type Page, type PhotoNote, type Post, type Section } from './content';
+import { getHotelsByIds, getOffers, getPosts, type HotelSummary, type Page, type PhotoNote, type Post, type Section } from './content';
 import type { Category, Locale } from './i18n';
 import { request } from './squidex';
 
-interface Reference {
+export interface Reference {
     id: string;
 }
 
-interface HotelSource {
+export interface HotelSource {
     id: string;
     flatData: Omit<HotelSummary, 'id' | 'photos'> & { photos?: Reference[] };
 }
@@ -22,6 +22,7 @@ type SectionSource =
     | { __typename: 'HeroComponent'; title: string; intro?: string; image?: Reference[]; linkText?: string; linkUrl?: string }
     | { __typename: 'HotelListComponent'; title?: string; hotels?: HotelSource[] }
     | { __typename: 'LatestPostsComponent'; title?: string; count?: number }
+    | { __typename: 'OfferListComponent'; title?: string }
     | { __typename: 'PhotoNotesComponent'; title?: string; photo?: PhotoSource }
     | { __typename: 'QuoteComponent'; quote: string; source?: string }
     | { __typename: 'TextComponent'; content?: { text: string; contents: HotelSource[] } };
@@ -54,7 +55,7 @@ const SECTIONS = `
     ... on TextComponent { content: text { text contents { ...HotelCard } } }
 `;
 
-const HOTEL_CARD = `
+export const HOTEL_CARD = `
     fragment HotelCard on Hotels {
         id
         flatData { name slug place summary priceFrom photos { id } }
@@ -86,6 +87,7 @@ const PAGE_QUERY = `
                     ${SECTIONS}
                     ... on HeroComponent { title intro: text image { id } linkText linkUrl }
                     ... on LatestPostsComponent { title count }
+                    ... on OfferListComponent { title }
                 }
             }
         }
@@ -131,7 +133,7 @@ export async function getPage(locale: Locale, slug: string): Promise<Page | unde
     return { ...data, id: source.id, slug, sections: await toSections(locale, sections) };
 }
 
-async function execute<T>(query: string, locale: Locale, slug: string) {
+export async function execute<T>(query: string, locale: Locale, slug: string) {
     // Double the quotes, because the slug comes from the address.
     const variables = { filter: `data/slug/iv eq '${slug.replace(/'/g, "''")}'` };
 
@@ -169,6 +171,12 @@ async function toSection(locale: Locale, source: SectionSource): Promise<Section
 
             return { schemaName: 'latest-posts', title: source.title, posts: items };
         }
+        case 'OfferListComponent': {
+            const { items } = await getOffers(locale);
+            const hotels = await getHotelsByIds(locale, [...new Set(items.flatMap(x => x.hotels))]);
+
+            return { schemaName: 'offer-list', title: source.title, offers: items, hotels };
+        }
         case 'PhotoNotesComponent': {
             const { image, notes = [] } = source.photo ?? {};
 
@@ -195,10 +203,10 @@ async function toSection(locale: Locale, source: SectionSource): Promise<Section
     }
 }
 
-function toHotel({ id, flatData }: HotelSource): HotelSummary {
+export function toHotel({ id, flatData }: HotelSource): HotelSummary {
     return { ...flatData, id, photos: toIds(flatData.photos) };
 }
 
-function toIds(references?: Reference[]) {
+export function toIds(references?: Reference[]) {
     return references?.map(x => x.id) ?? [];
 }

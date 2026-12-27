@@ -3,15 +3,15 @@ from typing import Any
 from squidex import ContentsDto, QueryDto
 
 from .client import client
-from .models import Hotel, MenuItem, Post
+from .models import Destination, Hotel, MenuItem, Model, Post, Settings
 from .site import Site
 
 
-def get_hotels(site: Site, amenity: str = "", max_price: int = 0) -> list[Hotel]:
+def get_hotels(site: Site, amenity_id: str = "", max_price: int = 0) -> list[Hotel]:
     filters = []
 
-    if amenity:
-        filters.append({"path": "data.amenities.iv", "op": "eq", "value": amenity})
+    if amenity_id:
+        filters.append({"path": "data.amenities.iv", "op": "eq", "value": amenity_id})
 
     if max_price:
         filters.append({"path": "data.priceFrom.iv", "op": "le", "value": max_price})
@@ -30,9 +30,7 @@ def get_hotel(site: Site, slug: str) -> Hotel | None:
 
 
 def query_hotels(site: Site, **query: Any) -> list[Hotel]:
-    contents = query_contents(site, "hotels", **query)
-
-    return [Hotel(id=x.id, edit_token=get_edit_token(site, x.edit_token), **x.data) for x in contents.items]
+    return to_models(site, Hotel, query_contents(site, "hotels", **query))
 
 
 def get_posts(
@@ -59,9 +57,18 @@ def get_posts(
 
     contents = query_contents(site, "posts", q=query)
 
-    posts = [Post(id=x.id, edit_token=get_edit_token(site, x.edit_token), **x.data) for x in contents.items]
+    return to_models(site, Post, contents), contents.total
 
-    return posts, contents.total
+
+def get_destinations(site: Site) -> list[Destination]:
+    query = {"sort": [{"path": "data.slug.iv", "order": "ascending"}]}
+
+    return to_models(site, Destination, query_contents(site, "destinations", q=query))
+
+
+def get_settings(site: Site) -> Settings:
+    """The schema is a singleton, so there is always exactly one content."""
+    return to_models(site, Settings, query_contents(site, "settings", q={"take": 1}))[0]
 
 
 def get_menu(site: Site) -> list[MenuItem]:
@@ -88,5 +95,5 @@ def query_contents(site: Site, schema: str, **query: Any) -> ContentsDto:
     )
 
 
-def get_edit_token(site: Site, token: str | None) -> str | None:
-    return token if site.is_preview else None
+def to_models[T: Model](site: Site, model: type[T], contents: ContentsDto) -> list[T]:
+    return [model(id=x.id, edit_token=x.edit_token if site.is_preview else None, **x.data) for x in contents.items]

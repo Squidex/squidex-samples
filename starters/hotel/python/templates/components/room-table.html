@@ -1,0 +1,24 @@
+<div class="overflow-x-auto">
+    <table class="table text-base max-sm:[&_:is(td,th)]:px-2">
+        <thead class="text-base">
+            <tr>
+                <th class="pl-0">{{ texts.hotels.room }}</th>
+                <th class="max-sm:hidden">{{ texts.hotels.size }}</th>
+                <th>{{ texts.hotels.guests }}</th>
+                <th class="pr-0 text-right">{{ texts.hotels.price }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for room in rooms %}
+                <tr {% if room.edit_token %}squidex-token="{{ room.edit_token }}"{% endif %}>
+                    <th class="pl-0">
+                        <a href="/{{ site.locale }}/hotels/{{ hotel.slug }}/rooms/{{ room.slug }}" class="link">{{ room.name }}</a>
+                    </th>
+                    <td class="max-sm:hidden">{% if room.size %}{{ room.size|floatformat }} m²{% endif %}</td>
+                    <td>{{ room.guests }}</td>
+                    <td class="pr-0 text-right tabular-nums">{{ room.price|price }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

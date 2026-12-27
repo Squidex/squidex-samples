@@ -9,8 +9,8 @@
         <span class="mb-1 block">{{ $site.Text "hotels.amenity" }}</span>
         <select name="amenity" class="select w-52 text-base">
             <option value="">{{ $site.Text "hotels.any" }}</option>
-            {{ range $site.TextGroup "amenities" }}
-            <option value="{{ .Key }}" {{ if eq .Key $model.Amenity }}selected{{ end }}>{{ .Text }}</option>
+            {{ range $model.Amenities }}
+            <option value="{{ .Data.Slug }}" {{ if eq .Data.Slug $model.Amenity }}selected{{ end }}>{{ .Data.Name }}</option>
             {{ end }}
         </select>
     </label>

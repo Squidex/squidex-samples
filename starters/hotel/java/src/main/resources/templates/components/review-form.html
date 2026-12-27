@@ -1,0 +1,57 @@
+<p th:if="${review.isSent}" role="status" class="alert alert-success text-base">[[#{reviews.success}]]</p>
+
+<!--/* The website has no login, therefore the form does not need a token. */-->
+<form th:unless="${review.isSent}" method="post" th:action="|/${site.locale}${site.path}?form=review#reviews|" th:with="hasNameError=${review.errors.contains('name')}, hasTextError=${review.errors.contains('text')}" novalidate class="grid gap-5">
+    <label class="block">
+        <span class="mb-1 block">[[#{reviews.name}]]</span>
+
+        <input
+            name="name"
+            th:value="${review.form.name}"
+            required
+            autocomplete="name"
+            maxlength="100"
+            th:aria-invalid="${hasNameError ? 'true' : null}"
+            th:aria-describedby="${hasNameError ? 'review-name-error' : null}"
+            class="input input-lg w-full text-base"
+            th:classappend="${hasNameError ? 'input-error' : ''}"
+        />
+
+        <span th:if="${hasNameError}" id="review-name-error" class="mt-1 block text-base text-error">[[#{reviews.errors.name}]]</span>
+    </label>
+
+    <fieldset>
+        <legend class="mb-1">[[#{reviews.rating}]]</legend>
+
+        <div class="rating rating-lg">
+            <input type="radio" name="rating" value="" th:checked="${#strings.isEmpty(review.form.rating)}" aria-hidden="true" class="rating-hidden" />
+
+            <input th:each="value : ${#numbers.sequence(1, 5)}" type="radio" name="rating" th:value="${value}" th:checked="${review.form.rating == value.toString()}" th:aria-label="|${value} #{reviews.stars}|" class="mask mask-star-2 bg-warning" />
+        </div>
+
+        <span th:if="${review.errors.contains('rating')}" class="mt-1 block text-base text-error">[[#{reviews.errors.rating}]]</span>
+    </fieldset>
+
+    <label class="block">
+        <span class="mb-1 block">[[#{reviews.text}]]</span>
+
+        <textarea
+            name="text"
+            rows="4"
+            required
+            maxlength="1000"
+            th:aria-invalid="${hasTextError ? 'true' : null}"
+            th:aria-describedby="${hasTextError ? 'review-text-error' : null}"
+            class="textarea textarea-lg w-full text-base"
+            th:classappend="${hasTextError ? 'textarea-error' : ''}"
+        >[[${review.form.text}]]</textarea>
+
+        <span th:if="${hasTextError}" id="review-text-error" class="mt-1 block text-base text-error">[[#{reviews.errors.text}]]</span>
+    </label>
+
+    <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
+    <p th:if="${review.hasFailed}" role="alert" class="alert alert-error text-base">[[#{reviews.failed}]]</p>
+
+    <button type="submit" class="btn btn-primary btn-lg justify-self-start text-base">[[#{reviews.send}]]</button>
+</form>

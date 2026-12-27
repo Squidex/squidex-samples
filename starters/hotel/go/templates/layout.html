@@ -1,10 +1,11 @@
 {{- $site := .Site -}}
+{{- $settings := .Settings -}}
 <!doctype html>
 <html lang="{{ $site.Locale }}">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{{ .Title }} – Quiet Hours</title>
+        <title>{{ .Title }} – {{ $settings.Name }}</title>
         {{- with .Description }}
         <meta name="description" content="{{ . }}" />
         <meta property="og:description" content="{{ . }}" />
@@ -37,10 +38,16 @@
         {{- end }}
 
         <header class="container-page flex flex-wrap items-baseline gap-x-8 gap-y-2 py-6">
-            <a href="/{{ $site.Locale }}" class="mr-auto font-display text-2xl">Quiet Hours</a>
+            <a href="/{{ $site.Locale }}" class="mr-auto flex items-center gap-3 font-display text-2xl">
+                {{- range $settings.Logo }}
+                <img src="{{ $site.ImageURL . "width=80&mode=Max" }}" alt="" class="h-9" />
+                {{- end }}
+                {{ $settings.Name }}
+            </a>
 
             <nav class="flex flex-wrap gap-x-6 gap-y-1">
                 <a href="/{{ $site.Locale }}/hotels" class="link link-hover">{{ $site.Text "menu.hotels" }}</a>
+                <a href="/{{ $site.Locale }}/destinations" class="link link-hover">{{ $site.Text "menu.destinations" }}</a>
                 <a href="/{{ $site.Locale }}/journal" class="link link-hover">{{ $site.Text "menu.journal" }}</a>
 
                 {{- range .Menu }}
@@ -55,11 +62,6 @@
             {{ template "content" . }}
         </main>
 
-        <footer class="mt-16 bg-neutral py-10 text-neutral-content">
-            <div class="container-page flex flex-wrap justify-between gap-4">
-                <p>{{ $site.Text "footer" }}</p>
-                <p>Content by <a href="https://squidex.io" class="link">Squidex</a></p>
-            </div>
-        </footer>
+        {{ template "footer.html" . }}
     </body>
 </html>

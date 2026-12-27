@@ -38,13 +38,17 @@ func newApp(config Config) (*App, error) {
 
 func (a *App) routes() http.Handler {
 	pages := http.NewServeMux()
-	pages.HandleFunc("GET /{$}", a.cached(a.showContent, "hotels", "pages", "posts"))
-	pages.HandleFunc("GET /{slug}", a.cached(a.showContent, "hotels", "pages", "posts"))
-	pages.HandleFunc("GET /hotels", a.cached(a.showHotels, "hotels", "pages"))
-	pages.HandleFunc("GET /hotels/{slug}", a.cached(a.showHotel, "hotels", "pages"))
-	pages.HandleFunc("POST /hotels/{slug}", a.handle(a.requestBooking))
-	pages.HandleFunc("GET /journal", a.cached(a.showJournal, "pages", "posts"))
-	pages.HandleFunc("GET /journal/{slug}", a.cached(a.showPost, "authors", "hotels", "pages", "posts"))
+	pages.HandleFunc("GET /{$}", a.cachedPage(a.showContent, "hotels", "offers", "posts"))
+	pages.HandleFunc("GET /{slug}", a.cachedPage(a.showContent, "hotels", "offers", "posts"))
+	pages.HandleFunc("GET /destinations", a.cachedPage(a.showDestinations, "destinations"))
+	pages.HandleFunc("GET /destinations/{slug}", a.cachedPage(a.showDestination, "destinations", "hotels", "posts"))
+	pages.HandleFunc("GET /hotels", a.cachedPage(a.showHotels, "amenities", "hotels"))
+	pages.HandleFunc("GET /hotels/{slug}", a.cachedPage(a.showHotel, "amenities", "destinations", "hotels", "offers", "reviews", "rooms"))
+	pages.HandleFunc("POST /hotels/{slug}", a.handle(a.postHotel))
+	pages.HandleFunc("GET /hotels/{slug}/rooms/{room}", a.cachedPage(a.showRoom, "hotels", "rooms"))
+	pages.HandleFunc("POST /hotels/{slug}/rooms/{room}", a.handle(a.requestRoom))
+	pages.HandleFunc("GET /journal", a.cachedPage(a.showJournal, "posts"))
+	pages.HandleFunc("GET /journal/{slug}", a.cachedPage(a.showPost, "authors", "hotels", "posts"))
 	pages.HandleFunc("GET /journal/rss.xml", a.cached(a.showFeed, "posts"))
 	pages.HandleFunc("/", a.handle(a.showNotFound))
 
@@ -58,7 +62,7 @@ func (a *App) routes() http.Handler {
 	others.HandleFunc("GET /editor/squidex.js", a.redirectToEditorSDK)
 	others.HandleFunc("GET /fonts/", serveStatic)
 	others.HandleFunc("GET /js/", serveStatic)
-	others.HandleFunc("GET /sitemap.xml", a.cached(a.showSitemap, "hotels", "pages", "posts"))
+	others.HandleFunc("GET /sitemap.xml", a.cached(a.showSitemap, "destinations", "hotels", "pages", "posts", "rooms"))
 	others.HandleFunc("/", a.handle(a.redirectToLocale))
 
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -98,6 +102,11 @@ func (a *App) handle(next handler) http.HandlerFunc {
 
 func (a *App) cached(next handler, schemas ...string) http.HandlerFunc {
 	return a.cache.handle(a.handle(next), a.isPreview, schemas)
+}
+
+// The menu contains pages and the footer the settings.
+func (a *App) cachedPage(next handler, schemas ...string) http.HandlerFunc {
+	return a.cached(next, append(schemas, "pages", "settings")...)
 }
 
 func (a *App) showNotFound(w http.ResponseWriter, r *http.Request, site *Site) error {

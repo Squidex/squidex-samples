@@ -36,6 +36,11 @@ final readonly class Site
         return Carbon::instance($value)->locale($this->locale)->isoFormat('LL');
     }
 
+    public function formatRating(float $value): string
+    {
+        return number_format($value, 1, $this->locale === 'de' ? ',' : '.');
+    }
+
     public function formatPrice(float $value): string
     {
         return $this->locale === 'de' ? number_format($value, 0, ',', '.')."\u{00a0}€" : '€'.number_format($value);

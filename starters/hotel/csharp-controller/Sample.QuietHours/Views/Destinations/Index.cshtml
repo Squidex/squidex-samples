@@ -1,0 +1,25 @@
+@model List<Destination>
+@{
+    var texts = Site.Texts;
+
+    ViewData["Title"] = texts["destinations.title"];
+    ViewData["Description"] = texts["destinations.intro"];
+}
+
+<h1 class="text-4xl md:text-5xl">@texts["destinations.title"]</h1>
+<p class="mt-4 text-xl">@texts["destinations.intro"]</p>
+
+<div class="mt-12 grid gap-12 md:grid-cols-2">
+    @foreach (var root in Model.Where(x => x.Data.Parent is not { Length: > 0 }))
+    {
+        <section squidex-token="@(Site.IsPreview ? root.EditToken : null)">
+            <h2 class="text-3xl">
+                <a href="/@Site.Locale/destinations/@root.Data.Slug" class="link link-hover">@root.Data.Name</a>
+            </h2>
+
+            <p class="mt-2">@root.Data.Summary</p>
+
+            <partial name="_DestinationTree" model="new DestinationTree(root.Id, Model)" view-data='new(ViewData) { ["Class"] = "mt-4" }' />
+        </section>
+    }
+</div>

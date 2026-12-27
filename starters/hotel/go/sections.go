@@ -48,6 +48,8 @@ func (a *App) toSection(ctx context.Context, site *Site, source graphSection, is
 
 		posts, _, err := a.getPosts(ctx, site, PostsQuery{Take: count})
 		return LatestPostsSection{source.Title, posts}, err
+	case "OfferListComponent":
+		return a.toOfferList(ctx, site, source)
 	case "PhotoNotesComponent":
 		return a.toPhotoNotes(ctx, site, source)
 	case "QuoteComponent":
@@ -57,6 +59,21 @@ func (a *App) toSection(ctx context.Context, site *Site, source graphSection, is
 	default:
 		return nil, nil
 	}
+}
+
+func (a *App) toOfferList(ctx context.Context, site *Site, source graphSection) (any, error) {
+	offers, err := a.getOffers(ctx, site, "")
+	if err != nil || len(offers) == 0 {
+		return nil, err
+	}
+
+	ids := []string{}
+	for _, offer := range offers {
+		ids = append(ids, offer.Data.Hotels...)
+	}
+
+	hotels, err := a.getHotelsByID(ctx, site, slices.Compact(slices.Sorted(slices.Values(ids))))
+	return OfferListSection{source.Title, offers, hotels}, err
 }
 
 func (a *App) toPhotoNotes(ctx context.Context, site *Site, source graphSection) (any, error) {
@@ -111,6 +128,21 @@ func toHotelCards(sources []graphContent[graphHotel]) []HotelCard {
 	}
 
 	return result
+}
+
+func toPostCard(source graphContent[graphPost]) PostCard {
+	data := source.Data
+
+	return PostCard{
+		ID:        source.ID,
+		EditToken: source.EditToken,
+		Title:     data.Title,
+		Slug:      data.Slug,
+		Summary:   data.Summary,
+		Category:  data.Category,
+		Cover:     first(toIDs(data.Cover)),
+		Published: data.Published,
+	}
 }
 
 func toIDs(assets []graphAsset) []string {

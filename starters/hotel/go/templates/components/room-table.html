@@ -1,0 +1,26 @@
+{{ $site := .Site }}
+{{ $hotelSlug := .Model.HotelSlug }}
+<div class="overflow-x-auto">
+    <table class="table text-base max-sm:[&_:is(td,th)]:px-2">
+        <thead class="text-base">
+            <tr>
+                <th class="pl-0">{{ $site.Text "hotels.room" }}</th>
+                <th class="max-sm:hidden">{{ $site.Text "hotels.size" }}</th>
+                <th>{{ $site.Text "hotels.guests" }}</th>
+                <th class="pr-0 text-right">{{ $site.Text "hotels.price" }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{ range .Model.Rooms }}
+            <tr {{ template "edit-token.html" .EditToken }}>
+                <th class="pl-0">
+                    <a href="/{{ $site.Locale }}/hotels/{{ $hotelSlug }}/rooms/{{ .Data.Slug }}" class="link">{{ .Data.Name }}</a>
+                </th>
+                <td class="max-sm:hidden">{{ with .Data.Size }}{{ . }} m²{{ end }}</td>
+                <td>{{ .Data.Guests }}</td>
+                <td class="pr-0 text-right tabular-nums">{{ $site.FormatPrice .Data.Price }}</td>
+            </tr>
+            {{ end }}
+        </tbody>
+    </table>
+</div>

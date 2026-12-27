@@ -1,0 +1,30 @@
+{{ $site := .Site }}
+{{ $model := .Model }}
+<section id="reviews" class="mt-16 scroll-mt-8">
+    <h2 class="text-3xl">{{ $site.Text "reviews.title" }}</h2>
+
+    {{ if $model.Reviews }}
+    <div class="mt-2">{{ template "rating.html" view $site $model.Rating }}</div>
+
+    <ul class="mt-8 grid gap-6 md:grid-cols-2">
+        {{ range $model.Reviews }}
+        <li class="rounded-box bg-base-200 p-6" data-testid="review" {{ template "edit-token.html" .EditToken }}>
+            {{ template "stars.html" stars .Data.Rating (print .Data.Rating " " ($site.Text "reviews.stars")) }}
+
+            <p class="mt-3">{{ .Data.Text }}</p>
+            <p class="mt-3 text-base-content/70">{{ .Data.Name }}</p>
+        </li>
+        {{ end }}
+    </ul>
+    {{ else }}
+    <p class="mt-2">{{ $site.Text "reviews.empty" }}</p>
+    {{ end }}
+
+    <details class="mt-8 max-w-3xl" {{ if $model.Form.IsOpen }}open{{ end }}>
+        <summary class="btn text-base">{{ $site.Text "reviews.write" }}</summary>
+
+        <p class="mt-6 mb-6">{{ $site.Text "reviews.intro" }}</p>
+
+        {{ template "review-form.html" view $site $model.Form }}
+    </details>
+</section>

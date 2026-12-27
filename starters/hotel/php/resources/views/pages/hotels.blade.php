@@ -9,8 +9,8 @@
             <span class="mb-1 block">{{ __('hotels.amenity') }}</span>
             <select name="amenity" class="select w-52 text-base">
                 <option value="">{{ __('hotels.any') }}</option>
-                @foreach ($amenities as $key => $label)
-                    <option value="{{ $key }}" @if ($key === $amenity) selected @endif>{{ $label }}</option>
+                @foreach ($amenities as $item)
+                    <option value="{{ $item->slug }}" @if ($item === $amenity) selected @endif>{{ $item->name }}</option>
                 @endforeach
             </select>
         </label>

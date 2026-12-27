@@ -1,0 +1,24 @@
+<ul class="grid gap-6 md:grid-cols-2">
+    {% for offer in offers %}
+        <li class="flex items-start gap-5 rounded-box border border-base-300 p-6" data-testid="offer" {% if offer.edit_token %}squidex-token="{{ offer.edit_token }}"{% endif %}>
+            <p class="font-display text-3xl text-secondary tabular-nums">−{{ offer.discount|floatformat }}%</p>
+
+            <div>
+                <h3 class="text-xl">{{ offer.title }}</h3>
+                <p class="mt-1">{{ offer.text }}</p>
+
+                {% if offer.valid_to %}
+                    <p class="mt-2 text-base-content/70">{{ texts.offers.until }} {{ offer.valid_to|long_date }}</p>
+                {% endif %}
+
+                {% if offer.hotel_cards %}
+                    <p class="mt-2 flex flex-wrap gap-x-4">
+                        {% for hotel in offer.hotel_cards %}
+                            <a href="/{{ site.locale }}/hotels/{{ hotel.slug }}" class="link">{{ hotel.name }}</a>
+                        {% endfor %}
+                    </p>
+                {% endif %}
+            </div>
+        </li>
+    {% endfor %}
+</ul>

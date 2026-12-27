@@ -1,0 +1,28 @@
+<section id="reviews" class="mt-16 scroll-mt-8">
+    <h2 class="text-3xl">[[#{reviews.title}]]</h2>
+
+    <th:block th:if="${!details.reviews.isEmpty()}">
+        <div class="mt-2">
+            <th:block th:insert="~{components/rating}" th:with="rating=${details.rating}"></th:block>
+        </div>
+
+        <ul class="mt-8 grid gap-6 md:grid-cols-2">
+            <li th:each="item : ${details.reviews}" class="rounded-box bg-base-200 p-6" data-testid="review" th:squidex-token="${item.editToken}">
+                <th:block th:insert="~{components/stars}" th:with="stars=${item.rating}, label=|${item.rating} #{reviews.stars}|"></th:block>
+
+                <p class="mt-3">[[${item.text}]]</p>
+                <p class="mt-3 text-base-content/70">[[${item.name}]]</p>
+            </li>
+        </ul>
+    </th:block>
+
+    <p th:if="${details.reviews.isEmpty()}" class="mt-2">[[#{reviews.empty}]]</p>
+
+    <details class="mt-8 max-w-3xl" th:open="${review.isOpen()}">
+        <summary class="btn text-base">[[#{reviews.write}]]</summary>
+
+        <p class="mt-6 mb-6">[[#{reviews.intro}]]</p>
+
+        <th:block th:insert="~{components/review-form}"></th:block>
+    </details>
+</section>

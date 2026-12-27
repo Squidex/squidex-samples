@@ -73,6 +73,10 @@ public record Site(
                 .format(value);
     }
 
+    public String formatRating(double value) {
+        return String.format(Locale.of(locale), "%.1f", value);
+    }
+
     public String formatPrice(Number value) {
         String number = NumberFormat.getIntegerInstance(Locale.of(locale)).format(new BigDecimal(value.toString()));
 

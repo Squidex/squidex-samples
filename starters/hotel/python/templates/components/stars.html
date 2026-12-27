@@ -1,0 +1,5 @@
+<span class="flex gap-0.5" {% if label %}role="img" aria-label="{{ label }}"{% else %}aria-hidden="true"{% endif %}>
+    {% for color in colors %}
+        <span class="mask size-4 mask-star-2 {{ color }}"></span>
+    {% endfor %}
+</span>

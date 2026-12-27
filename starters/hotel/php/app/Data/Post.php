@@ -31,4 +31,9 @@ final readonly class Post
             photo: $photo,
         );
     }
+
+    public static function fromGraphQl(object $source): self
+    {
+        return self::create($source->id, $source->editToken ?? null, $source->flatData, $source->flatData->cover[0]->id ?? null);
+    }
 }

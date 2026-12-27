@@ -1,7 +1,6 @@
 from datetime import datetime
 from typing import Any
 
-from django.utils.translation import get_language
 from pydantic import BaseModel, ConfigDict, model_validator
 from pydantic.alias_generators import to_camel
 
@@ -24,16 +23,19 @@ class Location(Model):
     longitude: float
 
 
-class Room(Model):
-    name_en: str = ""
-    name_de: str = ""
-    size: float = 0
-    guests: int = 0
-    price: float = 0
+class Amenity(Model):
+    id: str
+    name: str = ""
+    slug: str = ""
 
-    @property
-    def name(self) -> str:
-        return self.name_de if get_language() == "de" and self.name_de else self.name_en
+
+class Destination(Model):
+    id: str
+    edit_token: str = ""
+    name: str = ""
+    slug: str = ""
+    summary: str = ""
+    parent: list[str] = []
 
 
 class Hotel(Model):
@@ -46,9 +48,10 @@ class Hotel(Model):
     description: str = ""
     photos: list[str] = []
     price_from: float = 0
+    # The IDs of the contents.
     amenities: list[str] = []
+    destination: list[str] = []
     location: Location | None = None
-    rooms: list[Room] = []
 
     @property
     def photo(self) -> str:
@@ -57,6 +60,61 @@ class Hotel(Model):
     @property
     def other_photos(self) -> list[str]:
         return self.photos[1:]
+
+
+class Room(Model):
+    id: str
+    edit_token: str = ""
+    hotel: list[str] = []
+    name: str = ""
+    slug: str = ""
+    description: str = ""
+    photos: list[str] = []
+    size: float = 0
+    guests: int = 0
+    price: float = 0
+
+    @property
+    def photo(self) -> str:
+        return self.photos[0] if self.photos else ""
+
+    @property
+    def other_photos(self) -> list[str]:
+        return self.photos[1:]
+
+
+class Offer(Model):
+    edit_token: str = ""
+    title: str = ""
+    text: str = ""
+    discount: float = 0
+    valid_to: datetime | None = None
+    hotels: list[str] = []
+
+    # Only used in the list for all hotels.
+    hotel_cards: list[Hotel] = []
+
+
+class Review(Model):
+    edit_token: str = ""
+    name: str = ""
+    rating: int = 0
+    text: str = ""
+
+
+class SettingsLink(Model):
+    label: str = ""
+    url: str = ""
+
+
+class Settings(Model):
+    name: str = ""
+    logo: list[str] = []
+    footer: str = ""
+    email: str = ""
+    phone: str = ""
+    address: str = ""
+    links: list[SettingsLink] = []
 
 
 class Post(Model):

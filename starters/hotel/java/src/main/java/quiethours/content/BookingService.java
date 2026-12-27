@@ -16,12 +16,14 @@ public class BookingService {
         this.client = client;
     }
 
-    public void create(Hotel hotel, BookingForm form) {
+    /** The room is null, when the request is for any room of the hotel. */
+    public void create(View view, Hotel hotel, Room room, BookingForm form) {
         // Pretend that everything is fine, so that bots do not try again.
         if (form.website() != null && !form.website().isEmpty()) {
             return;
         }
 
+        List<String> rooms = room == null ? List.of() : List.of(room.id());
         String message = Objects.requireNonNullElse(form.message(), "");
 
         client.contents()
@@ -31,9 +33,12 @@ public class BookingService {
                                 "name", Map.of("iv", form.name().strip()),
                                 "email", Map.of("iv", form.email()),
                                 "hotel", Map.of("iv", List.of(hotel.id())),
+                                "room", Map.of("iv", rooms),
                                 "arrival", Map.of("iv", form.arrival() + "T00:00:00Z"),
                                 "departure", Map.of("iv", form.departure() + "T00:00:00Z"),
                                 "guests", Map.of("iv", form.guests()),
+                                // The rule in Squidex answers in this language.
+                                "language", Map.of("iv", view.locale()),
                                 "message",
                                         Map.of(
                                                 "iv",

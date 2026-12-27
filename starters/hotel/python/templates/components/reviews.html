@@ -1,0 +1,32 @@
+<section id="reviews" class="mt-16 scroll-mt-8">
+    <h2 class="text-3xl">{{ texts.reviews.title }}</h2>
+
+    {% if rating %}
+        <div class="mt-2">
+            {% include "components/rating.html" %}
+        </div>
+
+        <ul class="mt-8 grid gap-6 md:grid-cols-2">
+            {% for review in reviews %}
+                <li class="rounded-box bg-base-200 p-6" data-testid="review" {% if review.edit_token %}squidex-token="{{ review.edit_token }}"{% endif %}>
+                    {% with rating=review.rating|stringformat:"d" %}
+                        {% stars review.rating rating|add:" "|add:texts.reviews.stars %}
+                    {% endwith %}
+
+                    <p class="mt-3">{{ review.text }}</p>
+                    <p class="mt-3 text-base-content/70">{{ review.name }}</p>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="mt-2">{{ texts.reviews.empty }}</p>
+    {% endif %}
+
+    <details class="mt-8 max-w-3xl" {% if is_review_open %}open{% endif %}>
+        <summary class="btn text-base">{{ texts.reviews.write }}</summary>
+
+        <p class="mt-6 mb-6">{{ texts.reviews.intro }}</p>
+
+        {% include "components/review-form.html" %}
+    </details>
+</section>

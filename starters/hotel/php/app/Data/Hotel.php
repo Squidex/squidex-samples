@@ -11,8 +11,7 @@ final readonly class Hotel
 
     /**
      * @param  string[]  $photos
-     * @param  string[]  $amenities
-     * @param  Room[]  $rooms
+     * @param  string[]  $amenityIds
      */
     private function __construct(
         public string $id,
@@ -23,9 +22,9 @@ final readonly class Hotel
         public string $summary,
         public string $description,
         public float $priceFrom,
-        public array $amenities,
+        public array $amenityIds,
+        public ?string $destinationId,
         public ?object $location,
-        public array $rooms,
         array $photos,
     ) {
         $this->photo = $photos[0] ?? null;
@@ -45,10 +44,15 @@ final readonly class Hotel
             summary: $data->summary ?? '',
             description: $data->description ?? '',
             priceFrom: $data->priceFrom ?? 0,
-            amenities: $data->amenities ?? [],
+            amenityIds: $data->amenities ?? [],
+            destinationId: $data->destination[0] ?? null,
             location: $data->location ?? null,
-            rooms: array_map(Room::create(...), $data->rooms ?? []),
             photos: $photos,
         );
+    }
+
+    public static function fromGraphQl(object $source): self
+    {
+        return self::create($source->id, $source->editToken ?? null, $source->flatData, array_column($source->flatData->photos ?? [], 'id'));
     }
 }

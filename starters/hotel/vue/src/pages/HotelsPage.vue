@@ -2,7 +2,7 @@
 import { computed, watchEffect } from 'vue';
 import { useRouter } from 'vue-router';
 import HotelGrid from '../components/HotelGrid.vue';
-import { getHotels } from '../lib/content';
+import { getAmenities, getHotels } from '../lib/content';
 import { formatPrice, getMessages, type Locale } from '../lib/i18n';
 import { useContent } from '../lib/loading';
 import { setMetadata } from '../lib/metadata';
@@ -13,13 +13,19 @@ const { locale, ...search } = defineProps<{ locale: Locale; amenity?: string; ma
 
 const router = useRouter();
 
-const amenities = computed(() => getMessages(locale).amenities);
 const messages = computed(() => getMessages(locale).hotels);
 
-const amenity = computed(() => Object.keys(amenities.value).find(x => x === search.amenity));
+const { content: amenities, error: amenitiesError } = useContent(() => getAmenities(locale));
+
+// The address contains the slug, but hotels reference the ID of the amenity.
+const amenity = computed(() => amenities.value?.items.find(x => x.slug === search.amenity));
 const maxPrice = computed(() => PRICES.find(x => String(x) === search.maxPrice));
 
-const { content: hotels, error } = useContent(() => getHotels(locale, { amenity: amenity.value, maxPrice: maxPrice.value }));
+const { content: hotels, error: hotelsError } = useContent(async () => {
+    return amenities.value && getHotels(locale, { amenityId: amenity.value?.id, maxPrice: maxPrice.value });
+});
+
+const error = computed(() => amenitiesError.value ?? hotelsError.value);
 
 watchEffect(() => setMetadata(messages.value.title, messages.value.intro));
 
@@ -37,9 +43,9 @@ function filter(event: Event) {
     <form class="my-10 flex flex-wrap items-end gap-4" @submit.prevent="filter">
         <label>
             <span class="mb-1 block">{{ messages.amenity }}</span>
-            <select name="amenity" :value="amenity ?? ''" class="select w-52 text-base">
+            <select name="amenity" :value="amenity?.slug ?? ''" class="select w-52 text-base">
                 <option value="">{{ messages.any }}</option>
-                <option v-for="(label, key) in amenities" :key="key" :value="key">{{ label }}</option>
+                <option v-for="{ id, name, slug } in amenities?.items" :key="id" :value="slug">{{ name }}</option>
             </select>
         </label>
 

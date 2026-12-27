@@ -32,7 +32,7 @@ Before you publish the website:
 
 - Set `SITE_URL` to the public address. It is used for the sitemap, the feed and the metadata.
 - Choose your own values for `PREVIEW_SECRET` and `REVALIDATE_SECRET`.
-- Change the preview URLs in the schemas `hotels`, `pages` and `posts` and the editor URL of the field `photo` in the schema `photo-notes`.
+- Change the preview URLs in the schemas `destinations`, `hotels`, `pages`, `posts` and `rooms`, the editor URL of the field `photo` in the schema `photo-notes` and the sidebar URL of the schema `hotels`. The sidebar shows a dashboard with open booking requests, new reviews and missing German texts.
 - Pages are cached for 60 seconds. Enable the rule `Update website` with the address `https://your-website/api/revalidate` to see changes earlier.
 - The cache is stored in the memory of the process. Configure another cache provider of Spring if you use several servers.
 
@@ -43,9 +43,19 @@ docker build -t quiet-hours .
 docker run -p 3000:3000 --env-file .env quiet-hours
 ```
 
+## Answer guests
+
+Booking requests start with the status `New`. Change it to `Confirmed` or `Declined` to answer a request. The rule `Answer booking request` then sends an email in the language of the guest. It is disabled, because you have to enter your mail server and the sender first.
+
+Reviews start as drafts. Publish a review to show it on the website. People who only work with guests can get the role `Reception`, which gives access to booking requests and reviews.
+
+## Translations
+
+Turn on "Translate to German" in a hotel or post and save it. A script in the schema translates all empty German texts, so that you can check them before you publish. This requires a translation service, see the [documentation](https://docs.squidex.io). Without one, the texts stay empty.
+
 ## Structure
 
-- `src/main/java/quiethours/content` loads the content: `ContentService` with REST queries, `GraphQlService` with GraphQL queries for pages and posts.
+- `src/main/java/quiethours/content` loads the content: `ContentService` with REST queries, `GraphQlService` with GraphQL queries for pages, posts and destinations, `HotelService` with everything that belongs to a hotel.
 - `src/main/java/quiethours/web` contains the pages, the webhook, the feed, the sitemap and the preview.
 - `src/main/resources/graphql` contains the GraphQL queries.
 - `src/main/resources/templates/pages` contains one template for each page, `templates/sections` one for each section.

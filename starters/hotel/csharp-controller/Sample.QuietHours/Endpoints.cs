@@ -19,7 +19,7 @@ public static class Endpoints
         app.MapGet("/api/preview/live", GetChanges);
         app.MapPost("/api/revalidate", RevalidateAsync);
         app.MapGet("/editor/squidex.js", (Website website) => Results.Redirect($"{website.SquidexUrl}/scripts/editor-sdk.js"));
-        app.MapGet("/sitemap.xml", GetSitemapAsync).WithMetadata(Cache("hotels", "pages", "posts"));
+        app.MapGet("/sitemap.xml", GetSitemapAsync).WithMetadata(Cache("destinations", "hotels", "pages", "posts", "rooms"));
         app.MapGet("/{locale}/journal/rss.xml", GetFeedAsync).WithMetadata(Cache("posts"));
     }
 
@@ -109,19 +109,31 @@ public static class Endpoints
         return Xml(new XElement("rss", new XAttribute("version", "2.0"), channel), "application/rss+xml");
     }
 
-    private static async Task<IResult> GetSitemapAsync(ContentService contentService, Website website, CancellationToken ct)
+    private static async Task<IResult> GetSitemapAsync(
+        ContentService contentService,
+        HotelService hotelService,
+        Website website,
+        CancellationToken ct
+    )
     {
+        var destinations = await contentService.GetDestinationsAsync(ct);
         var hotels = await contentService.GetHotelsAsync(null, null, ct);
         var pages = await contentService.GetPagesAsync(ct);
         var posts = await contentService.GetPostsAsync(ct, take: 200);
+        var rooms = await hotelService.GetRoomsAsync(ct);
 
         // The slugs are the same for all languages.
         string[] paths =
         [
+            "/destinations",
             "/hotels",
             "/journal",
             .. pages.Select(x => x.Slug == "home" ? string.Empty : $"/{x.Slug}"),
+            .. destinations.Select(x => $"/destinations/{x.Data.Slug}"),
             .. hotels.Select(x => $"/hotels/{x.Slug}"),
+            .. hotels.SelectMany(hotel =>
+                rooms.Where(x => x.Data.Hotel?.Contains(hotel.Id) == true).Select(x => $"/hotels/{hotel.Slug}/rooms/{x.Data.Slug}")
+            ),
             .. posts.Items.Select(x => $"/journal/{x.Slug}"),
         ];
 

@@ -7,7 +7,13 @@
         <div class="mt-10 grid gap-12 md:grid-cols-[1fr_18rem] md:gap-16">
             <div class="min-w-0">
                 <h1 class="text-4xl md:text-5xl">{{ $hotel->name }}</h1>
-                <p class="mt-2 text-xl text-base-content/70">{{ $hotel->place }}</p>
+                <p class="mt-2 text-xl text-base-content/70">
+                    @if ($destination)
+                        <a href="/{{ $site->locale }}/destinations/{{ $destination->slug }}" class="link link-hover">{{ $hotel->place }}</a>
+                    @else
+                        {{ $hotel->place }}
+                    @endif
+                </p>
 
                 <div class="mt-8">
                     @include('components.text', ['parts' => $parts])
@@ -15,28 +21,7 @@
 
                 <h2 class="mt-14 mb-4 text-3xl">{{ __('hotels.rooms') }}</h2>
 
-                <div class="overflow-x-auto">
-                    <table class="table text-base max-sm:[&_:is(td,th)]:px-2">
-                        <thead class="text-base">
-                            <tr>
-                                <th class="pl-0">{{ __('hotels.room') }}</th>
-                                <th class="max-sm:hidden">{{ __('hotels.size') }}</th>
-                                <th>{{ __('hotels.guests') }}</th>
-                                <th class="pr-0 text-right">{{ __('hotels.price') }}</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($hotel->rooms as $room)
-                                <tr>
-                                    <th class="pl-0">{{ $room->name }}</th>
-                                    <td class="max-sm:hidden">{{ $room->size }} m²</td>
-                                    <td>{{ $room->guests }}</td>
-                                    <td class="pr-0 text-right tabular-nums">{{ $site->formatPrice($room->price) }}</td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
+                @include('components.room-table')
             </div>
 
             <aside class="grid content-start gap-6 md:pt-2">
@@ -44,13 +29,19 @@
                     {{ __('from') }} {{ $site->formatPrice($hotel->priceFrom) }} <span class="font-sans text-base">{{ __('perNight') }}</span>
                 </p>
 
+                @if ($rating)
+                    <a href="#reviews" class="link link-hover">
+                        @include('components.rating')
+                    </a>
+                @endif
+
                 <a href="#booking" class="btn btn-primary btn-lg text-base">{{ __('hotels.request') }}</a>
 
                 <div>
                     <h2 class="mb-2 text-xl">{{ __('hotels.amenities') }}</h2>
                     <ul>
-                        @foreach ($hotel->amenities as $amenity)
-                            <li class="border-t border-base-300 py-2">{{ __('amenities.'.$amenity) }}</li>
+                        @foreach ($amenities as $amenity)
+                            <li class="border-t border-base-300 py-2">{{ $amenity->name }}</li>
                         @endforeach
                     </ul>
                 </div>
@@ -61,6 +52,14 @@
             </aside>
         </div>
 
+        @if ($offers)
+            <section class="mt-16">
+                <h2 class="mb-6 text-3xl">{{ __('offers.title') }}</h2>
+
+                @include('components.offers')
+            </section>
+        @endif
+
         @if ($hotel->otherPhotos)
             <div class="mt-16 grid gap-4 sm:grid-cols-2">
                 @foreach ($hotel->otherPhotos as $photo)
@@ -68,6 +67,8 @@
                 @endforeach
             </div>
         @endif
+
+        @include('components.reviews')
 
         <section id="booking" class="mt-16 max-w-3xl scroll-mt-8">
             <h2 class="text-3xl">{{ __('booking.title') }}</h2>

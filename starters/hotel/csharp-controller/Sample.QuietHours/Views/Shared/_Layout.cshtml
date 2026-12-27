@@ -5,13 +5,15 @@
     var description = ViewData["Description"] as string;
     var image = ViewData["Image"] as string;
     var menu = await ContentService.GetMenuAsync(Context.RequestAborted);
+    var settings = await ContentService.GetSettingsAsync(Context.RequestAborted);
+    var logo = settings.Logo?.FirstOrDefault();
 }
 <!doctype html>
 <html lang="@Site.Locale">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>@title – Quiet Hours</title>
+        <title>@title – @settings.Name</title>
         @if (!string.IsNullOrEmpty(description))
         {
             <meta name="description" content="@description" />
@@ -50,10 +52,17 @@
         }
 
         <header class="container-page flex flex-wrap items-baseline gap-x-8 gap-y-2 py-6">
-            <a href="/@Site.Locale" class="mr-auto font-display text-2xl">Quiet Hours</a>
+            <a href="/@Site.Locale" class="mr-auto flex items-center gap-3 font-display text-2xl">
+                @if (logo != null)
+                {
+                    <img src="@Site.GetImageUrl(logo, "width=80&mode=Max")" alt="" class="h-9" />
+                }
+                @settings.Name
+            </a>
 
             <nav class="flex flex-wrap gap-x-6 gap-y-1">
                 <a href="/@Site.Locale/hotels" class="link link-hover">@texts["menu.hotels"]</a>
+                <a href="/@Site.Locale/destinations" class="link link-hover">@texts["menu.destinations"]</a>
                 <a href="/@Site.Locale/journal" class="link link-hover">@texts["menu.journal"]</a>
 
                 @foreach (var item in menu)
@@ -69,11 +78,6 @@
             @RenderBody()
         </main>
 
-        <footer class="mt-16 bg-neutral py-10 text-neutral-content">
-            <div class="container-page flex flex-wrap justify-between gap-4">
-                <p>@texts["footer"]</p>
-                <p>Content by <a href="https://squidex.io" class="link">Squidex</a></p>
-            </div>
-        </footer>
+        <partial name="_Footer" model="settings" />
     </body>
 </html>

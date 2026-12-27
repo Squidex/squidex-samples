@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+
+{% block content %}
+{% include "components/breadcrumb.html" %}
+
+<article {% if room.edit_token %}squidex-token="{{ room.edit_token }}"{% endif %}>
+    <div class="grid items-end gap-8 md:grid-cols-[5fr_7fr] md:gap-12">
+        <div class="order-2 md:order-1 md:pb-4">
+            <h1 class="text-4xl md:text-5xl">{{ room.name }}</h1>
+
+            <p class="mt-4 text-xl text-base-content/70">{% if room.size %}{{ room.size|floatformat }} m², {% endif %}{{ room.guests }} {{ texts.hotels.guests }}</p>
+
+            <p class="mt-4 font-display text-2xl text-secondary">
+                {{ room.price|price }} <span class="font-sans text-base">{{ texts.perNight }}</span>
+            </p>
+
+            <div class="mt-6">
+                {% include "components/text.html" %}
+            </div>
+        </div>
+
+        {% photo id=image alt=room.name eager=True sizes="(min-width: 768px) 60vw, 100vw" css="order-1 aspect-3/2 rounded-box md:order-2" %}
+    </div>
+
+    {% if room.other_photos %}
+        <div class="mt-10 grid gap-4 sm:grid-cols-2">
+            {% for photo in room.other_photos %}
+                {% photo id=photo alt=room.name sizes="(min-width: 640px) 50vw, 100vw" css="aspect-3/2 rounded-box" %}
+            {% endfor %}
+        </div>
+    {% endif %}
+</article>
+
+<section id="booking" class="mt-16 max-w-3xl scroll-mt-8">
+    <h2 class="text-3xl">{{ texts.booking.title }}</h2>
+    <p class="mt-2 mb-8">{{ texts.booking.intro }}</p>
+
+    {% include "components/booking-form.html" %}
+</section>
+
+{% if others %}
+    <section class="mt-16">
+        <h2 class="mb-4 text-3xl">{{ texts.hotels.others }}</h2>
+
+        {% include "components/room-table.html" with rooms=others %}
+    </section>
+{% endif %}
+{% endblock %}

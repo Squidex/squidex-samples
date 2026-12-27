@@ -1,6 +1,6 @@
 import { Component, input, signal } from '@angular/core';
 import { requestBooking, type BookingState } from '../lib/booking';
-import type { Messages } from '../lib/i18n';
+import type { Locale, Messages } from '../lib/i18n';
 
 @Component({
     selector: 'app-booking-form',
@@ -17,7 +17,11 @@ export class BookingForm {
 
     public readonly hotelId = input.required<string>();
 
+    public readonly locale = input.required<Locale>();
+
     public readonly messages = input.required<Messages['booking']>();
+
+    public readonly roomId = input<string>();
 
     protected readonly isPending = signal(false);
 
@@ -28,7 +32,9 @@ export class BookingForm {
 
         this.isPending.set(true);
 
-        this.state.set(await requestBooking(this.hotelId(), this.state(), new FormData(event.target as HTMLFormElement)));
+        const target = { hotelId: this.hotelId(), roomId: this.roomId(), locale: this.locale() };
+
+        this.state.set(await requestBooking(target, this.state(), new FormData(event.target as HTMLFormElement)));
         this.isPending.set(false);
     }
 }

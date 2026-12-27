@@ -1,0 +1,11 @@
+{% if nodes %}
+    <ul class="border-l border-base-300 pl-5">
+        {% for node in nodes %}
+            <li class="py-1">
+                <a href="/{{ site.locale }}/destinations/{{ node.destination.slug }}" class="link link-hover">{{ node.destination.name }}</a>
+
+                {% include "components/destination-tree.html" with nodes=node.children %}
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}

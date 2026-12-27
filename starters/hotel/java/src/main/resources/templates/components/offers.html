@@ -1,0 +1,16 @@
+<ul class="grid gap-6 md:grid-cols-2">
+    <li th:each="offer : ${offers}" class="flex items-start gap-5 rounded-box border border-base-300 p-6" data-testid="offer" th:squidex-token="${offer.editToken}">
+        <p class="font-display text-3xl text-secondary tabular-nums">−[[${offer.discount}]]%</p>
+
+        <div>
+            <h3 class="text-xl">[[${offer.title}]]</h3>
+            <p class="mt-1">[[${offer.text}]]</p>
+
+            <p th:if="${offer.validTo != null}" class="mt-2 text-base-content/70">[[#{offers.until}]] [[${site.formatDate(offer.validTo)}]]</p>
+
+            <p th:if="${!offer.hotels.isEmpty()}" class="mt-2 flex flex-wrap gap-x-4">
+                <a th:each="hotel : ${offer.hotels}" th:href="|/${site.locale}/hotels/${hotel.slug}|" class="link">[[${hotel.name}]]</a>
+            </p>
+        </div>
+    </li>
+</ul>

@@ -18,7 +18,7 @@ const config: CodegenConfig = {
             headers: { Authorization: `Bearer ${await client.getToken()}` },
         },
     },
-    documents: ['src/lib/graphql.ts'],
+    documents: ['src/lib/*.ts'],
     generates: {
         'src/gql/': {
             preset: 'client',

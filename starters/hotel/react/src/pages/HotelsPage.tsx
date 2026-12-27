@@ -1,7 +1,7 @@
 import { Form, Link, useLoaderData, type LoaderFunctionArgs } from 'react-router';
 import { HotelGrid } from '../components/HotelCard';
 import { Metadata } from '../components/Metadata';
-import { getHotels } from '../lib/content';
+import { getAmenities, getHotels } from '../lib/content';
 import { formatPrice, getMessages, toLocale } from '../lib/i18n';
 
 const PRICES = [175, 200, 250];
@@ -10,17 +10,19 @@ export async function loadHotelsPage({ params, request }: LoaderFunctionArgs) {
     const locale = toLocale(params.locale);
     const search = new URL(request.url).searchParams;
 
-    const amenity = Object.keys(getMessages(locale).amenities).find(x => x === search.get('amenity'));
+    // The address contains the slug, but hotels reference the ID of the amenity.
+    const amenities = (await getAmenities(locale)).items;
+    const amenity = amenities.find(x => x.slug === search.get('amenity'));
     const maxPrice = PRICES.find(x => String(x) === search.get('maxPrice'));
 
-    const { items } = await getHotels(locale, { amenity, maxPrice });
+    const { items } = await getHotels(locale, { amenityId: amenity?.id, maxPrice });
 
-    return { locale, amenity, maxPrice, items };
+    return { locale, amenities, amenity, maxPrice, items };
 }
 
 export function HotelsPage() {
-    const { locale, amenity, maxPrice, items } = useLoaderData<typeof loadHotelsPage>();
-    const { amenities, hotels: messages } = getMessages(locale);
+    const { locale, amenities, amenity, maxPrice, items } = useLoaderData<typeof loadHotelsPage>();
+    const { hotels: messages } = getMessages(locale);
 
     return (
         <>
@@ -29,14 +31,14 @@ export function HotelsPage() {
             <h1 className='text-4xl md:text-5xl'>{messages.title}</h1>
             <p className='mt-4 text-xl'>{messages.intro}</p>
 
-            <Form key={`${amenity}-${maxPrice}`} className='my-10 flex flex-wrap items-end gap-4'>
+            <Form key={`${amenity?.id}-${maxPrice}`} className='my-10 flex flex-wrap items-end gap-4'>
                 <label>
                     <span className='mb-1 block'>{messages.amenity}</span>
-                    <select name='amenity' defaultValue={amenity ?? ''} className='select w-52 text-base'>
+                    <select name='amenity' defaultValue={amenity?.slug ?? ''} className='select w-52 text-base'>
                         <option value=''>{messages.any}</option>
-                        {Object.entries(amenities).map(([key, label]) => (
-                            <option key={key} value={key}>
-                                {label}
+                        {amenities.map(({ id, name, slug }) => (
+                            <option key={id} value={slug}>
+                                {name}
                             </option>
                         ))}
                     </select>

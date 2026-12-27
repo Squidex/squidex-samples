@@ -2,12 +2,13 @@
 
 namespace App\Content;
 
+use App\Data\Hotel;
 use App\Data\Post;
 use App\Site;
 use RuntimeException;
 use Squidex\Client\SquidexClient;
 
-/** GraphQL returns a page or post with all hotels and authors in one request. */
+/** GraphQL returns a page, post or destination with all references in one request. */
 class GraphQlService
 {
     // The aliases are required, because the field "text" has another type in the other components.
@@ -59,9 +60,40 @@ class GraphQlService
         GRAPHQL.self::SECTIONS.<<<'GRAPHQL'
         ... on HeroComponent { title intro: text image { id } linkText linkUrl }
                         ... on LatestPostsComponent { title count }
+                        ... on OfferListComponent { title }
                     }
                 }
             }
+        }
+        GRAPHQL.self::HOTEL_FRAGMENT;
+
+    // The tree has three levels: continents, countries and places. One query returns the levels above and below a destination.
+    private const DESTINATION_QUERY = <<<'GRAPHQL'
+        query DestinationBySlug($filter: String!, $preview: Boolean!) {
+            items: queryDestinationsContents(filter: $filter, top: 1) {
+                editToken @include(if: $preview)
+                flatData {
+                    name slug summary
+                    photo { id }
+                    parent { flatData { name slug parent { flatData { name slug } } } }
+                }
+                referencingHotelsContents { ...HotelCard }
+                referencingPostsContents { ...PostCard }
+                referencingDestinationsContents(orderby: "data/slug/iv") {
+                    ...ChildDestination
+                    referencingDestinationsContents(orderby: "data/slug/iv") { ...ChildDestination }
+                }
+            }
+        }
+        fragment ChildDestination on Destinations {
+            flatData { name slug }
+            referencingHotelsContents { ...HotelCard }
+            referencingPostsContents { ...PostCard }
+        }
+        fragment PostCard on Posts {
+            id
+            editToken @include(if: $preview)
+            flatData { title slug summary category published cover { id } }
         }
         GRAPHQL.self::HOTEL_FRAGMENT;
 
@@ -83,7 +115,7 @@ class GraphQlService
         $data = $source->flatData;
         $data->slug = $slug;
 
-        $post = Post::create($source->id, $source->editToken ?? null, $data, $data->cover[0]->id ?? null);
+        $post = Post::fromGraphQl($source);
         [$related] = $this->contents->getPosts(take: 2, category: $post->category, exclude: $post->id);
 
         $author = $data->author[0]->flatData ?? null;
@@ -108,6 +140,36 @@ class GraphQlService
             'title' => $source->flatData->title,
             'description' => $source->flatData->description,
             'sections' => $this->sections->create($source->flatData->sections),
+        ];
+    }
+
+    public function getDestination(string $slug): ?object
+    {
+        $source = $this->query(self::DESTINATION_QUERY, $slug);
+        if (! $source) {
+            return null;
+        }
+
+        $data = $source->flatData;
+        $parent = $data->parent[0]->flatData ?? null;
+        $children = $source->referencingDestinationsContents;
+
+        // The hotels and posts of the lower levels also belong to a destination.
+        $levels = [$source, ...$children, ...array_merge(...array_column($children, 'referencingDestinationsContents'))];
+        $posts = array_map(Post::fromGraphQl(...), array_merge(...array_column($levels, 'referencingPostsContents')));
+
+        usort($posts, fn (Post $x, Post $y) => $y->published <=> $x->published);
+
+        return (object) [
+            'editToken' => $source->editToken ?? null,
+            'name' => $data->name,
+            'summary' => $data->summary,
+            'photo' => $data->photo[0]->id ?? null,
+            // From the continent down to the parent of this destination.
+            'path' => array_filter([$parent->parent[0]->flatData ?? null, $parent]),
+            'children' => array_column($children, 'flatData'),
+            'hotels' => array_map(Hotel::fromGraphQl(...), array_merge(...array_column($levels, 'referencingHotelsContents'))),
+            'posts' => $posts,
         ];
     }
 

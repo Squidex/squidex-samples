@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, type InputHTMLAttributes } from 'vue';
 import { requestBooking, type BookingState } from '../lib/booking';
-import type { Messages } from '../lib/i18n';
+import type { Locale, Messages } from '../lib/i18n';
 
-const { hotelId, messages } = defineProps<{ hotelId: string; messages: Messages['booking'] }>();
+const { hotelId, roomId, locale } = defineProps<{ hotelId: string; roomId?: string; locale: Locale; messages: Messages['booking'] }>();
 
 const state = ref<BookingState>({ status: 'initial', errors: [], values: {} });
 const values = ref<Record<string, string | number>>({ guests: 2 });
@@ -20,7 +20,7 @@ const fields = computed((): (InputHTMLAttributes & { name: keyof Messages['booki
 async function submit(event: Event) {
     isPending.value = true;
 
-    state.value = await requestBooking(hotelId, state.value, new FormData(event.target as HTMLFormElement));
+    state.value = await requestBooking({ hotelId, roomId, locale }, state.value, new FormData(event.target as HTMLFormElement));
     isPending.value = false;
 }
 </script>

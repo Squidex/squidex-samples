@@ -1,0 +1,10 @@
+@model List<Breadcrumb>
+
+<nav aria-label="@Site.Texts["destinations.path"]" class="breadcrumbs mb-6 py-0 text-base">
+    <ol>
+        @foreach (var (name, url) in Model)
+        {
+            <li><a href="@url">@name</a></li>
+        }
+    </ol>
+</nav>

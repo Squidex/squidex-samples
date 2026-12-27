@@ -9,8 +9,8 @@
         <span class="mb-1 block">{{ texts.hotels.amenity }}</span>
         <select name="amenity" class="select w-52 text-base">
             <option value="">{{ texts.hotels.any }}</option>
-            {% for key, label in texts.amenities.items %}
-                <option value="{{ key }}" {% if key == amenity %}selected{% endif %}>{{ label }}</option>
+            {% for item in amenities %}
+                <option value="{{ item.slug }}" {% if item == amenity %}selected{% endif %}>{{ item.name }}</option>
             {% endfor %}
         </select>
     </label>

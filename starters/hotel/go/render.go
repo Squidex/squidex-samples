@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"html/template"
 	"net/http"
+	"net/url"
 	"path"
 	"strings"
 )
@@ -26,8 +27,15 @@ type Page struct {
 	Title       string
 	Description string
 	Image       string
+	Breadcrumbs []Breadcrumb
 	Menu        []MenuItem
+	Settings    *Settings
 	Model       any
+}
+
+type Breadcrumb struct {
+	Name string
+	URL  string
 }
 
 // View is the model of all files in templates/components.
@@ -55,14 +63,21 @@ func loadTemplates() map[string]*template.Template {
 	styleURL := fmt.Sprintf("/css/site.css?v=%x", sha256.Sum256(css))
 
 	functions := template.FuncMap{
-		"add":   func(a, b int) int { return a + b },
-		"parts": getTextParts,
+		"add":    func(a, b int) int { return a + b },
+		"offers": func(offers []Offer) OfferListSection { return OfferListSection{Offers: offers} },
+		"parts":  getTextParts,
+		// Templates only allow links with http, https and mailto.
+		"phoneURL": func(phone string) template.URL {
+			return template.URL("tel:" + url.PathEscape(strings.ReplaceAll(phone, " ", "")))
+		},
 		"photo": func(site *Site, id, alt, sizes, class string) Photo {
 			return Photo{site, id, alt, sizes, class, false}
 		},
 		"photoEager": func(site *Site, id, alt, sizes, class string) Photo {
 			return Photo{site, id, alt, sizes, class, true}
 		},
+		"reviews":  func(reviews []Review, form ReviewForm) ReviewList { return ReviewList{reviews, form} },
+		"stars":    func(value int, label string) Stars { return Stars{value, label} },
 		"styleURL": func() string { return styleURL },
 		"view":     func(site *Site, model any) View { return View{site, model} },
 	}
@@ -103,7 +118,13 @@ func (a *App) render(w http.ResponseWriter, r *http.Request, name string, page P
 		return err
 	}
 
+	settings, err := a.getSettings(r.Context(), page.Site)
+	if err != nil {
+		return err
+	}
+
 	page.Menu = menu
+	page.Settings = settings
 	if page.Status == 0 {
 		page.Status = http.StatusOK
 	}

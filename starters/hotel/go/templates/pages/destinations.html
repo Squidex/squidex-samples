@@ -1,0 +1,19 @@
+{{ define "content" }}
+{{ $site := .Site }}
+<h1 class="text-4xl md:text-5xl">{{ $site.Text "destinations.title" }}</h1>
+<p class="mt-4 text-xl">{{ $site.Text "destinations.intro" }}</p>
+
+<div class="mt-12 grid gap-12 md:grid-cols-2">
+    {{ range .Model }}
+    <section {{ template "edit-token.html" .EditToken }}>
+        <h2 class="text-3xl">
+            <a href="/{{ $site.Locale }}/destinations/{{ .Data.Slug }}" class="link link-hover">{{ .Data.Name }}</a>
+        </h2>
+
+        <p class="mt-2">{{ .Data.Summary }}</p>
+
+        <div class="mt-4">{{ template "destination-tree.html" view $site .Children }}</div>
+    </section>
+    {{ end }}
+</div>
+{{ end }}

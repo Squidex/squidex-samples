@@ -1,0 +1,27 @@
+<th:block th:insert="~{components/breadcrumb}"></th:block>
+
+<header class="grid items-end gap-8 md:grid-cols-[5fr_7fr] md:gap-12" th:squidex-token="${destination.editToken}">
+    <div class="order-2 md:order-1 md:pb-4">
+        <h1 class="text-4xl md:text-5xl">[[${destination.name}]]</h1>
+        <p class="mt-4 text-xl">[[${destination.summary}]]</p>
+
+        <ul th:if="${!destination.children.isEmpty()}" class="mt-6 flex flex-wrap gap-3">
+            <li th:each="child : ${destination.children}"><a th:href="|/${site.locale}/destinations/${child.slug}|" class="btn text-base">[[${child.name}]]</a></li>
+        </ul>
+    </div>
+
+    <th:block th:insert="~{components/photo}" th:with="id=${image}, alt='', eager=true, sizes='(min-width: 768px) 60vw, 100vw', css='order-1 aspect-3/2 rounded-box md:order-2'"></th:block>
+</header>
+
+<section class="mt-16">
+    <h2 class="mb-8 text-3xl">[[#{destinations.hotels}]] [[${destination.name}]]</h2>
+
+    <th:block th:if="${!destination.hotels.isEmpty()}" th:insert="~{components/hotel-grid}" th:with="hotels=${destination.hotels}"></th:block>
+    <p th:if="${destination.hotels.isEmpty()}">[[#{destinations.empty}]]</p>
+</section>
+
+<section th:if="${!destination.posts.isEmpty()}" class="mt-16">
+    <h2 class="mb-8 text-3xl">[[#{destinations.posts}]] [[${destination.name}]]</h2>
+
+    <th:block th:insert="~{components/post-list}" th:with="posts=${destination.posts}"></th:block>
+</section>

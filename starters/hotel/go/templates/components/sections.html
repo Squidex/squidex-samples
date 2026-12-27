@@ -22,6 +22,14 @@
 
         {{ template "post-list.html" view $site .Model.Posts }}
     </section>
+    {{ else if eq .Type "OfferListComponent" }}
+    <section>
+        {{ with .Model.Title }}
+        <h2 class="mb-8 text-3xl">{{ . }}</h2>
+        {{ end }}
+
+        {{ template "offers.html" view $site .Model }}
+    </section>
     {{ else if eq .Type "PhotoNotesComponent" }}
     {{ template "photo-notes.html" view $site .Model }}
     {{ else if eq .Type "QuoteComponent" }}

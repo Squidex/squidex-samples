@@ -1,0 +1,8 @@
+@model Stars
+
+<span class="flex gap-0.5" role="@(Model.Label != null ? "img" : null)" aria-label="@Model.Label" aria-hidden="@(Model.Label == null ? "true" : null)">
+    @for (var i = 1; i <= 5; i++)
+    {
+        <span class="mask size-4 mask-star-2 @(i > Model.Value ? "bg-base-300" : "bg-warning")"></span>
+    }
+</span>

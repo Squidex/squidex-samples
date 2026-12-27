@@ -32,6 +32,16 @@
                     <partial name="_PostList" model="latest.Posts" />
                 </section>
                 break;
+            case OfferListSection { Offers.Count: > 0 } offers:
+                <section>
+                    @if (!string.IsNullOrEmpty(offers.Title))
+                    {
+                        <h2 class="mb-8 text-3xl">@offers.Title</h2>
+                    }
+
+                    <partial name="_Offers" model="offers" />
+                </section>
+                break;
             case PhotoNotesSection photo:
                 <partial name="_PhotoNotes" model="photo" />
                 break;

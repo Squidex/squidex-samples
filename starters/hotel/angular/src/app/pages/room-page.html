@@ -1,0 +1,56 @@
+@if (details.error(); as error) {
+<p role="alert">{{ error.message }}</p>
+} @else if (details.hasValue()) { @let hotel = details.value().hotel; @let content = details.value().room;
+
+<nav [appBreadcrumb]="links()" [label]="messages().destinations.path"></nav>
+
+<article>
+    <div class="grid items-end gap-8 md:grid-cols-[5fr_7fr] md:gap-12">
+        <div class="order-2 md:order-1 md:pb-4">
+            <h1 class="text-4xl md:text-5xl">{{ content.name }}</h1>
+
+            <p class="mt-4 text-xl text-base-content/70">
+                {{ content.size ? content.size + ' m², ' : '' }}{{ content.guests }} {{ messages().hotels.guests }}
+            </p>
+
+            <p class="mt-4 font-display text-2xl text-secondary">
+                {{ price() }} <span class="font-sans text-base">{{ messages().perNight }}</span>
+            </p>
+
+            <app-rich-text [html]="content.description ?? ''" [locale]="locale()" class="mt-6" />
+        </div>
+
+        <img
+            [appPhoto]="content.photos?.[0]"
+            [alt]="content.name"
+            [eager]="true"
+            sizes="(min-width: 768px) 60vw, 100vw"
+            class="order-1 aspect-3/2 rounded-box md:order-2"
+        />
+    </div>
+
+    @if (content.photos && content.photos.length > 1) {
+    <div class="mt-10 grid gap-4 sm:grid-cols-2">
+        @for (id of content.photos.slice(1); track id) {
+        <img [appPhoto]="id" [alt]="content.name" sizes="(min-width: 640px) 50vw, 100vw" class="aspect-3/2 rounded-box" />
+        }
+    </div>
+    }
+</article>
+
+<section id="booking" class="mt-16 max-w-3xl scroll-mt-8">
+    <h2 class="text-3xl">{{ messages().booking.title }}</h2>
+    <p class="mt-2 mb-8">{{ messages().booking.intro }}</p>
+
+    <app-booking-form [hotelId]="hotel.id" [roomId]="content.id" [locale]="locale()" [messages]="messages().booking" />
+</section>
+
+@if (details.value().others.length > 0) {
+<section class="mt-16">
+    <h2 class="mb-4 text-3xl">{{ messages().hotels.others }}</h2>
+
+    <app-room-table [hotelSlug]="hotel.slug" [rooms]="details.value().others" [locale]="locale()" />
+</section>
+} } @else if (details.status() === 'resolved') {
+<app-not-found [locale]="locale()" />
+}

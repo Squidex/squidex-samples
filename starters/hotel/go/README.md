@@ -30,7 +30,7 @@ Before you publish the website:
 
 - Set `SITE_URL` to the public address. It is used for the sitemap, the feed and the metadata.
 - Choose your own values for `PREVIEW_SECRET` and `REVALIDATE_SECRET`.
-- Change the preview URLs in the schemas `hotels`, `pages` and `posts` and the editor URL of the field `photo` in the schema `photo-notes`.
+- Change the preview URLs in the schemas `destinations`, `hotels`, `pages`, `posts` and `rooms`, the editor URL of the field `photo` in the schema `photo-notes` and the sidebar URL of the schema `hotels`. The sidebar shows a dashboard with open booking requests, new reviews and missing German texts.
 - Pages are cached for 60 seconds. Enable the rule `Update website` with the address `https://your-website/api/revalidate` to see changes earlier.
 - The cache is stored per server. Use a shared store if you use several servers.
 
@@ -41,10 +41,20 @@ docker build -t quiet-hours .
 docker run -p 3000:3000 --env-file .env quiet-hours
 ```
 
+## Answer guests
+
+Booking requests start with the status `New`. Change it to `Confirmed` or `Declined` to answer a request. The rule `Answer booking request` then sends an email in the language of the guest. It is disabled, because you have to enter your mail server and the sender first.
+
+Reviews start as drafts. Publish a review to show it on the website. People who only work with guests can get the role `Reception`, which gives access to booking requests and reviews.
+
+## Translations
+
+Turn on "Translate to German" in a hotel or post and save it. A script in the schema translates all empty German texts, so that you can check them before you publish. This requires a translation service, see the [documentation](https://docs.squidex.io). Without one, the texts stay empty.
+
 ## Structure
 
-- `content.go` contains the REST queries, `graphql.go` the GraphQL queries for pages and posts.
-- `pages.go` contains the pages, `endpoints.go` the webhook, the feed and the sitemap, `preview.go` and `changes.go` the preview.
+- `content.go` and `hotels.go` contain the REST queries, `graphql.go` and `destinations.go` the GraphQL queries for pages, posts and destinations.
+- `pages.go`, `hotel_pages.go` and `destinations.go` contain the pages, `endpoints.go` the webhook, the feed and the sitemap, `preview.go` and `changes.go` the preview.
 - `templates/pages` contains one template for each page, `templates/components` one for each section.
 - `texts` contains the texts of the user interface.
 

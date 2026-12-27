@@ -1,0 +1,18 @@
+@model DestinationTree
+@{
+    var children = Model.Destinations.FindAll(x => x.Data.Parent?.Contains(Model.ParentId) == true);
+}
+
+@if (children.Count > 0)
+{
+    <ul class="border-l border-base-300 pl-5 @ViewData["Class"]">
+        @foreach (var child in children)
+        {
+            <li class="py-1">
+                <a href="/@Site.Locale/destinations/@child.Data.Slug" class="link link-hover">@child.Data.Name</a>
+
+                <partial name="_DestinationTree" model="new DestinationTree(child.Id, Model.Destinations)" view-data='new(ViewData) { ["Class"] = null }' />
+            </li>
+        }
+    </ul>
+}

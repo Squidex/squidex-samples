@@ -56,6 +56,7 @@ const PAGE_QUERY = graphql(`
                     ...Hero
                     ...HotelList
                     ...LatestPosts
+                    ...OfferList
                     ...PhotoNotes
                     ...Quote
                     ...Text
@@ -117,6 +118,12 @@ graphql(`
     fragment LatestPosts on LatestPostsComponent {
         title
         count
+    }
+`);
+
+graphql(`
+    fragment OfferList on OfferListComponent {
+        title
     }
 `);
 
@@ -190,7 +197,7 @@ export const getPage = cache(async (locale: Locale, slug: string): Promise<Page 
     };
 });
 
-async function execute<TResult>(
+export async function execute<TResult>(
     document: TypedDocumentString<TResult, { filter: string; preview: boolean }>,
     locale: Locale,
     slug: string,

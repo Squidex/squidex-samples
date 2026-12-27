@@ -24,6 +24,7 @@ class PageFactory {
                 .addObject("description", description)
                 .addObject("image", image)
                 .addObject("menu", contents.getMenu(site.view()))
+                .addObject("settings", contents.getSettings(site.view()))
                 .addObject("site", site)
                 .addObject("title", title)
                 .addObject("view", view)

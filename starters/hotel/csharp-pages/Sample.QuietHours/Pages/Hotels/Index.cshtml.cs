@@ -5,10 +5,12 @@ using Sample.QuietHours.Services;
 
 namespace Sample.QuietHours.Pages.Hotels;
 
-[OutputCache(PolicyName = "Website", Tags = ["hotels", "pages"])]
-public sealed class HotelsModel(ContentService contentService, Website website) : PageModel
+[OutputCache(PolicyName = "Website", Tags = ["amenities", "hotels", "pages", "settings"])]
+public sealed class HotelsModel(ContentService contentService, HotelService hotelService) : PageModel
 {
     public static readonly int[] Prices = [175, 200, 250];
+
+    public List<Amenity> Amenities { get; private set; } = [];
 
     public string? Amenity { get; private set; }
 
@@ -18,10 +20,15 @@ public sealed class HotelsModel(ContentService contentService, Website website) 
 
     public async Task OnGetAsync(string? amenity, string? maxPrice)
     {
+        Amenities = await hotelService.GetAmenitiesAsync(HttpContext.RequestAborted);
+
+        // The address contains the slug, but hotels reference the ID of the amenity.
+        var amenityFound = Amenities.Find(x => x.Data.Slug == amenity);
+
         // Ignore unknown values, because they come from the address.
-        Amenity = website.Texts.Contains($"amenities.{amenity}") ? amenity : null;
+        Amenity = amenityFound?.Data.Slug;
         MaxPrice = Prices.Cast<int?>().FirstOrDefault(x => x.ToString() == maxPrice);
 
-        Hotels = await contentService.GetHotelsAsync(Amenity, MaxPrice, HttpContext.RequestAborted);
+        Hotels = await contentService.GetHotelsAsync(amenityFound?.Id, MaxPrice, HttpContext.RequestAborted);
     }
 }

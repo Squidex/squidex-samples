@@ -7,6 +7,7 @@ import (
 	"encoding/xml"
 	"io"
 	"net/http"
+	"slices"
 )
 
 type feed struct {
@@ -96,6 +97,11 @@ func (a *App) showFeed(w http.ResponseWriter, r *http.Request, site *Site) error
 }
 
 func (a *App) showSitemap(w http.ResponseWriter, r *http.Request, site *Site) error {
+	destinations, err := a.getDestinations(r.Context(), site)
+	if err != nil {
+		return err
+	}
+
 	hotels, err := a.getHotels(r.Context(), site, "", 0)
 	if err != nil {
 		return err
@@ -111,8 +117,13 @@ func (a *App) showSitemap(w http.ResponseWriter, r *http.Request, site *Site) er
 		return err
 	}
 
+	rooms, err := a.getRooms(r.Context(), site, "")
+	if err != nil {
+		return err
+	}
+
 	// The slugs are the same for all languages.
-	paths := []string{"/hotels", "/journal"}
+	paths := []string{"/destinations", "/hotels", "/journal"}
 
 	for _, page := range pages {
 		if page.Slug == "home" {
@@ -122,8 +133,18 @@ func (a *App) showSitemap(w http.ResponseWriter, r *http.Request, site *Site) er
 		}
 	}
 
+	for _, destination := range destinations {
+		paths = append(paths, "/destinations/"+destination.Data.Slug)
+	}
+
 	for _, hotel := range hotels {
 		paths = append(paths, "/hotels/"+hotel.Slug)
+
+		for _, room := range rooms {
+			if slices.Contains(room.Data.Hotel, hotel.ID) {
+				paths = append(paths, "/hotels/"+hotel.Slug+"/rooms/"+room.Data.Slug)
+			}
+		}
 	}
 
 	for _, post := range posts {

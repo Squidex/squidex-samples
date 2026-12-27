@@ -16,6 +16,8 @@ public sealed interface Section {
 
     record LatestPosts(String type, String title, List<Post> posts) implements Section {}
 
+    record OfferList(String type, String title, List<Offer> offers) implements Section {}
+
     record PhotoNotes(String type, String title, String image, String anchor, List<Note> notes) implements Section {}
 
     record Quote(String type, String text, String source) implements Section {}

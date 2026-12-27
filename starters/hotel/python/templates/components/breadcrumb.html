@@ -1,0 +1,7 @@
+<nav aria-label="{{ texts.destinations.path }}" class="breadcrumbs mb-6 py-0 text-base">
+    <ol>
+        {% for path, label in links.items %}
+            <li><a href="/{{ site.locale }}/{{ path }}">{{ label }}</a></li>
+        {% endfor %}
+    </ol>
+</nav>

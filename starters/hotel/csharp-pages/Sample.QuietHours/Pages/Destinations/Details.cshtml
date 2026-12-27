@@ -1,0 +1,59 @@
+@page "/{locale}/destinations/{slug}"
+@model DestinationModel
+@{
+    var texts = Site.Texts;
+    var destination = Model.Details;
+
+    ViewData["Title"] = destination.Name;
+    ViewData["Description"] = destination.Summary;
+    ViewData["Image"] = destination.Photo;
+
+    List<Breadcrumb> links =
+    [
+        new(texts["destinations.title"], $"/{Site.Locale}/destinations"),
+        .. destination.Path.Select(x => new Breadcrumb(x.Name, $"/{Site.Locale}/destinations/{x.Slug}")),
+    ];
+}
+
+<partial name="_Breadcrumb" model="links" />
+
+<header class="grid items-end gap-8 md:grid-cols-[5fr_7fr] md:gap-12" squidex-token="@destination.EditToken">
+    <div class="order-2 md:order-1 md:pb-4">
+        <h1 class="text-4xl md:text-5xl">@destination.Name</h1>
+        <p class="mt-4 text-xl">@destination.Summary</p>
+
+        @if (destination.Children.Count > 0)
+        {
+            <ul class="mt-6 flex flex-wrap gap-3">
+                @foreach (var child in destination.Children)
+                {
+                    <li><a href="/@Site.Locale/destinations/@child.Slug" class="btn text-base">@child.Name</a></li>
+                }
+            </ul>
+        }
+    </div>
+
+    <photo id="@destination.Photo" alt="" eager="true" sizes="(min-width: 768px) 60vw, 100vw" class="order-1 aspect-3/2 rounded-box md:order-2" />
+</header>
+
+<section class="mt-16">
+    <h2 class="mb-8 text-3xl">@texts["destinations.hotels"] @destination.Name</h2>
+
+    @if (destination.Hotels.Count > 0)
+    {
+        <partial name="_HotelGrid" model="destination.Hotels" />
+    }
+    else
+    {
+        <p>@texts["destinations.empty"]</p>
+    }
+</section>
+
+@if (destination.Posts.Count > 0)
+{
+    <section class="mt-16">
+        <h2 class="mb-8 text-3xl">@texts["destinations.posts"] @destination.Name</h2>
+
+        <partial name="_PostList" model="destination.Posts" />
+    </section>
+}

@@ -1,14 +1,20 @@
-@if (menu.error(); as error) {
+@if (layout.error(); as error) {
 <p role="alert" class="container-page py-10">{{ error.message }}</p>
-} @else if (menu.hasValue()) {
+} @else if (layout.hasValue()) { @let settings = layout.value().settings;
+
 <header class="container-page flex flex-wrap items-baseline gap-x-8 gap-y-2 py-6">
-    <a [routerLink]="['/', locale()]" class="mr-auto font-display text-2xl">Quiet Hours</a>
+    <a [routerLink]="['/', locale()]" class="mr-auto flex items-center gap-3 font-display text-2xl">
+        @if (logoUrl()) {
+        <img [src]="logoUrl()" alt="" class="h-9" />
+        } {{ settings.name }}
+    </a>
 
     <nav class="flex flex-wrap gap-x-6 gap-y-1">
         <a [routerLink]="['/', locale(), 'hotels']" class="link link-hover">{{ messages().menu.hotels }}</a>
+        <a [routerLink]="['/', locale(), 'destinations']" class="link link-hover">{{ messages().menu.destinations }}</a>
         <a [routerLink]="['/', locale(), 'journal']" class="link link-hover">{{ messages().menu.journal }}</a>
 
-        @for (page of menu.value().items; track page.id) {
+        @for (page of layout.value().menu.items; track page.id) {
         <a [routerLink]="['/', locale(), page.slug]" class="link link-hover">{{ page.title }}</a>
         }
 
@@ -20,10 +26,5 @@
     <router-outlet />
 </main>
 
-<footer class="mt-16 bg-neutral py-10 text-neutral-content">
-    <div class="container-page flex flex-wrap justify-between gap-4">
-        <p>{{ messages().footer }}</p>
-        <p>Content by <a href="https://squidex.io" class="link">Squidex</a></p>
-    </div>
-</footer>
+<footer [appFooter]="settings"></footer>
 }

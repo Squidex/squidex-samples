@@ -26,17 +26,18 @@ class SectionFactory {
 
         Section section = switch (Json.text(source, "__typename")) {
             case "GalleryComponent" ->
-                new Section.Gallery("gallery", getIds(source, "images"), Json.text(source, "caption"));
+                new Section.Gallery("gallery", Mapper.toIds(source, "images"), Json.text(source, "caption"));
             case "HeroComponent" ->
                 new Section.Hero(
                         "hero",
                         title,
                         Json.text(source, "intro"),
-                        Json.first(getIds(source, "image")),
+                        Json.first(Mapper.toIds(source, "image")),
                         Json.text(source, "linkText"),
                         view.localLink(Json.text(source, "linkUrl")));
-            case "HotelListComponent" -> new Section.HotelList("hotel-list", title, getHotels(view, source, "hotels"));
+            case "HotelListComponent" -> new Section.HotelList("hotel-list", title, Mapper.toHotels(source, "hotels"));
             case "LatestPostsComponent" -> new Section.LatestPosts("latest-posts", title, getLatestPosts(view, source));
+            case "OfferListComponent" -> new Section.OfferList("offer-list", title, getOffers(view));
             case "PhotoNotesComponent" -> createPhotoNotes(view, title, Json.object(source, "photo"));
             case "QuoteComponent" ->
                 new Section.Quote("quote", Json.text(source, "quote"), Json.text(source, "source"));
@@ -48,7 +49,7 @@ class SectionFactory {
     }
 
     private Section createText(View view, JsonObject source) {
-        List<Hotel> hotels = getHotels(view, source, "contents");
+        List<Hotel> hotels = Mapper.toHotels(source, "contents");
 
         return new Section.Text("text", RichText.getParts(view, Json.text(source, "text"), hotels));
     }
@@ -88,19 +89,17 @@ class SectionFactory {
                 .items();
     }
 
+    private List<Offer> getOffers(View view) {
+        List<Offer> offers = contents.getOffers(view, null);
+        List<String> ids =
+                offers.stream().flatMap(x -> x.hotelIds().stream()).distinct().toList();
+
+        List<Hotel> hotels = contents.getHotelsById(view, ids);
+
+        return offers.stream().map(x -> x.withHotels(hotels)).toList();
+    }
+
     private static String getHotelId(JsonObject note) {
         return Json.text(Json.object(note, "hotel"), "id");
-    }
-
-    private static List<Hotel> getHotels(View view, JsonObject source, String name) {
-        return Json.objects(source, name, x -> {
-            JsonObject data = Json.object(x, "flatData");
-
-            return Mapper.toHotel(view, Json.text(x, "id"), Json.text(x, "editToken"), data, getIds(data, "photos"));
-        });
-    }
-
-    private static List<String> getIds(JsonObject source, String name) {
-        return Json.objects(source, name, x -> Json.text(x, "id"));
     }
 }

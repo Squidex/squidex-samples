@@ -3,6 +3,8 @@
 namespace App\Content;
 
 use App\Data\Hotel;
+use App\Data\Room;
+use App\Site;
 use Squidex\Client\SquidexClient;
 
 class BookingService
@@ -28,10 +30,13 @@ class BookingService
         'guests' => 'number',
     ];
 
-    public function __construct(private readonly SquidexClient $client) {}
+    public function __construct(private readonly SquidexClient $client, private readonly Site $site) {}
 
-    /** @param  array<string, string|null>  $booking */
-    public function create(Hotel $hotel, array $booking): void
+    /**
+     * @param  Room|null  $room  Empty, when the request is for any room of the hotel.
+     * @param  array<string, string|null>  $booking
+     */
+    public function create(Hotel $hotel, ?Room $room, array $booking): void
     {
         // Pretend that everything is fine, so that bots do not try again.
         if (! empty($booking['website'])) {
@@ -42,10 +47,13 @@ class BookingService
             'name' => ['iv' => $booking['name']],
             'email' => ['iv' => $booking['email']],
             'hotel' => ['iv' => [$hotel->id]],
+            'room' => ['iv' => $room ? [$room->id] : []],
             'arrival' => ['iv' => "{$booking['arrival']}T00:00:00Z"],
             'departure' => ['iv' => "{$booking['departure']}T00:00:00Z"],
             'guests' => ['iv' => (int) $booking['guests']],
             'message' => ['iv' => mb_substr($booking['message'] ?? '', 0, self::MAX_MESSAGE_LENGTH)],
+            // The rule in Squidex answers in this language.
+            'language' => ['iv' => $this->site->locale],
         ]);
     }
 }

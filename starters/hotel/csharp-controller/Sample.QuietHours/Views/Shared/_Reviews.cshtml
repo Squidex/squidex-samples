@@ -1,0 +1,37 @@
+@model ReviewList
+@{
+    var texts = Site.Texts;
+}
+
+<section id="reviews" class="mt-16 scroll-mt-8">
+    <h2 class="text-3xl">@texts["reviews.title"]</h2>
+
+    @if (Model.Reviews.Count > 0)
+    {
+        <partial name="_Rating" model="Model.Reviews" view-data='new(ViewData) { ["Class"] = "mt-2" }' />
+
+        <ul class="mt-8 grid gap-6 md:grid-cols-2">
+            @foreach (var review in Model.Reviews)
+            {
+                <li class="rounded-box bg-base-200 p-6" data-testid="review" squidex-token="@(Site.IsPreview ? review.EditToken : null)">
+                    <partial name="_Stars" model='new Stars(review.Data.Rating, $"{review.Data.Rating} {texts["reviews.stars"]}")' />
+
+                    <p class="mt-3">@review.Data.Text</p>
+                    <p class="mt-3 text-base-content/70">@review.Data.Name</p>
+                </li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p class="mt-2">@texts["reviews.empty"]</p>
+    }
+
+    <details class="mt-8 max-w-3xl" open="@Model.Form.IsOpen">
+        <summary class="btn text-base">@texts["reviews.write"]</summary>
+
+        <p class="mt-6 mb-6">@texts["reviews.intro"]</p>
+
+        <partial name="_ReviewForm" model="Model.Form" />
+    </details>
+</section>

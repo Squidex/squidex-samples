@@ -30,6 +30,7 @@ class AppServiceProvider extends ServiceProvider
 
         View::composer('layout', fn ($view) => $view->with([
             'menu' => app(ContentService::class)->getMenu(),
+            'settings' => app(ContentService::class)->getSettings(),
             // Browsers load the styles again, when they have been changed.
             'styleVersion' => hash_file('xxh3', public_path('css/site.css')),
         ]));

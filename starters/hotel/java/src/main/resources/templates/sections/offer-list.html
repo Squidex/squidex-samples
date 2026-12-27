@@ -1,0 +1,5 @@
+<section th:if="${!section.offers.isEmpty()}">
+    <h2 th:if="${section.title != null}" class="mb-8 text-3xl">[[${section.title}]]</h2>
+
+    <th:block th:insert="~{components/offers}" th:with="offers=${section.offers}"></th:block>
+</section>

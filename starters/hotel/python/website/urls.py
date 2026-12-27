@@ -1,6 +1,6 @@
 from django.urls import path, register_converter
 
-from . import changes, endpoints, preview, views
+from . import changes, endpoints, hotel_views, preview, views
 from .site import LOCALES
 
 
@@ -21,8 +21,11 @@ handler500 = views.show_error
 urlpatterns = [
     path("<locale:locale>", views.show_content),
     path("<locale:locale>/", views.show_content),
-    path("<locale:locale>/hotels", views.show_hotels),
-    path("<locale:locale>/hotels/<slug>", views.show_hotel),
+    path("<locale:locale>/destinations", views.show_destinations),
+    path("<locale:locale>/destinations/<slug>", views.show_destination),
+    path("<locale:locale>/hotels", hotel_views.show_hotels),
+    path("<locale:locale>/hotels/<slug>", hotel_views.show_hotel),
+    path("<locale:locale>/hotels/<slug>/rooms/<room_slug>", hotel_views.show_room),
     path("<locale:locale>/journal", views.show_journal),
     path("<locale:locale>/journal/rss.xml", endpoints.show_feed),
     path("<locale:locale>/journal/<slug>", views.show_post),

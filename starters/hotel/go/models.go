@@ -3,16 +3,17 @@ package main
 import "time"
 
 type HotelData struct {
-	Name        string    `json:"name"`
-	Slug        string    `json:"slug"`
-	Place       string    `json:"place"`
-	Summary     string    `json:"summary"`
-	Description string    `json:"description"`
-	Photos      []string  `json:"photos"`
-	PriceFrom   float64   `json:"priceFrom"`
+	Name        string   `json:"name"`
+	Slug        string   `json:"slug"`
+	Place       string   `json:"place"`
+	Summary     string   `json:"summary"`
+	Description string   `json:"description"`
+	Photos      []string `json:"photos"`
+	PriceFrom   float64  `json:"priceFrom"`
+	// The IDs of the contents.
 	Amenities   []string  `json:"amenities"`
+	Destination []string  `json:"destination"`
 	Location    *Location `json:"location"`
-	Rooms       []Room    `json:"rooms"`
 }
 
 type Location struct {
@@ -20,12 +21,54 @@ type Location struct {
 	Longitude float64 `json:"longitude"`
 }
 
-type Room struct {
-	NameEN string  `json:"nameEn"`
-	NameDE string  `json:"nameDe"`
-	Size   float64 `json:"size"`
-	Guests int     `json:"guests"`
-	Price  float64 `json:"price"`
+type RoomData struct {
+	Name        string   `json:"name"`
+	Slug        string   `json:"slug"`
+	Hotel       []string `json:"hotel"`
+	Description string   `json:"description"`
+	Photos      []string `json:"photos"`
+	Size        float64  `json:"size"`
+	Guests      int      `json:"guests"`
+	Price       float64  `json:"price"`
+}
+
+type AmenityData struct {
+	Name string `json:"name"`
+	Slug string `json:"slug"`
+}
+
+type DestinationData struct {
+	Name    string   `json:"name"`
+	Slug    string   `json:"slug"`
+	Summary string   `json:"summary"`
+	Parent  []string `json:"parent"`
+}
+
+type OfferData struct {
+	Title    string     `json:"title"`
+	Text     string     `json:"text"`
+	Discount float64    `json:"discount"`
+	ValidTo  *time.Time `json:"validTo"`
+	Hotels   []string   `json:"hotels"`
+}
+
+type ReviewData struct {
+	Name   string `json:"name"`
+	Rating int    `json:"rating"`
+	Text   string `json:"text"`
+}
+
+type Settings struct {
+	Name    string   `json:"name"`
+	Logo    []string `json:"logo"`
+	Footer  string   `json:"footer"`
+	Email   string   `json:"email"`
+	Phone   string   `json:"phone"`
+	Address string   `json:"address"`
+	Links   []struct {
+		Label string `json:"label"`
+		URL   string `json:"url"`
+	} `json:"links"`
 }
 
 type PostData struct {
@@ -42,26 +85,35 @@ type MenuItem struct {
 	Slug  string `json:"slug"`
 }
 
-type Hotel struct {
+type Content[T any] struct {
 	ID        string
 	EditToken string
-	HotelData
+	Data      T
 }
 
-func (h *Hotel) OtherPhotos() []string {
+type (
+	Amenity     = Content[AmenityData]
+	Destination = Content[DestinationData]
+	Hotel       = Content[HotelData]
+	Offer       = Content[OfferData]
+	Review      = Content[ReviewData]
+	Room        = Content[RoomData]
+)
+
+func (h HotelData) OtherPhotos() []string {
 	return h.Photos[min(1, len(h.Photos)):]
 }
 
-func (h *Hotel) Text() TextSection {
+func (h HotelData) Text() TextSection {
 	return TextSection{HTML: h.Description}
 }
 
-func (r Room) Name(locale string) string {
-	if locale == "de" && r.NameDE != "" {
-		return r.NameDE
-	}
+func (r RoomData) OtherPhotos() []string {
+	return r.Photos[min(1, len(r.Photos)):]
+}
 
-	return r.NameEN
+func (r RoomData) Text() TextSection {
+	return TextSection{HTML: r.Description}
 }
 
 type HotelCard struct {
@@ -134,6 +186,13 @@ type HotelListSection struct {
 type LatestPostsSection struct {
 	Title string
 	Posts []PostCard
+}
+
+type OfferListSection struct {
+	Title  string
+	Offers []Offer
+	// Only used in the list for all hotels.
+	Hotels []HotelCard
 }
 
 type PhotoNotesSection struct {

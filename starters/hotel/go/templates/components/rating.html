@@ -1,0 +1,8 @@
+{{ $site := .Site }}
+{{ with .Model }}
+<p class="flex flex-wrap items-center gap-x-3" data-testid="rating">
+    {{ template "stars.html" .Stars }}
+
+    <span>{{ $site.FormatRating .Average }} {{ $site.Text "reviews.stars" }}, {{ .Count }} {{ if eq .Count 1 }}{{ $site.Text "reviews.count.one" }}{{ else }}{{ $site.Text "reviews.count.other" }}{{ end }}</span>
+</p>
+{{ end }}

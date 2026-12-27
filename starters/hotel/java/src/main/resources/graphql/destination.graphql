@@ -1,0 +1,81 @@
+# The tree has three levels: continents, countries and places. One query returns the levels above and below a destination.
+query DestinationBySlug($filter: String!, $preview: Boolean!) {
+    items: queryDestinationsContents(filter: $filter, top: 1) {
+        editToken @include(if: $preview)
+        flatData {
+            name
+            slug
+            summary
+            photo {
+                id
+            }
+            parent {
+                flatData {
+                    name
+                    slug
+                    parent {
+                        flatData {
+                            name
+                            slug
+                        }
+                    }
+                }
+            }
+        }
+        referencingHotelsContents {
+            ...HotelCard
+        }
+        referencingPostsContents {
+            ...PostCard
+        }
+        referencingDestinationsContents(orderby: "data/slug/iv") {
+            ...ChildDestination
+            referencingDestinationsContents(orderby: "data/slug/iv") {
+                ...ChildDestination
+            }
+        }
+    }
+}
+
+fragment ChildDestination on Destinations {
+    flatData {
+        name
+        slug
+    }
+    referencingHotelsContents {
+        ...HotelCard
+    }
+    referencingPostsContents {
+        ...PostCard
+    }
+}
+
+fragment PostCard on Posts {
+    id
+    editToken @include(if: $preview)
+    flatData {
+        title
+        slug
+        summary
+        category
+        published
+        cover {
+            id
+        }
+    }
+}
+
+fragment HotelCard on Hotels {
+    id
+    editToken @include(if: $preview)
+    flatData {
+        name
+        slug
+        place
+        summary
+        priceFrom
+        photos {
+            id
+        }
+    }
+}

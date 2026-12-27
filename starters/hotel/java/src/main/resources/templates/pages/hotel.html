@@ -4,7 +4,10 @@
     <div class="mt-10 grid gap-12 md:grid-cols-[1fr_18rem] md:gap-16">
         <div class="min-w-0">
             <h1 class="text-4xl md:text-5xl">[[${hotel.name}]]</h1>
-            <p class="mt-2 text-xl text-base-content/70">[[${hotel.place}]]</p>
+            <p class="mt-2 text-xl text-base-content/70">
+                <a th:if="${details.destination != null}" th:href="|/${site.locale}/destinations/${details.destination.slug}|" class="link link-hover">[[${hotel.place}]]</a>
+                <th:block th:unless="${details.destination != null}">[[${hotel.place}]]</th:block>
+            </p>
 
             <div class="mt-8">
                 <th:block th:insert="~{components/text}" th:with="parts=${parts}"></th:block>
@@ -12,26 +15,7 @@
 
             <h2 class="mt-14 mb-4 text-3xl">[[#{hotels.rooms}]]</h2>
 
-            <div class="overflow-x-auto">
-                <table class="table text-base max-sm:[&_:is(td,th)]:px-2">
-                    <thead class="text-base">
-                        <tr>
-                            <th class="pl-0">[[#{hotels.room}]]</th>
-                            <th class="max-sm:hidden">[[#{hotels.size}]]</th>
-                            <th>[[#{hotels.guests}]]</th>
-                            <th class="pr-0 text-right">[[#{hotels.price}]]</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr th:each="room : ${hotel.rooms}">
-                            <th class="pl-0">[[${room.name}]]</th>
-                            <td class="max-sm:hidden">[[${room.size}]] m²</td>
-                            <td>[[${room.guests}]]</td>
-                            <td class="pr-0 text-right tabular-nums">[[${site.formatPrice(room.price)}]]</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+            <th:block th:insert="~{components/room-table}" th:with="rooms=${details.rooms}"></th:block>
         </div>
 
         <aside class="grid content-start gap-6 md:pt-2">
@@ -39,12 +23,16 @@
                 [[#{from}]] [[${site.formatPrice(hotel.priceFrom)}]] <span class="font-sans text-base">[[#{perNight}]]</span>
             </p>
 
+            <a th:if="${details.rating != null}" href="#reviews" class="link link-hover">
+                <th:block th:insert="~{components/rating}" th:with="rating=${details.rating}"></th:block>
+            </a>
+
             <a href="#booking" class="btn btn-primary btn-lg text-base">[[#{hotels.request}]]</a>
 
             <div>
                 <h2 class="mb-2 text-xl">[[#{hotels.amenities}]]</h2>
                 <ul>
-                    <li th:each="amenity : ${hotel.amenities}" class="border-t border-base-300 py-2">[[#{${'amenities.' + amenity}}]]</li>
+                    <li th:each="amenity : ${details.amenities}" class="border-t border-base-300 py-2">[[${amenity.name}]]</li>
                 </ul>
             </div>
 
@@ -52,9 +40,17 @@
         </aside>
     </div>
 
+    <section th:if="${!details.offers.isEmpty()}" class="mt-16">
+        <h2 class="mb-6 text-3xl">[[#{offers.title}]]</h2>
+
+        <th:block th:insert="~{components/offers}" th:with="offers=${details.offers}"></th:block>
+    </section>
+
     <div th:if="${!hotel.otherPhotos.isEmpty()}" class="mt-16 grid gap-4 sm:grid-cols-2">
         <th:block th:each="photo : ${hotel.otherPhotos}" th:insert="~{components/photo}" th:with="id=${photo}, alt=${hotel.name}, sizes='(min-width: 640px) 50vw, 100vw', css='aspect-3/2 rounded-box'"></th:block>
     </div>
+
+    <th:block th:insert="~{components/reviews}"></th:block>
 
     <section id="booking" class="mt-16 max-w-3xl scroll-mt-8">
         <h2 class="text-3xl">[[#{booking.title}]]</h2>

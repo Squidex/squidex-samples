@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import { getPosts, type Section } from '@/lib/content';
+import { getHotelsByIds, getOffers, getPosts, type Section } from '@/lib/content';
 import type { Locale } from '@/lib/i18n';
 import { HotelGrid } from './HotelCard';
+import { Offers } from './Offers';
 import { Photo } from './Photo';
 import { PhotoNotes } from './PhotoNotes';
 import { PostList } from './PostCard';
@@ -30,6 +31,8 @@ function SectionView({ section, locale, isFirst }: { section: Section; locale: L
             return <HotelList section={section} locale={locale} />;
         case 'latest-posts':
             return <LatestPosts section={section} locale={locale} />;
+        case 'offer-list':
+            return <OfferList section={section} locale={locale} />;
         case 'photo-notes':
             return <PhotoNotes title={section.title} image={section.image} notes={section.notes} locale={locale} />;
         case 'quote':
@@ -118,6 +121,24 @@ async function LatestPosts({ section, locale }: { section: SectionOf<'latest-pos
             {section.title && <h2 className='mb-8 text-3xl'>{section.title}</h2>}
 
             <PostList posts={items} locale={locale} />
+        </section>
+    );
+}
+
+async function OfferList({ section, locale }: { section: SectionOf<'offer-list'>; locale: Locale }) {
+    const { items } = await getOffers(locale);
+
+    if (items.length === 0) {
+        return null;
+    }
+
+    const hotels = await getHotelsByIds(locale, [...new Set(items.flatMap(x => x.hotels))]);
+
+    return (
+        <section>
+            {section.title && <h2 className='mb-8 text-3xl'>{section.title}</h2>}
+
+            <Offers offers={items} hotels={hotels.items} locale={locale} />
         </section>
     );
 }

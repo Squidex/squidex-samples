@@ -1,0 +1,46 @@
+{{ define "content" }}
+{{ $site := .Site }}
+{{ $room := .Model.Room.Data }}
+{{ template "breadcrumb.html" . }}
+
+<article {{ template "edit-token.html" .Model.Room.EditToken }}>
+    <div class="grid items-end gap-8 md:grid-cols-[5fr_7fr] md:gap-12">
+        <div class="order-2 md:order-1 md:pb-4">
+            <h1 class="text-4xl md:text-5xl">{{ $room.Name }}</h1>
+
+            <p class="mt-4 text-xl text-base-content/70">{{ with $room.Size }}{{ . }} m², {{ end }}{{ $room.Guests }} {{ $site.Text "hotels.guests" }}</p>
+
+            <p class="mt-4 font-display text-2xl text-secondary">
+                {{ $site.FormatPrice $room.Price }} <span class="font-sans text-base">{{ $site.Text "perNight" }}</span>
+            </p>
+
+            <div class="mt-6">{{ template "text.html" view $site $room.Text }}</div>
+        </div>
+
+        {{ template "photo.html" photoEager $site .Image $room.Name "(min-width: 768px) 60vw, 100vw" "order-1 aspect-3/2 rounded-box md:order-2" }}
+    </div>
+
+    {{ with $room.OtherPhotos }}
+    <div class="mt-10 grid gap-4 sm:grid-cols-2">
+        {{ range . }}
+        {{ template "photo.html" photo $site . $room.Name "(min-width: 640px) 50vw, 100vw" "aspect-3/2 rounded-box" }}
+        {{ end }}
+    </div>
+    {{ end }}
+</article>
+
+<section id="booking" class="mt-16 max-w-3xl scroll-mt-8">
+    <h2 class="text-3xl">{{ $site.Text "booking.title" }}</h2>
+    <p class="mt-2 mb-8">{{ $site.Text "booking.intro" }}</p>
+
+    {{ template "booking-form.html" view $site .Model.Booking }}
+</section>
+
+{{ if .Model.Others }}
+<section class="mt-16">
+    <h2 class="mb-4 text-3xl">{{ $site.Text "hotels.others" }}</h2>
+
+    {{ template "room-table.html" view $site .Model.RoomTable }}
+</section>
+{{ end }}
+{{ end }}

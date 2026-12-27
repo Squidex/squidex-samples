@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block content %}
+{% include "components/breadcrumb.html" %}
+
+<header class="grid items-end gap-8 md:grid-cols-[5fr_7fr] md:gap-12" {% if destination.edit_token %}squidex-token="{{ destination.edit_token }}"{% endif %}>
+    <div class="order-2 md:order-1 md:pb-4">
+        <h1 class="text-4xl md:text-5xl">{{ destination.name }}</h1>
+        <p class="mt-4 text-xl">{{ destination.summary }}</p>
+
+        {% if destination.children %}
+            <ul class="mt-6 flex flex-wrap gap-3">
+                {% for child in destination.children %}
+                    <li><a href="/{{ site.locale }}/destinations/{{ child.slug }}" class="btn text-base">{{ child.name }}</a></li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+
+    {% photo id=image alt="" eager=True sizes="(min-width: 768px) 60vw, 100vw" css="order-1 aspect-3/2 rounded-box md:order-2" %}
+</header>
+
+<section class="mt-16">
+    <h2 class="mb-8 text-3xl">{{ texts.destinations.hotels }} {{ destination.name }}</h2>
+
+    {% if destination.hotels %}
+        {% include "components/hotel-grid.html" with hotels=destination.hotels %}
+    {% else %}
+        <p>{{ texts.destinations.empty }}</p>
+    {% endif %}
+</section>
+
+{% if destination.posts %}
+    <section class="mt-16">
+        <h2 class="mb-8 text-3xl">{{ texts.destinations.posts }} {{ destination.name }}</h2>
+
+        {% include "components/post-list.html" with posts=destination.posts %}
+    </section>
+{% endif %}
+{% endblock %}

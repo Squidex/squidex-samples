@@ -1,0 +1,6 @@
+{{ $value := .Value }}
+<span class="flex gap-0.5" {{ if .Label }}role="img" aria-label="{{ .Label }}"{{ else }}aria-hidden="true"{{ end }}>
+    {{ range $index := 5 }}
+    <span class="mask size-4 mask-star-2 {{ if lt $index $value }}bg-warning{{ else }}bg-base-300{{ end }}"></span>
+    {{ end }}
+</span>

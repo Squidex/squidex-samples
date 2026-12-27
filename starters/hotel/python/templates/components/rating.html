@@ -1,0 +1,5 @@
+<p class="flex flex-wrap items-center gap-x-3" data-testid="rating">
+    {% stars rating.stars %}
+
+    <span>{{ rating.average|floatformat:1 }} {{ texts.reviews.stars }}, {{ rating.count }} {% if rating.count == 1 %}{{ texts.reviews.count.one }}{% else %}{{ texts.reviews.count.other }}{% endif %}</span>
+</p>

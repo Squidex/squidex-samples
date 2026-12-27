@@ -1,0 +1,68 @@
+{{ $site := .Site }}
+{{ $form := .Model }}
+{{ $review := .Model.Review }}
+{{ if $form.IsSent }}
+<p role="status" class="alert alert-success text-base">{{ $site.Text "reviews.success" }}</p>
+{{ else }}
+<form method="post" action="/{{ $site.Locale }}{{ $site.Path }}?form=review#reviews" novalidate class="grid gap-5">
+    <label class="block">
+        <span class="mb-1 block">{{ $site.Text "reviews.name" }}</span>
+
+        <input
+            name="name"
+            value="{{ $review.Name }}"
+            required
+            autocomplete="name"
+            maxlength="100"
+            {{ if $form.Errors.name }}aria-invalid="true" aria-describedby="review-name-error"{{ end }}
+            class="input input-lg w-full text-base {{ if $form.Errors.name }}input-error{{ end }}"
+        />
+
+        {{ if $form.Errors.name }}
+        <span id="review-name-error" class="mt-1 block text-base text-error">{{ $site.Text "reviews.errors.name" }}</span>
+        {{ end }}
+    </label>
+
+    <fieldset>
+        <legend class="mb-1">{{ $site.Text "reviews.rating" }}</legend>
+
+        <div class="rating rating-lg">
+            <input type="radio" name="rating" value="" {{ if not $review.Rating }}checked{{ end }} aria-hidden="true" class="rating-hidden" />
+
+            {{ range $index := 5 }}
+            {{ $value := print (add $index 1) }}
+            <input type="radio" name="rating" value="{{ $value }}" {{ if eq $review.Rating $value }}checked{{ end }} aria-label="{{ $value }} {{ $site.Text "reviews.stars" }}" class="mask mask-star-2 bg-warning" />
+            {{ end }}
+        </div>
+
+        {{ if $form.Errors.rating }}
+        <span class="mt-1 block text-base text-error">{{ $site.Text "reviews.errors.rating" }}</span>
+        {{ end }}
+    </fieldset>
+
+    <label class="block">
+        <span class="mb-1 block">{{ $site.Text "reviews.text" }}</span>
+
+        <textarea
+            name="text"
+            rows="4"
+            required
+            maxlength="1000"
+            {{ if $form.Errors.text }}aria-invalid="true" aria-describedby="review-text-error"{{ end }}
+            class="textarea textarea-lg w-full text-base {{ if $form.Errors.text }}textarea-error{{ end }}"
+        >{{ $review.Text }}</textarea>
+
+        {{ if $form.Errors.text }}
+        <span id="review-text-error" class="mt-1 block text-base text-error">{{ $site.Text "reviews.errors.text" }}</span>
+        {{ end }}
+    </label>
+
+    <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
+    {{ if $form.HasFailed }}
+    <p role="alert" class="alert alert-error text-base">{{ $site.Text "reviews.failed" }}</p>
+    {{ end }}
+
+    <button type="submit" class="btn btn-primary btn-lg justify-self-start text-base">{{ $site.Text "reviews.send" }}</button>
+</form>
+{{ end }}

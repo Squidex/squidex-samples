@@ -31,6 +31,12 @@ def image_url(image_id: str, query: str) -> str:
     return f"{settings.SQUIDEX_URL}/api/assets/{settings.SQUIDEX_APP_NAME}/{image_id}?{query}&auto=true"
 
 
+@register.inclusion_tag("components/stars.html")
+def stars(value: int, label: str = "") -> dict[str, Any]:
+    """Needs no label if the rating is also shown as text."""
+    return {"colors": ["bg-warning" if index < value else "bg-base-300" for index in range(5)], "label": label}
+
+
 @register.inclusion_tag("components/photo.html")
 def photo(id: str, alt: str, sizes: str, css: str, eager: bool = False) -> dict[str, Any]:
     return {

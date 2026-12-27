@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Hotel dashboard</title>
+
+        <!-- Redirects to {SQUIDEX_URL}/scripts/editor-sdk.js -->
+        <script src="squidex.js"></script>
+
+        <style>
+            :root {
+                --text: #1b2823;
+                --muted: #5d6b65;
+                --line: #cfd8d3;
+                --accent: #1d5a45;
+            }
+
+            [data-bs-theme='dark'] {
+                --text: #e4ebe7;
+                --muted: #a3b0aa;
+                --line: #44524c;
+                --accent: #7fc4a8;
+            }
+
+            body {
+                color: var(--text);
+                font:
+                    14px/1.5 system-ui,
+                    sans-serif;
+                margin: 0;
+            }
+
+            main {
+                display: grid;
+                gap: 24px;
+                padding: 16px;
+            }
+
+            h2 {
+                font-size: 14px;
+                margin: 0 0 4px;
+            }
+
+            ul {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            li {
+                border-top: 1px solid var(--line);
+                padding: 8px 0;
+            }
+
+            p {
+                color: var(--muted);
+                margin: 0;
+            }
+
+            button {
+                background: none;
+                border: 0;
+                color: var(--accent);
+                cursor: pointer;
+                font: inherit;
+                padding: 0;
+                text-align: left;
+                text-decoration: underline;
+            }
+
+            button:focus-visible {
+                outline: 2px solid var(--accent);
+                outline-offset: 2px;
+            }
+
+            #error {
+                color: #ab3326;
+            }
+
+            [data-bs-theme='dark'] #error {
+                color: #f0988c;
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <p id="error" role="alert" hidden></p>
+
+            <section>
+                <h2>Open booking requests</h2>
+                <ul id="bookings"></ul>
+            </section>
+
+            <section>
+                <h2>Reviews to check</h2>
+                <ul id="reviews"></ul>
+            </section>
+
+            <section>
+                <h2>Missing in German</h2>
+                <ul id="translations"></ul>
+            </section>
+        </main>
+
+        <script>
+            const sidebar = new SquidexSidebar();
+            const get = id => document.getElementById(id);
+
+            const FIELDS = {
+                hotels: { place: 'Place', summary: 'Summary', description: 'Description' },
+                rooms: { name: 'Name', description: 'Description' },
+            };
+
+            let context = null;
+            let hotel = null;
+            let loadedId = null;
+
+            sidebar.onInit(newContext => {
+                context = newContext;
+                update();
+            });
+
+            // Also called after the hotel has been saved.
+            sidebar.onContentChanged(newHotel => {
+                hotel = newHotel;
+                update();
+            });
+
+            async function update() {
+                // Both events are required, but the order is not defined.
+                if (!context || !hotel?.id) {
+                    return;
+                }
+
+                const { id } = hotel;
+                loadedId = id;
+
+                try {
+                    const [bookings, reviews, rooms] = await Promise.all([
+                        load('booking-requests', id, 'New'),
+                        load('reviews', id, 'Draft'),
+                        load('rooms', id),
+                    ]);
+
+                    // Another hotel could have been opened in the meantime.
+                    if (loadedId !== id) {
+                        return;
+                    }
+
+                    render('bookings', 'No open requests.', bookings?.map(toBooking));
+                    render('reviews', 'No new reviews.', reviews?.map(toReview));
+                    render('translations', 'Everything is translated.', [
+                        ...getMissing('hotels', hotel, 'This hotel'),
+                        ...(rooms ?? []).flatMap(room => getMissing('rooms', room, room.data.name?.en ?? 'Room')),
+                    ]);
+
+                    get('error').hidden = true;
+                } catch (error) {
+                    get('error').textContent = `The dashboard could not be loaded. ${error.message}`;
+                    get('error').hidden = false;
+                }
+            }
+
+            async function load(schema, hotelId, status) {
+                const and = [{ path: 'data.hotel.iv', op: 'eq', value: hotelId }];
+
+                if (status) {
+                    and.push({ path: 'status', op: 'eq', value: status });
+                }
+
+                const query = JSON.stringify({ filter: { and }, sort: [{ path: 'created', order: 'descending' }], take: 20 });
+                const url = `${context.apiUrl}/content/${context.appName}/${schema}?q=${encodeURIComponent(query)}`;
+
+                // Uses the account of the editor, so everybody only sees what the own role allows.
+                const response = await fetch(url, {
+                    headers: { Authorization: `Bearer ${context.user.user.access_token}`, 'X-Unpublished': '1' },
+                });
+
+                // The section is hidden if the role of the editor does not allow it.
+                if (response.status === 403) {
+                    return null;
+                }
+
+                if (!response.ok) {
+                    throw new Error(`Status ${response.status} for ${schema}.`);
+                }
+
+                return (await response.json()).items;
+            }
+
+            function toBooking({ id, data }) {
+                const arrival = new Date(data.arrival.iv).toLocaleDateString('en', { dateStyle: 'medium', timeZone: 'UTC' });
+
+                return {
+                    schema: 'booking-requests',
+                    id,
+                    title: data.name.iv,
+                    text: `${arrival}, ${data.guests.iv} ${data.guests.iv === 1 ? 'guest' : 'guests'}`,
+                };
+            }
+
+            function toReview({ id, data }) {
+                return { schema: 'reviews', id, title: `${data.name.iv}, ${data.rating.iv} of 5`, text: data.text.iv };
+            }
+
+            function getMissing(schema, { id, data }, title) {
+                const names = Object.entries(FIELDS[schema])
+                    .filter(([name]) => data[name]?.en && !data[name]?.de)
+                    .map(([, label]) => label);
+
+                return names.length > 0 ? [{ schema, id, title, text: names.join(', ') }] : [];
+            }
+
+            // The values come from visitors, so only use them as text.
+            function render(target, empty, items) {
+                get(target).parentElement.hidden = !items;
+
+                if (!items) {
+                    return;
+                }
+
+                get(target).replaceChildren(
+                    ...(items.length > 0 ? items.map(toElement) : [createElement('li', createElement('p', empty))]),
+                );
+            }
+
+            function toElement({ schema, id, title, text }) {
+                const button = createElement('button', title);
+
+                button.type = 'button';
+                button.addEventListener('click', () => sidebar.navigate(`/app/${context.appName}/content/${schema}/${id}`));
+
+                return createElement('li', button, createElement('p', text));
+            }
+
+            function createElement(name, ...children) {
+                const element = document.createElement(name);
+
+                element.append(...children);
+                return element;
+            }
+        </script>
+    </body>
+</html>

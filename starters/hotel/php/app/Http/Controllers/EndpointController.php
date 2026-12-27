@@ -43,12 +43,18 @@ class EndpointController
     {
         [$posts] = $this->contents->getPosts(take: 200);
 
+        $hotelSlugs = array_column($this->contents->getHotels(), 'slug', 'id');
+        $rooms = array_filter($this->contents->getRooms(), fn ($x) => isset($hotelSlugs[$x->hotelId]));
+
         // The slugs are the same for all languages.
         $paths = [
+            '/destinations',
             '/hotels',
             '/journal',
             ...array_map(fn ($x) => $x->slug === 'home' ? '' : "/$x->slug", $this->contents->getPages()),
-            ...array_map(fn ($x) => "/hotels/$x->slug", $this->contents->getHotels()),
+            ...array_map(fn ($x) => "/destinations/$x->slug", $this->contents->getDestinations()),
+            ...array_map(fn ($x) => "/hotels/$x", array_values($hotelSlugs)),
+            ...array_map(fn ($x) => "/hotels/{$hotelSlugs[$x->hotelId]}/rooms/$x->slug", array_values($rooms)),
             ...array_map(fn ($x) => "/journal/$x->slug", $posts),
         ];
 

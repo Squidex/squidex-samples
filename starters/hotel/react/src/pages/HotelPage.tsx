@@ -1,26 +1,29 @@
-import { data, useLoaderData, type LoaderFunctionArgs } from 'react-router';
+import { data, Link, useLoaderData, type LoaderFunctionArgs } from 'react-router';
 import { BookingForm } from '../components/BookingForm';
 import { Metadata } from '../components/Metadata';
+import { Offers } from '../components/Offers';
 import { Photo } from '../components/Photo';
+import { Rating, Reviews } from '../components/Reviews';
 import { RichText } from '../components/RichText';
-import { getHotel } from '../lib/content';
+import { RoomTable } from '../components/RoomTable';
+import { getHotelDetails } from '../lib/content';
 import { formatPrice, getMessages, toLocale } from '../lib/i18n';
 
 export async function loadHotelPage({ params }: LoaderFunctionArgs) {
     const locale = toLocale(params.locale);
-    const hotel = await getHotel(locale, params.slug!);
+    const details = await getHotelDetails(locale, params.slug!);
 
-    if (!hotel) {
+    if (!details) {
         throw data(null, { status: 404 });
     }
 
-    return { locale, hotel };
+    return { locale, ...details };
 }
 
 export function HotelPage() {
-    const { locale, hotel } = useLoaderData<typeof loadHotelPage>();
+    const { locale, hotel, amenities, destination, offers, reviews, rooms } = useLoaderData<typeof loadHotelPage>();
 
-    const { amenities, booking, hotels: messages, from, perNight } = getMessages(locale);
+    const { booking, hotels: messages, from, offers: offerMessages, perNight } = getMessages(locale);
     const [cover, ...photos] = hotel.photos;
 
     return (
@@ -38,40 +41,33 @@ export function HotelPage() {
             <div className='mt-10 grid gap-12 md:grid-cols-[1fr_18rem] md:gap-16'>
                 <div className='min-w-0'>
                     <h1 className='text-4xl md:text-5xl'>{hotel.name}</h1>
-                    <p className='mt-2 text-xl text-base-content/70'>{hotel.place}</p>
+                    <p className='mt-2 text-xl text-base-content/70'>
+                        {destination ? (
+                            <Link to={`/${locale}/destinations/${destination.slug}`} className='link link-hover'>
+                                {hotel.place}
+                            </Link>
+                        ) : (
+                            hotel.place
+                        )}
+                    </p>
 
                     <RichText html={hotel.description} locale={locale} className='mt-8' />
 
                     <h2 className='mt-14 mb-4 text-3xl'>{messages.rooms}</h2>
 
-                    <div className='overflow-x-auto'>
-                        <table className='table text-base max-sm:[&_:is(td,th)]:px-2'>
-                            <thead className='text-base'>
-                                <tr>
-                                    <th className='pl-0'>{messages.room}</th>
-                                    <th className='max-sm:hidden'>{messages.size}</th>
-                                    <th>{messages.guests}</th>
-                                    <th className='pr-0 text-right'>{messages.price}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {hotel.rooms.map(room => (
-                                    <tr key={room.nameEn}>
-                                        <th className='pl-0'>{(locale === 'de' && room.nameDe) || room.nameEn}</th>
-                                        <td className='max-sm:hidden'>{room.size} m²</td>
-                                        <td>{room.guests}</td>
-                                        <td className='pr-0 text-right tabular-nums'>{formatPrice(room.price, locale)}</td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
+                    <RoomTable hotelSlug={hotel.slug} rooms={rooms} locale={locale} />
                 </div>
 
                 <aside className='grid content-start gap-6 md:pt-2'>
                     <p className='font-display text-2xl text-secondary'>
                         {from} {formatPrice(hotel.priceFrom, locale)} <span className='font-sans text-base'>{perNight}</span>
                     </p>
+
+                    {reviews.length > 0 && (
+                        <a href='#reviews' className='link link-hover'>
+                            <Rating reviews={reviews} locale={locale} />
+                        </a>
+                    )}
 
                     <a href='#booking' className='btn btn-primary btn-lg text-base'>
                         {messages.request}
@@ -80,9 +76,9 @@ export function HotelPage() {
                     <div>
                         <h2 className='mb-2 text-xl'>{messages.amenities}</h2>
                         <ul>
-                            {hotel.amenities?.map(x => (
-                                <li key={x} className='border-t border-base-300 py-2'>
-                                    {amenities[x]}
+                            {amenities.map(({ id, name }) => (
+                                <li key={id} className='border-t border-base-300 py-2'>
+                                    {name}
                                 </li>
                             ))}
                         </ul>
@@ -99,6 +95,14 @@ export function HotelPage() {
                 </aside>
             </div>
 
+            {offers.length > 0 && (
+                <section className='mt-16'>
+                    <h2 className='mb-6 text-3xl'>{offerMessages.title}</h2>
+
+                    <Offers offers={offers} locale={locale} />
+                </section>
+            )}
+
             {photos.length > 0 && (
                 <div className='mt-16 grid gap-4 sm:grid-cols-2'>
                     {photos.map(id => (
@@ -113,11 +117,13 @@ export function HotelPage() {
                 </div>
             )}
 
+            <Reviews key={hotel.id} hotelId={hotel.id} reviews={reviews} locale={locale} />
+
             <section id='booking' className='mt-16 max-w-3xl scroll-mt-8'>
                 <h2 className='text-3xl'>{booking.title}</h2>
                 <p className='mt-2 mb-8'>{booking.intro}</p>
 
-                <BookingForm key={hotel.id} hotelId={hotel.id} messages={booking} />
+                <BookingForm key={hotel.id} hotelId={hotel.id} locale={locale} messages={booking} />
             </section>
         </>
     );

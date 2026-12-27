@@ -4,7 +4,9 @@ namespace App\Content;
 
 use App\Data\Hotel;
 use App\Data\Post;
+use App\Data\Room;
 use App\Site;
+use Illuminate\Support\Carbon;
 use Squidex\Client\Model\ContentDto;
 use Squidex\Client\Model\ContentsDto;
 use Squidex\Client\Model\QueryDto;
@@ -15,12 +17,12 @@ class ContentService
     public function __construct(private readonly SquidexClient $client, private readonly Site $site) {}
 
     /** @return Hotel[] */
-    public function getHotels(string $amenity = '', int $maxPrice = 0): array
+    public function getHotels(string $amenityId = '', int $maxPrice = 0): array
     {
         $filters = [];
 
-        if ($amenity) {
-            $filters[] = ['path' => 'data.amenities.iv', 'op' => 'eq', 'value' => $amenity];
+        if ($amenityId) {
+            $filters[] = ['path' => 'data.amenities.iv', 'op' => 'eq', 'value' => $amenityId];
         }
 
         if ($maxPrice) {
@@ -48,6 +50,101 @@ class ContentService
         ]);
 
         return $hotels[0] ?? null;
+    }
+
+    /** @return object[] */
+    public function getAmenities(): array
+    {
+        return $this->queryAll('amenities', ['sort' => [['path' => 'data.slug.iv', 'order' => 'ascending']]], fn ($id, $token, $data) => (object) [
+            'id' => $id,
+            'name' => $data->name ?? '',
+            'slug' => $data->slug ?? '',
+        ]);
+    }
+
+    /** @return object[] */
+    public function getDestinations(): array
+    {
+        return $this->queryAll('destinations', ['sort' => [['path' => 'data.slug.iv', 'order' => 'ascending']]], fn ($id, $token, $data) => (object) [
+            'id' => $id,
+            'editToken' => $token,
+            'name' => $data->name ?? '',
+            'slug' => $data->slug ?? '',
+            'summary' => $data->summary ?? '',
+            'parentId' => $data->parent[0] ?? null,
+        ]);
+    }
+
+    /** @return object[] Only the offers that are valid today, for one hotel or for all. */
+    public function getOffers(string $hotelId = ''): array
+    {
+        $today = Carbon::now('UTC')->format('Y-m-d').'T00:00:00Z';
+
+        $filters = [
+            ['path' => 'data.validFrom.iv', 'op' => 'le', 'value' => $today],
+            ['or' => [
+                ['path' => 'data.validTo.iv', 'op' => 'empty'],
+                ['path' => 'data.validTo.iv', 'op' => 'ge', 'value' => $today],
+            ]],
+        ];
+
+        if ($hotelId) {
+            $filters[] = ['path' => 'data.hotels.iv', 'op' => 'eq', 'value' => $hotelId];
+        }
+
+        $query = ['filter' => ['and' => $filters], 'sort' => [['path' => 'data.discount.iv', 'order' => 'descending']]];
+
+        return $this->queryAll('offers', $query, fn ($id, $token, $data) => (object) [
+            'editToken' => $token,
+            'title' => $data->title ?? '',
+            'text' => $data->text ?? '',
+            'discount' => $data->discount ?? 0,
+            'validTo' => isset($data->validTo) ? Carbon::parse($data->validTo) : null,
+            'hotelIds' => $data->hotels ?? [],
+            // Only used in the list for all hotels.
+            'hotels' => [],
+        ]);
+    }
+
+    /** @return object[] Visitors create reviews as drafts, so only the published ones are returned. */
+    public function getReviews(string $hotelId): array
+    {
+        $query = [
+            'filter' => ['path' => 'data.hotel.iv', 'op' => 'eq', 'value' => $hotelId],
+            'sort' => [['path' => 'created', 'order' => 'descending']],
+        ];
+
+        return $this->queryAll('reviews', $query, fn ($id, $token, $data) => (object) [
+            'editToken' => $token,
+            'name' => $data->name ?? '',
+            'rating' => $data->rating ?? 0,
+            'text' => $data->text ?? '',
+        ]);
+    }
+
+    /** @return Room[] The rooms of one hotel or of all. */
+    public function getRooms(string $hotelId = ''): array
+    {
+        $filters = $hotelId ? [['path' => 'data.hotel.iv', 'op' => 'eq', 'value' => $hotelId]] : [];
+
+        return $this->queryAll('rooms', [
+            'filter' => ['and' => $filters],
+            'sort' => [['path' => 'data.price.iv', 'order' => 'ascending']],
+        ], Room::create(...));
+    }
+
+    /** The schema is a singleton, so there is always exactly one content. */
+    public function getSettings(): object
+    {
+        return $this->queryAll('settings', ['take' => 1], fn ($id, $token, $data) => (object) [
+            'name' => $data->name ?? '',
+            'logo' => $data->logo[0] ?? null,
+            'footer' => $data->footer ?? '',
+            'email' => $data->email ?? '',
+            'phone' => $data->phone ?? '',
+            'address' => $data->address ?? '',
+            'links' => $data->links ?? [],
+        ])[0];
     }
 
     /** @return array{Post[], int} The posts of the page and the total number of posts. */
@@ -108,9 +205,18 @@ class ContentService
     /** @return object[] */
     private function queryPages(array $query): array
     {
+        return $this->queryAll('pages', $query, fn ($id, $token, $data) => (object) [
+            'title' => $data->title ?? '',
+            'slug' => $data->slug ?? '',
+        ]);
+    }
+
+    /** @param  callable(string, ?string, object): object  $convert  Gets the ID, the edit token and the data. */
+    private function queryAll(string $schema, array $query, callable $convert): array
+    {
         return array_map(
-            fn (ContentDto $x) => (object) ['title' => $x->getData()->title ?? '', 'slug' => $x->getData()->slug ?? ''],
-            $this->query('pages', ['q' => $query])->getItems(),
+            fn (ContentDto $x) => $convert($x->getId(), $this->getEditToken($x), $x->getData()),
+            $this->query($schema, ['q' => $query])->getItems(),
         );
     }
 

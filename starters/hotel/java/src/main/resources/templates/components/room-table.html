@@ -1,0 +1,22 @@
+<div class="overflow-x-auto">
+    <table class="table text-base max-sm:[&_:is(td,th)]:px-2">
+        <thead class="text-base">
+            <tr>
+                <th class="pl-0">[[#{hotels.room}]]</th>
+                <th class="max-sm:hidden">[[#{hotels.size}]]</th>
+                <th>[[#{hotels.guests}]]</th>
+                <th class="pr-0 text-right">[[#{hotels.price}]]</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="room : ${rooms}" th:squidex-token="${room.editToken}">
+                <th class="pl-0">
+                    <a th:href="|/${site.locale}/hotels/${hotel.slug}/rooms/${room.slug}|" class="link">[[${room.name}]]</a>
+                </th>
+                <td class="max-sm:hidden"><th:block th:if="${room.size.signum() > 0}">[[${room.size}]] m²</th:block></td>
+                <td>[[${room.guests}]]</td>
+                <td class="pr-0 text-right tabular-nums">[[${site.formatPrice(room.price)}]]</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

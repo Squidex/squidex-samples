@@ -4,7 +4,7 @@ using Squidex.ClientLibrary;
 namespace Sample.QuietHours.Services;
 
 // GraphQL returns a page or post with all hotels and authors in one request.
-public sealed class GraphQlService(ISquidexClient client, ContentService contentService, Website website)
+public sealed class GraphQlService(ISquidexClient client, ContentService contentService, HotelService hotelService, Website website)
 {
     // The aliases are required, because the field "text" has another type in the other components.
     private const string Sections = """
@@ -16,7 +16,7 @@ public sealed class GraphQlService(ISquidexClient client, ContentService content
         ... on TextComponent { content: text { text contents { ...HotelCard } } }
         """;
 
-    private const string HotelCard = """
+    public const string HotelCard = """
         fragment HotelCard on Hotels {
             id
             editToken @include(if: $preview)
@@ -51,6 +51,7 @@ public sealed class GraphQlService(ISquidexClient client, ContentService content
                         {{Sections}}
                         ... on HeroComponent { title intro: text image { id } linkText linkUrl }
                         ... on LatestPostsComponent { title count }
+                        ... on OfferListComponent { title }
                     }
                 }
             }
@@ -60,7 +61,7 @@ public sealed class GraphQlService(ISquidexClient client, ContentService content
 
     public async Task<PostDetails?> GetPostAsync(string slug, CancellationToken ct)
     {
-        var source = await QueryAsync<GraphPost>(PostQuery, slug, ct);
+        var source = await QueryAsync<GraphContent<GraphPost>>(PostQuery, slug, ct);
         if (source == null)
         {
             return null;
@@ -85,7 +86,7 @@ public sealed class GraphQlService(ISquidexClient client, ContentService content
 
     public async Task<PageDetails?> GetPageAsync(string slug, CancellationToken ct)
     {
-        var source = await QueryAsync<GraphPage>(PageQuery, slug, ct);
+        var source = await QueryAsync<GraphContent<GraphPage>>(PageQuery, slug, ct);
         if (source == null)
         {
             return null;
@@ -96,7 +97,8 @@ public sealed class GraphQlService(ISquidexClient client, ContentService content
         return new PageDetails(source.EditToken, data.Title, data.Description, await ToSectionsAsync(data.Sections, ct));
     }
 
-    private async Task<GraphContent<T>?> QueryAsync<T>(string query, string slug, CancellationToken ct)
+    public async Task<T?> QueryAsync<T>(string query, string slug, CancellationToken ct)
+        where T : class
     {
         // Double the quotes, because the slug comes from the address.
         var filter = $"data/slug/iv eq '{slug.Replace("'", "''")}'";
@@ -148,6 +150,11 @@ public sealed class GraphQlService(ISquidexClient client, ContentService content
                 var posts = await contentService.GetPostsAsync(ct, take: source.Count ?? 3);
 
                 return new LatestPostsSection(source.Title, posts.Items);
+            case "OfferListComponent":
+                var offers = await hotelService.GetOffersAsync(ct);
+                var offerHotels = await contentService.GetHotelsAsync(offers.SelectMany(x => x.Data.Hotels ?? []), ct);
+
+                return new OfferListSection(source.Title, offers, offerHotels);
             case "PhotoNotesComponent":
                 var notes = source.Photo?.Notes ?? [];
 
@@ -170,7 +177,7 @@ public sealed class GraphQlService(ISquidexClient client, ContentService content
         return hotels?.Select(ToCard).ToList() ?? [];
     }
 
-    private static HotelCard ToCard(GraphContent<GraphHotel> hotel)
+    public static HotelCard ToCard(GraphContent<GraphHotel> hotel)
     {
         var data = hotel.FlatData;
 

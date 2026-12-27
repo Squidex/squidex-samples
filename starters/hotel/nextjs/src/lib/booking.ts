@@ -1,7 +1,7 @@
 'use server';
 
 import { getClient } from './squidex';
-import type { Messages } from './i18n';
+import { toLocale, type Messages } from './i18n';
 
 export interface BookingState {
     status: 'failed' | 'initial' | 'invalid' | 'success';
@@ -11,7 +11,7 @@ export interface BookingState {
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
-export async function requestBooking(hotelId: string, _: BookingState, form: FormData): Promise<BookingState> {
+export async function requestBooking(_: BookingState, form: FormData): Promise<BookingState> {
     const get = (name: string) => String(form.get(name) ?? '').trim();
 
     const values = {
@@ -22,6 +22,8 @@ export async function requestBooking(hotelId: string, _: BookingState, form: For
         guests: get('guests'),
         message: get('message'),
     };
+
+    const roomId = get('roomId');
 
     // Pretend that everything is fine, so that bots do not try again.
     if (get('website')) {
@@ -59,11 +61,14 @@ export async function requestBooking(hotelId: string, _: BookingState, form: For
         await getClient().contents.postContent('booking-requests', {
             name: { iv: values.name },
             email: { iv: values.email },
-            hotel: { iv: [hotelId] },
+            hotel: { iv: [get('hotelId')] },
+            room: { iv: roomId ? [roomId] : [] },
             arrival: { iv: `${values.arrival}T00:00:00Z` },
             departure: { iv: `${values.departure}T00:00:00Z` },
             guests: { iv: guests },
             message: { iv: values.message.substring(0, 2000) },
+            // The rule in Squidex answers in this language.
+            language: { iv: toLocale(get('locale')) },
         });
 
         return { status: 'success', errors: [], values: {} };

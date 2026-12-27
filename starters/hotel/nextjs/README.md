@@ -29,7 +29,7 @@ Open http://localhost:3000. `npm run build` loads content from Squidex, so the s
 
 Open a hotel, page or post in Squidex and click the preview button. The website then shows drafts until you leave the preview. The template contains the draft "What the snow does to sound" to try it.
 
-Before you publish the website, choose your own values for `PREVIEW_SECRET` and `REVALIDATE_SECRET`, and change the preview URLs in the schemas `hotels`, `pages` and `posts`.
+Before you publish the website, choose your own values for `PREVIEW_SECRET` and `REVALIDATE_SECRET`, and change the preview URLs in the schemas `destinations`, `hotels`, `pages`, `posts` and `rooms`.
 
 The website adds an edit button to all contents, if you move the mouse over them, and shows changes a few seconds after they have been saved in Squidex.
 
@@ -43,13 +43,25 @@ By default, changes are visible after at most 60 seconds. To see them within abo
 
 Squidex must be able to reach the website. Squidex Cloud cannot call `localhost`, and your own installation only does it if `localhost` is listed in the setting `SSRF__WHITELISTEDHOSTS__0`.
 
-## Custom editor
+## Answer guests
 
-The section "Photo with notes" uses an own editor: `public/editor/photo-notes.html`. Squidex loads it from `http://localhost:3000`, so the website must be running. Change the editor URL of the field `photo` in the schema `photo-notes` when you publish the website.
+Booking requests start with the status `New`. Change it to `Confirmed` or `Declined` to answer a request. The rule `Answer booking request` then sends an email in the language of the guest. It is disabled, because you have to enter your mail server and the sender first.
+
+Reviews start as drafts. Publish a review to show it on the website. People who only work with guests can get the role `Reception`, which gives access to booking requests and reviews.
+
+## Translations
+
+Turn on "Translate to German" in a hotel or post and save it. A script in the schema translates all empty German texts, so that you can check them before you publish. This requires a translation service, see the [documentation](https://docs.squidex.io). Without one, the texts stay empty.
+
+## Custom editor and dashboard
+
+The section "Photo with notes" uses an own editor: `public/editor/photo-notes.html`. Hotels have a dashboard in the sidebar with open booking requests, new reviews and missing German texts: `public/editor/hotel-dashboard.html`.
+
+Squidex loads both from `http://localhost:3000`, so the website must be running. When you publish the website, change the editor URL of the field `photo` in the schema `photo-notes` and the sidebar URL of the schema `hotels`.
 
 ## GraphQL
 
-Pages and posts are loaded with GraphQL. The types in `src/gql` are generated from the queries in `src/lib/graphql.ts` and the schemas of your app. Generate them again after you have changed one of them:
+Pages, posts and destinations are loaded with GraphQL. The types in `src/gql` are generated from the queries in `src/lib` and the schemas of your app. Generate them again after you have changed one of them:
 
 ```
 npm run codegen

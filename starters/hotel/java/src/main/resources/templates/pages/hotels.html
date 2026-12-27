@@ -6,7 +6,7 @@
         <span class="mb-1 block">[[#{hotels.amenity}]]</span>
         <select name="amenity" class="select w-52 text-base">
             <option value="">[[#{hotels.any}]]</option>
-            <option th:each="key : ${amenities}" th:value="${key}" th:selected="${key == amenity}">[[#{${'amenities.' + key}}]]</option>
+            <option th:each="item : ${amenities}" th:value="${item.slug}" th:selected="${item == amenity}">[[${item.name}]]</option>
         </select>
     </label>
 

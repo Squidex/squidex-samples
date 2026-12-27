@@ -18,13 +18,13 @@ public sealed class ContentService(ISquidexClient client, Website website)
         }
     }
 
-    public async Task<List<HotelCard>> GetHotelsAsync(string? amenity, int? maxPrice, CancellationToken ct)
+    public async Task<List<HotelCard>> GetHotelsAsync(string? amenityId, int? maxPrice, CancellationToken ct)
     {
         var and = new List<object>();
 
-        if (amenity != null)
+        if (amenityId != null)
         {
-            and.Add(Filter("data.amenities.iv", "eq", amenity));
+            and.Add(Filter("data.amenities.iv", "eq", amenityId));
         }
 
         if (maxPrice != null)
@@ -91,6 +91,21 @@ public sealed class ContentService(ISquidexClient client, Website website)
         return (posts.Items.Select(ToCard).ToList(), posts.Total);
     }
 
+    public async Task<List<Destination>> GetDestinationsAsync(CancellationToken ct)
+    {
+        var query = new { sort = new[] { new { path = "data.slug.iv", order = "ascending" } } };
+
+        return (await QueryAsync<Destination, DestinationData>("destinations", query, ct)).Items;
+    }
+
+    // The schema is a singleton, so there is always exactly one content.
+    public async Task<SettingsData> GetSettingsAsync(CancellationToken ct)
+    {
+        var settings = await QueryAsync<Settings, SettingsData>("settings", new { take = 1 }, ct);
+
+        return settings.Items[0].Data;
+    }
+
     public Task<List<MenuItem>> GetMenuAsync(CancellationToken ct)
     {
         return GetPagesAsync(new { filter = new { and = new[] { Filter("data.showInMenu.iv", "eq", true) } } }, ct);
@@ -108,14 +123,14 @@ public sealed class ContentService(ISquidexClient client, Website website)
         return pages.Items.Select(x => new MenuItem(x.Data.Title, x.Data.Slug)).ToList();
     }
 
-    private Task<ContentsResult<TEntity, TData>> QueryAsync<TEntity, TData>(string schema, object query, CancellationToken ct)
+    public Task<ContentsResult<TEntity, TData>> QueryAsync<TEntity, TData>(string schema, object query, CancellationToken ct)
         where TEntity : Content<TData>
         where TData : class, new()
     {
         return client.Contents<TEntity, TData>(schema).GetAsync(new ContentQuery { JsonQuery = query }, Context, ct);
     }
 
-    private static object Filter(string path, string op, object value)
+    public static object Filter(string path, string op, object value)
     {
         return new
         {

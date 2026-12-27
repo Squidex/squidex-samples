@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.server.ResponseStatusException;
 import quiethours.WebsiteProperties;
 import quiethours.content.ContentService;
+import quiethours.content.Hotel;
 import quiethours.content.Post;
 import quiethours.content.PostsQuery;
 import quiethours.content.View;
@@ -29,10 +30,16 @@ import quiethours.content.View;
 class EndpointController {
     // Pages and posts contain other contents, therefore a change is relevant for several caches.
     private static final Map<String, List<String>> CACHES_BY_SCHEMA = Map.of(
+            "amenities", List.of("amenities"),
             "authors", List.of("post-details"),
-            "hotels", List.of("hotels", "pages", "post-details"),
+            "destinations", List.of("destination-details", "destinations"),
+            "hotels", List.of("destination-details", "hotels", "pages", "post-details"),
+            "offers", List.of("offers", "pages"),
             "pages", List.of("menu", "pages"),
-            "posts", List.of("pages", "post-details", "posts"));
+            "posts", List.of("destination-details", "pages", "post-details", "posts"),
+            "reviews", List.of("reviews"),
+            "rooms", List.of("rooms"),
+            "settings", List.of("settings"));
 
     private final CacheManager caches;
     private final ContentService contents;
@@ -111,9 +118,16 @@ class EndpointController {
         View view = site.view();
 
         // The slugs are the same for all languages.
-        List<String> paths = new ArrayList<>(List.of("/hotels", "/journal"));
+        List<String> paths = new ArrayList<>(List.of("/destinations", "/hotels", "/journal"));
         contents.getPages(view).forEach(x -> paths.add(x.slug().equals("home") ? "" : "/" + x.slug()));
-        contents.getHotels(view, null, null).forEach(x -> paths.add("/hotels/" + x.slug()));
+        contents.getDestinations(view).forEach(x -> paths.add("/destinations/" + x.slug()));
+
+        for (Hotel hotel : contents.getHotels(view, null, null)) {
+            paths.add("/hotels/" + hotel.slug());
+            contents.getRooms(view, hotel.id())
+                    .forEach(x -> paths.add("/hotels/" + hotel.slug() + "/rooms/" + x.slug()));
+        }
+
         contents.getPosts(view, PostsQuery.latest(200)).items().forEach(x -> paths.add("/journal/" + x.slug()));
 
         Map<String, String> attributes = Map.of("xmlns", "http://www.sitemaps.org/schemas/sitemap/0.9");

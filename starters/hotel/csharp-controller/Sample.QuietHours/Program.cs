@@ -11,7 +11,10 @@ builder.Services.Configure<WebsiteOptions>(builder.Configuration.GetSection("Web
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<BookingService>();
 builder.Services.AddScoped<ContentService>();
+builder.Services.AddScoped<DestinationService>();
 builder.Services.AddScoped<GraphQlService>();
+builder.Services.AddScoped<HotelService>();
+builder.Services.AddScoped<ReviewService>();
 builder.Services.AddScoped<RichText>();
 builder.Services.AddScoped<Website>();
 builder.Services.AddSingleton<ChangesService>();

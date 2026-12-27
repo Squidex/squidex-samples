@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { getHotels, getPages, getPosts } from '@/lib/content';
+import { getDestinations, getHotels, getPages, getPosts, getRooms } from '@/lib/content';
 import { LOCALES } from '@/lib/i18n';
 import { SITE_URL } from '@/lib/squidex';
 
@@ -7,13 +7,24 @@ export const revalidate = 60;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // The slugs are the same for all languages.
-    const [hotels, pages, posts] = await Promise.all([getHotels('en'), getPages('en'), getPosts('en', { take: 200 })]);
+    const [destinations, hotels, pages, posts, rooms] = await Promise.all([
+        getDestinations('en'),
+        getHotels('en'),
+        getPages('en'),
+        getPosts('en', { take: 200 }),
+        getRooms('en'),
+    ]);
 
     const paths = [
+        '/destinations',
         '/hotels',
         '/journal',
         ...pages.items.map(x => (x.slug === 'home' ? '' : `/${x.slug}`)),
-        ...hotels.items.map(x => `/hotels/${x.slug}`),
+        ...destinations.items.map(x => `/destinations/${x.slug}`),
+        ...hotels.items.flatMap(hotel => [
+            `/hotels/${hotel.slug}`,
+            ...rooms.items.filter(x => x.hotel.includes(hotel.id)).map(x => `/hotels/${hotel.slug}/rooms/${x.slug}`),
+        ]),
         ...posts.items.map(x => `/journal/${x.slug}`),
     ];
 

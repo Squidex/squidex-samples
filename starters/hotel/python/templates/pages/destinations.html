@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1 class="text-4xl md:text-5xl">{{ title }}</h1>
+<p class="mt-4 text-xl">{{ description }}</p>
+
+<div class="mt-12 grid gap-12 md:grid-cols-2">
+    {% for root in tree %}
+        <section {% if root.destination.edit_token %}squidex-token="{{ root.destination.edit_token }}"{% endif %}>
+            <h2 class="text-3xl">
+                <a href="/{{ site.locale }}/destinations/{{ root.destination.slug }}" class="link link-hover">{{ root.destination.name }}</a>
+            </h2>
+
+            <p class="mt-2">{{ root.destination.summary }}</p>
+
+            <div class="mt-4">
+                {% include "components/destination-tree.html" with nodes=root.children %}
+            </div>
+        </section>
+    {% endfor %}
+</div>
+{% endblock %}

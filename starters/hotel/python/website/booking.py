@@ -4,7 +4,8 @@ from django import forms
 from django.utils import timezone
 
 from .client import client
-from .models import Hotel
+from .models import Hotel, Room
+from .site import Site
 
 MAX_MESSAGE_LENGTH = 2000
 
@@ -47,7 +48,8 @@ class BookingForm(forms.Form):
         return self.cleaned_data["message"][:MAX_MESSAGE_LENGTH]
 
 
-def create_booking(hotel: Hotel, form: BookingForm) -> None:
+def create_booking(site: Site, hotel: Hotel, room: Room | None, form: BookingForm) -> None:
+    """The room is empty, when the request is for any room of the hotel."""
     data = form.cleaned_data
 
     # Pretend that everything is fine, so that bots do not try again.
@@ -60,9 +62,12 @@ def create_booking(hotel: Hotel, form: BookingForm) -> None:
             "name": {"iv": data["name"]},
             "email": {"iv": data["email"]},
             "hotel": {"iv": [hotel.id]},
+            "room": {"iv": [room.id] if room else []},
             "arrival": {"iv": f"{data['arrival']}T00:00:00Z"},
             "departure": {"iv": f"{data['departure']}T00:00:00Z"},
             "guests": {"iv": data["guests"]},
             "message": {"iv": data["message"]},
+            # The rule in Squidex answers in this language.
+            "language": {"iv": site.locale},
         },
     )

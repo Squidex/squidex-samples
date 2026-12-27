@@ -2,7 +2,7 @@ using Newtonsoft.Json;
 
 namespace Sample.QuietHours.Models;
 
-public sealed record GraphResult<T>(GraphContent<T>[]? Items);
+public sealed record GraphResult<T>(T[]? Items);
 
 public sealed record GraphContent<T>(string Id, string? EditToken, T FlatData);
 
@@ -20,6 +20,31 @@ public sealed record GraphPost(
     GraphAsset[]? Cover,
     GraphContent<GraphAuthor>[]? Author,
     GraphSection[]? Body
+);
+
+public sealed record GraphPostCard(
+    string Title,
+    string Slug,
+    string Summary,
+    string Category,
+    DateTimeOffset Published,
+    GraphAsset[]? Cover
+);
+
+public sealed record GraphDestination(
+    string? EditToken,
+    GraphDestinationData FlatData,
+    GraphContent<GraphHotel>[]? ReferencingHotelsContents,
+    GraphContent<GraphPostCard>[]? ReferencingPostsContents,
+    GraphDestination[]? ReferencingDestinationsContents
+);
+
+public sealed record GraphDestinationData(
+    string Name,
+    string Slug,
+    string? Summary,
+    GraphAsset[]? Photo,
+    GraphContent<GraphDestinationData>[]? Parent
 );
 
 public sealed record GraphHotel(string Name, string Slug, string Place, string Summary, decimal PriceFrom, GraphAsset[]? Photos);

@@ -1,9 +1,9 @@
-@if ($isSent)
+@if ($booking->isSent)
     <p role="status" class="alert alert-success text-base">{{ __('booking.success') }}</p>
 @else
     {{-- The website has no login, therefore the form does not need a token and the page can be cached. --}}
     <form method="post" action="/{{ $site->locale }}{{ $site->path }}#booking" novalidate class="grid gap-5 sm:grid-cols-2">
-        @foreach ($fields as $field)
+        @foreach ($booking->fields as $field)
             <label class="block">
                 <span class="mb-1 block">{{ __('booking.'.$field->name) }}</span>
 
@@ -27,12 +27,12 @@
 
         <label class="block sm:col-span-2">
             <span class="mb-1 block">{{ __('booking.message') }}</span>
-            <textarea name="message" rows="4" maxlength="2000" class="textarea textarea-lg w-full text-base">{{ $message }}</textarea>
+            <textarea name="message" rows="4" maxlength="2000" class="textarea textarea-lg w-full text-base">{{ $booking->message }}</textarea>
         </label>
 
         <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
 
-        @if ($hasFailed)
+        @if ($booking->hasFailed)
             <p role="alert" class="alert alert-error text-base sm:col-span-2">{{ __('booking.failed') }}</p>
         @endif
 

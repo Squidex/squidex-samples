@@ -14,9 +14,9 @@
         <span class="mb-1 block">@texts["hotels.amenity"]</span>
         <select name="amenity" class="select w-52 text-base">
             <option value="">@texts["hotels.any"]</option>
-            @foreach (var (key, label) in texts.GetGroup("amenities"))
+            @foreach (var amenity in Model.Amenities.Select(x => x.Data))
             {
-                <option value="@key" selected="@(key == Model.Amenity)">@label</option>
+                <option value="@amenity.Slug" selected="@(amenity.Slug == Model.Amenity)">@amenity.Name</option>
             }
         </select>
     </label>

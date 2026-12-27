@@ -42,7 +42,7 @@ The content comes from the template [`sample-quiet-hours`](https://github.com/Sq
 
 Versions with a server use `SQUIDEX_URL`, `SQUIDEX_APP_NAME`, `SQUIDEX_CLIENT_ID`, `SQUIDEX_CLIENT_SECRET`, `PREVIEW_SECRET`, `REVALIDATE_SECRET` and `SITE_URL`. The client secret must never reach the browser, so all their requests to Squidex run on the server.
 
-Versions without a server only need the address of Squidex and the name of the app. They use the anonymous client `browser`, which can read `authors`, `hotels`, `pages` and `posts` and create `booking-requests`. Everybody can use this client and also read drafts, so turn off its anonymous access if you do not need it.
+Versions without a server only need the address of Squidex and the name of the app. They use the anonymous client `browser`, which can read all contents of the website and create `booking-requests` and `reviews`. Everybody can use this client and also read drafts, for example reviews that have not been checked yet, so turn off its anonymous access if you do not need it.
 
 ### Addresses
 
@@ -54,7 +54,10 @@ Versions without a server only need the address of Squidex and the name of the a
 | `/{locale}`                  | The page with the slug `home`                                                                    |
 | `/{locale}/{slug}`           | Other pages                                                                                      |
 | `/{locale}/hotels`           | All hotels, filters: `amenity`, `maxPrice`                                                       |
-| `/{locale}/hotels/{slug}`    | Hotel with rooms and booking form                                                                |
+| `/{locale}/hotels/{slug}`    | Hotel with rooms, valid offers, reviews, review form and booking form                            |
+| `/{locale}/hotels/{slug}/rooms/{room}` | Room with booking form and the other rooms of the hotel, 404 for rooms of other hotels |
+| `/{locale}/destinations`     | The tree of all destinations                                                                     |
+| `/{locale}/destinations/{slug}` | Destination with its path, children, hotels and posts, including those of the lower levels   |
 | `/{locale}/journal`          | Posts, newest first, 4 per page, filters: `category`, `search`, `page`                           |
 | `/{locale}/journal/{slug}`   | Post with author and up to 2 other posts of the same category                                    |
 | `/{locale}/journal/rss.xml`  | Feed with the latest 20 posts                                                                    |
@@ -66,7 +69,7 @@ Unknown slugs return the status 404. The preview redirects only to paths of the 
 
 ### REST and GraphQL
 
-Lists, hotels and the menu use the REST API. Pages and posts use GraphQL, because one query returns them with their author and all hotels in lists and texts. The queries are in [`nextjs/src/lib/graphql.ts`](nextjs/src/lib/graphql.ts) and can be copied. GraphQL uses the headers `X-Languages` and `X-Unpublished` as well. Double the single quotes of the slug in the filter: `data/slug/iv eq '...'`.
+Lists, hotels, rooms and the menu use the REST API. Pages, posts and destinations use GraphQL, because one query returns them with everything they reference and everything that references them. The queries are in [`nextjs/src/lib/graphql.ts`](nextjs/src/lib/graphql.ts) and [`nextjs/src/lib/destinations.ts`](nextjs/src/lib/destinations.ts) and can be copied. GraphQL uses the headers `X-Languages` and `X-Unpublished` as well. Double the single quotes of the slug in the filter: `data/slug/iv eq '...'`.
 
 ### REST queries
 
@@ -84,11 +87,19 @@ Send `X-Unpublished` only in the preview. Squidex also returns drafts when the v
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | By slug             | `{ "filter": { "and": [{ "path": "data.slug.iv", "op": "eq", "value": "stillwater" }] }, "take": 1 }`                               |
 | Menu                | `{ "filter": { "and": [{ "path": "data.showInMenu.iv", "op": "eq", "value": true }] } }`                                            |
-| Hotels with filters | `{ "filter": { "and": [{ "path": "data.amenities.iv", "op": "eq", "value": "pool" }, { "path": "data.priceFrom.iv", "op": "le", "value": 200 }] } }` |
+| Hotels with filters | `{ "filter": { "and": [{ "path": "data.amenities.iv", "op": "eq", "value": "AMENITY_ID" }, { "path": "data.priceFrom.iv", "op": "le", "value": 200 }] } }` |
 | Posts               | `{ "fullText": "fire", "sort": [{ "path": "data.published.iv", "order": "descending" }], "skip": 0, "take": 4 }`                    |
+| Valid offers        | `{ "filter": { "and": [{ "path": "data.validFrom.iv", "op": "le", "value": "2026-12-27T00:00:00Z" }, { "or": [{ "path": "data.validTo.iv", "op": "empty" }, { "path": "data.validTo.iv", "op": "ge", "value": "2026-12-27T00:00:00Z" }] }] }, "sort": [{ "path": "data.discount.iv", "order": "descending" }] }` |
+| Rooms, reviews      | `{ "filter": { "and": [{ "path": "data.hotel.iv", "op": "eq", "value": "HOTEL_ID" }] } }`, rooms by price, reviews by `created`, newest first |
 | Hotels of a photo   | No query, use the parameter `ids=1,2`                                                                                               |
 
+The parameter `amenity` contains the slug, so load the amenities first and filter by the ID. Add `data.hotels.iv` to the filter to get the offers of one hotel.
+
 Images: `{SQUIDEX_URL}/api/assets/{app}/{id}?width=800&mode=Max&auto=true`. The website uses `srcset` with 400, 800 and 1600 pixels.
+
+### Settings of the website
+
+The schema `settings` is a singleton, so it always contains exactly one content. It has the `name` for the header and the title of all pages, the `logo`, and `footer`, `email`, `phone`, `address` and `links` for the footer.
 
 ### Sections
 
@@ -102,6 +113,7 @@ Images: `{SQUIDEX_URL}/api/assets/{app}/{id}?width=800&mode=Max&auto=true`. The 
 | `gallery`      | `images`, `caption`                              |
 | `hotel-list`   | `title`, `hotels` (references)                   |
 | `latest-posts` | `title`, `count`                                 |
+| `offer-list`   | `title`, shows all valid offers                  |
 | `photo-notes`  | `title`, `photo` (JSON, see below)               |
 
 Links that start with `/` get the language as prefix.
@@ -134,9 +146,21 @@ Only for versions with a server.
 * **Edit links**: Add the attribute `squidex-token` with the `editToken` of the content to pages, posts, hotels and all cards, and load the script `{SQUIDEX_URL}/scripts/embed-sdk.js`. Never render the attribute outside of the preview.
 * **Live updates**: `/api/preview/live` returns server-sent events and sends `data: changed` when a content is changed. The server listens to Squidex with the GraphQL subscription `subscription { contentChanges { id } }`, so that the client secret and the access token stay on the server. The page then loads its content again. This takes a few seconds, because Squidex does not send the events immediately. Return the status 401 outside of the preview.
 
+The preview button of a room only knows the ID of the hotel, so redirect `/{locale}/hotels/{hotelId}/rooms/{room}` to the address with the slug.
+
 ### Booking form
 
 The form creates a draft in the schema `booking-requests` with `name`, `email`, `hotel`, `arrival`, `departure`, `guests` and `message`. Validate the values, on the server if there is one: valid email address, arrival from today on, departure after the arrival, 1 to 8 guests. Keep the values when the validation fails. Ignore requests in which the hidden field `website` is filled.
+
+Send the `language` of the page and, on the page of a room, the `room` as well. New requests have the status `New`. When the reception confirms or declines a request, the rule `Answer booking request` sends an email in this language.
+
+### Reviews
+
+The form creates a draft in the schema `reviews` with `name`, `hotel`, `rating` and `text`. The website shows a review after an editor has published it, and the average of all published reviews. Validate the values: name with up to 100 characters, 1 to 5 stars, text with 10 to 1000 characters without links. A script in the schema rejects links as well. Keep the values when the validation fails and ignore requests in which the hidden field `website` is filled.
+
+### Dashboard
+
+The static file [`nextjs/public/editor/hotel-dashboard.html`](nextjs/public/editor/hotel-dashboard.html) is the sidebar for hotels in Squidex. Copy it like the custom editor and serve it under `/editor/hotel-dashboard.html`.
 
 ### Caching
 
@@ -150,7 +174,7 @@ The header `X-Signature` contains the Base64 encoded SHA-256 hash of the body fo
 
 ### Markup for the tests
 
-* Hotel cards have the attribute `data-testid="hotel"`, post cards `data-testid="post"`, photos with notes `data-testid="photo-notes"`.
+* Hotel cards have the attribute `data-testid="hotel"`, post cards `data-testid="post"`, offers `data-testid="offer"`, reviews `data-testid="review"`, average ratings `data-testid="rating"`, photos with notes `data-testid="photo-notes"`.
 * Tests with the tag `@server` are only for versions with a server.
 * The names of the form fields are the names in this specification.
 * The texts of the user interface are in `nextjs/src/lib/i18n.ts`.

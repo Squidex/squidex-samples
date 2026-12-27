@@ -1,0 +1,40 @@
+{{ define "content" }}
+{{ $site := .Site }}
+{{ $destination := .Model }}
+{{ template "breadcrumb.html" . }}
+
+<header class="grid items-end gap-8 md:grid-cols-[5fr_7fr] md:gap-12" {{ template "edit-token.html" $destination.EditToken }}>
+    <div class="order-2 md:order-1 md:pb-4">
+        <h1 class="text-4xl md:text-5xl">{{ $destination.Name }}</h1>
+        <p class="mt-4 text-xl">{{ $destination.Summary }}</p>
+
+        {{ with $destination.Children }}
+        <ul class="mt-6 flex flex-wrap gap-3">
+            {{ range . }}
+            <li><a href="/{{ $site.Locale }}/destinations/{{ .Slug }}" class="btn text-base">{{ .Name }}</a></li>
+            {{ end }}
+        </ul>
+        {{ end }}
+    </div>
+
+    {{ template "photo.html" photoEager $site $destination.Photo "" "(min-width: 768px) 60vw, 100vw" "order-1 aspect-3/2 rounded-box md:order-2" }}
+</header>
+
+<section class="mt-16">
+    <h2 class="mb-8 text-3xl">{{ $site.Text "destinations.hotels" }} {{ $destination.Name }}</h2>
+
+    {{ if $destination.Hotels }}
+    {{ template "hotel-grid.html" view $site $destination.Hotels }}
+    {{ else }}
+    <p>{{ $site.Text "destinations.empty" }}</p>
+    {{ end }}
+</section>
+
+{{ with $destination.Posts }}
+<section class="mt-16">
+    <h2 class="mb-8 text-3xl">{{ $site.Text "destinations.posts" }} {{ $destination.Name }}</h2>
+
+    {{ template "post-list.html" view $site . }}
+</section>
+{{ end }}
+{{ end }}

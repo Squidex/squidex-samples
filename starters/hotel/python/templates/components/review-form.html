@@ -1,0 +1,65 @@
+{% if is_review_sent %}
+    <p role="status" class="alert alert-success text-base">{{ texts.reviews.success }}</p>
+{% else %}
+    {# The website has no login, therefore the form does not need a token and the page can be cached. #}
+    <form method="post" action="/{{ site.locale }}{{ site.path }}?form=review#reviews" novalidate class="grid gap-5">
+        <label class="block">
+            <span class="mb-1 block">{{ texts.reviews.name }}</span>
+
+            <input
+                name="name"
+                value="{{ review_form.name.value|default:"" }}"
+                required
+                autocomplete="name"
+                maxlength="100"
+                {% if review_form.name.errors %}aria-invalid="true" aria-describedby="review-name-error"{% endif %}
+                class="input input-lg w-full text-base {% if review_form.name.errors %}input-error{% endif %}"
+            />
+
+            {% if review_form.name.errors %}
+                <span id="review-name-error" class="mt-1 block text-base text-error">{{ texts.reviews.errors.name }}</span>
+            {% endif %}
+        </label>
+
+        <fieldset>
+            <legend class="mb-1">{{ texts.reviews.rating }}</legend>
+
+            <div class="rating rating-lg">
+                <input type="radio" name="rating" value="" {% if not review_form.rating.value %}checked{% endif %} aria-hidden="true" class="rating-hidden" />
+
+                {% for value, label in review_form.fields.rating.choices %}
+                    <input type="radio" name="rating" value="{{ value }}" {% if review_form.rating.value == value %}checked{% endif %} aria-label="{{ label }} {{ texts.reviews.stars }}" class="mask mask-star-2 bg-warning" />
+                {% endfor %}
+            </div>
+
+            {% if review_form.rating.errors %}
+                <span class="mt-1 block text-base text-error">{{ texts.reviews.errors.rating }}</span>
+            {% endif %}
+        </fieldset>
+
+        <label class="block">
+            <span class="mb-1 block">{{ texts.reviews.text }}</span>
+
+            <textarea
+                name="text"
+                rows="4"
+                required
+                maxlength="1000"
+                {% if review_form.text.errors %}aria-invalid="true" aria-describedby="review-text-error"{% endif %}
+                class="textarea textarea-lg w-full text-base {% if review_form.text.errors %}textarea-error{% endif %}"
+            >{{ review_form.text.value|default:"" }}</textarea>
+
+            {% if review_form.text.errors %}
+                <span id="review-text-error" class="mt-1 block text-base text-error">{{ texts.reviews.errors.text }}</span>
+            {% endif %}
+        </label>
+
+        <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
+        {% if has_review_failed %}
+            <p role="alert" class="alert alert-error text-base">{{ texts.reviews.failed }}</p>
+        {% endif %}
+
+        <button type="submit" class="btn btn-primary btn-lg justify-self-start text-base">{{ texts.reviews.send }}</button>
+    </form>
+{% endif %}

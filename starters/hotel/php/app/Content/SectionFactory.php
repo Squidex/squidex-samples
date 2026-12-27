@@ -49,6 +49,7 @@ class SectionFactory
                 'title' => $source->title,
                 'posts' => $this->contents->getPosts($source->count ?: self::DEFAULT_POSTS_COUNT)[0],
             ],
+            'OfferListComponent' => $this->toOfferList($source),
             'PhotoNotesComponent' => $this->toPhotoNotes($source),
             'QuoteComponent' => [
                 'type' => 'quote',
@@ -63,6 +64,19 @@ class SectionFactory
         };
 
         return $section ? (object) $section : null;
+    }
+
+    /** The list is hidden, when there are no offers. */
+    private function toOfferList(object $source): ?array
+    {
+        $offers = $this->contents->getOffers();
+        $hotels = $this->contents->getHotelsById(array_values(array_unique(array_merge(...array_column($offers, 'hotelIds')))));
+
+        foreach ($offers as $offer) {
+            $offer->hotels = array_filter($hotels, fn ($x) => in_array($x->id, $offer->hotelIds, true));
+        }
+
+        return $offers ? ['type' => 'offer-list', 'title' => $source->title, 'offers' => $offers] : null;
     }
 
     /** The structure of the photo is defined by public/editor/photo-notes.html. */
@@ -93,10 +107,7 @@ class SectionFactory
     /** @return Hotel[] */
     private function toHotels(?array $sources): array
     {
-        return array_map(
-            fn ($x) => Hotel::create($x->id, $x->editToken ?? null, $x->flatData, array_column($x->flatData->photos ?? [], 'id')),
-            $sources ?? [],
-        );
+        return array_map(Hotel::fromGraphQl(...), $sources ?? []);
     }
 
     private function getLocalLink(?string $url): ?string

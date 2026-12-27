@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 
 	squidex "github.com/squidex/sdk-go"
 )
@@ -16,11 +17,11 @@ type PostsQuery struct {
 	Take     int
 }
 
-func (a *App) getHotels(ctx context.Context, site *Site, amenity string, maxPrice float64) ([]HotelCard, error) {
+func (a *App) getHotels(ctx context.Context, site *Site, amenityID string, maxPrice float64) ([]HotelCard, error) {
 	filters := []any{}
 
-	if amenity != "" {
-		filters = append(filters, filter("data.amenities.iv", "eq", amenity))
+	if amenityID != "" {
+		filters = append(filters, filter("data.amenities.iv", "eq", amenityID))
 	}
 
 	if maxPrice > 0 {
@@ -67,22 +68,39 @@ func (a *App) queryHotels(ctx context.Context, site *Site, query squidex.QueryDt
 }
 
 func (a *App) getHotel(ctx context.Context, site *Site, slug string) (*Hotel, error) {
-	query := squidex.QueryDto{Q: map[string]any{
+	hotels, err := queryContents[HotelData](ctx, a.client, site, "hotels", map[string]any{
 		"filter": map[string]any{"and": []any{filter("data.slug.iv", "eq", slug)}},
 		"take":   1,
-	}}
-
-	hotels, err := squidex.ContentsOf[HotelData](a.client, "hotels").Query(ctx, query, site.queryOptions())
+	})
 	if err != nil {
 		return nil, err
 	}
 
-	if len(hotels.Items) == 0 {
+	if len(hotels) == 0 {
 		return nil, errNotFound
 	}
 
-	hotel := hotels.Items[0]
-	return &Hotel{hotel.Id, site.editToken(hotel.EditToken), hotel.Data}, nil
+	return &hotels[0], nil
+}
+
+func (a *App) getDestinations(ctx context.Context, site *Site) ([]Destination, error) {
+	return queryContents[DestinationData](ctx, a.client, site, "destinations", map[string]any{
+		"sort": []any{sort("data.slug.iv", "ascending")},
+	})
+}
+
+// The schema is a singleton, so there is always exactly one content.
+func (a *App) getSettings(ctx context.Context, site *Site) (*Settings, error) {
+	settings, err := queryContents[Settings](ctx, a.client, site, "settings", map[string]any{"take": 1})
+	if err != nil {
+		return nil, err
+	}
+
+	if len(settings) == 0 {
+		return nil, errors.New("the app has no settings")
+	}
+
+	return &settings[0].Data, nil
 }
 
 // Returns the posts of the page and the total number of posts.
@@ -145,14 +163,28 @@ func (a *App) getPages(ctx context.Context, site *Site) ([]MenuItem, error) {
 }
 
 func (a *App) queryPages(ctx context.Context, site *Site, query any) ([]MenuItem, error) {
-	pages, err := squidex.ContentsOf[MenuItem](a.client, "pages").Query(ctx, squidex.QueryDto{Q: query}, site.queryOptions())
+	pages, err := queryContents[MenuItem](ctx, a.client, site, "pages", query)
 	if err != nil {
 		return nil, err
 	}
 
 	result := []MenuItem{}
-	for _, page := range pages.Items {
+	for _, page := range pages {
 		result = append(result, page.Data)
+	}
+
+	return result, nil
+}
+
+func queryContents[T any](ctx context.Context, client *squidex.Client, site *Site, schema string, query any) ([]Content[T], error) {
+	contents, err := squidex.ContentsOf[T](client, schema).Query(ctx, squidex.QueryDto{Q: query}, site.queryOptions())
+	if err != nil {
+		return nil, err
+	}
+
+	result := []Content[T]{}
+	for _, content := range contents.Items {
+		result = append(result, Content[T]{content.Id, site.editToken(content.EditToken), content.Data})
 	}
 
 	return result, nil

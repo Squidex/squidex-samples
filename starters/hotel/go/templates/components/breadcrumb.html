@@ -1,0 +1,7 @@
+<nav aria-label="{{ .Site.Text "destinations.path" }}" class="breadcrumbs mb-6 py-0 text-base">
+    <ol>
+        {{ range .Breadcrumbs }}
+        <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+        {{ end }}
+    </ol>
+</nav>

@@ -1,5 +1,11 @@
-import type { Messages } from './i18n';
+import type { Locale, Messages } from './i18n';
 import { request } from './squidex';
+
+export interface BookingTarget {
+    hotelId: string;
+    roomId?: string;
+    locale: Locale;
+}
 
 export interface BookingState {
     status: 'failed' | 'initial' | 'invalid' | 'success';
@@ -9,7 +15,7 @@ export interface BookingState {
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
-export async function requestBooking(hotelId: string, _: BookingState, form: FormData): Promise<BookingState> {
+export async function requestBooking(target: BookingTarget, _: BookingState, form: FormData): Promise<BookingState> {
     const get = (name: string) => String(form.get(name) ?? '').trim();
 
     const values = {
@@ -58,11 +64,14 @@ export async function requestBooking(hotelId: string, _: BookingState, form: For
             body: {
                 name: { iv: values.name },
                 email: { iv: values.email },
-                hotel: { iv: [hotelId] },
+                hotel: { iv: [target.hotelId] },
+                room: { iv: target.roomId ? [target.roomId] : [] },
                 arrival: { iv: `${values.arrival}T00:00:00Z` },
                 departure: { iv: `${values.departure}T00:00:00Z` },
                 guests: { iv: guests },
                 message: { iv: values.message.substring(0, 2000) },
+                // The rule in Squidex answers in this language.
+                language: { iv: target.locale },
             },
         });
 

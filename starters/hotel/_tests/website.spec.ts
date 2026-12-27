@@ -5,6 +5,7 @@ const PREVIEW_SECRET = process.env.PREVIEW_SECRET || 'preview';
 const REVALIDATE_SECRET = process.env.REVALIDATE_SECRET || 'revalidate';
 
 const hotels = (page: Page) => page.getByTestId('hotel').getByRole('heading');
+const offers = (page: Page) => page.getByTestId('offer').getByRole('heading');
 const posts = (page: Page) => page.getByTestId('post').getByRole('heading');
 
 function getDate(days: number) {
@@ -67,7 +68,16 @@ test.describe('Pages', () => {
         await expect(page.locator('figure img')).toHaveCount(3);
     });
 
-    for (const path of ['/en/unknown', '/en/hotels/unknown', '/en/journal/unknown', '/en/journal/what-the-snow-does-to-sound']) {
+    for (const path of [
+        '/en/unknown',
+        '/en/hotels/unknown',
+        '/en/hotels/stillwater/rooms/unknown',
+        // The room of another hotel.
+        '/en/hotels/stillwater/rooms/studio',
+        '/en/destinations/unknown',
+        '/en/journal/unknown',
+        '/en/journal/what-the-snow-does-to-sound',
+    ]) {
         test(`should show message for ${path}`, async ({ page }) => {
             await page.goto(path);
 
@@ -85,6 +95,9 @@ test.describe('Pages', () => {
         '/en',
         '/en/hotels',
         '/en/hotels/terrace-house',
+        '/en/hotels/terrace-house/rooms/family-cabin',
+        '/en/destinations',
+        '/en/destinations/europe',
         '/en/journal',
         '/en/journal/the-first-hour-of-the-day',
         '/en/about',
@@ -102,6 +115,20 @@ test.describe('Pages', () => {
             expect(overflow).toBeLessThanOrEqual(0);
         });
     }
+});
+
+test.describe('Settings', () => {
+    test('should show contact details in current language', async ({ page }) => {
+        await page.goto('/de');
+
+        await expect(page.getByRole('banner').getByRole('link', { name: 'Quiet Hours' })).toBeVisible();
+        await expect(page.getByRole('contentinfo')).toContainText('Die Hotels sind erfunden.');
+        await expect(page.getByRole('contentinfo').getByRole('link', { name: 'hello@example.com' })).toHaveAttribute(
+            'href',
+            'mailto:hello@example.com',
+        );
+        await expect(page.getByRole('contentinfo').getByRole('link', { name: 'Instagram' })).toBeVisible();
+    });
 });
 
 test.describe('Hotels', () => {
@@ -136,36 +163,213 @@ test.describe('Hotels', () => {
         await expect(page.getByRole('row')).toHaveCount(4);
         await expect(page.getByRole('row').nth(3)).toContainText('Familienhütte');
     });
+
+    test('should show amenities in current language', async ({ page }) => {
+        await page.goto('/de/hotels');
+
+        await expect(page.locator('[name=amenity] option')).toHaveText([
+            'Egal',
+            'Frühstück',
+            'Hunde willkommen',
+            'Parkplatz',
+            'Pool',
+            'Restaurant',
+            'Sauna',
+        ]);
+
+        await page.goto('/de/hotels/the-birch-rooms');
+
+        await expect(page.getByText('Hunde willkommen')).toBeVisible();
+        await expect(page.getByText('Parkplatz')).toHaveCount(0);
+    });
+
+    test('should show room with other rooms', async ({ page }) => {
+        await page.goto('/en/hotels/terrace-house');
+        await page.getByRole('link', { name: 'Family cabin' }).click();
+
+        await expect(page).toHaveURL(/\/en\/hotels\/terrace-house\/rooms\/family-cabin$/);
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText('Family cabin');
+        await expect(page.getByText('52 m², 5 Guests')).toBeVisible();
+        await expect(page.getByRole('row')).toHaveCount(3);
+
+        await page.getByRole('navigation', { name: 'Path' }).getByRole('link', { name: 'Terrace House' }).click();
+
+        await expect(page).toHaveURL(/\/en\/hotels\/terrace-house$/);
+    });
+});
+
+test.describe('Offers', () => {
+    test('should show valid offers on home page', async ({ page }) => {
+        await page.goto('/en');
+
+        // The third offer has ended.
+        await expect(offers(page)).toHaveText(['Seven nights', 'Midweek quiet']);
+
+        await page.getByTestId('offer').getByRole('link', { name: 'Stillwater' }).click();
+
+        await expect(page).toHaveURL(/\/en\/hotels\/stillwater$/);
+        await expect(offers(page)).toHaveText(['Midweek quiet']);
+    });
+});
+
+test.describe('Destinations', () => {
+    test('should show tree', async ({ page }) => {
+        await page.goto('/en');
+        await page.getByRole('banner').getByRole('link', { name: 'Destinations' }).click();
+
+        await expect(page).toHaveURL(/\/en\/destinations$/);
+        await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['Europe', 'North America']);
+
+        // Bregenz is part of Austria.
+        await expect(page.locator('main li li').getByRole('link')).toHaveText(['Bregenz', 'London', 'Valle de Guadalupe']);
+    });
+
+    test('should show hotels and posts of all levels', async ({ page }) => {
+        await page.goto('/de/destinations/europe');
+
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText('Europa');
+        await expect(hotels(page)).toHaveText(['Stillwater', 'The Birch Rooms']);
+        await expect(posts(page)).toHaveCount(3);
+
+        await page.getByRole('main').getByRole('link', { name: 'Österreich' }).click();
+
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText('Österreich');
+        await expect(hotels(page)).toHaveText(['Stillwater']);
+    });
+
+    test('should show path to destination of hotel', async ({ page }) => {
+        await page.goto('/en/hotels/stillwater');
+        await page.getByRole('link', { name: 'Bregenz, Austria' }).click();
+
+        await expect(page).toHaveURL(/\/en\/destinations\/bregenz$/);
+        await expect(page.getByRole('navigation', { name: 'Path' }).getByRole('link')).toHaveText(['Destinations', 'Europe', 'Austria']);
+    });
+});
+
+test.describe('Reviews', () => {
+    test('should show published reviews with average', async ({ page }) => {
+        await page.goto('/en/hotels/the-birch-rooms');
+
+        // The second review of this hotel is a draft.
+        await expect(page.getByTestId('review')).toHaveCount(1);
+        await expect(page.getByTestId('review')).toContainText('Amira');
+        await expect(page.getByTestId('rating').first()).toContainText('4.0 out of 5, 1 review');
+    });
+
+    test('should show errors and keep values', async ({ page }) => {
+        await page.goto('/en/hotels/stillwater');
+        await page.getByText('Write a review').click();
+
+        const form = getReviewForm(page);
+
+        await form.locator('[name=name]').fill('Test Guest');
+        await form.locator('[name=text]').fill('Look at https://example.com');
+        await form.getByRole('button', { name: 'Send review' }).click();
+
+        await expect(form.getByText('Choose 1 to 5 stars.')).toBeVisible();
+        await expect(form.getByText('Enter 10 to 1000 characters without links.')).toBeVisible();
+        await expect(form.locator('[name=name]')).toHaveValue('Test Guest');
+        await expect(form.locator('[name=text]')).toHaveValue('Look at https://example.com');
+    });
+
+    test('should not show new review before it is published', async ({ page }) => {
+        await page.goto('/en/hotels/stillwater');
+        await page.getByText('Write a review').click();
+
+        const form = getReviewForm(page);
+
+        await form.locator('[name=name]').fill('Test Guest');
+        await form.locator('[name=rating][value="4"]').check();
+        await form.locator('[name=text]').fill('Created by a test.');
+        await form.getByRole('button', { name: 'Send review' }).click();
+
+        await expect(page.getByRole('status')).toContainText('Your review appears after we have read it.');
+
+        await page.reload();
+
+        await expect(page.getByTestId('review')).toHaveCount(2);
+    });
 });
 
 test.describe('Booking', () => {
     test('should show errors and keep values', async ({ page }) => {
         await page.goto('/en/hotels/stillwater');
-        await page.locator('[name=name]').fill('Test Guest');
-        await page.locator('[name=email]').fill('invalid');
-        await page.locator('[name=arrival]').fill(getDate(5));
-        await page.locator('[name=departure]').fill(getDate(3));
-        await page.locator('[name=guests]').fill('9');
+
+        const form = page.locator('#booking');
+
+        await form.locator('[name=name]').fill('Test Guest');
+        await form.locator('[name=email]').fill('invalid');
+        await form.locator('[name=arrival]').fill(getDate(5));
+        await form.locator('[name=departure]').fill(getDate(3));
+        await form.locator('[name=guests]').fill('9');
         await page.getByRole('button', { name: 'Send request' }).click();
 
         await expect(page.getByText('Enter a valid email address.')).toBeVisible();
         await expect(page.getByText('Choose a date after the arrival.')).toBeVisible();
         await expect(page.getByText('Enter 1 to 8 guests.')).toBeVisible();
-        await expect(page.locator('[name=name]')).toHaveValue('Test Guest');
-        await expect(page.locator('[name=arrival]')).toHaveValue(getDate(5));
-        await expect(page.locator('[name=guests]')).toHaveValue('9');
+        await expect(form.locator('[name=name]')).toHaveValue('Test Guest');
+        await expect(form.locator('[name=arrival]')).toHaveValue(getDate(5));
+        await expect(form.locator('[name=guests]')).toHaveValue('9');
     });
 
     test('should send request', async ({ page }) => {
         await page.goto('/en/hotels/stillwater');
-        await page.locator('[name=name]').fill('Test Guest');
-        await page.locator('[name=email]').fill('guest@example.com');
-        await page.locator('[name=arrival]').fill(getDate(3));
-        await page.locator('[name=departure]').fill(getDate(5));
-        await page.locator('[name=message]').fill('Created by a test.');
+
+        const form = page.locator('#booking');
+
+        await form.locator('[name=name]').fill('Test Guest');
+        await form.locator('[name=email]').fill('guest@example.com');
+        await form.locator('[name=arrival]').fill(getDate(3));
+        await form.locator('[name=departure]').fill(getDate(5));
+        await form.locator('[name=message]').fill('Created by a test.');
         await page.getByRole('button', { name: 'Send request' }).click();
 
         await expect(page.getByRole('status')).toContainText('Request sent.');
+    });
+
+    test('should send request for room', async ({ page }) => {
+        await page.goto('/de/hotels/stillwater/rooms/garden-room');
+
+        const form = page.locator('#booking');
+
+        await form.locator('[name=name]').fill('Test Guest');
+        await form.locator('[name=email]').fill('guest@example.com');
+        await form.locator('[name=arrival]').fill(getDate(3));
+        await form.locator('[name=departure]').fill(getDate(5));
+        await form.getByRole('button', { name: 'Anfrage senden' }).click();
+
+        await expect(page.getByRole('status')).toContainText('Anfrage gesendet.');
+    });
+});
+
+test.describe('Forms without JavaScript', { tag: '@server' }, () => {
+    test.use({ javaScriptEnabled: false });
+
+    test('should show errors of booking and keep values', async ({ page }) => {
+        await page.goto('/en/hotels/stillwater');
+
+        const form = page.locator('#booking');
+
+        await form.locator('[name=name]').fill('Test Guest');
+        await form.locator('[name=email]').fill('invalid');
+        await form.getByRole('button', { name: 'Send request' }).click();
+
+        await expect(form.getByText('Enter a valid email address.')).toBeVisible();
+        await expect(form.locator('[name=name]')).toHaveValue('Test Guest');
+    });
+
+    test('should send review', async ({ page }) => {
+        await page.goto('/en/hotels/stillwater');
+        await page.getByText('Write a review').click();
+
+        const form = getReviewForm(page);
+
+        await form.locator('[name=name]').fill('Test Guest');
+        await form.locator('[name=rating][value="5"]').check();
+        await form.locator('[name=text]').fill('Created by a test.');
+        await form.getByRole('button', { name: 'Send review' }).click();
+
+        await expect(page.getByText('Your review appears after we have read it.')).toBeAttached();
     });
 });
 
@@ -255,6 +459,8 @@ test.describe('Search engines', () => {
         const text = await (await request.get('/sitemap.xml')).text();
 
         expect(text).toContain('/en/hotels/stillwater</loc>');
+        expect(text).toContain('/en/hotels/stillwater/rooms/garden-room</loc>');
+        expect(text).toContain('/de/destinations/europe</loc>');
         expect(text).toContain('/de/journal/ninety-years-of-ink</loc>');
         expect(text).not.toContain('/home');
     });
@@ -332,6 +538,15 @@ test.describe('Preview', { tag: '@server' }, () => {
         expect(await getStatus()).toBe(200);
     });
 
+    test('should redirect from ID of hotel to its address', async ({ page }) => {
+        const path = '/en/hotels/3039a2a8-81f0-4cbb-b83a-9bd05d97fe3c/rooms/garden-room';
+
+        await page.goto(`/api/preview?secret=${PREVIEW_SECRET}&path=${path}`);
+
+        await expect(page).toHaveURL(/\/en\/hotels\/stillwater\/rooms\/garden-room$/);
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText('Garden room');
+    });
+
     for (const path of ['https://example.com', '//example.com', '/\\example.com', '/.//example.com']) {
         test(`should not redirect to ${path}`, async ({ request, baseURL }) => {
             const response = await request.get(`/api/preview?secret=${PREVIEW_SECRET}&path=${encodeURIComponent(path)}`, {
@@ -380,4 +595,14 @@ test.describe('Editor', () => {
 
         await expect(page.getByRole('button', { name: 'Select photo' })).toBeVisible();
     });
+
+    test('should provide dashboard for hotels', async ({ page }) => {
+        await page.goto('/editor/hotel-dashboard.html');
+
+        await expect(page.getByRole('heading', { name: 'Open booking requests' })).toBeVisible();
+    });
 });
+
+function getReviewForm(page: Page) {
+    return page.locator('#reviews form');
+}

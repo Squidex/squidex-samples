@@ -56,6 +56,7 @@ query PageBySlug($filter: String!, $preview: Boolean!) {
     + """
                 ... on HeroComponent { title intro: text image { id } linkText linkUrl }
                 ... on LatestPostsComponent { title count }
+                ... on OfferListComponent { title }
             }
         }
     }

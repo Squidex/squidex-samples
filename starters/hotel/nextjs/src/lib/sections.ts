@@ -31,6 +31,8 @@ function toSection(source: SectionSource): Section | undefined {
             return { schemaName: 'hotel-list', title: source.title ?? undefined, hotels: source.hotels?.map(toHotel) ?? [] };
         case 'LatestPostsComponent':
             return { schemaName: 'latest-posts', title: source.title ?? undefined, count: source.count ?? 3 };
+        case 'OfferListComponent':
+            return { schemaName: 'offer-list', title: source.title ?? undefined };
         case 'PhotoNotesComponent': {
             // Squidex does not know the structure of JSON fields. It is defined by public/editor/photo-notes.html.
             const photo = source.photo as { image?: string; notes?: PhotoNote[] } | null | undefined;
@@ -47,7 +49,7 @@ function toSection(source: SectionSource): Section | undefined {
     }
 }
 
-function toHotel({ id, editToken, flatData }: HotelCardFragment): HotelSummary {
+export function toHotel({ id, editToken, flatData }: HotelCardFragment): HotelSummary {
     return {
         id,
         editToken: editToken ?? undefined,

@@ -1,0 +1,12 @@
+{{ $site := .Site }}
+{{ with .Model }}
+<ul class="border-l border-base-300 pl-5">
+    {{ range . }}
+    <li class="py-1">
+        <a href="/{{ $site.Locale }}/destinations/{{ .Data.Slug }}" class="link link-hover">{{ .Data.Name }}</a>
+
+        {{ template "destination-tree.html" view $site .Children }}
+    </li>
+    {{ end }}
+</ul>
+{{ end }}

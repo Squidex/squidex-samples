@@ -1,6 +1,6 @@
-@if (hotel.error(); as error) {
+@if (details.error(); as error) {
 <p role="alert">{{ error.message }}</p>
-} @else if (hotel.hasValue()) { @let content = hotel.value();
+} @else if (details.hasValue()) { @let content = details.value().hotel; @let related = details.value();
 
 <img
     [appPhoto]="content.photos[0]"
@@ -13,34 +13,17 @@
 <div class="mt-10 grid gap-12 md:grid-cols-[1fr_18rem] md:gap-16">
     <div class="min-w-0">
         <h1 class="text-4xl md:text-5xl">{{ content.name }}</h1>
-        <p class="mt-2 text-xl text-base-content/70">{{ content.place }}</p>
+        <p class="mt-2 text-xl text-base-content/70">
+            @if (related.destination; as destination) {
+            <a [routerLink]="['/', locale(), 'destinations', destination.slug]" class="link link-hover">{{ content.place }}</a>
+            } @else { {{ content.place }} }
+        </p>
 
         <app-rich-text [html]="content.description" [locale]="locale()" class="mt-8" />
 
         <h2 class="mt-14 mb-4 text-3xl">{{ messages().hotels.rooms }}</h2>
 
-        <div class="overflow-x-auto">
-            <table class="table text-base max-sm:[&_:is(td,th)]:px-2">
-                <thead class="text-base">
-                    <tr>
-                        <th class="pl-0">{{ messages().hotels.room }}</th>
-                        <th class="max-sm:hidden">{{ messages().hotels.size }}</th>
-                        <th>{{ messages().hotels.guests }}</th>
-                        <th class="pr-0 text-right">{{ messages().hotels.price }}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @for (room of content.rooms; track room.nameEn) {
-                    <tr>
-                        <th class="pl-0">{{ (locale() === 'de' && room.nameDe) || room.nameEn }}</th>
-                        <td class="max-sm:hidden">{{ room.size }} m²</td>
-                        <td>{{ room.guests }}</td>
-                        <td class="pr-0 text-right tabular-nums">{{ formatPrice(room.price) }}</td>
-                    </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
+        <app-room-table [hotelSlug]="content.slug" [rooms]="related.rooms" [locale]="locale()" />
     </div>
 
     <aside class="grid content-start gap-6 md:pt-2">
@@ -49,6 +32,12 @@
             <span class="font-sans text-base">{{ messages().perNight }}</span>
         </p>
 
+        @if (related.reviews.length > 0) {
+        <a [href]="'/' + locale() + '/hotels/' + content.slug + '#reviews'" class="link link-hover">
+            <p [appRating]="related.reviews" [locale]="locale()"></p>
+        </a>
+        }
+
         <a [href]="'/' + locale() + '/hotels/' + content.slug + '#booking'" class="btn btn-primary btn-lg text-base"
             >{{ messages().hotels.request }}</a
         >
@@ -56,8 +45,8 @@
         <div>
             <h2 class="mb-2 text-xl">{{ messages().hotels.amenities }}</h2>
             <ul>
-                @for (amenity of content.amenities; track amenity) {
-                <li class="border-t border-base-300 py-2">{{ messages().amenities[amenity] }}</li>
+                @for (amenity of related.amenities; track amenity.id) {
+                <li class="border-t border-base-300 py-2">{{ amenity.name }}</li>
                 }
             </ul>
         </div>
@@ -70,7 +59,13 @@
     </aside>
 </div>
 
-@if (content.photos.length > 1) {
+@if (related.offers.length > 0) {
+<section class="mt-16">
+    <h2 class="mb-6 text-3xl">{{ messages().offers.title }}</h2>
+
+    <ul [appOffers]="related.offers" [locale]="locale()"></ul>
+</section>
+} @if (content.photos.length > 1) {
 <div class="mt-16 grid gap-4 sm:grid-cols-2">
     @for (id of content.photos.slice(1); track id) {
     <img [appPhoto]="id" [alt]="content.name" sizes="(min-width: 640px) 50vw, 100vw" class="aspect-3/2 rounded-box" />
@@ -78,13 +73,15 @@
 </div>
 }
 
+<section id="reviews" [appReviews]="related.reviews" [hotelId]="content.id" [locale]="locale()"></section>
+
 <section id="booking" class="mt-16 max-w-3xl scroll-mt-8">
     <h2 class="text-3xl">{{ messages().booking.title }}</h2>
     <p class="mt-2 mb-8">{{ messages().booking.intro }}</p>
 
-    <app-booking-form [hotelId]="content.id" [messages]="messages().booking" />
+    <app-booking-form [hotelId]="content.id" [locale]="locale()" [messages]="messages().booking" />
 </section>
 
-} @else if (hotel.status() === 'resolved') {
+} @else if (details.status() === 'resolved') {
 <app-not-found [locale]="locale()" />
 }

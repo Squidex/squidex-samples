@@ -2,7 +2,7 @@ import 'server-only';
 
 import { draftMode } from 'next/headers';
 import { cache } from 'react';
-import type { Amenity, Category, Locale } from './i18n';
+import type { Category, Locale } from './i18n';
 import { getClient, REVALIDATE_SECONDS } from './squidex';
 
 export interface HotelSummary {
@@ -20,16 +20,66 @@ export interface HotelSummary {
 export interface Hotel extends HotelSummary {
     description: string;
     location?: { latitude: number; longitude: number };
-    amenities: Amenity[];
-    rooms: Room[];
+    // The IDs of the contents.
+    amenities?: string[];
+    destination?: string[];
 }
 
 export interface Room {
-    nameEn: string;
-    nameDe?: string;
+    id: string;
+    editToken?: string;
+    name: string;
+    slug: string;
+    hotel: string[];
+    description?: string;
+    photos?: string[];
     size?: number;
     guests: number;
     price: number;
+}
+
+export interface Amenity {
+    id: string;
+    name: string;
+    slug: string;
+}
+
+export interface DestinationSummary {
+    id: string;
+    editToken?: string;
+    name: string;
+    slug: string;
+    summary?: string;
+    parent?: string[];
+    photo?: string[];
+}
+
+export interface Offer {
+    id: string;
+    editToken?: string;
+    title: string;
+    text: string;
+    discount: number;
+    validTo?: string;
+    hotels: string[];
+}
+
+export interface Review {
+    id: string;
+    editToken?: string;
+    name: string;
+    rating: number;
+    text: string;
+}
+
+export interface Settings {
+    name: string;
+    logo?: string[];
+    footer?: string;
+    email?: string;
+    phone?: string;
+    address?: string;
+    links?: { label: string; url: string }[];
 }
 
 export interface PostSummary {
@@ -74,13 +124,15 @@ export type Section =
     | { schemaName: 'hero'; title: string; text?: string; image?: string; linkText?: string; linkUrl?: string }
     | { schemaName: 'hotel-list'; title?: string; hotels: HotelSummary[] }
     | { schemaName: 'latest-posts'; title?: string; count: number }
+    | { schemaName: 'offer-list'; title?: string }
     | { schemaName: 'photo-notes'; title?: string; image?: string; notes: PhotoNote[] }
     | { schemaName: 'quote'; text: string; source?: string }
     | { schemaName: 'text'; html: string; hotels: HotelSummary[] };
 
 export const POSTS_PER_PAGE = 4;
 
-type Filter = { path: string; op: 'eq' | 'le' | 'ne'; value: boolean | number | string };
+type Filter =
+    { path: string; op: 'eq' | 'ge' | 'le' | 'ne'; value: boolean | number | string } | { path: string; op: 'empty' } | { or: Filter[] };
 
 interface Query {
     filter?: { and: Filter[] };
@@ -92,11 +144,11 @@ interface Query {
 
 const NEWEST: Query['sort'] = [{ path: 'data.published.iv', order: 'descending' }];
 
-export function getHotels(locale: Locale, options: { amenity?: string; maxPrice?: number } = {}) {
+export function getHotels(locale: Locale, options: { amenityId?: string; maxPrice?: number } = {}) {
     const and: Filter[] = [];
 
-    if (options.amenity) {
-        and.push({ path: 'data.amenities.iv', op: 'eq', value: options.amenity });
+    if (options.amenityId) {
+        and.push({ path: 'data.amenities.iv', op: 'eq', value: options.amenityId });
     }
 
     if (options.maxPrice) {
@@ -143,6 +195,64 @@ export const getMenu = cache((locale: Locale) => {
 // The metadata and the page need the same content, so load it only once per request.
 export const getHotel = cache(async (locale: Locale, slug: string) => {
     const { items } = await query<Hotel>('hotels', locale, { ...where([{ path: 'data.slug.iv', op: 'eq', value: slug }]), take: 1 });
+
+    return items[0];
+});
+
+export function getAmenities(locale: Locale) {
+    return query<Amenity>('amenities', locale, { sort: [{ path: 'data.slug.iv', order: 'ascending' }] });
+}
+
+// The hotel page needs the name of the destination, the overview needs the whole tree.
+export const getDestinations = cache((locale: Locale) => {
+    return query<DestinationSummary>('destinations', locale, { sort: [{ path: 'data.slug.iv', order: 'ascending' }] });
+});
+
+// Only the offers that are valid today, for one hotel or for all.
+export function getOffers(locale: Locale, hotelId?: string) {
+    const today = `${new Date().toISOString().substring(0, 10)}T00:00:00Z`;
+
+    const and: Filter[] = [
+        { path: 'data.validFrom.iv', op: 'le', value: today },
+        {
+            or: [
+                { path: 'data.validTo.iv', op: 'empty' },
+                { path: 'data.validTo.iv', op: 'ge', value: today },
+            ],
+        },
+    ];
+
+    if (hotelId) {
+        and.push({ path: 'data.hotels.iv', op: 'eq', value: hotelId });
+    }
+
+    return query<Offer>('offers', locale, { ...where(and), sort: [{ path: 'data.discount.iv', order: 'descending' }] });
+}
+
+// Visitors create reviews as drafts, so only the published ones are returned.
+export function getReviews(locale: Locale, hotelId: string) {
+    return query<Review>('reviews', locale, {
+        ...where([{ path: 'data.hotel.iv', op: 'eq', value: hotelId }]),
+        sort: [{ path: 'created', order: 'descending' }],
+    });
+}
+
+export function getRooms(locale: Locale, hotelId?: string) {
+    return query<Room>('rooms', locale, {
+        ...where(hotelId ? [{ path: 'data.hotel.iv', op: 'eq', value: hotelId }] : []),
+        sort: [{ path: 'data.price.iv', order: 'ascending' }],
+    });
+}
+
+export const getRoom = cache(async (locale: Locale, slug: string) => {
+    const { items } = await query<Room>('rooms', locale, { ...where([{ path: 'data.slug.iv', op: 'eq', value: slug }]), take: 1 });
+
+    return items[0];
+});
+
+// The schema is a singleton, so there is always exactly one content.
+export const getSettings = cache(async (locale: Locale): Promise<Settings> => {
+    const { items } = await query<Settings>('settings', locale, { take: 1 });
 
     return items[0];
 });

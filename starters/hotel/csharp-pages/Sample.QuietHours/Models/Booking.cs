@@ -59,4 +59,10 @@ public sealed class Booking
     }
 }
 
-public sealed record BookingForm(Booking Booking, HashSet<string> Errors, bool IsSent = false, bool HasFailed = false);
+public sealed record BookingForm(Booking Booking, HashSet<string> Errors, bool IsSent = false, bool HasFailed = false)
+{
+    public static BookingForm Empty(bool isSent = false)
+    {
+        return new BookingForm(new Booking(), [], isSent);
+    }
+}

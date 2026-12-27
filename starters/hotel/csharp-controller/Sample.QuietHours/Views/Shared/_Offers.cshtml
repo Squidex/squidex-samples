@@ -1,0 +1,33 @@
+@model OfferListSection
+
+<ul class="grid gap-6 md:grid-cols-2">
+    @foreach (var content in Model.Offers)
+    {
+        var offer = content.Data;
+        var hotels = Model.Hotels.FindAll(x => offer.Hotels?.Contains(x.Id) == true);
+
+        <li class="flex items-start gap-5 rounded-box border border-base-300 p-6" data-testid="offer" squidex-token="@(Site.IsPreview ? content.EditToken : null)">
+            <p class="font-display text-3xl text-secondary tabular-nums">−@offer.Discount%</p>
+
+            <div>
+                <h3 class="text-xl">@offer.Title</h3>
+                <p class="mt-1">@offer.Text</p>
+
+                @if (offer.ValidTo != null)
+                {
+                    <p class="mt-2 text-base-content/70">@Site.Texts["offers.until"] @Site.FormatDate(offer.ValidTo.Value)</p>
+                }
+
+                @if (hotels.Count > 0)
+                {
+                    <p class="mt-2 flex flex-wrap gap-x-4">
+                        @foreach (var hotel in hotels)
+                        {
+                            <a href="/@Site.Locale/hotels/@hotel.Slug" class="link">@hotel.Name</a>
+                        }
+                    </p>
+                }
+            </div>
+        </li>
+    }
+</ul>

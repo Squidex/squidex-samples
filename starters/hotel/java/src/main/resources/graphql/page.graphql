@@ -49,6 +49,9 @@ query PageBySlug($filter: String!, $preview: Boolean!) {
                     title
                     count
                 }
+                ... on OfferListComponent {
+                    title
+                }
             }
         }
     }

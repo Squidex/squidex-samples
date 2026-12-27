@@ -48,10 +48,13 @@ type bookingData struct {
 	Name      invariant[string]   `json:"name"`
 	Email     invariant[string]   `json:"email"`
 	Hotel     invariant[[]string] `json:"hotel"`
+	Room      invariant[[]string] `json:"room"`
 	Arrival   invariant[string]   `json:"arrival"`
 	Departure invariant[string]   `json:"departure"`
 	Guests    invariant[int]      `json:"guests"`
 	Message   invariant[string]   `json:"message"`
+	// The rule in Squidex answers in this language.
+	Language invariant[string] `json:"language"`
 }
 
 func parseBooking(r *http.Request) Booking {
@@ -106,7 +109,11 @@ func (b Booking) validate() map[string]bool {
 	return errors
 }
 
-func (a *App) createBooking(ctx context.Context, hotelID string, booking Booking) error {
+func newBookingForm(r *http.Request) BookingForm {
+	return BookingForm{Booking: Booking{Guests: "2"}, IsSent: r.URL.Query().Get("sent") == "true"}
+}
+
+func (a *App) createBooking(ctx context.Context, site *Site, hotelID string, roomIDs []string, booking Booking) error {
 	// Pretend that everything is fine, so that bots do not try again.
 	if booking.Website != "" {
 		return nil
@@ -123,10 +130,12 @@ func (a *App) createBooking(ctx context.Context, hotelID string, booking Booking
 		Name:      invariant[string]{"iv": booking.Name},
 		Email:     invariant[string]{"iv": booking.Email},
 		Hotel:     invariant[[]string]{"iv": {hotelID}},
+		Room:      invariant[[]string]{"iv": roomIDs},
 		Arrival:   invariant[string]{"iv": booking.Arrival + "T00:00:00Z"},
 		Departure: invariant[string]{"iv": booking.Departure + "T00:00:00Z"},
 		Guests:    invariant[int]{"iv": guests},
 		Message:   invariant[string]{"iv": string(message[:min(len(message), maxMessageLength)])},
+		Language:  invariant[string]{"iv": site.Locale},
 	}, nil)
 
 	return err

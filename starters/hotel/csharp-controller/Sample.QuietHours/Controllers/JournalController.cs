@@ -12,7 +12,7 @@ public sealed class JournalController(ContentService contentService, GraphQlServ
     private const int MaxSearchLength = 100;
 
     [HttpGet]
-    [OutputCache(PolicyName = "Website", Tags = ["pages", "posts"])]
+    [OutputCache(PolicyName = "Website", Tags = ["pages", "posts", "settings"])]
     public async Task<IActionResult> Index(string? category, string? search, string? page)
     {
         // Ignore unknown values, because they come from the address.
@@ -31,7 +31,7 @@ public sealed class JournalController(ContentService contentService, GraphQlServ
     }
 
     [HttpGet("{slug}")]
-    [OutputCache(PolicyName = "Website", Tags = ["authors", "hotels", "pages", "posts"])]
+    [OutputCache(PolicyName = "Website", Tags = ["authors", "hotels", "pages", "posts", "settings"])]
     public async Task<IActionResult> Details(string slug)
     {
         var post = await graphQl.GetPostAsync(slug, HttpContext.RequestAborted);

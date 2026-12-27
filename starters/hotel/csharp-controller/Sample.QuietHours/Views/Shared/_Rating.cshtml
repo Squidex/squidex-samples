@@ -1,0 +1,12 @@
+@model List<Review>
+@{
+    // The average of all published reviews, for example "4.5 out of 5, 2 reviews".
+    var average = Model.Average(x => x.Data.Rating);
+    var count = Site.Texts[Model.Count == 1 ? "reviews.count.one" : "reviews.count.other"];
+}
+
+<p class="flex flex-wrap items-center gap-x-3 @ViewData["Class"]" data-testid="rating">
+    <partial name="_Stars" model="new Stars((int)Math.Round(average, MidpointRounding.AwayFromZero))" />
+
+    <span>@Site.FormatRating(average) @Site.Texts["reviews.stars"], @Model.Count @count</span>
+</p>

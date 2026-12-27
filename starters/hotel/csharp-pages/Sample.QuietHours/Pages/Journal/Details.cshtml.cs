@@ -6,7 +6,7 @@ using Sample.QuietHours.Services;
 
 namespace Sample.QuietHours.Pages.Journal;
 
-[OutputCache(PolicyName = "Website", Tags = ["authors", "hotels", "pages", "posts"])]
+[OutputCache(PolicyName = "Website", Tags = ["authors", "hotels", "pages", "posts", "settings"])]
 public sealed class PostModel(GraphQlService graphQl) : PageModel
 {
     public PostDetails Details { get; private set; } = null!;

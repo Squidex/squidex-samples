@@ -30,7 +30,7 @@ query PostBySlug($filter: String!, $preview: Boolean!) {
 		id
 		editToken @include(if: $preview)
 		flatData {
-			title summary category published
+			title slug summary category published
 			cover { id }
 			author { id flatData { name role } }
 			body {` + sectionsFragment + ` }
@@ -48,13 +48,14 @@ query PageBySlug($filter: String!, $preview: Boolean!) {
 			sections {` + sectionsFragment + `
 				... on HeroComponent { title intro: text image { id } linkText linkUrl }
 				... on LatestPostsComponent { title count }
+				... on OfferListComponent { title }
 			}
 		}
 	}
 }` + hotelFragment
 
 type graphResult[T any] struct {
-	Items []graphContent[T] `json:"items"`
+	Items []T `json:"items"`
 }
 
 type graphContent[T any] struct {
@@ -75,6 +76,7 @@ type graphPage struct {
 
 type graphPost struct {
 	Title     string                 `json:"title"`
+	Slug      string                 `json:"slug"`
 	Summary   string                 `json:"summary"`
 	Category  string                 `json:"category"`
 	Published time.Time              `json:"published"`
@@ -129,7 +131,7 @@ type graphPhoto struct {
 
 // GraphQL returns a page or post with all hotels and authors in one request.
 func (a *App) getPost(ctx context.Context, site *Site, slug string) (*PostDetails, error) {
-	source, err := queryGraphQL[graphPost](ctx, a.client, site, postQuery, slug)
+	source, err := queryGraphQL[graphContent[graphPost]](ctx, a.client, site, postQuery, slug)
 	if err != nil {
 		return nil, err
 	}
@@ -146,16 +148,7 @@ func (a *App) getPost(ctx context.Context, site *Site, slug string) (*PostDetail
 		return nil, err
 	}
 
-	result := &PostDetails{Body: body, Related: related, Post: PostCard{
-		ID:        source.ID,
-		EditToken: source.EditToken,
-		Title:     data.Title,
-		Slug:      slug,
-		Summary:   data.Summary,
-		Category:  data.Category,
-		Cover:     first(toIDs(data.Cover)),
-		Published: data.Published,
-	}}
+	result := &PostDetails{Post: toPostCard(*source), Body: body, Related: related}
 
 	if len(data.Author) > 0 {
 		result.Author = data.Author[0].Data
@@ -165,7 +158,7 @@ func (a *App) getPost(ctx context.Context, site *Site, slug string) (*PostDetail
 }
 
 func (a *App) getPage(ctx context.Context, site *Site, slug string) (*PageDetails, error) {
-	source, err := queryGraphQL[graphPage](ctx, a.client, site, pageQuery, slug)
+	source, err := queryGraphQL[graphContent[graphPage]](ctx, a.client, site, pageQuery, slug)
 	if err != nil {
 		return nil, err
 	}
@@ -178,7 +171,7 @@ func (a *App) getPage(ctx context.Context, site *Site, slug string) (*PageDetail
 	return &PageDetails{source.EditToken, source.Data.Title, source.Data.Description, sections}, nil
 }
 
-func queryGraphQL[T any](ctx context.Context, client *squidex.Client, site *Site, query, slug string) (*graphContent[T], error) {
+func queryGraphQL[T any](ctx context.Context, client *squidex.Client, site *Site, query, slug string) (*T, error) {
 	variables := map[string]any{
 		// Double the quotes, because the slug comes from the address.
 		"filter":  "data/slug/iv eq '" + strings.ReplaceAll(slug, "'", "''") + "'",

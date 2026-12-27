@@ -87,6 +87,10 @@ func (s *Site) FormatDate(value time.Time) string {
 	return value.Format("January 2, 2006")
 }
 
+func (s *Site) FormatRating(value float64) string {
+	return message.NewPrinter(language.Make(s.Locale)).Sprintf("%.1f", value)
+}
+
 func (s *Site) FormatPrice(value float64) string {
 	// This adds the separators for thousands.
 	number := message.NewPrinter(language.Make(s.Locale)).Sprintf("%.0f", value)

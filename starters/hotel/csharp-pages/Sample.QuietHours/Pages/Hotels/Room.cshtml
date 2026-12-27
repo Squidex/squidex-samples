@@ -1,0 +1,66 @@
+@page "/{locale}/hotels/{slug}/rooms/{room}"
+@model RoomModel
+@{
+    var texts = Site.Texts;
+    var details = Model.Details;
+    var hotel = details.Hotel.Data;
+    var room = details.Room.Data;
+    var photos = room.Photos ?? [];
+    var size = room.Size != null ? $"{room.Size:0.##} m², " : null;
+
+    ViewData["Title"] = $"{room.Name}, {hotel.Name}";
+    ViewData["Description"] = hotel.Summary;
+    ViewData["Image"] = photos.FirstOrDefault();
+
+    List<Breadcrumb> links =
+    [
+        new(texts["hotels.title"], $"/{Site.Locale}/hotels"),
+        new(hotel.Name, $"/{Site.Locale}/hotels/{hotel.Slug}"),
+    ];
+}
+
+<partial name="_Breadcrumb" model="links" />
+
+<article squidex-token="@(Site.IsPreview ? details.Room.EditToken : null)">
+    <div class="grid items-end gap-8 md:grid-cols-[5fr_7fr] md:gap-12">
+        <div class="order-2 md:order-1 md:pb-4">
+            <h1 class="text-4xl md:text-5xl">@room.Name</h1>
+
+            <p class="mt-4 text-xl text-base-content/70">@size@room.Guests @texts["hotels.guests"]</p>
+
+            <p class="mt-4 font-display text-2xl text-secondary">
+                @Site.FormatPrice(room.Price) <span class="font-sans text-base">@texts["perNight"]</span>
+            </p>
+
+            <partial name="_RichText" model="new TextSection(room.Description ?? string.Empty, [])" view-data='new(ViewData) { ["Class"] = "mt-6" }' />
+        </div>
+
+        <photo id="@photos.FirstOrDefault()" alt="@room.Name" eager="true" sizes="(min-width: 768px) 60vw, 100vw" class="order-1 aspect-3/2 rounded-box md:order-2" />
+    </div>
+
+    @if (photos.Length > 1)
+    {
+        <div class="mt-10 grid gap-4 sm:grid-cols-2">
+            @foreach (var id in photos.Skip(1))
+            {
+                <photo id="@id" alt="@room.Name" sizes="(min-width: 640px) 50vw, 100vw" class="aspect-3/2 rounded-box" />
+            }
+        </div>
+    }
+</article>
+
+<section id="booking" class="mt-16 max-w-3xl scroll-mt-8">
+    <h2 class="text-3xl">@texts["booking.title"]</h2>
+    <p class="mt-2 mb-8">@texts["booking.intro"]</p>
+
+    <partial name="_BookingForm" model="Model.Booking" />
+</section>
+
+@if (details.Others.Count > 0)
+{
+    <section class="mt-16">
+        <h2 class="mb-4 text-3xl">@texts["hotels.others"]</h2>
+
+        <partial name="_RoomTable" model="new RoomTable(hotel.Slug, details.Others)" />
+    </section>
+}

@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{{ $title }} – Quiet Hours</title>
+        <title>{{ $title }} – {{ $settings->name }}</title>
         @if ($description)
             <meta name="description" content="{{ $description }}" />
             <meta property="og:description" content="{{ $description }}" />
@@ -36,10 +36,16 @@
         @endif
 
         <header class="container-page flex flex-wrap items-baseline gap-x-8 gap-y-2 py-6">
-            <a href="/{{ $site->locale }}" class="mr-auto font-display text-2xl">Quiet Hours</a>
+            <a href="/{{ $site->locale }}" class="mr-auto flex items-center gap-3 font-display text-2xl">
+                @if ($settings->logo)
+                    <img src="{{ $site->imageUrl($settings->logo, 'width=80&mode=Max') }}" alt="" class="h-9" />
+                @endif
+                {{ $settings->name }}
+            </a>
 
             <nav class="flex flex-wrap gap-x-6 gap-y-1">
                 <a href="/{{ $site->locale }}/hotels" class="link link-hover">{{ __('menu.hotels') }}</a>
+                <a href="/{{ $site->locale }}/destinations" class="link link-hover">{{ __('menu.destinations') }}</a>
                 <a href="/{{ $site->locale }}/journal" class="link link-hover">{{ __('menu.journal') }}</a>
 
                 @foreach ($menu as $item)
@@ -54,11 +60,6 @@
             @yield('content')
         </main>
 
-        <footer class="mt-16 bg-neutral py-10 text-neutral-content">
-            <div class="container-page flex flex-wrap justify-between gap-4">
-                <p>{{ __('footer') }}</p>
-                <p>Content by <a href="https://squidex.io" class="link">Squidex</a></p>
-            </div>
-        </footer>
+        @include('components.footer')
     </body>
 </html>

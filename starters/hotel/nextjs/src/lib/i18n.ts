@@ -4,8 +4,7 @@ export type Locale = (typeof LOCALES)[number];
 
 const en = {
     language: 'Deutsch',
-    menu: { hotels: 'Hotels', journal: 'Journal' },
-    footer: 'A sample website. The hotels are fictional.',
+    menu: { destinations: 'Destinations', hotels: 'Hotels', journal: 'Journal' },
     preview: { text: 'You see drafts.', exit: 'Leave preview' },
     notFound: { title: 'Nothing here', text: 'This page does not exist or has moved.', link: 'Go to the start page' },
     from: 'from',
@@ -28,8 +27,37 @@ const en = {
         amenities: 'In the house',
         map: 'Show on the map',
         request: 'Request a stay',
+        others: 'Other rooms',
     },
-    amenities: { breakfast: 'Breakfast', dogs: 'Dogs welcome', parking: 'Parking', pool: 'Pool', restaurant: 'Restaurant', sauna: 'Sauna' },
+    destinations: {
+        title: 'Destinations',
+        intro: 'Where to find our houses, and what to read before you go.',
+        path: 'Path',
+        hotels: 'Hotels in',
+        posts: 'Stories from',
+        empty: 'We have no hotel here yet.',
+    },
+    offers: { title: 'Offers for this hotel', until: 'until' },
+    reviews: {
+        title: 'What guests say',
+        count: { one: 'review', other: 'reviews' },
+        stars: 'out of 5',
+        empty: 'No reviews yet. Be the first.',
+        write: 'Write a review',
+        intro: 'We read every review before it appears here.',
+        name: 'Name',
+        rating: 'Rating',
+        text: 'Your review',
+        send: 'Send review',
+        sending: 'Sending…',
+        success: 'Thank you. Your review appears after we have read it.',
+        failed: 'The review could not be sent. Please try again in a few minutes.',
+        errors: {
+            name: 'Enter your name.',
+            rating: 'Choose 1 to 5 stars.',
+            text: 'Enter 10 to 1000 characters without links.',
+        },
+    },
     booking: {
         title: 'Request a stay',
         intro: 'We answer within a day. Nothing is booked or charged yet.',
@@ -69,8 +97,7 @@ const en = {
 
 const de: typeof en = {
     language: 'English',
-    menu: { hotels: 'Hotels', journal: 'Journal' },
-    footer: 'Eine Beispiel-Website. Die Hotels sind erfunden.',
+    menu: { destinations: 'Reiseziele', hotels: 'Hotels', journal: 'Journal' },
     preview: { text: 'Du siehst Entwürfe.', exit: 'Vorschau verlassen' },
     notFound: { title: 'Hier ist nichts', text: 'Diese Seite gibt es nicht oder nicht mehr.', link: 'Zur Startseite' },
     from: 'ab',
@@ -93,14 +120,36 @@ const de: typeof en = {
         amenities: 'Im Haus',
         map: 'Auf der Karte zeigen',
         request: 'Aufenthalt anfragen',
+        others: 'Weitere Zimmer',
     },
-    amenities: {
-        breakfast: 'Frühstück',
-        dogs: 'Hunde willkommen',
-        parking: 'Parkplatz',
-        pool: 'Pool',
-        restaurant: 'Restaurant',
-        sauna: 'Sauna',
+    destinations: {
+        title: 'Reiseziele',
+        intro: 'Wo unsere Häuser sind und was man vor der Reise lesen kann.',
+        path: 'Pfad',
+        hotels: 'Hotels in',
+        posts: 'Geschichten aus',
+        empty: 'Hier haben wir noch kein Hotel.',
+    },
+    offers: { title: 'Angebote für dieses Hotel', until: 'bis' },
+    reviews: {
+        title: 'Was Gäste sagen',
+        count: { one: 'Bewertung', other: 'Bewertungen' },
+        stars: 'von 5',
+        empty: 'Noch keine Bewertungen. Schreib die erste.',
+        write: 'Bewertung schreiben',
+        intro: 'Wir lesen jede Bewertung, bevor sie hier erscheint.',
+        name: 'Name',
+        rating: 'Sterne',
+        text: 'Deine Bewertung',
+        send: 'Bewertung senden',
+        sending: 'Wird gesendet…',
+        success: 'Danke. Deine Bewertung erscheint, sobald wir sie gelesen haben.',
+        failed: 'Die Bewertung konnte nicht gesendet werden. Bitte versuche es in ein paar Minuten noch einmal.',
+        errors: {
+            name: 'Gib deinen Namen ein.',
+            rating: 'Wähle 1 bis 5 Sterne.',
+            text: 'Gib 10 bis 1000 Zeichen ohne Links ein.',
+        },
     },
     booking: {
         title: 'Aufenthalt anfragen',
@@ -141,8 +190,6 @@ const de: typeof en = {
 
 export type Messages = typeof en;
 
-export type Amenity = keyof Messages['amenities'];
-
 export type Category = keyof Messages['categories'];
 
 export function getMessages(locale: Locale): Messages {
@@ -159,4 +206,8 @@ export function formatPrice(value: number, locale: Locale) {
 
 export function formatDate(value: string, locale: Locale) {
     return new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(value));
+}
+
+export function formatRating(value: number, locale: Locale) {
+    return new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(value);
 }

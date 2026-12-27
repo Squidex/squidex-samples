@@ -6,7 +6,7 @@ using Sample.QuietHours.Services;
 
 namespace Sample.QuietHours.Pages.Journal;
 
-[OutputCache(PolicyName = "Website", Tags = ["pages", "posts"])]
+[OutputCache(PolicyName = "Website", Tags = ["pages", "posts", "settings"])]
 public sealed class JournalModel(ContentService contentService, Website website) : PageModel
 {
     private const int MaxPage = 10_000;

@@ -2,7 +2,9 @@
 @model HotelModel
 @{
     var texts = Site.Texts;
-    var hotel = Model.Hotel.Data;
+    var details = Model.Details;
+    var destination = details.Destination?.Data;
+    var hotel = details.Hotel.Data;
     var photos = hotel.Photos ?? [];
     var location = hotel.Location;
 
@@ -11,43 +13,28 @@
     ViewData["Image"] = photos.FirstOrDefault();
 }
 
-<div squidex-token="@(Site.IsPreview ? Model.Hotel.EditToken : null)">
+<div squidex-token="@(Site.IsPreview ? details.Hotel.EditToken : null)">
     <photo id="@photos.FirstOrDefault()" alt="@hotel.Name" eager="true" sizes="(min-width: 1152px) 1088px, 100vw" class="aspect-3/2 rounded-box md:aspect-5/2" />
 
     <div class="mt-10 grid gap-12 md:grid-cols-[1fr_18rem] md:gap-16">
         <div class="min-w-0">
             <h1 class="text-4xl md:text-5xl">@hotel.Name</h1>
-            <p class="mt-2 text-xl text-base-content/70">@hotel.Place</p>
+            <p class="mt-2 text-xl text-base-content/70">
+                @if (destination != null)
+                {
+                    <a href="/@Site.Locale/destinations/@destination.Slug" class="link link-hover">@hotel.Place</a>
+                }
+                else
+                {
+                    @hotel.Place
+                }
+            </p>
 
             <partial name="_RichText" model="new TextSection(hotel.Description, [])" view-data='new(ViewData) { ["Class"] = "mt-8" }' />
 
             <h2 class="mt-14 mb-4 text-3xl">@texts["hotels.rooms"]</h2>
 
-            <div class="overflow-x-auto">
-                <table class="table text-base max-sm:[&_:is(td,th)]:px-2">
-                    <thead class="text-base">
-                        <tr>
-                            <th class="pl-0">@texts["hotels.room"]</th>
-                            <th class="max-sm:hidden">@texts["hotels.size"]</th>
-                            <th>@texts["hotels.guests"]</th>
-                            <th class="pr-0 text-right">@texts["hotels.price"]</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var room in hotel.Rooms ?? [])
-                        {
-                            var nameDe = Site.Locale == "de" ? room.NameDe : null;
-
-                            <tr>
-                                <th class="pl-0">@(string.IsNullOrEmpty(nameDe) ? room.NameEn : nameDe)</th>
-                                <td class="max-sm:hidden">@room.Size m²</td>
-                                <td>@room.Guests</td>
-                                <td class="pr-0 text-right tabular-nums">@Site.FormatPrice(room.Price)</td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
+            <partial name="_RoomTable" model="new RoomTable(hotel.Slug, details.Rooms)" />
         </div>
 
         <aside class="grid content-start gap-6 md:pt-2">
@@ -55,14 +42,19 @@
                 @texts["from"] @Site.FormatPrice(hotel.PriceFrom) <span class="font-sans text-base">@texts["perNight"]</span>
             </p>
 
+            @if (details.Reviews.Count > 0)
+            {
+                <a href="#reviews" class="link link-hover"><partial name="_Rating" model="details.Reviews" /></a>
+            }
+
             <a href="#booking" class="btn btn-primary btn-lg text-base">@texts["hotels.request"]</a>
 
             <div>
                 <h2 class="mb-2 text-xl">@texts["hotels.amenities"]</h2>
                 <ul>
-                    @foreach (var amenity in hotel.Amenities ?? [])
+                    @foreach (var amenity in details.Amenities)
                     {
-                        <li class="border-t border-base-300 py-2">@texts[$"amenities.{amenity}"]</li>
+                        <li class="border-t border-base-300 py-2">@amenity.Data.Name</li>
                     }
                 </ul>
             </div>
@@ -76,6 +68,15 @@
         </aside>
     </div>
 
+    @if (details.Offers.Count > 0)
+    {
+        <section class="mt-16">
+            <h2 class="mb-6 text-3xl">@texts["offers.title"]</h2>
+
+            <partial name="_Offers" model="new OfferListSection(null, details.Offers, [])" />
+        </section>
+    }
+
     @if (photos.Length > 1)
     {
         <div class="mt-16 grid gap-4 sm:grid-cols-2">
@@ -86,10 +87,12 @@
         </div>
     }
 
+    <partial name="_Reviews" model="new ReviewList(details.Reviews, Model.Review)" />
+
     <section id="booking" class="mt-16 max-w-3xl scroll-mt-8">
         <h2 class="text-3xl">@texts["booking.title"]</h2>
         <p class="mt-2 mb-8">@texts["booking.intro"]</p>
 
-        <partial name="_BookingForm" model="Model.Form" />
+        <partial name="_BookingForm" model="Model.Booking" />
     </section>
 </div>

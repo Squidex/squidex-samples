@@ -3,9 +3,9 @@ using Squidex.ClientLibrary;
 
 namespace Sample.QuietHours.Services;
 
-public sealed class BookingService(ISquidexClient client, ILogger<BookingService> log)
+public sealed class BookingService(ISquidexClient client, Website website, ILogger<BookingService> log)
 {
-    public async Task<bool> RequestAsync(string hotelId, Booking booking, CancellationToken ct)
+    public async Task<bool> RequestAsync(string hotelId, string? roomId, Booking booking, CancellationToken ct)
     {
         // Pretend that everything is fine, so that bots do not try again.
         if (!string.IsNullOrEmpty(booking.Website))
@@ -20,10 +20,13 @@ public sealed class BookingService(ISquidexClient client, ILogger<BookingService
             ["name"] = Invariant(booking.Name!.Trim()),
             ["email"] = Invariant(booking.Email!.Trim()),
             ["hotel"] = Invariant(new[] { hotelId }),
+            ["room"] = Invariant(roomId != null ? new[] { roomId } : []),
             ["arrival"] = Invariant($"{booking.Arrival}T00:00:00Z"),
             ["departure"] = Invariant($"{booking.Departure}T00:00:00Z"),
             ["guests"] = Invariant(int.Parse(booking.Guests!)),
             ["message"] = Invariant(message.Length > 2000 ? message[..2000] : message),
+            // The rule in Squidex answers in this language.
+            ["language"] = Invariant(website.Locale),
         };
 
         try

@@ -7,9 +7,9 @@
     <label>
         <span class="mb-1 block">{{ texts.amenity }}</span>
         <select #amenityInput name="amenity" class="select w-52 text-base">
-            <option value="" [selected]="!filters().amenity">{{ texts.any }}</option>
-            @for (item of amenities(); track item[0]) {
-            <option [value]="item[0]" [selected]="item[0] === filters().amenity">{{ item[1] }}</option>
+            <option value="" [selected]="!filters().amenityId">{{ texts.any }}</option>
+            @for (item of amenities.hasValue() ? amenities.value() : []; track item.id) {
+            <option [value]="item.slug" [selected]="item.id === filters().amenityId">{{ item.name }}</option>
             }
         </select>
     </label>
@@ -26,12 +26,12 @@
 
     <button type="submit" class="btn btn-primary text-base">{{ texts.apply }}</button>
 
-    @if (filters().amenity || filters().maxPrice) {
+    @if (filters().amenityId || filters().maxPrice) {
     <a [routerLink]="['/', locale(), 'hotels']" class="link py-2">{{ texts.reset }}</a>
     }
 </form>
 
-@if (hotels.error(); as error) {
+@if (amenities.error() ?? hotels.error(); as error) {
 <p role="alert">{{ error.message }}</p>
 } @else if (hotels.hasValue()) { @if (hotels.value().items.length > 0) {
 <app-hotel-grid [hotels]="hotels.value().items" [locale]="locale()" />

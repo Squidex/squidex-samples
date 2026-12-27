@@ -7,7 +7,7 @@ namespace Sample.QuietHours.Controllers;
 public sealed class ContentController(GraphQlService graphQl) : Controller
 {
     [HttpGet("/{locale}/{slug?}")]
-    [OutputCache(PolicyName = "Website", Tags = ["hotels", "pages", "posts"])]
+    [OutputCache(PolicyName = "Website", Tags = ["hotels", "offers", "pages", "posts", "settings"])]
     public async Task<IActionResult> Index(string locale, string? slug)
     {
         // The start page has its own address.

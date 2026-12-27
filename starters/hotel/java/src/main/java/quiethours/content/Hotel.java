@@ -13,9 +13,9 @@ public record Hotel(
         String description,
         BigDecimal priceFrom,
         List<String> photos,
-        List<String> amenities,
-        Location location,
-        List<Room> rooms) {
+        List<String> amenityIds,
+        String destinationId,
+        Location location) {
 
     public String photo() {
         return Json.first(photos);
@@ -26,6 +26,4 @@ public record Hotel(
     }
 
     public record Location(BigDecimal latitude, BigDecimal longitude) {}
-
-    public record Room(String name, BigDecimal size, Integer guests, BigDecimal price) {}
 }

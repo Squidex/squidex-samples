@@ -1,0 +1,7 @@
+<ul th:if="${!nodes.isEmpty()}" class="border-l border-base-300 pl-5">
+    <li th:each="node : ${nodes}" class="py-1">
+        <a th:href="|/${site.locale}/destinations/${node.destination.slug}|" class="link link-hover">[[${node.destination.name}]]</a>
+
+        <th:block th:insert="~{components/destination-tree}" th:with="nodes=${node.children}"></th:block>
+    </li>
+</ul>

@@ -1,0 +1,83 @@
+@model ReviewForm
+@{
+    var texts = Site.Texts;
+    var review = Model.Review;
+    var hasNameError = Model.Errors.Contains("name");
+    var hasTextError = Model.Errors.Contains("text");
+}
+
+@if (Model.IsSent)
+{
+    <p role="status" class="alert alert-success text-base">@texts["reviews.success"]</p>
+}
+else
+{
+    @* The website has no login, therefore the form does not need a token and the page can be cached. *@
+    <form method="post" action="/@Site.Locale@Site.Path?handler=Review#reviews" asp-antiforgery="false" novalidate class="grid gap-5">
+        <label class="block">
+            <span class="mb-1 block">@texts["reviews.name"]</span>
+
+            <input
+                name="name"
+                value="@review.Name"
+                required
+                autocomplete="name"
+                maxlength="100"
+                aria-invalid="@(hasNameError ? "true" : "false")"
+                aria-describedby="@(hasNameError ? "review-name-error" : null)"
+                class="input input-lg w-full text-base @(hasNameError ? "input-error" : null)"
+            />
+
+            @if (hasNameError)
+            {
+                <span id="review-name-error" class="mt-1 block text-base text-error">@texts["reviews.errors.name"]</span>
+            }
+        </label>
+
+        <fieldset>
+            <legend class="mb-1">@texts["reviews.rating"]</legend>
+
+            <div class="rating rating-lg">
+                <input type="radio" name="rating" value="" checked="@string.IsNullOrEmpty(review.Rating)" aria-hidden="true" class="rating-hidden" />
+
+                @foreach (var value in new[] { "1", "2", "3", "4", "5" })
+                {
+                    <input type="radio" name="rating" value="@value" checked="@(review.Rating == value)" aria-label="@value @texts["reviews.stars"]" class="mask mask-star-2 bg-warning" />
+                }
+            </div>
+
+            @if (Model.Errors.Contains("rating"))
+            {
+                <span class="mt-1 block text-base text-error">@texts["reviews.errors.rating"]</span>
+            }
+        </fieldset>
+
+        <label class="block">
+            <span class="mb-1 block">@texts["reviews.text"]</span>
+
+            <textarea
+                name="text"
+                rows="4"
+                required
+                maxlength="1000"
+                aria-invalid="@(hasTextError ? "true" : "false")"
+                aria-describedby="@(hasTextError ? "review-text-error" : null)"
+                class="textarea textarea-lg w-full text-base @(hasTextError ? "textarea-error" : null)"
+            >@review.Text</textarea>
+
+            @if (hasTextError)
+            {
+                <span id="review-text-error" class="mt-1 block text-base text-error">@texts["reviews.errors.text"]</span>
+            }
+        </label>
+
+        <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
+        @if (Model.HasFailed)
+        {
+            <p role="alert" class="alert alert-error text-base">@texts["reviews.failed"]</p>
+        }
+
+        <button type="submit" class="btn btn-primary btn-lg justify-self-start text-base">@texts["reviews.send"]</button>
+    </form>
+}

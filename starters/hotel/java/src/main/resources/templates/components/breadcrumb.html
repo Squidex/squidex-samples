@@ -1,0 +1,5 @@
+<nav th:aria-label="#{destinations.path}" class="breadcrumbs mb-6 py-0 text-base">
+    <ol>
+        <li th:each="link : ${links}"><a th:href="${link.url}">[[${link.name}]]</a></li>
+    </ol>
+</nav>

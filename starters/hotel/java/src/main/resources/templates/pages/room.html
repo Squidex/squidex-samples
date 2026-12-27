@@ -1,0 +1,38 @@
+<th:block th:insert="~{components/breadcrumb}"></th:block>
+
+<article th:squidex-token="${room.editToken}">
+    <div class="grid items-end gap-8 md:grid-cols-[5fr_7fr] md:gap-12">
+        <div class="order-2 md:order-1 md:pb-4">
+            <h1 class="text-4xl md:text-5xl">[[${room.name}]]</h1>
+
+            <p class="mt-4 text-xl text-base-content/70"><th:block th:if="${room.size.signum() > 0}">[[${room.size}]] m², </th:block>[[${room.guests}]] [[#{hotels.guests}]]</p>
+
+            <p class="mt-4 font-display text-2xl text-secondary">
+                [[${site.formatPrice(room.price)}]] <span class="font-sans text-base">[[#{perNight}]]</span>
+            </p>
+
+            <div class="mt-6">
+                <th:block th:insert="~{components/text}"></th:block>
+            </div>
+        </div>
+
+        <th:block th:insert="~{components/photo}" th:with="id=${image}, alt=${room.name}, eager=true, sizes='(min-width: 768px) 60vw, 100vw', css='order-1 aspect-3/2 rounded-box md:order-2'"></th:block>
+    </div>
+
+    <div th:if="${!room.otherPhotos.isEmpty()}" class="mt-10 grid gap-4 sm:grid-cols-2">
+        <th:block th:each="photo : ${room.otherPhotos}" th:insert="~{components/photo}" th:with="id=${photo}, alt=${room.name}, sizes='(min-width: 640px) 50vw, 100vw', css='aspect-3/2 rounded-box'"></th:block>
+    </div>
+</article>
+
+<section id="booking" class="mt-16 max-w-3xl scroll-mt-8">
+    <h2 class="text-3xl">[[#{booking.title}]]</h2>
+    <p class="mt-2 mb-8">[[#{booking.intro}]]</p>
+
+    <th:block th:insert="~{components/booking-form}"></th:block>
+</section>
+
+<section th:if="${!others.isEmpty()}" class="mt-16">
+    <h2 class="mb-4 text-3xl">[[#{hotels.others}]]</h2>
+
+    <th:block th:insert="~{components/room-table}" th:with="rooms=${others}"></th:block>
+</section>

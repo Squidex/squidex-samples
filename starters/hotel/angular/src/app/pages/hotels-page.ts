@@ -1,8 +1,8 @@
 import { Component, computed, effect, inject, input, resource } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { HotelGrid } from '../components/hotel-grid';
-import { getHotels } from '../lib/content';
-import { formatPrice, getMessages, toLocale, type Amenity } from '../lib/i18n';
+import { getAmenities, getHotels } from '../lib/content';
+import { formatPrice, getMessages, toLocale } from '../lib/i18n';
 import { Metadata } from '../lib/metadata';
 
 const PRICES = [175, 200, 250];
@@ -24,17 +24,21 @@ export class HotelsPage {
 
     protected readonly messages = computed(() => getMessages(this.locale()));
 
-    protected readonly amenities = computed(() => Object.entries(this.messages().amenities) as [Amenity, string][]);
+    protected readonly amenities = resource({
+        params: () => this.locale(),
+        loader: async ({ params }) => (await getAmenities(params)).items,
+    });
 
     protected readonly prices = computed(() => PRICES.map(price => ({ price, label: formatPrice(price, this.locale()) })));
 
+    // The address contains the slug, but hotels reference the ID of the amenity.
     protected readonly filters = computed(() => ({
-        amenity: this.amenities().find(([key]) => key === this.amenity())?.[0],
+        amenityId: this.amenities.hasValue() ? this.amenities.value().find(x => x.slug === this.amenity())?.id : undefined,
         maxPrice: PRICES.find(x => String(x) === this.maxPrice()),
     }));
 
     protected readonly hotels = resource({
-        params: () => ({ locale: this.locale(), filters: this.filters() }),
+        params: () => (this.amenities.hasValue() ? { locale: this.locale(), filters: this.filters() } : undefined),
         loader: ({ params }) => getHotels(params.locale, params.filters),
     });
 
