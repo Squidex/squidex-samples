@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@plugin 'daisyui' {
+    themes: false;
+}
+
+@plugin 'daisyui/theme' {
+    name: 'quiet-light';
+    default: true;
+    color-scheme: light;
+    --color-base-100: #fbfcfb;
+    --color-base-200: #eef2f0;
+    --color-base-300: #d8dfdb;
+    --color-base-content: #1b2823;
+    --color-primary: #1d5a45;
+    --color-primary-content: #f4faf7;
+    --color-secondary: #87492b;
+    --color-secondary-content: #fdf6f2;
+    --color-accent: #2a7f83;
+    --color-accent-content: #f1fbfb;
+    --color-neutral: #24332d;
+    --color-neutral-content: #eaf1ed;
+    --color-info: #2c6c92;
+    --color-info-content: #f2f9fd;
+    --color-success: #2c7048;
+    --color-success-content: #f2fbf5;
+    --color-warning: #e2b04a;
+    --color-warning-content: #2e2208;
+    --color-error: #ab3326;
+    --color-error-content: #fff5f3;
+    --radius-selector: 1rem;
+    --radius-field: .25rem;
+    --radius-box: .25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+}
+
+@plugin 'daisyui/theme' {
+    name: 'quiet-dark';
+    prefersdark: true;
+    color-scheme: dark;
+    --color-base-100: #131a17;
+    --color-base-200: #1b2420;
+    --color-base-300: #2d3a34;
+    --color-base-content: #e4ebe7;
+    --color-primary: #7fc4a8;
+    --color-primary-content: #0c2219;
+    --color-secondary: #dd9c78;
+    --color-secondary-content: #2c1408;
+    --color-accent: #79c7ca;
+    --color-accent-content: #08262a;
+    --color-neutral: #0c110f;
+    --color-neutral-content: #dbe4df;
+    --color-info: #8cc4e4;
+    --color-info-content: #08212f;
+    --color-success: #86cf9f;
+    --color-success-content: #0a2614;
+    --color-warning: #e6bd66;
+    --color-warning-content: #2e2208;
+    --color-error: #f0988c;
+    --color-error-content: #380c06;
+    --radius-selector: 1rem;
+    --radius-field: .25rem;
+    --radius-box: .25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+}
+
+@theme {
+    --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+    --font-display: 'Young Serif', Georgia, serif;
+}
+
+@layer base {
+    body {
+        @apply text-[1.0625rem] leading-relaxed;
+    }
+
+    h1,
+    h2,
+    h3 {
+        @apply font-display text-balance leading-tight;
+    }
+}
+
+@utility container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}

@@ -16,6 +16,7 @@ Please join our community forum: https://support.squidex.io
 
 ## Javascript
 
+* [Quiet Hours: Next.js Hotel Website with Journal](starters/quiet-hours)
 * [Sample Next.js Blog](jscript/nextjs/sample-blog)
 * [Sample React Blog](jscript/react/sample-blog)
 * [Sample Angular Blog](jscript/angular/sample-blog)
