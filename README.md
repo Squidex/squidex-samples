@@ -27,12 +27,42 @@ The SDKs are developed and released here. Read [how it works](sdks/README.md).
 
 Complete websites that you can use as a starting point for your project.
 
-* [Hotel](starters/hotel): Website for a hotel group with a journal (Next.js, React, Angular, Vue, ASP.NET Core)
-* [Profile](starters/profile): Personal profile (Next.js, React, Angular, Vue, ASP.NET Core)
-
-[![Home page of the hotel starter](starters/hotel/screenshot.jpg)](starters/hotel)
-
-[![Page of the profile starter](starters/profile/screenshot.jpg)](starters/profile)
+<table>
+    <tr>
+        <td width="50%">
+            <a href="starters/hotel"><img src="starters/hotel/screenshot.jpg" alt="Screenshot of the hotel starter" /></a>
+        </td>
+        <td valign="top">
+            <h3><a href="starters/hotel">Hotel</a></h3>
+            <p>Website for a hotel group with a journal, booking requests and two languages.</p>
+            <ul>
+                <li><a href="starters/hotel/nextjs">Next.js</a></li>
+                <li><a href="starters/hotel/react">React</a></li>
+                <li><a href="starters/hotel/angular">Angular</a></li>
+                <li><a href="starters/hotel/vue">Vue</a></li>
+                <li><a href="starters/hotel/csharp-controller">ASP.NET Core MVC</a></li>
+                <li><a href="starters/hotel/csharp-pages">ASP.NET Core Razor Pages</a></li>
+            </ul>
+        </td>
+    </tr>
+    <tr>
+        <td width="50%">
+            <a href="starters/profile"><img src="starters/profile/screenshot.jpg" alt="Screenshot of the profile starter" /></a>
+        </td>
+        <td valign="top">
+            <h3><a href="starters/profile">Profile</a></h3>
+            <p>Personal profile on a single page with projects, experience and skills.</p>
+            <ul>
+                <li><a href="starters/profile/nextjs">Next.js</a></li>
+                <li><a href="starters/profile/react">React</a></li>
+                <li><a href="starters/profile/angular">Angular</a></li>
+                <li><a href="starters/profile/vue">Vue</a></li>
+                <li><a href="starters/profile/csharp-controller">ASP.NET Core MVC</a></li>
+                <li><a href="starters/profile/csharp-pages">ASP.NET Core Razor Pages</a></li>
+            </ul>
+        </td>
+    </tr>
+</table>
 
 ## Custom Editors
 
