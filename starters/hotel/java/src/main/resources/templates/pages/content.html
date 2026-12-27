@@ -1,0 +1,5 @@
+<div th:squidex-token="${page.editToken}">
+    <h1 th:if="${!site.path.isEmpty()}" class="mb-10 text-4xl md:text-5xl">[[${page.title}]]</h1>
+
+    <th:block th:insert="~{components/sections}" th:with="sections=${page.sections}"></th:block>
+</div>

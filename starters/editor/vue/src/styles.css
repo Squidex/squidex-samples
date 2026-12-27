@@ -1,0 +1,22 @@
+:root {
+    --accent: #3389ff;
+    --border: #dee2e6;
+    --muted: #6c757d;
+    --surface: #fff;
+    --text: #373a3c;
+}
+
+/* The editor SDK sets this attribute to the theme of Squidex. */
+[data-bs-theme='dark'] {
+    --border: #44474f;
+    --muted: #a1a5ae;
+    --surface: #23262d;
+    --text: #e4e6ea;
+}
+
+body {
+    color: var(--text);
+    font:
+        14px/1.5 system-ui,
+        sans-serif;
+}

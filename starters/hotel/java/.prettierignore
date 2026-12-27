@@ -1,0 +1,5 @@
+package-lock.json
+src/main/resources/static/css/
+src/main/resources/static/fonts/
+src/main/resources/templates/
+target/

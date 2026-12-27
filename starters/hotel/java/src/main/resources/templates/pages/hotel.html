@@ -1,0 +1,65 @@
+<div th:squidex-token="${hotel.editToken}">
+    <th:block th:insert="~{components/photo}" th:with="id=${image}, alt=${hotel.name}, eager=true, sizes='(min-width: 1152px) 1088px, 100vw', css='aspect-3/2 rounded-box md:aspect-5/2'"></th:block>
+
+    <div class="mt-10 grid gap-12 md:grid-cols-[1fr_18rem] md:gap-16">
+        <div class="min-w-0">
+            <h1 class="text-4xl md:text-5xl">[[${hotel.name}]]</h1>
+            <p class="mt-2 text-xl text-base-content/70">[[${hotel.place}]]</p>
+
+            <div class="mt-8">
+                <th:block th:insert="~{components/text}" th:with="parts=${parts}"></th:block>
+            </div>
+
+            <h2 class="mt-14 mb-4 text-3xl">[[#{hotels.rooms}]]</h2>
+
+            <div class="overflow-x-auto">
+                <table class="table text-base max-sm:[&_:is(td,th)]:px-2">
+                    <thead class="text-base">
+                        <tr>
+                            <th class="pl-0">[[#{hotels.room}]]</th>
+                            <th class="max-sm:hidden">[[#{hotels.size}]]</th>
+                            <th>[[#{hotels.guests}]]</th>
+                            <th class="pr-0 text-right">[[#{hotels.price}]]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="room : ${hotel.rooms}">
+                            <th class="pl-0">[[${room.name}]]</th>
+                            <td class="max-sm:hidden">[[${room.size}]] m²</td>
+                            <td>[[${room.guests}]]</td>
+                            <td class="pr-0 text-right tabular-nums">[[${site.formatPrice(room.price)}]]</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <aside class="grid content-start gap-6 md:pt-2">
+            <p class="font-display text-2xl text-secondary">
+                [[#{from}]] [[${site.formatPrice(hotel.priceFrom)}]] <span class="font-sans text-base">[[#{perNight}]]</span>
+            </p>
+
+            <a href="#booking" class="btn btn-primary btn-lg text-base">[[#{hotels.request}]]</a>
+
+            <div>
+                <h2 class="mb-2 text-xl">[[#{hotels.amenities}]]</h2>
+                <ul>
+                    <li th:each="amenity : ${hotel.amenities}" class="border-t border-base-300 py-2">[[#{${'amenities.' + amenity}}]]</li>
+                </ul>
+            </div>
+
+            <a th:if="${hotel.location != null}" th:href="|https://www.openstreetmap.org/?mlat=${hotel.location.latitude}&mlon=${hotel.location.longitude}&zoom=14|" class="link">[[#{hotels.map}]]</a>
+        </aside>
+    </div>
+
+    <div th:if="${!hotel.otherPhotos.isEmpty()}" class="mt-16 grid gap-4 sm:grid-cols-2">
+        <th:block th:each="photo : ${hotel.otherPhotos}" th:insert="~{components/photo}" th:with="id=${photo}, alt=${hotel.name}, sizes='(min-width: 640px) 50vw, 100vw', css='aspect-3/2 rounded-box'"></th:block>
+    </div>
+
+    <section id="booking" class="mt-16 max-w-3xl scroll-mt-8">
+        <h2 class="text-3xl">[[#{booking.title}]]</h2>
+        <p class="mt-2 mb-8">[[#{booking.intro}]]</p>
+
+        <th:block th:insert="~{components/booking-form}"></th:block>
+    </section>
+</div>

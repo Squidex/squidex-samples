@@ -10,11 +10,15 @@ A website for a small, fictional hotel group with a journal, in English and Germ
 | [`vue`](vue)                             | Vue with Vite                                                       |
 | [`csharp-controller`](csharp-controller) | ASP.NET Core MVC                                                    |
 | [`csharp-pages`](csharp-pages)           | ASP.NET Core Razor Pages                                            |
+| [`go`](go)                               | Go with the standard library                                        |
+| [`java`](java)                           | Java with Spring Boot and Thymeleaf                                 |
+| [`php`](php)                             | PHP with Laravel and Blade                                          |
+| [`python`](python)                       | Python with Django                                                  |
 | [`_tests`](_tests)                       | Browser tests that every implementation must pass                   |
 
-All versions have the same look and content. There are two kinds:
+All versions have the same look and content. React, Angular and Vue run in the browser only, all others have a server:
 
-|                                             | Next.js, ASP.NET Core      | React, Angular, Vue           |
+|                                             | With a server              | React, Angular, Vue           |
 | ------------------------------------------- | -------------------------- | ----------------------------- |
 | Requests to Squidex                         | On the server              | In the browser                |
 | Client of the template                      | `website` with its secret  | `browser`, anonymous access   |

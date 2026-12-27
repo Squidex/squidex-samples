@@ -1,0 +1,77 @@
+{{ define "content" }}
+{{ $site := .Site }}
+{{ $hotel := .Model.Hotel }}
+<div {{ template "edit-token.html" $hotel.EditToken }}>
+    {{ template "photo.html" photoEager $site .Image $hotel.Name "(min-width: 1152px) 1088px, 100vw" "aspect-3/2 rounded-box md:aspect-5/2" }}
+
+    <div class="mt-10 grid gap-12 md:grid-cols-[1fr_18rem] md:gap-16">
+        <div class="min-w-0">
+            <h1 class="text-4xl md:text-5xl">{{ $hotel.Name }}</h1>
+            <p class="mt-2 text-xl text-base-content/70">{{ $hotel.Place }}</p>
+
+            <div class="mt-8">{{ template "text.html" view $site $hotel.Text }}</div>
+
+            <h2 class="mt-14 mb-4 text-3xl">{{ $site.Text "hotels.rooms" }}</h2>
+
+            <div class="overflow-x-auto">
+                <table class="table text-base max-sm:[&_:is(td,th)]:px-2">
+                    <thead class="text-base">
+                        <tr>
+                            <th class="pl-0">{{ $site.Text "hotels.room" }}</th>
+                            <th class="max-sm:hidden">{{ $site.Text "hotels.size" }}</th>
+                            <th>{{ $site.Text "hotels.guests" }}</th>
+                            <th class="pr-0 text-right">{{ $site.Text "hotels.price" }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{ range $hotel.Rooms }}
+                        <tr>
+                            <th class="pl-0">{{ .Name $site.Locale }}</th>
+                            <td class="max-sm:hidden">{{ .Size }} m²</td>
+                            <td>{{ .Guests }}</td>
+                            <td class="pr-0 text-right tabular-nums">{{ $site.FormatPrice .Price }}</td>
+                        </tr>
+                        {{ end }}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <aside class="grid content-start gap-6 md:pt-2">
+            <p class="font-display text-2xl text-secondary">
+                {{ $site.Text "from" }} {{ $site.FormatPrice $hotel.PriceFrom }} <span class="font-sans text-base">{{ $site.Text "perNight" }}</span>
+            </p>
+
+            <a href="#booking" class="btn btn-primary btn-lg text-base">{{ $site.Text "hotels.request" }}</a>
+
+            <div>
+                <h2 class="mb-2 text-xl">{{ $site.Text "hotels.amenities" }}</h2>
+                <ul>
+                    {{ range $hotel.Amenities }}
+                    <li class="border-t border-base-300 py-2">{{ $site.Text (print "amenities." .) }}</li>
+                    {{ end }}
+                </ul>
+            </div>
+
+            {{ with $hotel.Location }}
+            <a href="https://www.openstreetmap.org/?mlat={{ .Latitude }}&mlon={{ .Longitude }}&zoom=14" class="link">{{ $site.Text "hotels.map" }}</a>
+            {{ end }}
+        </aside>
+    </div>
+
+    {{ with $hotel.OtherPhotos }}
+    <div class="mt-16 grid gap-4 sm:grid-cols-2">
+        {{ range . }}
+        {{ template "photo.html" photo $site . $hotel.Name "(min-width: 640px) 50vw, 100vw" "aspect-3/2 rounded-box" }}
+        {{ end }}
+    </div>
+    {{ end }}
+
+    <section id="booking" class="mt-16 max-w-3xl scroll-mt-8">
+        <h2 class="text-3xl">{{ $site.Text "booking.title" }}</h2>
+        <p class="mt-2 mb-8">{{ $site.Text "booking.intro" }}</p>
+
+        {{ template "booking-form.html" view $site .Model.Form }}
+    </section>
+</div>
+{{ end }}

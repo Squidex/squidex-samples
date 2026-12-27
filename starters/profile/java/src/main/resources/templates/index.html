@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>[[${title}]]</title>
+        <link rel="icon" href="/favicon.ico" />
+        <link rel="stylesheet" th:href="@{/css/site.css}" />
+        <script type="module" src="/js/site.js"></script>
+    </head>
+    <body>
+        <th:block th:insert="~{components/header}"></th:block>
+
+        <main>
+            <th:block th:insert="~{components/projects}"></th:block>
+            <th:block th:insert="~{components/experience}"></th:block>
+
+            <th:block th:if="${!publications.isEmpty()}" th:insert="~{components/publications}"></th:block>
+        </main>
+
+        <th:block th:insert="~{components/footer}"></th:block>
+    </body>
+</html>

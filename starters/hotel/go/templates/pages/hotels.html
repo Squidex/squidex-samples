@@ -1,0 +1,40 @@
+{{ define "content" }}
+{{ $site := .Site }}
+{{ $model := .Model }}
+<h1 class="text-4xl md:text-5xl">{{ $site.Text "hotels.title" }}</h1>
+<p class="mt-4 text-xl">{{ $site.Text "hotels.intro" }}</p>
+
+<form method="get" class="my-10 flex flex-wrap items-end gap-4">
+    <label>
+        <span class="mb-1 block">{{ $site.Text "hotels.amenity" }}</span>
+        <select name="amenity" class="select w-52 text-base">
+            <option value="">{{ $site.Text "hotels.any" }}</option>
+            {{ range $site.TextGroup "amenities" }}
+            <option value="{{ .Key }}" {{ if eq .Key $model.Amenity }}selected{{ end }}>{{ .Text }}</option>
+            {{ end }}
+        </select>
+    </label>
+
+    <label>
+        <span class="mb-1 block">{{ $site.Text "hotels.maxPrice" }}</span>
+        <select name="maxPrice" class="select w-40 text-base">
+            <option value="">{{ $site.Text "hotels.any" }}</option>
+            {{ range $model.Prices }}
+            <option value="{{ . }}" {{ if eq . $model.MaxPrice }}selected{{ end }}>{{ $site.Text "hotels.upTo" }} {{ $site.FormatPrice . }}</option>
+            {{ end }}
+        </select>
+    </label>
+
+    <button type="submit" class="btn btn-primary text-base">{{ $site.Text "hotels.apply" }}</button>
+
+    {{ if or $model.Amenity $model.MaxPrice }}
+    <a href="/{{ $site.Locale }}/hotels" class="link py-2">{{ $site.Text "hotels.reset" }}</a>
+    {{ end }}
+</form>
+
+{{ if $model.Hotels }}
+{{ template "hotel-grid.html" view $site $model.Hotels }}
+{{ else }}
+<p class="text-xl">{{ $site.Text "hotels.empty" }}</p>
+{{ end }}
+{{ end }}

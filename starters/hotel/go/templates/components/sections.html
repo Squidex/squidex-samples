@@ -1,0 +1,39 @@
+{{- /* Pages and posts consist of the same components, which editors can combine in any order. */ -}}
+{{ $site := .Site }}
+<div class="grid gap-16 *:min-w-0 md:gap-24">
+    {{ range .Model }}
+    {{ if eq .Type "GalleryComponent" }}
+    {{ template "gallery.html" view $site .Model }}
+    {{ else if eq .Type "HeroComponent" }}
+    {{ template "hero.html" view $site .Model }}
+    {{ else if eq .Type "HotelListComponent" }}
+    <section>
+        {{ with .Model.Title }}
+        <h2 class="mb-8 text-3xl">{{ . }}</h2>
+        {{ end }}
+
+        {{ template "hotel-grid.html" view $site .Model.Hotels }}
+    </section>
+    {{ else if eq .Type "LatestPostsComponent" }}
+    <section>
+        {{ with .Model.Title }}
+        <h2 class="mb-8 text-3xl">{{ . }}</h2>
+        {{ end }}
+
+        {{ template "post-list.html" view $site .Model.Posts }}
+    </section>
+    {{ else if eq .Type "PhotoNotesComponent" }}
+    {{ template "photo-notes.html" view $site .Model }}
+    {{ else if eq .Type "QuoteComponent" }}
+    <figure class="max-w-[40rem] border-l-2 border-secondary pl-6 md:pl-10">
+        <blockquote class="font-display text-2xl leading-snug text-balance md:text-3xl">{{ .Model.Text }}</blockquote>
+
+        {{ with .Model.Source }}
+        <figcaption class="mt-4 text-base-content/70">{{ . }}</figcaption>
+        {{ end }}
+    </figure>
+    {{ else if eq .Type "TextComponent" }}
+    {{ template "text.html" view $site .Model }}
+    {{ end }}
+    {{ end }}
+</div>

@@ -1,0 +1,70 @@
+query PageBySlug($filter: String!, $preview: Boolean!) {
+    items: queryPagesContents(filter: $filter, top: 1) {
+        id
+        editToken @include(if: $preview)
+        flatData {
+            title
+            description
+            sections {
+                __typename
+                # The aliases are required, because the field "text" has another type in the other components.
+                ... on GalleryComponent {
+                    caption
+                    images {
+                        id
+                    }
+                }
+                ... on HotelListComponent {
+                    title
+                    hotels {
+                        ...HotelCard
+                    }
+                }
+                ... on PhotoNotesComponent {
+                    title
+                    photo
+                }
+                ... on QuoteComponent {
+                    quote: text
+                    source
+                }
+                ... on TextComponent {
+                    content: text {
+                        text
+                        contents {
+                            ...HotelCard
+                        }
+                    }
+                }
+                ... on HeroComponent {
+                    title
+                    intro: text
+                    image {
+                        id
+                    }
+                    linkText
+                    linkUrl
+                }
+                ... on LatestPostsComponent {
+                    title
+                    count
+                }
+            }
+        }
+    }
+}
+
+fragment HotelCard on Hotels {
+    id
+    editToken @include(if: $preview)
+    flatData {
+        name
+        slug
+        place
+        summary
+        priceFrom
+        photos {
+            id
+        }
+    }
+}

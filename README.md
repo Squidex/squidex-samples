@@ -48,13 +48,13 @@ Complete projects that you can use as a starting point.
                 <li>REST and GraphQL queries</li>
                 <li>Responsive images</li>
             </ul>
-            <p>With a server (Next.js, ASP.NET Core):</p>
+            <p>With a server (all except React, Angular and Vue):</p>
             <ul>
                 <li>Preview of drafts with live updates and edit links</li>
                 <li>Cache that is updated with a webhook</li>
                 <li>RSS feed, sitemap and metadata</li>
             </ul>
-            <p><a href="starters/hotel/nextjs">Next.js</a> · <a href="starters/hotel/react">React</a> · <a href="starters/hotel/angular">Angular</a> · <a href="starters/hotel/vue">Vue</a> · <a href="starters/hotel/csharp-controller">ASP.NET Core MVC</a> · <a href="starters/hotel/csharp-pages">ASP.NET Core Razor Pages</a></p>
+            <p><a href="starters/hotel/nextjs">Next.js</a> · <a href="starters/hotel/react">React</a> · <a href="starters/hotel/angular">Angular</a> · <a href="starters/hotel/vue">Vue</a> · <a href="starters/hotel/csharp-controller">ASP.NET Core MVC</a> · <a href="starters/hotel/csharp-pages">ASP.NET Core Razor Pages</a> · <a href="starters/hotel/go">Go</a> · <a href="starters/hotel/java">Java</a> · <a href="starters/hotel/php">PHP</a> · <a href="starters/hotel/python">Python</a></p>
         </td>
     </tr>
     <tr>
@@ -71,7 +71,7 @@ Complete projects that you can use as a starting point.
                 <li>Legal terms in a dialog</li>
                 <li>Animations with pure CSS</li>
             </ul>
-            <p><a href="starters/profile/nextjs">Next.js</a> · <a href="starters/profile/react">React</a> · <a href="starters/profile/angular">Angular</a> · <a href="starters/profile/vue">Vue</a> · <a href="starters/profile/csharp-controller">ASP.NET Core MVC</a> · <a href="starters/profile/csharp-pages">ASP.NET Core Razor Pages</a></p>
+            <p><a href="starters/profile/nextjs">Next.js</a> · <a href="starters/profile/react">React</a> · <a href="starters/profile/angular">Angular</a> · <a href="starters/profile/vue">Vue</a> · <a href="starters/profile/csharp-controller">ASP.NET Core MVC</a> · <a href="starters/profile/csharp-pages">ASP.NET Core Razor Pages</a> · <a href="starters/profile/go">Go</a> · <a href="starters/profile/java">Java</a> · <a href="starters/profile/php">PHP</a> · <a href="starters/profile/python">Python</a></p>
         </td>
     </tr>
     <tr>
@@ -102,7 +102,7 @@ Complete projects that you can use as a starting point.
                 <li>Value, validation and disabled state</li>
                 <li>Light and dark theme</li>
             </ul>
-            <p><a href="starters/editor/angular">Angular</a></p>
+            <p><a href="starters/editor/angular">Angular</a> · <a href="starters/editor/react">React</a> · <a href="starters/editor/vue">Vue</a></p>
         </td>
     </tr>
 </table>

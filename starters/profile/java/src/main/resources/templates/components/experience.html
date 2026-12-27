@@ -1,0 +1,21 @@
+<section class="bg-neutral pt-[30px] pb-[84px] text-neutral-content lg:pt-0">
+    <div class="container-page">
+        <div class="absolute -top-[124px] -right-[105px] hidden h-[59px] w-[15px] bg-secondary xl:block"></div>
+
+        <th:block th:insert="~{components/heading}" th:with="title='My Experience', css='mb-5 pt-[130px]! before:top-[30px]', linkName='View my LinkedIn Profile', linkUrl=${basics.linkedInLink}, linkIcon='social-linkedin'"></th:block>
+
+        <th:block th:insert="~{components/timeline}" th:with="items=${experience}, count=3"></th:block>
+
+        <th:block th:insert="~{components/heading}" th:with="title='My Skills', css='mt-[30px] mb-5', linkName='Want to test? Let me know!', linkUrl=${basics.emailUrl}, linkIcon=null"></th:block>
+
+        <ul class="mt-[38px] flex flex-wrap justify-center gap-2.5 md:justify-start">
+            <li th:each="skill : ${skills}" class="scroll-rise bg-neutral-light px-[17px] py-[15px] font-title text-[17px] transition-colors duration-300 hover:bg-[#19497f] md:px-[22px] md:py-[17px]">
+                [[${skill.name}]] <span class="ml-[5px] text-sm text-neutral-muted">- [[${skill.experience}]]</span>
+            </li>
+        </ul>
+
+        <th:block th:insert="~{components/heading}" th:with="title='My Education', css='mt-[30px] mb-5', linkName=null, linkUrl=null, linkIcon=null"></th:block>
+
+        <th:block th:insert="~{components/timeline}" th:with="items=${education}, count=1"></th:block>
+    </div>
+</section>

@@ -1,0 +1,5 @@
+<section>
+    <h2 th:if="${section.title != null}" class="mb-8 text-3xl">[[${section.title}]]</h2>
+
+    <th:block th:insert="~{components/hotel-grid}" th:with="hotels=${section.hotels}"></th:block>
+</section>

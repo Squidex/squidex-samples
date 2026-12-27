@@ -1,0 +1,22 @@
+{{ $site := .Site }}
+{{ with .Model }}
+<section class="grid items-end gap-8 md:grid-cols-[5fr_7fr] md:gap-12">
+    <div class="order-2 md:order-1 md:pb-4">
+        {{ if .IsFirst }}
+        <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem]">{{ .Title }}</h1>
+        {{ else }}
+        <h2 class="text-4xl sm:text-5xl lg:text-[3.5rem]">{{ .Title }}</h2>
+        {{ end }}
+
+        {{ with .Text }}
+        <p class="mt-5 max-w-[34ch] text-xl">{{ . }}</p>
+        {{ end }}
+
+        {{ if and .LinkText .LinkURL }}
+        <a href="{{ .LinkURL }}" class="btn btn-primary btn-lg mt-8 text-base">{{ .LinkText }}</a>
+        {{ end }}
+    </div>
+
+    {{ template "photo.html" photoEager $site .Image "" "(min-width: 768px) 60vw, 100vw" "order-1 aspect-3/2 rounded-box md:order-2 md:aspect-5/4" }}
+</section>
+{{ end }}

@@ -1,0 +1,42 @@
+{{ define "content" }}
+{{ $site := .Site }}
+{{ $model := .Model }}
+<h1 class="text-4xl md:text-5xl">{{ $site.Text "journal.title" }}</h1>
+<p class="mt-4 text-xl">{{ $site.Text "journal.intro" }}</p>
+
+<div class="my-10 flex flex-wrap items-center justify-between gap-6">
+    <nav class="flex flex-wrap gap-2">
+        <a href="{{ $model.URL $site "" 1 }}" {{ if not $model.Category }}aria-current="page"{{ end }} class="btn text-base {{ if $model.Category }}btn-ghost{{ else }}btn-primary{{ end }}">{{ $site.Text "journal.all" }}</a>
+
+        {{ range $site.TextGroup "categories" }}
+        <a href="{{ $model.URL $site .Key 1 }}" {{ if eq .Key $model.Category }}aria-current="page"{{ end }} class="btn text-base {{ if eq .Key $model.Category }}btn-primary{{ else }}btn-ghost{{ end }}">{{ .Text }}</a>
+        {{ end }}
+    </nav>
+
+    <form method="get" role="search" class="join">
+        {{ with $model.Category }}
+        <input type="hidden" name="category" value="{{ . }}" />
+        {{ end }}
+
+        <input type="search" name="search" value="{{ $model.Search }}" aria-label="{{ $site.Text "journal.search" }}" placeholder="{{ $site.Text "journal.search" }}" class="input join-item w-56 text-base" />
+        <button type="submit" class="btn join-item text-base">{{ $site.Text "journal.searchButton" }}</button>
+    </form>
+</div>
+
+{{ if $model.Posts }}
+{{ template "post-list.html" view $site $model.Posts }}
+{{ else }}
+<p class="text-xl">{{ $site.Text "journal.empty" }}</p>
+{{ end }}
+
+<div class="mt-8 flex flex-wrap gap-6">
+    {{ if gt $model.Page 1 }}
+    <a href="{{ $model.URL $site $model.Category (add $model.Page -1) }}" rel="prev" class="link">{{ $site.Text "journal.newer" }}</a>
+    {{ end }}
+    {{ if $model.HasOlder }}
+    <a href="{{ $model.URL $site $model.Category (add $model.Page 1) }}" rel="next" class="link">{{ $site.Text "journal.older" }}</a>
+    {{ end }}
+
+    <a href="/{{ $site.Locale }}/journal/rss.xml" class="link ml-auto">{{ $site.Text "journal.feed" }}</a>
+</div>
+{{ end }}

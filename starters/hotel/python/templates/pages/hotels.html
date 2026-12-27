@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1 class="text-4xl md:text-5xl">{{ title }}</h1>
+<p class="mt-4 text-xl">{{ description }}</p>
+
+<form method="get" class="my-10 flex flex-wrap items-end gap-4">
+    <label>
+        <span class="mb-1 block">{{ texts.hotels.amenity }}</span>
+        <select name="amenity" class="select w-52 text-base">
+            <option value="">{{ texts.hotels.any }}</option>
+            {% for key, label in texts.amenities.items %}
+                <option value="{{ key }}" {% if key == amenity %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <label>
+        <span class="mb-1 block">{{ texts.hotels.maxPrice }}</span>
+        <select name="maxPrice" class="select w-40 text-base">
+            <option value="">{{ texts.hotels.any }}</option>
+            {% for price in prices %}
+                <option value="{{ price }}" {% if price == max_price %}selected{% endif %}>{{ texts.hotels.upTo }} {{ price|price }}</option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <button type="submit" class="btn btn-primary text-base">{{ texts.hotels.apply }}</button>
+
+    {% if amenity or max_price %}
+        <a href="/{{ site.locale }}/hotels" class="link py-2">{{ texts.hotels.reset }}</a>
+    {% endif %}
+</form>
+
+{% if hotels %}
+    {% include "components/hotel-grid.html" %}
+{% else %}
+    <p class="text-xl">{{ texts.hotels.empty }}</p>
+{% endif %}
+{% endblock %}

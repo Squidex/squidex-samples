@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{{ .Basics.FirstName }} {{ .Basics.LastName }}</title>
+        <link rel="icon" href="/favicon.ico" />
+        <link rel="stylesheet" href="/css/site.css" />
+        <script type="module" src="/js/site.js"></script>
+    </head>
+    <body>
+        {{ template "header.html" .Basics }}
+
+        <main>
+            {{ template "projects.html" .Projects }}
+            {{ template "experience.html" . }}
+
+            {{ if .Publications }}
+            {{ template "publications.html" .Publications }}
+            {{ end }}
+        </main>
+
+        {{ template "footer.html" .Basics }}
+    </body>
+</html>

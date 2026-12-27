@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1 class="text-4xl md:text-5xl">{{ title }}</h1>
+<p class="mt-4 text-xl">{{ description }}</p>
+
+<div class="my-10 flex flex-wrap items-center justify-between gap-6">
+    <nav class="flex flex-wrap gap-2">
+        {% for link in category_links %}
+            <a href="{{ link.url }}" {% if link.is_active %}aria-current="page"{% endif %} class="btn text-base {% if link.is_active %}btn-primary{% else %}btn-ghost{% endif %}">{{ link.label }}</a>
+        {% endfor %}
+    </nav>
+
+    <form method="get" role="search" class="join">
+        {% if category %}
+            <input type="hidden" name="category" value="{{ category }}" />
+        {% endif %}
+
+        <input type="search" name="search" value="{{ search }}" aria-label="{{ texts.journal.search }}" placeholder="{{ texts.journal.search }}" class="input join-item w-56 text-base" />
+        <button type="submit" class="btn join-item text-base">{{ texts.journal.searchButton }}</button>
+    </form>
+</div>
+
+{% if posts %}
+    {% include "components/post-list.html" %}
+{% else %}
+    <p class="text-xl">{{ texts.journal.empty }}</p>
+{% endif %}
+
+<div class="mt-8 flex flex-wrap gap-6">
+    {% if newer_url %}
+        <a href="{{ newer_url }}" rel="prev" class="link">{{ texts.journal.newer }}</a>
+    {% endif %}
+    {% if older_url %}
+        <a href="{{ older_url }}" rel="next" class="link">{{ texts.journal.older }}</a>
+    {% endif %}
+
+    <a href="/{{ site.locale }}/journal/rss.xml" class="link ml-auto">{{ texts.journal.feed }}</a>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% if is_sent %}
+    <p role="status" class="alert alert-success text-base">{{ texts.booking.success }}</p>
+{% else %}
+    {# The website has no login, therefore the form does not need a token and the page can be cached. #}
+    <form method="post" action="/{{ site.locale }}{{ site.path }}#booking" novalidate class="grid gap-5 sm:grid-cols-2">
+        {% for field in form.visible %}
+            <label class="block">
+                <span class="mb-1 block">{{ texts.booking|get:field.name }}</span>
+
+                <input
+                    name="{{ field.name }}"
+                    type="{{ field.field.widget.input_type }}"
+                    value="{{ field.value|default:"" }}"
+                    required
+                    {% if field.name == 'name' %}autocomplete="name" maxlength="100"{% endif %}
+                    {% if field.name == 'email' %}autocomplete="email"{% endif %}
+                    {% if field.name == 'guests' %}min="1" max="8"{% endif %}
+                    {% if field.errors %}aria-invalid="true" aria-describedby="{{ field.name }}-error"{% endif %}
+                    class="input input-lg w-full text-base {% if field.errors %}input-error{% endif %}"
+                />
+
+                {% if field.errors %}
+                    <span id="{{ field.name }}-error" class="mt-1 block text-base text-error">{{ texts.booking.errors|get:field.name }}</span>
+                {% endif %}
+            </label>
+        {% endfor %}
+
+        <label class="block sm:col-span-2">
+            <span class="mb-1 block">{{ texts.booking.message }}</span>
+            <textarea name="message" rows="4" maxlength="2000" class="textarea textarea-lg w-full text-base">{{ form.message.value|default:"" }}</textarea>
+        </label>
+
+        <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
+        {% if has_failed %}
+            <p role="alert" class="alert alert-error text-base sm:col-span-2">{{ texts.booking.failed }}</p>
+        {% endif %}
+
+        <button type="submit" class="btn btn-primary btn-lg text-base sm:col-span-2 sm:justify-self-start">{{ texts.booking.send }}</button>
+    </form>
+{% endif %}

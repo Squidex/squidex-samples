@@ -1,0 +1,54 @@
+<!doctype html>
+<html th:lang="${site.locale}">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>[[${title}]] – Quiet Hours</title>
+        <th:block th:if="${description != null}">
+            <meta name="description" th:content="${description}" />
+            <meta property="og:description" th:content="${description}" />
+        </th:block>
+        <meta property="og:title" th:content="${title}" />
+        <meta property="og:locale" th:content="${site.locale}" />
+        <meta th:if="${image != null}" property="og:image" th:content="${site.imageUrl(image, 'width=1200&amp;height=630&amp;mode=Crop')}" />
+        <th:block th:unless="${isNotFound}">
+            <link rel="canonical" th:href="${site.url(site.path)}" />
+            <link th:each="locale : ${site.locales}" rel="alternate" th:hreflang="${locale}" th:href="${site.url(site.path, locale)}" />
+        </th:block>
+        <link rel="stylesheet" th:href="@{/css/site.css}" />
+        <th:block th:if="${site.isPreview}">
+            <script th:src="|${site.squidexUrl}/scripts/embed-sdk.js|" defer></script>
+            <script src="/js/preview.js" type="module"></script>
+        </th:block>
+    </head>
+    <body class="flex min-h-screen flex-col">
+        <div th:if="${site.isPreview}" class="bg-warning py-2 text-warning-content">
+            <p class="container-page flex gap-4">
+                [[#{preview.text}]]
+                <a th:href="|/api/preview/exit?path=/${site.locale}|" class="link">[[#{preview.exit}]]</a>
+            </p>
+        </div>
+
+        <header class="container-page flex flex-wrap items-baseline gap-x-8 gap-y-2 py-6">
+            <a th:href="|/${site.locale}|" class="mr-auto font-display text-2xl">Quiet Hours</a>
+
+            <nav class="flex flex-wrap gap-x-6 gap-y-1">
+                <a th:href="|/${site.locale}/hotels|" class="link link-hover">[[#{menu.hotels}]]</a>
+                <a th:href="|/${site.locale}/journal|" class="link link-hover">[[#{menu.journal}]]</a>
+
+                <a th:each="item : ${menu}" th:href="|/${site.locale}/${item.slug}|" class="link link-hover">[[${item.title}]]</a>
+
+                <a th:href="|/${site.otherLocale}${site.path}|" th:hreflang="${site.otherLocale}" th:lang="${site.otherLocale}" class="link link-hover">[[#{language}]]</a>
+            </nav>
+        </header>
+
+        <main class="container-page grow py-8 md:py-12" th:insert="~{pages/__${view}__}"></main>
+
+        <footer class="mt-16 bg-neutral py-10 text-neutral-content">
+            <div class="container-page flex flex-wrap justify-between gap-4">
+                <p>[[#{footer}]]</p>
+                <p>Content by <a href="https://squidex.io" class="link">Squidex</a></p>
+            </div>
+        </footer>
+    </body>
+</html>

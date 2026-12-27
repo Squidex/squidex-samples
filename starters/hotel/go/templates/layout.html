@@ -1,0 +1,65 @@
+{{- $site := .Site -}}
+<!doctype html>
+<html lang="{{ $site.Locale }}">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{{ .Title }} – Quiet Hours</title>
+        {{- with .Description }}
+        <meta name="description" content="{{ . }}" />
+        <meta property="og:description" content="{{ . }}" />
+        {{- end }}
+        <meta property="og:title" content="{{ .Title }}" />
+        <meta property="og:locale" content="{{ $site.Locale }}" />
+        {{- with .Image }}
+        <meta property="og:image" content="{{ $site.ImageURL . "width=1200&height=630&mode=Crop" }}" />
+        {{- end }}
+        {{- if eq .Status 200 }}
+        <link rel="canonical" href="{{ $site.URL $site.Path }}" />
+        {{- range $site.Locales }}
+        <link rel="alternate" hreflang="{{ . }}" href="{{ $site.LocaleURL $site.Path . }}" />
+        {{- end }}
+        {{- end }}
+        <link rel="stylesheet" href="{{ styleURL }}" />
+        {{- if $site.IsPreview }}
+        <script src="{{ $site.SquidexURL }}/scripts/embed-sdk.js" defer></script>
+        <script src="/js/preview.js" type="module"></script>
+        {{- end }}
+    </head>
+    <body class="flex min-h-screen flex-col">
+        {{- if $site.IsPreview }}
+        <div class="bg-warning py-2 text-warning-content">
+            <p class="container-page flex gap-4">
+                {{ $site.Text "preview.text" }}
+                <a href="/api/preview/exit?path=/{{ $site.Locale }}" class="link">{{ $site.Text "preview.exit" }}</a>
+            </p>
+        </div>
+        {{- end }}
+
+        <header class="container-page flex flex-wrap items-baseline gap-x-8 gap-y-2 py-6">
+            <a href="/{{ $site.Locale }}" class="mr-auto font-display text-2xl">Quiet Hours</a>
+
+            <nav class="flex flex-wrap gap-x-6 gap-y-1">
+                <a href="/{{ $site.Locale }}/hotels" class="link link-hover">{{ $site.Text "menu.hotels" }}</a>
+                <a href="/{{ $site.Locale }}/journal" class="link link-hover">{{ $site.Text "menu.journal" }}</a>
+
+                {{- range .Menu }}
+                <a href="/{{ $site.Locale }}/{{ .Slug }}" class="link link-hover">{{ .Title }}</a>
+                {{- end }}
+
+                <a href="/{{ $site.OtherLocale }}{{ $site.Path }}" hreflang="{{ $site.OtherLocale }}" lang="{{ $site.OtherLocale }}" class="link link-hover">{{ $site.Text "language" }}</a>
+            </nav>
+        </header>
+
+        <main class="container-page grow py-8 md:py-12">
+            {{ template "content" . }}
+        </main>
+
+        <footer class="mt-16 bg-neutral py-10 text-neutral-content">
+            <div class="container-page flex flex-wrap justify-between gap-4">
+                <p>{{ $site.Text "footer" }}</p>
+                <p>Content by <a href="https://squidex.io" class="link">Squidex</a></p>
+            </div>
+        </footer>
+    </body>
+</html>

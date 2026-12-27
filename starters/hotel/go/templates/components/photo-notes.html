@@ -1,0 +1,44 @@
+{{ $site := .Site }}
+{{ $model := .Model }}
+<section data-testid="photo-notes">
+    {{ with $model.Title }}
+    <h2 class="mb-8 text-3xl">{{ . }}</h2>
+    {{ end }}
+
+    <div class="grid items-start gap-8 md:grid-cols-[2fr_1fr] md:gap-10">
+        <div class="relative">
+            {{ template "photo.html" photo $site $model.Image $model.Title "(min-width: 768px) 66vw, 100vw" "rounded-box" }}
+
+            {{ range $index, $note := $model.Notes }}
+            <a
+                href="#{{ $model.Anchor }}-{{ add $index 1 }}"
+                aria-label="{{ $note.Title }}"
+                style="left: {{ $note.X }}%; top: {{ $note.Y }}%"
+                class="absolute grid size-9 -translate-1/2 place-items-center rounded-full bg-base-100 font-semibold text-base-content shadow-md outline-offset-2 transition-transform motion-safe:hover:scale-110"
+            >
+                {{ add $index 1 }}
+            </a>
+            {{ end }}
+        </div>
+
+        <ol>
+            {{ range $index, $note := $model.Notes }}
+            <li id="{{ $model.Anchor }}-{{ add $index 1 }}" class="grid scroll-mt-8 grid-cols-[1.5rem_1fr] gap-x-3 border-t border-base-300 px-3 py-4 last:border-b target:bg-base-200">
+                <span class="font-semibold text-secondary">{{ add $index 1 }}</span>
+
+                <div>
+                    <h3 class="text-xl">{{ $note.Title }}</h3>
+
+                    {{ with $note.Text }}
+                    <p class="mt-1">{{ . }}</p>
+                    {{ end }}
+
+                    {{ with $note.Hotel }}
+                    <a href="/{{ $site.Locale }}/hotels/{{ .Slug }}" class="link mt-1 inline-block">{{ .Name }}</a>
+                    {{ end }}
+                </div>
+            </li>
+            {{ end }}
+        </ol>
+    </div>
+</section>

@@ -1,0 +1,1 @@
+{{ if .ID }}<img src="{{ .URL 1 }}" srcset="{{ .SourceSet }}" alt="{{ .Alt }}" width="{{ .Width }}" height="{{ .Height }}" class="object-cover {{ .Class }}" />{{ else }}<img src="/images/placeholder.jpg" alt="{{ .Alt }}" width="{{ .Width }}" height="{{ .Height }}" class="object-cover {{ .Class }}" />{{ end }}

@@ -1,0 +1,4 @@
+<p class="text-base text-base-content/70">
+    <span class="text-secondary">{{ .Site.Text (print "categories." .Model.Category) }}</span>,
+    <time datetime="{{ .Model.Published.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Site.FormatDate .Model.Published }}</time>
+</p>

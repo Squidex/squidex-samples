@@ -1,0 +1,24 @@
+<article th:squidex-token="${post.editToken}">
+    <header class="grid items-end gap-8 md:grid-cols-[7fr_5fr] md:gap-12">
+        <div>
+            <th:block th:insert="~{components/post-meta}"></th:block>
+
+            <h1 class="mt-3 text-4xl md:text-5xl">[[${post.title}]]</h1>
+            <p class="mt-5 max-w-[45ch] text-xl">[[${post.summary}]]</p>
+
+            <p th:if="${author != null}" class="mt-5 text-base-content/70">[[#{journal.by}]] [[${author}]]</p>
+        </div>
+
+        <th:block th:insert="~{components/photo}" th:with="id=${post.photo}, alt='', eager=true, sizes='(min-width: 768px) 40vw, 100vw', css='aspect-3/2 rounded-box md:aspect-4/5'"></th:block>
+    </header>
+
+    <div class="mt-12 md:mt-16">
+        <th:block th:insert="~{components/sections}"></th:block>
+    </div>
+</article>
+
+<aside th:if="${!related.isEmpty()}" class="mt-20">
+    <h2 class="mb-8 text-3xl">[[#{journal.related}]] [[#{${'categories.' + post.category}}]]</h2>
+
+    <th:block th:insert="~{components/post-list}" th:with="posts=${related}"></th:block>
+</aside>

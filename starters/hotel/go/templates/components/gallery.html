@@ -1,0 +1,13 @@
+{{ $site := .Site }}
+{{ $caption := .Model.Caption }}
+<figure>
+    <div class="flex flex-col gap-4 md:h-[26rem] md:flex-row">
+        {{ range .Model.Images }}
+        {{ template "photo.html" photo $site . $caption "(min-width: 768px) 50vw, 100vw" "aspect-3/2 min-w-0 rounded-box md:aspect-auto md:h-full md:flex-1 md:first:flex-[2]" }}
+        {{ end }}
+    </div>
+
+    {{ with $caption }}
+    <figcaption class="mt-3 text-base text-base-content/70">{{ . }}</figcaption>
+    {{ end }}
+</figure>

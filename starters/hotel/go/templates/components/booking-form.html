@@ -1,0 +1,43 @@
+{{ $site := .Site }}
+{{ $form := .Model }}
+{{ if $form.IsSent }}
+<p role="status" class="alert alert-success text-base">{{ $site.Text "booking.success" }}</p>
+{{ else }}
+<form method="post" action="/{{ $site.Locale }}{{ $site.Path }}#booking" novalidate class="grid gap-5 sm:grid-cols-2">
+    {{ range $form.Fields }}
+    {{ $hasError := index $form.Errors .Name }}
+    <label class="block">
+        <span class="mb-1 block">{{ $site.Text (print "booking." .Name) }}</span>
+
+        <input
+            name="{{ .Name }}"
+            type="{{ .Type }}"
+            value="{{ .Value }}"
+            required
+            {{ with .AutoComplete }}autocomplete="{{ . }}"{{ end }}
+            {{ if eq .Name "guests" }}min="1" max="8"{{ end }}
+            {{ if eq .Name "name" }}maxlength="100"{{ end }}
+            {{ if $hasError }}aria-invalid="true" aria-describedby="{{ .Name }}-error"{{ end }}
+            class="input input-lg w-full text-base {{ if $hasError }}input-error{{ end }}"
+        />
+
+        {{ if $hasError }}
+        <span id="{{ .Name }}-error" class="mt-1 block text-base text-error">{{ $site.Text (print "booking.errors." .Name) }}</span>
+        {{ end }}
+    </label>
+    {{ end }}
+
+    <label class="block sm:col-span-2">
+        <span class="mb-1 block">{{ $site.Text "booking.message" }}</span>
+        <textarea name="message" rows="4" maxlength="2000" class="textarea textarea-lg w-full text-base">{{ $form.Booking.Message }}</textarea>
+    </label>
+
+    <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
+    {{ if $form.HasFailed }}
+    <p role="alert" class="alert alert-error text-base sm:col-span-2">{{ $site.Text "booking.failed" }}</p>
+    {{ end }}
+
+    <button type="submit" class="btn btn-primary btn-lg text-base sm:col-span-2 sm:justify-self-start">{{ $site.Text "booking.send" }}</button>
+</form>
+{{ end }}

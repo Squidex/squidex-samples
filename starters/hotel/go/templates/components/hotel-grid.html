@@ -1,0 +1,18 @@
+{{ $site := .Site }}
+<div class="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+    {{ range .Model }}
+    <article class="group relative" data-testid="hotel" {{ template "edit-token.html" .EditToken }}>
+        <div class="overflow-hidden rounded-box">
+            {{ template "photo.html" photo $site .Photo "" "(min-width: 768px) 33vw, 100vw" "aspect-4/5 transition-transform duration-700 motion-safe:group-hover:scale-103" }}
+        </div>
+
+        <h3 class="mt-4 text-2xl">
+            <a href="/{{ $site.Locale }}/hotels/{{ .Slug }}" class="after:absolute after:inset-0">{{ .Name }}</a>
+        </h3>
+
+        <p class="text-base-content/70">{{ .Place }}</p>
+        <p class="mt-2">{{ .Summary }}</p>
+        <p class="mt-2 text-secondary">{{ $site.Text "from" }} {{ $site.FormatPrice .PriceFrom }} {{ $site.Text "perNight" }}</p>
+    </article>
+    {{ end }}
+</div>

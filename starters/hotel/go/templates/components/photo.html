@@ -1,0 +1,1 @@
+{{ if .ID }}<img src="{{ .URL }}" srcset="{{ .SourceSet }}" sizes="{{ .Sizes }}" alt="{{ .Alt }}" loading="{{ if .IsEager }}eager{{ else }}lazy{{ end }}" class="w-full object-cover {{ .Class }}" />{{ else }}<div class="bg-base-200 {{ .Class }}"></div>{{ end }}

@@ -1,0 +1,6 @@
+{# Pages and posts consist of the same components, which editors can combine in any order. #}
+<div class="grid gap-16 *:min-w-0 md:gap-24">
+    {% for section in sections %}
+        {% include section.template %}
+    {% endfor %}
+</div>

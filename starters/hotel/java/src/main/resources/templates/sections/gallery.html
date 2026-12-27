@@ -1,0 +1,7 @@
+<figure>
+    <div class="flex flex-col gap-4 md:h-[26rem] md:flex-row">
+        <th:block th:each="image : ${section.images}" th:insert="~{components/photo}" th:with="id=${image}, alt=${section.caption}, sizes='(min-width: 768px) 50vw, 100vw', css='aspect-3/2 min-w-0 rounded-box md:aspect-auto md:h-full md:flex-1 md:first:flex-[2]'"></th:block>
+    </div>
+
+    <figcaption th:if="${section.caption != null}" class="mt-3 text-base text-base-content/70">[[${section.caption}]]</figcaption>
+</figure>

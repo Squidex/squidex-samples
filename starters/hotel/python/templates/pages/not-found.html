@@ -1,0 +1,7 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1 class="text-4xl md:text-5xl">{{ texts.notFound.title }}</h1>
+<p class="mt-4 text-xl">{{ texts.notFound.text }}</p>
+<a href="/{{ site.locale }}" class="btn btn-primary mt-8 text-base">{{ texts.notFound.link }}</a>
+{% endblock %}

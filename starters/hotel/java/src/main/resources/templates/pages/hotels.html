@@ -1,0 +1,27 @@
+<h1 class="text-4xl md:text-5xl">[[${title}]]</h1>
+<p class="mt-4 text-xl">[[${description}]]</p>
+
+<form method="get" class="my-10 flex flex-wrap items-end gap-4">
+    <label>
+        <span class="mb-1 block">[[#{hotels.amenity}]]</span>
+        <select name="amenity" class="select w-52 text-base">
+            <option value="">[[#{hotels.any}]]</option>
+            <option th:each="key : ${amenities}" th:value="${key}" th:selected="${key == amenity}">[[#{${'amenities.' + key}}]]</option>
+        </select>
+    </label>
+
+    <label>
+        <span class="mb-1 block">[[#{hotels.maxPrice}]]</span>
+        <select name="maxPrice" class="select w-40 text-base">
+            <option value="">[[#{hotels.any}]]</option>
+            <option th:each="price : ${prices}" th:value="${price}" th:selected="${price == maxPrice}">[[#{hotels.upTo}]] [[${site.formatPrice(price)}]]</option>
+        </select>
+    </label>
+
+    <button type="submit" class="btn btn-primary text-base">[[#{hotels.apply}]]</button>
+
+    <a th:if="${amenity != null or maxPrice != null}" th:href="|/${site.locale}/hotels|" class="link py-2">[[#{hotels.reset}]]</a>
+</form>
+
+<th:block th:if="${!hotels.isEmpty()}" th:insert="~{components/hotel-grid}"></th:block>
+<p th:if="${hotels.isEmpty()}" class="text-xl">[[#{hotels.empty}]]</p>

@@ -5,14 +5,15 @@ SDKs, CLI, starters, custom editors and samples for the Squidex Headless CMS. Th
 ## Structure
 
 - `cli/` — the `sq` command line tool. See `cli/CLAUDE.md`.
-- `sdks/` — all SDKs. See `sdks/README.md` for generation, versions and releases.
+- `sdks/` — all SDKs. See `sdks/README.md` for generation, versions and releases and `sdks/CLAUDE.md` for the checklist for new SDKs.
   - `dotnet/`, `typescript/`, `php/`, `java/`, `python/`, `go/` — the SDKs. Each has its own version and is copied to a read-only mirror repository with each release.
   - `__generator/` — generates the OpenAPI documents and the .NET SDK from a running server.
   - `__scripts/` — TypeScript scripts for generation, versions, releases and mirrors. See `sdks/__scripts/CLAUDE.md`.
   - `__spec/` — the public OpenAPI document and `sdks.json`, which the Squidex frontend loads from the mirror `sdk-specs`. Do not change the structure of this file.
 - `starters/` — complete projects that can be used as a starting point. Each starter has one folder per framework.
-  - `compose/` exists only for React and `editor/` only for Angular. Do not add versions for other frameworks.
+  - `compose/` exists only for React and `editor/` only for Angular, React and Vue. Do not add versions for other frameworks.
   - All Node projects use ESLint and Prettier (`npm run lint`, `npm run format`), all C# projects use CSharpier (`dotnet csharpier format .`).
+  - Go projects use `gofmt`, Java projects Spotless (`./mvnw spotless:apply`), PHP projects Pint (`vendor/bin/pint`) and Python projects Ruff (`ruff format .`, `ruff check .`).
   - All versions of a starter have the same look and pass the same tests in `_tests/`. The underscore shows that the folder is not a starter.
 - `samples/` — small, independent samples with their own dependencies.
 - `old/` — old samples that are not maintained anymore. Do not change or extend them.

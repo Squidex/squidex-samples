@@ -1,0 +1,20 @@
+{{ $site := .Site }}
+<div class="border-b border-base-300">
+    {{ range .Model }}
+    <article class="group relative grid gap-5 border-t border-base-300 py-8 sm:grid-cols-[14rem_1fr] sm:gap-8" data-testid="post" {{ template "edit-token.html" .EditToken }}>
+        <div class="overflow-hidden rounded-box">
+            {{ template "photo.html" photo $site .Cover "" "(min-width: 640px) 14rem, 100vw" "aspect-3/2 transition-transform duration-700 motion-safe:group-hover:scale-103" }}
+        </div>
+
+        <div>
+            {{ template "post-meta.html" view $site . }}
+
+            <h3 class="mt-1 text-2xl">
+                <a href="/{{ $site.Locale }}/journal/{{ .Slug }}" class="after:absolute after:inset-0">{{ .Title }}</a>
+            </h3>
+
+            <p class="mt-2 max-w-[55ch]">{{ .Summary }}</p>
+        </div>
+    </article>
+    {{ end }}
+</div>

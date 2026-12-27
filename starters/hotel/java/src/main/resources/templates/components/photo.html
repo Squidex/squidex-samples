@@ -1,0 +1,2 @@
+<img th:if="${id != null}" th:src="${site.imageUrl(id, 'width=800&amp;mode=Max')}" th:srcset="${site.imageSet(id)}" th:sizes="${sizes}" th:alt="${alt}" th:loading="${eager == true ? 'eager' : 'lazy'}" class="w-full object-cover" th:classappend="${css}" />
+<div th:unless="${id != null}" class="bg-base-200" th:classappend="${css}"></div>

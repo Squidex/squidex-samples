@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div {% if page.edit_token %}squidex-token="{{ page.edit_token }}"{% endif %}>
+    {% if site.path %}
+        <h1 class="mb-10 text-4xl md:text-5xl">{{ page.title }}</h1>
+    {% endif %}
+
+    {% include "components/sections.html" with sections=page.sections %}
+</div>
+{% endblock %}

@@ -1,0 +1,4 @@
+<p class="text-base text-base-content/70">
+    <span class="text-secondary">{{ texts.categories|get:post.category }}</span>,
+    <time datetime="{{ post.published|date:"c" }}">{{ post.published|long_date }}</time>
+</p>

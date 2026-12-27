@@ -1,0 +1,10 @@
+{{ $site := .Site }}
+<div class="grid gap-8 *:min-w-0">
+    {{ range parts $site .Model }}
+    {{ if .Hotel }}
+    {{ template "hotel-teaser.html" view $site .Hotel }}
+    {{ else }}
+    <div class="prose prose-lg max-w-[65ch] prose-headings:font-normal *:first:mt-0 *:last:mb-0">{{ .HTML }}</div>
+    {{ end }}
+    {{ end }}
+</div>

@@ -1,0 +1,6 @@
+<div class="grid gap-8 *:min-w-0">
+    <th:block th:each="part : ${parts}">
+        <th:block th:if="${part.hotel != null}" th:insert="~{components/hotel-teaser}" th:with="hotel=${part.hotel}"></th:block>
+        <div th:if="${part.hotel == null}" class="prose prose-lg max-w-[65ch] prose-headings:font-normal *:first:mt-0 *:last:mb-0">[(${part.html})]</div>
+    </th:block>
+</div>

@@ -1,0 +1,24 @@
+<section class="bg-neutral pt-[30px] pb-[84px] text-neutral-content lg:pt-0">
+    <div class="container-page">
+        <div class="absolute -top-[124px] -right-[105px] hidden h-[59px] w-[15px] bg-secondary xl:block"></div>
+
+        {{ template "heading.html" heading "My Experience" "mb-5 pt-[130px]! before:top-[30px]" (link "View my LinkedIn Profile" .Basics.LinkedInLink "social-linkedin") }}
+
+        {{ template "timeline.html" .ExperienceTimeline }}
+
+        {{ $email := "" }}{{ with .Basics.EmailAddress }}{{ $email = print "mailto:" . }}{{ end }}
+        {{ template "heading.html" heading "My Skills" "mt-[30px] mb-5" (link "Want to test? Let me know!" $email "") }}
+
+        <ul class="mt-[38px] flex flex-wrap justify-center gap-2.5 md:justify-start">
+            {{ range .Skills }}
+            <li class="scroll-rise bg-neutral-light px-[17px] py-[15px] font-title text-[17px] transition-colors duration-300 hover:bg-[#19497f] md:px-[22px] md:py-[17px]">
+                {{ .Name }} <span class="ml-[5px] text-sm text-neutral-muted">- {{ .Experience }}</span>
+            </li>
+            {{ end }}
+        </ul>
+
+        {{ template "heading.html" heading "My Education" "mt-[30px] mb-5" (link "" "" "") }}
+
+        {{ template "timeline.html" .EducationTimeline }}
+    </div>
+</section>

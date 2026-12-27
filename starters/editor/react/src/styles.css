@@ -1,0 +1,51 @@
+:root {
+    --accent: #3389ff;
+    --border: #dee2e6;
+    --muted: #6c757d;
+    --surface: #fff;
+    --text: #373a3c;
+}
+
+/* The editor SDK sets this attribute to the theme of Squidex. */
+[data-bs-theme='dark'] {
+    --border: #44474f;
+    --muted: #a1a5ae;
+    --surface: #23262d;
+    --text: #e4e6ea;
+}
+
+body {
+    color: var(--text);
+    font:
+        14px/1.5 system-ui,
+        sans-serif;
+}
+
+#app {
+    padding: 2px;
+}
+
+input {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    box-sizing: border-box;
+    color: inherit;
+    font: inherit;
+    padding: 0.5rem 0.75rem;
+    width: 100%;
+}
+
+input:focus {
+    border-color: var(--accent);
+    outline: 1px solid var(--accent);
+}
+
+input:disabled {
+    opacity: 0.6;
+}
+
+p {
+    color: var(--muted);
+    margin: 0.25rem 0 0;
+}

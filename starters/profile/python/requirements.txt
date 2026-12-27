@@ -1,0 +1,5 @@
+django~=6.1
+gunicorn~=27.0
+python-dotenv~=1.2
+squidex~=1.1
+whitenoise~=6.12

@@ -63,4 +63,5 @@
 #*.RTF   diff=astextplain
 
 *.sh  text eol=lf
+mvnw  text eol=lf
 *.yml text eol=lf

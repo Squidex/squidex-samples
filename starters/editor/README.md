@@ -7,5 +7,7 @@ A minimal [custom editor](https://docs.squidex.io/02-documentation/developer-gui
 | Folder               | Content |
 | -------------------- | ------- |
 | [`angular`](angular) | Angular |
+| [`react`](react)     | React   |
+| [`vue`](vue)         | Vue     |
 
 More editors, for example for Markdown, colors and countries, are in the folder [editors](../../editors).

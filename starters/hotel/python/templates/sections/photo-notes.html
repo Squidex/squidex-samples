@@ -1,0 +1,42 @@
+<section data-testid="photo-notes">
+    {% if section.title %}
+        <h2 class="mb-8 text-3xl">{{ section.title }}</h2>
+    {% endif %}
+
+    <div class="grid items-start gap-8 md:grid-cols-[2fr_1fr] md:gap-10">
+        <div class="relative">
+            {% photo id=section.image alt=section.title sizes="(min-width: 768px) 66vw, 100vw" css="rounded-box" %}
+
+            {% for note in section.notes %}
+                <a
+                    href="#{{ section.anchor }}-{{ forloop.counter }}"
+                    aria-label="{{ note.title }}"
+                    style="left: {{ note.x|unlocalize }}%; top: {{ note.y|unlocalize }}%"
+                    class="absolute grid size-9 -translate-1/2 place-items-center rounded-full bg-base-100 font-semibold text-base-content shadow-md outline-offset-2 transition-transform motion-safe:hover:scale-110"
+                >
+                    {{ forloop.counter }}
+                </a>
+            {% endfor %}
+        </div>
+
+        <ol>
+            {% for note in section.notes %}
+                <li id="{{ section.anchor }}-{{ forloop.counter }}" class="grid scroll-mt-8 grid-cols-[1.5rem_1fr] gap-x-3 border-t border-base-300 px-3 py-4 last:border-b target:bg-base-200">
+                    <span class="font-semibold text-secondary">{{ forloop.counter }}</span>
+
+                    <div>
+                        <h3 class="text-xl">{{ note.title }}</h3>
+
+                        {% if note.text %}
+                            <p class="mt-1">{{ note.text }}</p>
+                        {% endif %}
+
+                        {% if note.hotel %}
+                            <a href="/{{ site.locale }}/hotels/{{ note.hotel.slug }}" class="link mt-1 inline-block">{{ note.hotel.name }}</a>
+                        {% endif %}
+                    </div>
+                </li>
+            {% endfor %}
+        </ol>
+    </div>
+</section>

@@ -1,0 +1,79 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div {% if hotel.edit_token %}squidex-token="{{ hotel.edit_token }}"{% endif %}>
+    {% photo id=image alt=hotel.name eager=True sizes="(min-width: 1152px) 1088px, 100vw" css="aspect-3/2 rounded-box md:aspect-5/2" %}
+
+    <div class="mt-10 grid gap-12 md:grid-cols-[1fr_18rem] md:gap-16">
+        <div class="min-w-0">
+            <h1 class="text-4xl md:text-5xl">{{ hotel.name }}</h1>
+            <p class="mt-2 text-xl text-base-content/70">{{ hotel.place }}</p>
+
+            <div class="mt-8">
+                {% include "components/text.html" with parts=parts %}
+            </div>
+
+            <h2 class="mt-14 mb-4 text-3xl">{{ texts.hotels.rooms }}</h2>
+
+            <div class="overflow-x-auto">
+                <table class="table text-base max-sm:[&_:is(td,th)]:px-2">
+                    <thead class="text-base">
+                        <tr>
+                            <th class="pl-0">{{ texts.hotels.room }}</th>
+                            <th class="max-sm:hidden">{{ texts.hotels.size }}</th>
+                            <th>{{ texts.hotels.guests }}</th>
+                            <th class="pr-0 text-right">{{ texts.hotels.price }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for room in hotel.rooms %}
+                            <tr>
+                                <th class="pl-0">{{ room.name }}</th>
+                                <td class="max-sm:hidden">{{ room.size|floatformat }} m²</td>
+                                <td>{{ room.guests }}</td>
+                                <td class="pr-0 text-right tabular-nums">{{ room.price|price }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <aside class="grid content-start gap-6 md:pt-2">
+            <p class="font-display text-2xl text-secondary">
+                {{ texts.from }} {{ hotel.price_from|price }} <span class="font-sans text-base">{{ texts.perNight }}</span>
+            </p>
+
+            <a href="#booking" class="btn btn-primary btn-lg text-base">{{ texts.hotels.request }}</a>
+
+            <div>
+                <h2 class="mb-2 text-xl">{{ texts.hotels.amenities }}</h2>
+                <ul>
+                    {% for amenity in hotel.amenities %}
+                        <li class="border-t border-base-300 py-2">{{ texts.amenities|get:amenity }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            {% if hotel.location %}
+                <a href="https://www.openstreetmap.org/?mlat={{ hotel.location.latitude|unlocalize }}&mlon={{ hotel.location.longitude|unlocalize }}&zoom=14" class="link">{{ texts.hotels.map }}</a>
+            {% endif %}
+        </aside>
+    </div>
+
+    {% if hotel.other_photos %}
+        <div class="mt-16 grid gap-4 sm:grid-cols-2">
+            {% for photo in hotel.other_photos %}
+                {% photo id=photo alt=hotel.name sizes="(min-width: 640px) 50vw, 100vw" css="aspect-3/2 rounded-box" %}
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <section id="booking" class="mt-16 max-w-3xl scroll-mt-8">
+        <h2 class="text-3xl">{{ texts.booking.title }}</h2>
+        <p class="mt-2 mb-8">{{ texts.booking.intro }}</p>
+
+        {% include "components/booking-form.html" %}
+    </section>
+</div>
+{% endblock %}

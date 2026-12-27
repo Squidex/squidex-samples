@@ -1,0 +1,9 @@
+{{ define "content" }}
+<div {{ template "edit-token.html" .Model.EditToken }}>
+    {{ if .Site.Path }}
+    <h1 class="mb-10 text-4xl md:text-5xl">{{ .Model.Title }}</h1>
+    {{ end }}
+
+    {{ template "sections.html" view .Site .Model.Sections }}
+</div>
+{{ end }}

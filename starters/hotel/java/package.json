@@ -1,0 +1,24 @@
+{
+  "name": "squidex-quiet-hours-java",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tailwindcss -i styles/site.css -o src/main/resources/static/css/site.css --watch",
+    "build": "tailwindcss -i styles/site.css -o src/main/resources/static/css/site.css --minify",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/typography": "^0.5.20",
+    "daisyui": "^5.8.3",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5"
+  }
+}

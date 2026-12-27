@@ -1,0 +1,25 @@
+<h1 class="text-4xl md:text-5xl">[[${title}]]</h1>
+<p class="mt-4 text-xl">[[${description}]]</p>
+
+<div class="my-10 flex flex-wrap items-center justify-between gap-6">
+    <nav class="flex flex-wrap gap-2">
+        <a th:each="link : ${categoryLinks}" th:href="${link.url}" th:aria-current="${link.isActive ? 'page' : null}" class="btn text-base" th:classappend="${link.isActive ? 'btn-primary' : 'btn-ghost'}">[[${link.label}]]</a>
+    </nav>
+
+    <form method="get" role="search" class="join">
+        <input th:if="${category != null}" type="hidden" name="category" th:value="${category}" />
+
+        <input type="search" name="search" th:value="${search}" th:aria-label="#{journal.search}" th:placeholder="#{journal.search}" class="input join-item w-56 text-base" />
+        <button type="submit" class="btn join-item text-base">[[#{journal.searchButton}]]</button>
+    </form>
+</div>
+
+<th:block th:if="${!posts.isEmpty()}" th:insert="~{components/post-list}"></th:block>
+<p th:if="${posts.isEmpty()}" class="text-xl">[[#{journal.empty}]]</p>
+
+<div class="mt-8 flex flex-wrap gap-6">
+    <a th:if="${newerUrl != null}" th:href="${newerUrl}" rel="prev" class="link">[[#{journal.newer}]]</a>
+    <a th:if="${olderUrl != null}" th:href="${olderUrl}" rel="next" class="link">[[#{journal.older}]]</a>
+
+    <a th:href="|/${site.locale}/journal/rss.xml|" class="link ml-auto">[[#{journal.feed}]]</a>
+</div>

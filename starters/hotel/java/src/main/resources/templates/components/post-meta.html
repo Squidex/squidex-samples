@@ -1,0 +1,4 @@
+<p class="text-base text-base-content/70">
+    <span class="text-secondary">[[#{${'categories.' + post.category}}]]</span>,
+    <time th:datetime="${post.published}">[[${site.formatDate(post.published)}]]</time>
+</p>

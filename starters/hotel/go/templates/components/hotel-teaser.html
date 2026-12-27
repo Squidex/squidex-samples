@@ -1,0 +1,15 @@
+{{ $site := .Site }}
+{{ with .Model }}
+<article class="group relative grid max-w-[40rem] grid-cols-[7rem_1fr] items-center gap-5 rounded-box bg-base-200 pr-5 sm:grid-cols-[11rem_1fr] sm:gap-7" data-testid="hotel" {{ template "edit-token.html" .EditToken }}>
+    {{ template "photo.html" photo $site .Photo "" "11rem" "h-full min-h-36 rounded-l-box" }}
+
+    <div class="py-5">
+        <h3 class="text-2xl">
+            <a href="/{{ $site.Locale }}/hotels/{{ .Slug }}" class="after:absolute after:inset-0 group-hover:underline">{{ .Name }}</a>
+        </h3>
+
+        <p class="text-base-content/70">{{ .Place }}</p>
+        <p class="mt-2 text-secondary">{{ $site.Text "from" }} {{ $site.FormatPrice .PriceFrom }} {{ $site.Text "perNight" }}</p>
+    </div>
+</article>
+{{ end }}
