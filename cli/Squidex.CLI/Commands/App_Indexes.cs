@@ -98,14 +98,14 @@ public sealed partial class App
             log.Completed("Index creation scheduled. Will be created in the background.");
         }
 
-        [Command("drop", Description = "Create a new index.")]
+        [Command("drop", Description = "Drop an index.")]
         public async Task Drop(DropArguments arguments)
         {
             var session = configuration.StartSession(arguments.App);
 
             await session.Client.Schemas.DeleteIndexAsync(arguments.Schema, arguments.Index);
 
-            log.Completed("Index creation scheduled. Will be created in the background.");
+            log.Completed("Index deletion scheduled. Will be dropped in the background.");
         }
 
         public sealed class ListArguments : AppArguments
