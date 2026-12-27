@@ -1,3 +1,4 @@
+import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { execute, executeNpm } from './process.ts';
@@ -46,5 +47,22 @@ function generate(name: keyof typeof GENERATORS) {
   args.push('-o', `/local/${output}`);
   args.push('--template-dir', `/local/${name}/templates`);
 
+  const folder = join(SDKS_FOLDER, output);
+  const filesBefore = getGeneratedFiles(folder);
+
   execute('docker', args, SDKS_FOLDER);
+
+  // The generator does not delete the files of types that have been removed from the API.
+  const files = new Set(getGeneratedFiles(folder));
+
+  for (const file of filesBefore.filter((x) => !files.has(x))) {
+    console.log(`Remove ${name}/${file}`);
+    rmSync(join(folder, file), { force: true });
+  }
+}
+
+function getGeneratedFiles(folder: string) {
+  const file = join(folder, '.openapi-generator/FILES');
+
+  return existsSync(file) ? readFileSync(file, 'utf8').split(/\r?\n/).filter(Boolean) : [];
 }

@@ -19,8 +19,8 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import com.squidex.api.types.ActionTypeEnum;
 import com.squidex.api.types.RuleActionDto;
+import com.squidex.api.types.SignalRActionType;
 import java.io.IOException;
 import java.util.Arrays;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -50,8 +50,10 @@ import com.squidex.api.core.JSON;
 
 /**
  * SignalRRuleActionDto
+ * @deprecated
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@Deprecated
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class SignalRRuleActionDto extends RuleActionDto {
   public static final String SERIALIZED_NAME_CONNECTION_STRING = "connectionString";
   @SerializedName(SERIALIZED_NAME_CONNECTION_STRING)
@@ -61,7 +63,7 @@ public class SignalRRuleActionDto extends RuleActionDto {
   private String hubName;
   public static final String SERIALIZED_NAME_ACTION = "action";
   @SerializedName(SERIALIZED_NAME_ACTION)
-  private ActionTypeEnum action;
+  private SignalRActionType action;
   public static final String SERIALIZED_NAME_METHOD_NAME = "methodName";
   @SerializedName(SERIALIZED_NAME_METHOD_NAME)
   private String methodName;
@@ -79,7 +81,7 @@ public class SignalRRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The connection string to the Azure SignalR.
+   * Get connectionString
    * @return connectionString
    */
   @javax.annotation.Nonnull
@@ -96,7 +98,7 @@ public class SignalRRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The name of the hub.
+   * Get hubName
    * @return hubName
    */
   @javax.annotation.Nonnull
@@ -107,7 +109,7 @@ public class SignalRRuleActionDto extends RuleActionDto {
   public void setHubName(String hubName) {
     this.hubName = hubName;
   }
-  public SignalRRuleActionDto action(ActionTypeEnum action) {
+  public SignalRRuleActionDto action(SignalRActionType action) {
     this.action = action;
     return this;
   }
@@ -117,11 +119,11 @@ public class SignalRRuleActionDto extends RuleActionDto {
    * @return action
    */
   @javax.annotation.Nonnull
-  public ActionTypeEnum getAction() {
+  public SignalRActionType getAction() {
     return action;
   }
 
-  public void setAction(ActionTypeEnum action) {
+  public void setAction(SignalRActionType action) {
     this.action = action;
   }
   public SignalRRuleActionDto methodName(String methodName) {
@@ -130,7 +132,7 @@ public class SignalRRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * Set the Name of the hub method received by the customer.
+   * Get methodName
    * @return methodName
    */
   @javax.annotation.Nullable
@@ -147,7 +149,7 @@ public class SignalRRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * Define target users or groups by id or name. One item per line. Not needed for Broadcast action.
+   * Get target
    * @return target
    */
   @javax.annotation.Nullable
@@ -164,7 +166,7 @@ public class SignalRRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * Leave it empty to use the full event as body.
+   * Get payload
    * @return payload
    */
   @javax.annotation.Nullable

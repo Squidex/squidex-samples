@@ -49,8 +49,10 @@ import com.squidex.api.core.JSON;
 
 /**
  * AlgoliaRuleActionDto
+ * @deprecated
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@Deprecated
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class AlgoliaRuleActionDto extends RuleActionDto {
   public static final String SERIALIZED_NAME_APP_ID = "appId";
   @SerializedName(SERIALIZED_NAME_APP_ID)
@@ -75,7 +77,7 @@ public class AlgoliaRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The application ID.
+   * Get appId
    * @return appId
    */
   @javax.annotation.Nonnull
@@ -92,7 +94,7 @@ public class AlgoliaRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The API key to grant access to Squidex.
+   * Get apiKey
    * @return apiKey
    */
   @javax.annotation.Nonnull
@@ -109,7 +111,7 @@ public class AlgoliaRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The name of the index.
+   * Get indexName
    * @return indexName
    */
   @javax.annotation.Nonnull
@@ -126,7 +128,7 @@ public class AlgoliaRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The optional custom document.
+   * Get document
    * @return document
    */
   @javax.annotation.Nullable
@@ -143,7 +145,7 @@ public class AlgoliaRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The condition when to delete the entry.
+   * Get delete
    * @return delete
    */
   @javax.annotation.Nullable

@@ -49,7 +49,7 @@ import com.squidex.api.core.JSON;
 /**
  * AssignContributorDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class AssignContributorDto {
   public static final String SERIALIZED_NAME_CONTRIBUTOR_ID = "contributorId";
   @SerializedName(SERIALIZED_NAME_CONTRIBUTOR_ID)

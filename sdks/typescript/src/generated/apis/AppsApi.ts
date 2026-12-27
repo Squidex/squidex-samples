@@ -13,12 +13,15 @@
 
 import * as runtime from '../runtime';
 import type {
+  AddAppPartitionDto,
   AddLanguageDto,
   AddRoleDto,
   AddWorkflowDto,
   AppDto,
   AppLanguagesDto,
+  AppPartitionsDto,
   AppSettingsDto,
+  AppsDto,
   AssetScriptsDto,
   AssignContributorDto,
   ClientsDto,
@@ -28,6 +31,7 @@ import type {
   RolesDto,
   TransferToTeamDto,
   UpdateAppDto,
+  UpdateAppPartitionDto,
   UpdateAppSettingsDto,
   UpdateAssetScriptsDto,
   UpdateClientDto,
@@ -37,12 +41,15 @@ import type {
   WorkflowsDto,
 } from '../models/index';
 import {
+    AddAppPartitionDtoToJSON,
     AddLanguageDtoToJSON,
     AddRoleDtoToJSON,
     AddWorkflowDtoToJSON,
     AppDtoFromJSON,
     AppLanguagesDtoFromJSON,
+    AppPartitionsDtoFromJSON,
     AppSettingsDtoFromJSON,
+    AppsDtoFromJSON,
     AssetScriptsDtoFromJSON,
     AssignContributorDtoToJSON,
     ClientsDtoFromJSON,
@@ -52,6 +59,7 @@ import {
     RolesDtoFromJSON,
     TransferToTeamDtoToJSON,
     UpdateAppDtoToJSON,
+    UpdateAppPartitionDtoToJSON,
     UpdateAppSettingsDtoToJSON,
     UpdateAssetScriptsDtoToJSON,
     UpdateClientDtoToJSON,
@@ -78,6 +86,10 @@ export interface AppClientsPutClientRequestRaw {
     updateClientDto: UpdateClientDto;
 }
 
+export interface AppClientsPutClientSecretRequestRaw {
+    id: string;
+}
+
 export interface AppContributorsDeleteContributorRequestRaw {
     id: string;
 }
@@ -97,6 +109,19 @@ export interface AppLanguagesPostLanguageRequestRaw {
 export interface AppLanguagesPutLanguageRequestRaw {
     language: string;
     updateLanguageDto: UpdateLanguageDto;
+}
+
+export interface AppPartitionsDeletePartitionRequestRaw {
+    partition: string;
+}
+
+export interface AppPartitionsPostPartitionRequestRaw {
+    addAppPartitionDto: AddAppPartitionDto;
+}
+
+export interface AppPartitionsPutPartitionRequestRaw {
+    partition: string;
+    updateAppPartitionDto: UpdateAppPartitionDto;
 }
 
 export interface AppRolesDeleteRoleRequestRaw {
@@ -135,6 +160,18 @@ export interface AppsDeleteAppRequest {
 
 export interface AppsDeleteAppRequestRaw {
     permanent?: boolean;
+}
+
+export interface AppsGetAppsV2Request {
+    query?: string | null;
+    skip?: number;
+    take?: number;
+}
+
+export interface AppsGetAppsV2RequestRaw {
+    query?: string | null;
+    skip?: number;
+    take?: number;
 }
 
 export interface AppsGetTeamAppsRequestRaw {
@@ -264,6 +301,22 @@ export interface AppsApiInterface {
      * Updates an app client.
      */
     putClient(id: string, updateClientDto: UpdateClientDto, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ClientsDto>;
+
+    /**
+     * The client ID stays the same, but applications that use the old secret cannot request new access tokens anymore.
+     * @summary Regenerates the secret of an app client.
+     * @param {string} id The ID of the client that must be updated.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AppsApiInterface
+     */
+    putClientSecretRaw(id: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ClientsDto>>;
+
+    /**
+     * The client ID stays the same, but applications that use the old secret cannot request new access tokens anymore.
+     * Regenerates the secret of an app client.
+     */
+    putClientSecret(id: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ClientsDto>;
 
     /**
      * 
@@ -396,6 +449,66 @@ export interface AppsApiInterface {
      * Updates an app language.
      */
     putLanguage(language: string, updateLanguageDto: UpdateLanguageDto, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppLanguagesDto>;
+
+    /**
+     * 
+     * @summary Delete a custom partition from the app.
+     * @param {string} partition The key of the partition.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AppsApiInterface
+     */
+    deletePartitionRaw(partition: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppPartitionsDto>>;
+
+    /**
+     * Delete a custom partition from the app.
+     */
+    deletePartition(partition: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppPartitionsDto>;
+
+    /**
+     * 
+     * @summary Get the custom partitions of the app.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AppsApiInterface
+     */
+    getPartitionsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppPartitionsDto>>;
+
+    /**
+     * Get the custom partitions of the app.
+     */
+    getPartitions(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppPartitionsDto>;
+
+    /**
+     * 
+     * @summary Add a custom partition to the app.
+     * @param {AddAppPartitionDto} addAppPartitionDto The partition to add.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AppsApiInterface
+     */
+    postPartitionRaw(addAppPartitionDto: AddAppPartitionDto, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppPartitionsDto>>;
+
+    /**
+     * Add a custom partition to the app.
+     */
+    postPartition(addAppPartitionDto: AddAppPartitionDto, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppPartitionsDto>;
+
+    /**
+     * 
+     * @summary Update a custom partition of the app.
+     * @param {string} partition The key of the partition.
+     * @param {UpdateAppPartitionDto} updateAppPartitionDto The partition to update.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AppsApiInterface
+     */
+    putPartitionRaw(partition: string, updateAppPartitionDto: UpdateAppPartitionDto, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppPartitionsDto>>;
+
+    /**
+     * Update a custom partition of the app.
+     */
+    putPartition(partition: string, updateAppPartitionDto: UpdateAppPartitionDto, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppPartitionsDto>;
 
     /**
      * 
@@ -617,6 +730,24 @@ export interface AppsApiInterface {
      * Get your apps.
      */
     getApps(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppDto>>;
+
+    /**
+     * You can only retrieve the list of apps when you are authenticated as a user (OpenID implicit flow). You will retrieve all apps, where you are assigned as a contributor. Administrators retrieve all apps, paged and filtered by the query.
+     * @summary Get your apps.
+     * @param {string} [query] Optional query to search by app name. Only used for administrators.
+     * @param {number} [skip] The number of apps to skip. Only used for administrators.
+     * @param {number} [take] The number of apps to return. Only used for administrators.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AppsApiInterface
+     */
+    getAppsV2Raw(requestParameters?: AppsGetAppsV2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppsDto>>;
+
+    /**
+     * You can only retrieve the list of apps when you are authenticated as a user (OpenID implicit flow). You will retrieve all apps, where you are assigned as a contributor. Administrators retrieve all apps, paged and filtered by the query.
+     * Get your apps.
+     */
+    getAppsV2(requestParameters?: AppsGetAppsV2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppsDto>;
 
     /**
      * You can only retrieve the list of apps when you are authenticated as a user (OpenID implicit flow). You will retrieve all apps, where you are assigned as a contributor.
@@ -924,6 +1055,43 @@ export class AppsApi extends runtime.BaseAPI implements AppsApiInterface {
     }
 
     /**
+     * The client ID stays the same, but applications that use the old secret cannot request new access tokens anymore.
+     * Regenerates the secret of an app client.
+     */
+    async putClientSecretRaw(id: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ClientsDto>> {
+        const _id = id;
+
+        if (_id == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling ().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/api/apps/$app$/clients/{id}/secret`.replace(`{${"id"}}`, encodeURIComponent(String(_id))),
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ClientsDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * The client ID stays the same, but applications that use the old secret cannot request new access tokens anymore.
+     * Regenerates the secret of an app client.
+     */
+    async putClientSecret(id: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ClientsDto> {
+        const response = await this.putClientSecretRaw(id, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Remove contributor.
      */
     async deleteContributorRaw(id: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContributorsDto>> {
@@ -1220,6 +1388,152 @@ export class AppsApi extends runtime.BaseAPI implements AppsApiInterface {
      */
     async putLanguage(language: string, updateLanguageDto: UpdateLanguageDto, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppLanguagesDto> {
         const response = await this.putLanguageRaw(language, updateLanguageDto, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Delete a custom partition from the app.
+     */
+    async deletePartitionRaw(partition: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppPartitionsDto>> {
+        const _partition = partition;
+
+        if (_partition == null) {
+            throw new runtime.RequiredError(
+                'partition',
+                'Required parameter "partition" was null or undefined when calling ().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/api/apps/$app$/partitions/{partition}`.replace(`{${"partition"}}`, encodeURIComponent(String(_partition))),
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AppPartitionsDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * Delete a custom partition from the app.
+     */
+    async deletePartition(partition: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppPartitionsDto> {
+        const response = await this.deletePartitionRaw(partition, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Get the custom partitions of the app.
+     */
+    async getPartitionsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppPartitionsDto>> {
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/api/apps/$app$/partitions`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AppPartitionsDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * Get the custom partitions of the app.
+     */
+    async getPartitions(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppPartitionsDto> {
+        const response = await this.getPartitionsRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Add a custom partition to the app.
+     */
+    async postPartitionRaw(addAppPartitionDto: AddAppPartitionDto, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppPartitionsDto>> {
+        const _addAppPartitionDto = addAppPartitionDto;
+
+        if (_addAppPartitionDto == null) {
+            throw new runtime.RequiredError(
+                'addAppPartitionDto',
+                'Required parameter "addAppPartitionDto" was null or undefined when calling ().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        const response = await this.request({
+            path: `/api/apps/$app$/partitions`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: AddAppPartitionDtoToJSON(_addAppPartitionDto),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AppPartitionsDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * Add a custom partition to the app.
+     */
+    async postPartition(addAppPartitionDto: AddAppPartitionDto, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppPartitionsDto> {
+        const response = await this.postPartitionRaw(addAppPartitionDto, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Update a custom partition of the app.
+     */
+    async putPartitionRaw(partition: string, updateAppPartitionDto: UpdateAppPartitionDto, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppPartitionsDto>> {
+        const _partition = partition;
+        const _updateAppPartitionDto = updateAppPartitionDto;
+
+        if (_partition == null) {
+            throw new runtime.RequiredError(
+                'partition',
+                'Required parameter "partition" was null or undefined when calling ().'
+            );
+        }
+
+        if (_updateAppPartitionDto == null) {
+            throw new runtime.RequiredError(
+                'updateAppPartitionDto',
+                'Required parameter "updateAppPartitionDto" was null or undefined when calling ().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        const response = await this.request({
+            path: `/api/apps/$app$/partitions/{partition}`.replace(`{${"partition"}}`, encodeURIComponent(String(_partition))),
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: UpdateAppPartitionDtoToJSON(_updateAppPartitionDto),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AppPartitionsDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * Update a custom partition of the app.
+     */
+    async putPartition(partition: string, updateAppPartitionDto: UpdateAppPartitionDto, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppPartitionsDto> {
+        const response = await this.putPartitionRaw(partition, updateAppPartitionDto, initOverrides);
         return await response.value();
     }
 
@@ -1718,6 +2032,50 @@ export class AppsApi extends runtime.BaseAPI implements AppsApiInterface {
      */
     async getApps(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppDto>> {
         const response = await this.getAppsRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * You can only retrieve the list of apps when you are authenticated as a user (OpenID implicit flow). You will retrieve all apps, where you are assigned as a contributor. Administrators retrieve all apps, paged and filtered by the query.
+     * Get your apps.
+     */
+    async getAppsV2Raw(requestParameters: AppsGetAppsV2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppsDto>> {
+        const _query = requestParameters?.['query'];
+        const _skip = requestParameters?.['skip'];
+        const _take = requestParameters?.['take'];
+
+        const queryParameters: any = {};
+
+        if (_query != null) {
+            queryParameters['query'] = _query;
+        }
+
+        if (_skip != null) {
+            queryParameters['skip'] = _skip;
+        }
+
+        if (_take != null) {
+            queryParameters['take'] = _take;
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/api/v2/apps`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AppsDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * You can only retrieve the list of apps when you are authenticated as a user (OpenID implicit flow). You will retrieve all apps, where you are assigned as a contributor. Administrators retrieve all apps, paged and filtered by the query.
+     * Get your apps.
+     */
+    async getAppsV2(requestParameters: AppsGetAppsV2Request = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppsDto> {
+        const response = await this.getAppsV2Raw(requestParameters, initOverrides);
         return await response.value();
     }
 

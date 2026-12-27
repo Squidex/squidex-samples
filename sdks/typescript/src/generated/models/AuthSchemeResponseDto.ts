@@ -40,6 +40,24 @@ export interface AuthSchemeResponseDto {
      * @memberof AuthSchemeResponseDto
      */
     scheme?: AuthSchemeDto;
+    /**
+     * True, if the ownership of the domain has been verified.
+     * @type {boolean}
+     * @memberof AuthSchemeResponseDto
+     */
+    isVerified: boolean;
+    /**
+     * The name of the DNS TXT record to verify the ownership of the domain.
+     * @type {string}
+     * @memberof AuthSchemeResponseDto
+     */
+    verificationRecordName?: string | null;
+    /**
+     * The value of the DNS TXT record to verify the ownership of the domain.
+     * @type {string}
+     * @memberof AuthSchemeResponseDto
+     */
+    verificationRecordValue?: string | null;
 }
 
 /**
@@ -50,6 +68,7 @@ export function instanceOfAuthSchemeResponseDto(value: any): value is AuthScheme
         return false;
     }
     if (!('links' in value) || value['links'] === undefined) return false;
+    if (!('isVerified' in value) || value['isVerified'] === undefined) return false;
     return true;
 }
 
@@ -65,6 +84,9 @@ export function AuthSchemeResponseDtoFromJSONTyped(json: any, _ignoreDiscriminat
         
         'links': (mapValues(json['_links'], ResourceLinkFromJSON)),
         'scheme': json['scheme'] == null ? undefined : AuthSchemeDtoFromJSON(json['scheme']),
+        'isVerified': json['isVerified'],
+        'verificationRecordName': json['verificationRecordName'] == null ? undefined : json['verificationRecordName'],
+        'verificationRecordValue': json['verificationRecordValue'] == null ? undefined : json['verificationRecordValue'],
     };
 }
 
@@ -76,5 +98,8 @@ export function AuthSchemeResponseDtoToJSON(value?: AuthSchemeResponseDto | null
         
         '_links': (mapValues(value['links'], x => ResourceLinkToJSON(x))),
         'scheme': AuthSchemeDtoToJSON(value['scheme']),
+        'isVerified': value['isVerified'],
+        'verificationRecordName': value['verificationRecordName'],
+        'verificationRecordValue': value['verificationRecordValue'],
     };
 }

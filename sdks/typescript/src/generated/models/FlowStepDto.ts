@@ -12,6 +12,7 @@
 
 import { AlgoliaFlowStepDto, AlgoliaFlowStepDtoFromJSONTyped, AlgoliaFlowStepDtoToJSON } from './AlgoliaFlowStepDto';
 import { AzureQueueFlowStepDto, AzureQueueFlowStepDtoFromJSONTyped, AzureQueueFlowStepDtoToJSON } from './AzureQueueFlowStepDto';
+import { AzureServiceBusFlowStepDto, AzureServiceBusFlowStepDtoFromJSONTyped, AzureServiceBusFlowStepDtoToJSON } from './AzureServiceBusFlowStepDto';
 import { CommentFlowStepDto, CommentFlowStepDtoFromJSONTyped, CommentFlowStepDtoToJSON } from './CommentFlowStepDto';
 import { CreateContentFlowStepDto, CreateContentFlowStepDtoFromJSONTyped, CreateContentFlowStepDtoToJSON } from './CreateContentFlowStepDto';
 import { DelayFlowStepDto, DelayFlowStepDtoFromJSONTyped, DelayFlowStepDtoToJSON } from './DelayFlowStepDto';
@@ -49,6 +50,10 @@ export function isAlgoliaFlowStepDto(value: FlowStepDto): value is AlgoliaFlowSt
 
 export function isAzureQueueFlowStepDto(value: FlowStepDto): value is AzureQueueFlowStepDto {
     return value['stepType'] === 'AzureQueue';
+}
+
+export function isAzureServiceBusFlowStepDto(value: FlowStepDto): value is AzureServiceBusFlowStepDto {
+    return value['stepType'] === 'AzureServiceBus';
 }
 
 export function isCommentFlowStepDto(value: FlowStepDto): value is CommentFlowStepDto {
@@ -150,6 +155,9 @@ export function FlowStepDtoFromJSONTyped(json: any, _ignoreDiscriminator: boolea
         if (json['stepType'] === 'AzureQueue') {
             return AzureQueueFlowStepDtoFromJSONTyped(json, true);
         }
+        if (json['stepType'] === 'AzureServiceBus') {
+            return AzureServiceBusFlowStepDtoFromJSONTyped(json, true);
+        }
         if (json['stepType'] === 'Comment') {
             return CommentFlowStepDtoFromJSONTyped(json, true);
         }
@@ -221,6 +229,9 @@ export function FlowStepDtoToJSON(value?: FlowStepDto | null, _ignoreDiscriminat
         }
         if (value['stepType'] === 'AzureQueue') {
             return AzureQueueFlowStepDtoToJSON(value as AzureQueueFlowStepDto, true);
+        }
+        if (value['stepType'] === 'AzureServiceBus') {
+            return AzureServiceBusFlowStepDtoToJSON(value as AzureServiceBusFlowStepDto, true);
         }
         if (value['stepType'] === 'Comment') {
             return CommentFlowStepDtoToJSON(value as CommentFlowStepDto, true);

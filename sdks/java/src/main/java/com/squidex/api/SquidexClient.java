@@ -8,12 +8,14 @@ import com.squidex.api.core.api.ContentsApi;
 import com.squidex.api.core.api.DiagnosticsApi;
 import com.squidex.api.core.api.EventConsumersApi;
 import com.squidex.api.core.api.HistoryApi;
+import com.squidex.api.core.api.JobsApi;
 import com.squidex.api.core.api.LanguagesApi;
 import com.squidex.api.core.api.NewsApi;
 import com.squidex.api.core.api.PingApi;
 import com.squidex.api.core.api.PlansApi;
 import com.squidex.api.core.api.RulesApi;
 import com.squidex.api.core.api.SchemasApi;
+import com.squidex.api.core.api.ScriptLogsApi;
 import com.squidex.api.core.api.SearchApi;
 import com.squidex.api.core.api.StatisticsApi;
 import com.squidex.api.core.api.TeamsApi;
@@ -34,12 +36,14 @@ public class SquidexClient {
     private final Supplier<DiagnosticsApi> diagnosticsApi;
     private final Supplier<EventConsumersApi> eventConsumersApi;
     private final Supplier<HistoryApi> historyApi;
+    private final Supplier<JobsApi> jobsApi;
     private final Supplier<LanguagesApi> languagesApi;
     private final Supplier<NewsApi> newsApi;
     private final Supplier<PingApi> pingApi;
     private final Supplier<PlansApi> plansApi;
     private final Supplier<RulesApi> rulesApi;
     private final Supplier<SchemasApi> schemasApi;
+    private final Supplier<ScriptLogsApi> scriptLogsApi;
     private final Supplier<SearchApi> searchApi;
     private final Supplier<StatisticsApi> statisticsApi;
     private final Supplier<TeamsApi> teamsApi;
@@ -64,12 +68,14 @@ public class SquidexClient {
         this.diagnosticsApi = memoize(() -> new DiagnosticsApi(apiClient));
         this.eventConsumersApi = memoize(() -> new EventConsumersApi(apiClient));
         this.historyApi = memoize(() -> new HistoryApi(apiClient));
+        this.jobsApi = memoize(() -> new JobsApi(apiClient));
         this.languagesApi = memoize(() -> new LanguagesApi(apiClient));
         this.newsApi = memoize(() -> new NewsApi(apiClient));
         this.pingApi = memoize(() -> new PingApi(apiClient));
         this.plansApi = memoize(() -> new PlansApi(apiClient));
         this.rulesApi = memoize(() -> new RulesApi(apiClient));
         this.schemasApi = memoize(() -> new SchemasApi(apiClient));
+        this.scriptLogsApi = memoize(() -> new ScriptLogsApi(apiClient));
         this.searchApi = memoize(() -> new SearchApi(apiClient));
         this.statisticsApi = memoize(() -> new StatisticsApi(apiClient));
         this.teamsApi = memoize(() -> new TeamsApi(apiClient));
@@ -138,6 +144,10 @@ public class SquidexClient {
         return this.searchApi.get();
     }
 
+    public ScriptLogsApi scriptLogs() {
+        return this.scriptLogsApi.get();
+    }
+
     public SchemasApi schemas() {
         return this.schemasApi.get();
     }
@@ -160,6 +170,10 @@ public class SquidexClient {
 
     public LanguagesApi languages() {
         return this.languagesApi.get();
+    }
+
+    public JobsApi jobs() {
+        return this.jobsApi.get();
     }
 
     public HistoryApi history() {

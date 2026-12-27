@@ -41,8 +41,6 @@ public enum SkipReason {
   
   FROM_RULE("FromRule"),
   
-  NO_ACTION("NoAction"),
-  
   NO_TRIGGER("NoTrigger"),
   
   TOO_OLD("TooOld"),

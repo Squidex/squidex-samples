@@ -11,24 +11,25 @@ use Squidex\Client\AccessToken;
 use Squidex\Client\Api\AppsApi;
 use Squidex\Client\Api\AssetsApi;
 use Squidex\Client\Api\BackupsApi;
-use Squidex\Client\Api\CommentsApi;
 use Squidex\Client\Api\ContentsApi;
 use Squidex\Client\Api\DiagnosticsApi;
 use Squidex\Client\Api\EventConsumersApi;
 use Squidex\Client\Api\HistoryApi;
+use Squidex\Client\Api\JobsApi;
 use Squidex\Client\Api\LanguagesApi;
-use Squidex\Client\Api\NotificationsApi;
+use Squidex\Client\Api\NewsApi;
 use Squidex\Client\Api\PingApi;
 use Squidex\Client\Api\PlansApi;
 use Squidex\Client\Api\RulesApi;
 use Squidex\Client\Api\SchemasApi;
+use Squidex\Client\Api\ScriptLogsApi;
 use Squidex\Client\Api\SearchApi;
 use Squidex\Client\Api\StatisticsApi;
 use Squidex\Client\Api\TeamsApi;
 use Squidex\Client\Api\TemplatesApi;
 use Squidex\Client\Api\TranslationsApi;
 use Squidex\Client\Api\UserManagementApi;
-use Squidex\Client\Api\USersApi;
+use Squidex\Client\Api\UsersApi;
 
 class SquidexClient
 {
@@ -36,21 +37,22 @@ class SquidexClient
     private $appsClient = null;
     private $assetsClient = null;
     private $backupsClient = null;
-    private $commentsClient = null;
     private $contentsClient = null;
     private $diagnosticsClient = null;
     private $eventConsumersClient = null;
     private $historyClient = null;
+    private $jobsClient = null;
     private $languagesClient = null;
-    private $notificationsClient = null;
+    private $newsClient = null;
     private $pingClient = null;
     private $plansClient = null;
     private $rulesClient = null;
     private $schemasClient = null;
+    private $scriptLogsClient = null;
     private $searchClient = null;
     private $statisticsClient = null;
     private $teamsClient = null;
-    private $templateClients = null;
+    private $templatesClient = null;
     private $translationsClient = null;
     private $userManagementClient = null;
     private $usersClient = null;
@@ -105,14 +107,6 @@ class SquidexClient
     }
 
     /**
-     * @return CommentsApi
-     */
-    public function comments()
-    {
-        return $this->commentsClient?: $this->commentsClient = new CommentsApi($this->config, $this->client);
-    }
-
-    /**
      * @return ContentsApi
      */
     public function contents()
@@ -125,7 +119,7 @@ class SquidexClient
      */
     public function diagnostics()
     {
-        return $this->diagnosticsClient?: $this->diagnosticsClient = new DiagnosticsClient($this->config, $this->client);
+        return $this->diagnosticsClient?: $this->diagnosticsClient = new DiagnosticsApi($this->config, $this->client);
     }
 
     /**
@@ -145,6 +139,14 @@ class SquidexClient
     }
 
     /**
+     * @return JobsApi
+     */
+    public function jobs()
+    {
+        return $this->jobsClient?: $this->jobsClient = new JobsApi($this->config, $this->client);
+    }
+
+    /**
      * @return LanguagesApi
      */
     public function languages()
@@ -153,11 +155,11 @@ class SquidexClient
     }
 
     /**
-     * @return NotificationsApi
+     * @return NewsApi
      */
-    public function notifications()
+    public function news()
     {
-        return $this->notificationsClient?: $this->notificationsClient = new NotificationsApi($this->config, $this->client);
+        return $this->newsClient?: $this->newsClient = new NewsApi($this->config, $this->client);
     }
 
     /**
@@ -193,6 +195,14 @@ class SquidexClient
     }
 
     /**
+     * @return ScriptLogsApi
+     */
+    public function scriptLogs()
+    {
+        return $this->scriptLogsClient?: $this->scriptLogsClient = new ScriptLogsApi($this->config, $this->client);
+    }
+
+    /**
      * @return SearchApi
      */
     public function search()
@@ -209,9 +219,9 @@ class SquidexClient
     }
 
     /**
-     * @return RulesApi
+     * @return TeamsApi
      */
-    public function TeamsApi()
+    public function teams()
     {        
         return $this->teamsClient?: $this->teamsClient = new TeamsApi($this->config, $this->client);
     }
@@ -245,7 +255,7 @@ class SquidexClient
      */
     public function users()
     {        
-        return $this->users?: $this->users = new UsersApi($this->config, $this->client);
+        return $this->usersClient?: $this->usersClient = new UsersApi($this->config, $this->client);
     }
 }
 

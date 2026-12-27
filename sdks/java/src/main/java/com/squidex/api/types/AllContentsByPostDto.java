@@ -52,7 +52,7 @@ import com.squidex.api.core.JSON;
 /**
  * AllContentsByPostDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class AllContentsByPostDto {
   public static final String SERIALIZED_NAME_IDS = "ids";
   @SerializedName(SERIALIZED_NAME_IDS)
@@ -108,7 +108,7 @@ public class AllContentsByPostDto {
   }
 
   /**
-   * The start of the schedule.
+   * The start time of the scheduled content period (see scheduledTo).
    * @return scheduledFrom
    */
   @javax.annotation.Nullable
@@ -125,7 +125,7 @@ public class AllContentsByPostDto {
   }
 
   /**
-   * The end of the schedule.
+   * The end time of the scheduled content period (see scheduledFrom).
    * @return scheduledTo
    */
   @javax.annotation.Nullable

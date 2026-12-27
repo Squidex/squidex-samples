@@ -46,6 +46,18 @@ export interface CreateContentFlowStepDto extends FlowStepDto {
      * @memberof CreateContentFlowStepDto
      */
     publish: boolean;
+    /**
+     * The ID of the content. If set, the content is created when it does not exist and updated otherwise.
+     * @type {string}
+     * @memberof CreateContentFlowStepDto
+     */
+    id?: string | null;
+    /**
+     * Only update the fields from the data when the content already exists. Requires an ID.
+     * @type {boolean}
+     * @memberof CreateContentFlowStepDto
+     */
+    patch: boolean;
 }
 
 /**
@@ -58,6 +70,7 @@ export function instanceOfCreateContentFlowStepDto(value: any): value is CreateC
     if (!('data' in value) || value['data'] === undefined) return false;
     if (!('schema' in value) || value['schema'] === undefined) return false;
     if (!('publish' in value) || value['publish'] === undefined) return false;
+    if (!('patch' in value) || value['patch'] === undefined) return false;
     return true;
 }
 
@@ -75,6 +88,8 @@ export function CreateContentFlowStepDtoFromJSONTyped(json: any, _ignoreDiscrimi
         'schema': json['schema'],
         'client': json['client'] == null ? undefined : json['client'],
         'publish': json['publish'],
+        'id': json['id'] == null ? undefined : json['id'],
+        'patch': json['patch'],
     };
 }
 
@@ -88,5 +103,7 @@ export function CreateContentFlowStepDtoToJSON(value?: CreateContentFlowStepDto 
         'schema': value['schema'],
         'client': value['client'],
         'publish': value['publish'],
+        'id': value['id'],
+        'patch': value['patch'],
     };
 }

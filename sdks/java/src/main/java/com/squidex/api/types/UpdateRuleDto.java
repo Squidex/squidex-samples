@@ -19,6 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.squidex.api.types.FlowDefinitionDto;
 import com.squidex.api.types.RuleActionDto;
 import com.squidex.api.types.RuleTriggerDto;
 import java.io.IOException;
@@ -51,7 +52,7 @@ import com.squidex.api.core.JSON;
 /**
  * UpdateRuleDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class UpdateRuleDto {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
@@ -60,8 +61,12 @@ public class UpdateRuleDto {
   @SerializedName(SERIALIZED_NAME_TRIGGER)
   private RuleTriggerDto trigger;
   public static final String SERIALIZED_NAME_ACTION = "action";
+  @Deprecated
   @SerializedName(SERIALIZED_NAME_ACTION)
   private RuleActionDto action;
+  public static final String SERIALIZED_NAME_FLOW = "flow";
+  @SerializedName(SERIALIZED_NAME_FLOW)
+  private FlowDefinitionDto flow;
   public static final String SERIALIZED_NAME_IS_ENABLED = "isEnabled";
   @SerializedName(SERIALIZED_NAME_IS_ENABLED)
   private Boolean isEnabled;
@@ -101,6 +106,7 @@ public class UpdateRuleDto {
   public void setTrigger(RuleTriggerDto trigger) {
     this.trigger = trigger;
   }
+  @Deprecated
   public UpdateRuleDto action(RuleActionDto action) {
     this.action = action;
     return this;
@@ -109,14 +115,34 @@ public class UpdateRuleDto {
   /**
    * Get action
    * @return action
+   * @deprecated
    */
+  @Deprecated
   @javax.annotation.Nullable
   public RuleActionDto getAction() {
     return action;
   }
 
+  @Deprecated
   public void setAction(RuleActionDto action) {
     this.action = action;
+  }
+  public UpdateRuleDto flow(FlowDefinitionDto flow) {
+    this.flow = flow;
+    return this;
+  }
+
+  /**
+   * Get flow
+   * @return flow
+   */
+  @javax.annotation.Nullable
+  public FlowDefinitionDto getFlow() {
+    return flow;
+  }
+
+  public void setFlow(FlowDefinitionDto flow) {
+    this.flow = flow;
   }
   public UpdateRuleDto isEnabled(Boolean isEnabled) {
     this.isEnabled = isEnabled;
@@ -149,6 +175,7 @@ public class UpdateRuleDto {
     return Objects.equals(this.name, updateRuleDto.name) &&
         Objects.equals(this.trigger, updateRuleDto.trigger) &&
         Objects.equals(this.action, updateRuleDto.action) &&
+        Objects.equals(this.flow, updateRuleDto.flow) &&
         Objects.equals(this.isEnabled, updateRuleDto.isEnabled);
   }
 
@@ -158,7 +185,7 @@ public class UpdateRuleDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, trigger, action, isEnabled);
+    return Objects.hash(name, trigger, action, flow, isEnabled);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -175,6 +202,7 @@ public class UpdateRuleDto {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    trigger: ").append(toIndentedString(trigger)).append("\n");
     sb.append("    action: ").append(toIndentedString(action)).append("\n");
+    sb.append("    flow: ").append(toIndentedString(flow)).append("\n");
     sb.append("    isEnabled: ").append(toIndentedString(isEnabled)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -201,6 +229,7 @@ public class UpdateRuleDto {
     openapiFields.add("name");
     openapiFields.add("trigger");
     openapiFields.add("action");
+    openapiFields.add("flow");
     openapiFields.add("isEnabled");
 
     // a set of required properties/fields (JSON key names)
@@ -238,6 +267,10 @@ public class UpdateRuleDto {
       // validate the optional field `action`
       if (jsonObj.get("action") != null && !jsonObj.get("action").isJsonNull()) {
         RuleActionDto.validateJsonElement(jsonObj.get("action"));
+      }
+      // validate the optional field `flow`
+      if (jsonObj.get("flow") != null && !jsonObj.get("flow").isJsonNull()) {
+        FlowDefinitionDto.validateJsonElement(jsonObj.get("flow"));
       }
   }
 

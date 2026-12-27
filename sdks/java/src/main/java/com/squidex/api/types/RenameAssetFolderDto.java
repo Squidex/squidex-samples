@@ -48,7 +48,7 @@ import com.squidex.api.core.JSON;
 /**
  * RenameAssetFolderDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class RenameAssetFolderDto {
   public static final String SERIALIZED_NAME_FOLDER_NAME = "folderName";
   @SerializedName(SERIALIZED_NAME_FOLDER_NAME)

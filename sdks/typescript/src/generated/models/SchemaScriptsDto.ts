@@ -52,6 +52,12 @@ export interface SchemaScriptsDto {
      * @memberof SchemaScriptsDto
      */
     change?: string | null;
+    /**
+     * The script that is executed when a content is indexed for the full text search.
+     * @type {string}
+     * @memberof SchemaScriptsDto
+     */
+    index?: string | null;
 }
 
 /**
@@ -80,6 +86,7 @@ export function SchemaScriptsDtoFromJSONTyped(json: any, _ignoreDiscriminator: b
         'update': json['update'] == null ? undefined : json['update'],
         '_delete': json['delete'] == null ? undefined : json['delete'],
         'change': json['change'] == null ? undefined : json['change'],
+        'index': json['index'] == null ? undefined : json['index'],
     };
 }
 
@@ -95,5 +102,6 @@ export function SchemaScriptsDtoToJSON(value?: SchemaScriptsDto | null, _ignoreD
         'update': value['update'],
         'delete': value['_delete'],
         'change': value['change'],
+        'index': value['index'],
     };
 }

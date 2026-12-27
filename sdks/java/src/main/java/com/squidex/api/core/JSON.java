@@ -61,6 +61,342 @@ public class JSON {
     @SuppressWarnings("unchecked")
     public static GsonBuilder createGson() {
         GsonFireBuilder fireBuilder = new GsonFireBuilder()
+                .registerPostProcessor(com.squidex.api.types.EnrichedAssetEventDto.class, new PostProcessor<com.squidex.api.types.EnrichedAssetEventDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EnrichedAssetEventDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EnrichedAssetEventDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("$type", new JsonPrimitive("EnrichedAssetEvent"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.EnrichedCommentEventDto.class, new PostProcessor<com.squidex.api.types.EnrichedCommentEventDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EnrichedCommentEventDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EnrichedCommentEventDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("$type", new JsonPrimitive("EnrichedCommentEvent"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.EnrichedContentEventDto.class, new PostProcessor<com.squidex.api.types.EnrichedContentEventDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EnrichedContentEventDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EnrichedContentEventDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("$type", new JsonPrimitive("EnrichedContentEvent"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.EnrichedCronJobEventDto.class, new PostProcessor<com.squidex.api.types.EnrichedCronJobEventDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EnrichedCronJobEventDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EnrichedCronJobEventDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("$type", new JsonPrimitive("EnrichedCronJobEvent"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.EnrichedManualEventDto.class, new PostProcessor<com.squidex.api.types.EnrichedManualEventDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EnrichedManualEventDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EnrichedManualEventDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("$type", new JsonPrimitive("EnrichedManualEvent"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.EnrichedSchemaEventDto.class, new PostProcessor<com.squidex.api.types.EnrichedSchemaEventDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EnrichedSchemaEventDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EnrichedSchemaEventDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("$type", new JsonPrimitive("EnrichedSchemaEvent"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.EnrichedUsageExceededEventDto.class, new PostProcessor<com.squidex.api.types.EnrichedUsageExceededEventDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EnrichedUsageExceededEventDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EnrichedUsageExceededEventDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("$type", new JsonPrimitive("EnrichedUsageExceededEvent"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.EnrichedSchemaEventBaseEventDto.class, new PostProcessor<com.squidex.api.types.EnrichedSchemaEventBaseEventDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EnrichedSchemaEventBaseEventDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EnrichedSchemaEventBaseEventDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("$type", new JsonPrimitive("EnrichedSchemaEventBaseEventDto"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.EnrichedUserEventBaseEventDto.class, new PostProcessor<com.squidex.api.types.EnrichedUserEventBaseEventDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EnrichedUserEventBaseEventDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EnrichedUserEventBaseEventDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("$type", new JsonPrimitive("EnrichedUserEventBaseEventDto"));
+                        }
+                    }
+                })
+                .registerTypeSelector(com.squidex.api.types.EnrichedEventDto.class, new TypeSelector<com.squidex.api.types.EnrichedEventDto>() {
+                    @Override
+                    public Class<? extends com.squidex.api.types.EnrichedEventDto> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EnrichedAssetEvent", com.squidex.api.types.EnrichedAssetEventDto.class);
+                        classByDiscriminatorValue.put("EnrichedCommentEvent", com.squidex.api.types.EnrichedCommentEventDto.class);
+                        classByDiscriminatorValue.put("EnrichedContentEvent", com.squidex.api.types.EnrichedContentEventDto.class);
+                        classByDiscriminatorValue.put("EnrichedCronJobEvent", com.squidex.api.types.EnrichedCronJobEventDto.class);
+                        classByDiscriminatorValue.put("EnrichedManualEvent", com.squidex.api.types.EnrichedManualEventDto.class);
+                        classByDiscriminatorValue.put("EnrichedSchemaEvent", com.squidex.api.types.EnrichedSchemaEventDto.class);
+                        classByDiscriminatorValue.put("EnrichedUsageExceededEvent", com.squidex.api.types.EnrichedUsageExceededEventDto.class);
+                        classByDiscriminatorValue.put("EnrichedSchemaEventBaseEventDto", com.squidex.api.types.EnrichedSchemaEventBaseEventDto.class);
+                        classByDiscriminatorValue.put("EnrichedUserEventBaseEventDto", com.squidex.api.types.EnrichedUserEventBaseEventDto.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "$type"));
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.EnrichedAssetEventDto.class, new PostProcessor<com.squidex.api.types.EnrichedAssetEventDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EnrichedAssetEventDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EnrichedAssetEventDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("$type", new JsonPrimitive("EnrichedAssetEvent"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.EnrichedCommentEventDto.class, new PostProcessor<com.squidex.api.types.EnrichedCommentEventDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EnrichedCommentEventDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EnrichedCommentEventDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("$type", new JsonPrimitive("EnrichedCommentEvent"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.EnrichedContentEventDto.class, new PostProcessor<com.squidex.api.types.EnrichedContentEventDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EnrichedContentEventDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EnrichedContentEventDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("$type", new JsonPrimitive("EnrichedContentEvent"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.EnrichedCronJobEventDto.class, new PostProcessor<com.squidex.api.types.EnrichedCronJobEventDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EnrichedCronJobEventDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EnrichedCronJobEventDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("$type", new JsonPrimitive("EnrichedCronJobEvent"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.EnrichedManualEventDto.class, new PostProcessor<com.squidex.api.types.EnrichedManualEventDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EnrichedManualEventDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EnrichedManualEventDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("$type", new JsonPrimitive("EnrichedManualEvent"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.EnrichedSchemaEventDto.class, new PostProcessor<com.squidex.api.types.EnrichedSchemaEventDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EnrichedSchemaEventDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EnrichedSchemaEventDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("$type", new JsonPrimitive("EnrichedSchemaEvent"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.EnrichedUsageExceededEventDto.class, new PostProcessor<com.squidex.api.types.EnrichedUsageExceededEventDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EnrichedUsageExceededEventDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EnrichedUsageExceededEventDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("$type", new JsonPrimitive("EnrichedUsageExceededEvent"));
+                        }
+                    }
+                })
+                .registerTypeSelector(com.squidex.api.types.EnrichedSchemaEventBaseEventDto.class, new TypeSelector<com.squidex.api.types.EnrichedSchemaEventBaseEventDto>() {
+                    @Override
+                    public Class<? extends com.squidex.api.types.EnrichedSchemaEventBaseEventDto> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EnrichedAssetEvent", com.squidex.api.types.EnrichedAssetEventDto.class);
+                        classByDiscriminatorValue.put("EnrichedCommentEvent", com.squidex.api.types.EnrichedCommentEventDto.class);
+                        classByDiscriminatorValue.put("EnrichedContentEvent", com.squidex.api.types.EnrichedContentEventDto.class);
+                        classByDiscriminatorValue.put("EnrichedCronJobEvent", com.squidex.api.types.EnrichedCronJobEventDto.class);
+                        classByDiscriminatorValue.put("EnrichedManualEvent", com.squidex.api.types.EnrichedManualEventDto.class);
+                        classByDiscriminatorValue.put("EnrichedSchemaEvent", com.squidex.api.types.EnrichedSchemaEventDto.class);
+                        classByDiscriminatorValue.put("EnrichedUsageExceededEvent", com.squidex.api.types.EnrichedUsageExceededEventDto.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "$type"));
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.EnrichedAssetEventDto.class, new PostProcessor<com.squidex.api.types.EnrichedAssetEventDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EnrichedAssetEventDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EnrichedAssetEventDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("$type", new JsonPrimitive("EnrichedAssetEvent"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.EnrichedCommentEventDto.class, new PostProcessor<com.squidex.api.types.EnrichedCommentEventDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EnrichedCommentEventDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EnrichedCommentEventDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("$type", new JsonPrimitive("EnrichedCommentEvent"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.EnrichedContentEventDto.class, new PostProcessor<com.squidex.api.types.EnrichedContentEventDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EnrichedContentEventDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EnrichedContentEventDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("$type", new JsonPrimitive("EnrichedContentEvent"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.EnrichedCronJobEventDto.class, new PostProcessor<com.squidex.api.types.EnrichedCronJobEventDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EnrichedCronJobEventDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EnrichedCronJobEventDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("$type", new JsonPrimitive("EnrichedCronJobEvent"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.EnrichedManualEventDto.class, new PostProcessor<com.squidex.api.types.EnrichedManualEventDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EnrichedManualEventDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EnrichedManualEventDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("$type", new JsonPrimitive("EnrichedManualEvent"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.EnrichedSchemaEventDto.class, new PostProcessor<com.squidex.api.types.EnrichedSchemaEventDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EnrichedSchemaEventDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EnrichedSchemaEventDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("$type", new JsonPrimitive("EnrichedSchemaEvent"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.EnrichedUsageExceededEventDto.class, new PostProcessor<com.squidex.api.types.EnrichedUsageExceededEventDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EnrichedUsageExceededEventDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EnrichedUsageExceededEventDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("$type", new JsonPrimitive("EnrichedUsageExceededEvent"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.EnrichedSchemaEventBaseEventDto.class, new PostProcessor<com.squidex.api.types.EnrichedSchemaEventBaseEventDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EnrichedSchemaEventBaseEventDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EnrichedSchemaEventBaseEventDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("$type", new JsonPrimitive("EnrichedSchemaEventBaseEventDto"));
+                        }
+                    }
+                })
+                .registerTypeSelector(com.squidex.api.types.EnrichedUserEventBaseEventDto.class, new TypeSelector<com.squidex.api.types.EnrichedUserEventBaseEventDto>() {
+                    @Override
+                    public Class<? extends com.squidex.api.types.EnrichedUserEventBaseEventDto> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("EnrichedAssetEvent", com.squidex.api.types.EnrichedAssetEventDto.class);
+                        classByDiscriminatorValue.put("EnrichedCommentEvent", com.squidex.api.types.EnrichedCommentEventDto.class);
+                        classByDiscriminatorValue.put("EnrichedContentEvent", com.squidex.api.types.EnrichedContentEventDto.class);
+                        classByDiscriminatorValue.put("EnrichedCronJobEvent", com.squidex.api.types.EnrichedCronJobEventDto.class);
+                        classByDiscriminatorValue.put("EnrichedManualEvent", com.squidex.api.types.EnrichedManualEventDto.class);
+                        classByDiscriminatorValue.put("EnrichedSchemaEvent", com.squidex.api.types.EnrichedSchemaEventDto.class);
+                        classByDiscriminatorValue.put("EnrichedUsageExceededEvent", com.squidex.api.types.EnrichedUsageExceededEventDto.class);
+                        classByDiscriminatorValue.put("EnrichedSchemaEventBaseEventDto", com.squidex.api.types.EnrichedSchemaEventBaseEventDto.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "$type"));
+                    }
+                })
                 .registerPostProcessor(com.squidex.api.types.ArrayFieldPropertiesDto.class, new PostProcessor<com.squidex.api.types.ArrayFieldPropertiesDto>() {
                     @Override
                     public void postDeserialize(com.squidex.api.types.ArrayFieldPropertiesDto result, JsonElement src, Gson gson) {
@@ -229,6 +565,18 @@ public class JSON {
                         }
                     }
                 })
+                .registerPostProcessor(com.squidex.api.types.UserInfoFieldPropertiesDto.class, new PostProcessor<com.squidex.api.types.UserInfoFieldPropertiesDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.UserInfoFieldPropertiesDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.UserInfoFieldPropertiesDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("fieldType", new JsonPrimitive("UserInfo"));
+                        }
+                    }
+                })
                 .registerTypeSelector(com.squidex.api.types.FieldPropertiesDto.class, new TypeSelector<com.squidex.api.types.FieldPropertiesDto>() {
                     @Override
                     public Class<? extends com.squidex.api.types.FieldPropertiesDto> getClassForElement(JsonElement readElement) {
@@ -247,8 +595,290 @@ public class JSON {
                         classByDiscriminatorValue.put("String", com.squidex.api.types.StringFieldPropertiesDto.class);
                         classByDiscriminatorValue.put("Tags", com.squidex.api.types.TagsFieldPropertiesDto.class);
                         classByDiscriminatorValue.put("UI", com.squidex.api.types.UIFieldPropertiesDto.class);
+                        classByDiscriminatorValue.put("UserInfo", com.squidex.api.types.UserInfoFieldPropertiesDto.class);
                         return getClassByDiscriminator(classByDiscriminatorValue,
                                 getDiscriminatorValue(readElement, "fieldType"));
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.AlgoliaFlowStepDto.class, new PostProcessor<com.squidex.api.types.AlgoliaFlowStepDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.AlgoliaFlowStepDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.AlgoliaFlowStepDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("stepType", new JsonPrimitive("Algolia"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.AzureQueueFlowStepDto.class, new PostProcessor<com.squidex.api.types.AzureQueueFlowStepDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.AzureQueueFlowStepDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.AzureQueueFlowStepDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("stepType", new JsonPrimitive("AzureQueue"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.AzureServiceBusFlowStepDto.class, new PostProcessor<com.squidex.api.types.AzureServiceBusFlowStepDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.AzureServiceBusFlowStepDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.AzureServiceBusFlowStepDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("stepType", new JsonPrimitive("AzureServiceBus"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.CommentFlowStepDto.class, new PostProcessor<com.squidex.api.types.CommentFlowStepDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.CommentFlowStepDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.CommentFlowStepDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("stepType", new JsonPrimitive("Comment"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.CreateContentFlowStepDto.class, new PostProcessor<com.squidex.api.types.CreateContentFlowStepDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.CreateContentFlowStepDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.CreateContentFlowStepDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("stepType", new JsonPrimitive("CreateContent"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.DelayFlowStepDto.class, new PostProcessor<com.squidex.api.types.DelayFlowStepDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.DelayFlowStepDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.DelayFlowStepDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("stepType", new JsonPrimitive("Delay"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.DiscourseFlowStepDto.class, new PostProcessor<com.squidex.api.types.DiscourseFlowStepDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.DiscourseFlowStepDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.DiscourseFlowStepDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("stepType", new JsonPrimitive("Discourse"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.ElasticSearchFlowStepDto.class, new PostProcessor<com.squidex.api.types.ElasticSearchFlowStepDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.ElasticSearchFlowStepDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.ElasticSearchFlowStepDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("stepType", new JsonPrimitive("ElasticSearch"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.EmailFlowStepDto.class, new PostProcessor<com.squidex.api.types.EmailFlowStepDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.EmailFlowStepDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.EmailFlowStepDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("stepType", new JsonPrimitive("Email"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.FastlyFlowStepDto.class, new PostProcessor<com.squidex.api.types.FastlyFlowStepDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.FastlyFlowStepDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.FastlyFlowStepDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("stepType", new JsonPrimitive("Fastly"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.IfFlowStepDto.class, new PostProcessor<com.squidex.api.types.IfFlowStepDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.IfFlowStepDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.IfFlowStepDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("stepType", new JsonPrimitive("If"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.MediumFlowStepDto.class, new PostProcessor<com.squidex.api.types.MediumFlowStepDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.MediumFlowStepDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.MediumFlowStepDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("stepType", new JsonPrimitive("Medium"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.NotificationFlowStepDto.class, new PostProcessor<com.squidex.api.types.NotificationFlowStepDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.NotificationFlowStepDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.NotificationFlowStepDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("stepType", new JsonPrimitive("Notification"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.OpenSearchFlowStepDto.class, new PostProcessor<com.squidex.api.types.OpenSearchFlowStepDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.OpenSearchFlowStepDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.OpenSearchFlowStepDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("stepType", new JsonPrimitive("OpenSearch"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.PrerenderFlowStepDto.class, new PostProcessor<com.squidex.api.types.PrerenderFlowStepDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.PrerenderFlowStepDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.PrerenderFlowStepDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("stepType", new JsonPrimitive("Prerender"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.ScriptFlowStepDto.class, new PostProcessor<com.squidex.api.types.ScriptFlowStepDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.ScriptFlowStepDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.ScriptFlowStepDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("stepType", new JsonPrimitive("Script"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.SignalRFlowStepDto.class, new PostProcessor<com.squidex.api.types.SignalRFlowStepDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.SignalRFlowStepDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.SignalRFlowStepDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("stepType", new JsonPrimitive("SignalR"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.SlackFlowStepDto.class, new PostProcessor<com.squidex.api.types.SlackFlowStepDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.SlackFlowStepDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.SlackFlowStepDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("stepType", new JsonPrimitive("Slack"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.TweetFlowStepDto.class, new PostProcessor<com.squidex.api.types.TweetFlowStepDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.TweetFlowStepDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.TweetFlowStepDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("stepType", new JsonPrimitive("Tweet"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.TypesenseFlowStepDto.class, new PostProcessor<com.squidex.api.types.TypesenseFlowStepDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.TypesenseFlowStepDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.TypesenseFlowStepDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("stepType", new JsonPrimitive("Typesense"));
+                        }
+                    }
+                })
+                .registerPostProcessor(com.squidex.api.types.WebhookFlowStepDto.class, new PostProcessor<com.squidex.api.types.WebhookFlowStepDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.WebhookFlowStepDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.WebhookFlowStepDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("stepType", new JsonPrimitive("Webhook"));
+                        }
+                    }
+                })
+                .registerTypeSelector(com.squidex.api.types.FlowStepDto.class, new TypeSelector<com.squidex.api.types.FlowStepDto>() {
+                    @Override
+                    public Class<? extends com.squidex.api.types.FlowStepDto> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("Algolia", com.squidex.api.types.AlgoliaFlowStepDto.class);
+                        classByDiscriminatorValue.put("AzureQueue", com.squidex.api.types.AzureQueueFlowStepDto.class);
+                        classByDiscriminatorValue.put("AzureServiceBus", com.squidex.api.types.AzureServiceBusFlowStepDto.class);
+                        classByDiscriminatorValue.put("Comment", com.squidex.api.types.CommentFlowStepDto.class);
+                        classByDiscriminatorValue.put("CreateContent", com.squidex.api.types.CreateContentFlowStepDto.class);
+                        classByDiscriminatorValue.put("Delay", com.squidex.api.types.DelayFlowStepDto.class);
+                        classByDiscriminatorValue.put("Discourse", com.squidex.api.types.DiscourseFlowStepDto.class);
+                        classByDiscriminatorValue.put("ElasticSearch", com.squidex.api.types.ElasticSearchFlowStepDto.class);
+                        classByDiscriminatorValue.put("Email", com.squidex.api.types.EmailFlowStepDto.class);
+                        classByDiscriminatorValue.put("Fastly", com.squidex.api.types.FastlyFlowStepDto.class);
+                        classByDiscriminatorValue.put("If", com.squidex.api.types.IfFlowStepDto.class);
+                        classByDiscriminatorValue.put("Medium", com.squidex.api.types.MediumFlowStepDto.class);
+                        classByDiscriminatorValue.put("Notification", com.squidex.api.types.NotificationFlowStepDto.class);
+                        classByDiscriminatorValue.put("OpenSearch", com.squidex.api.types.OpenSearchFlowStepDto.class);
+                        classByDiscriminatorValue.put("Prerender", com.squidex.api.types.PrerenderFlowStepDto.class);
+                        classByDiscriminatorValue.put("Script", com.squidex.api.types.ScriptFlowStepDto.class);
+                        classByDiscriminatorValue.put("SignalR", com.squidex.api.types.SignalRFlowStepDto.class);
+                        classByDiscriminatorValue.put("Slack", com.squidex.api.types.SlackFlowStepDto.class);
+                        classByDiscriminatorValue.put("Tweet", com.squidex.api.types.TweetFlowStepDto.class);
+                        classByDiscriminatorValue.put("Typesense", com.squidex.api.types.TypesenseFlowStepDto.class);
+                        classByDiscriminatorValue.put("Webhook", com.squidex.api.types.WebhookFlowStepDto.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "stepType"));
                     }
                 })
                 .registerPostProcessor(com.squidex.api.types.AlgoliaRuleActionDto.class, new PostProcessor<com.squidex.api.types.AlgoliaRuleActionDto>() {
@@ -529,6 +1159,18 @@ public class JSON {
                         }
                     }
                 })
+                .registerPostProcessor(com.squidex.api.types.CronJobRuleTriggerDto.class, new PostProcessor<com.squidex.api.types.CronJobRuleTriggerDto>() {
+                    @Override
+                    public void postDeserialize(com.squidex.api.types.CronJobRuleTriggerDto result, JsonElement src, Gson gson) {
+                    }
+
+                    @Override
+                    public void postSerialize(JsonElement result, com.squidex.api.types.CronJobRuleTriggerDto src, Gson gson) {
+                        if (result instanceof JsonObject) {
+                            ((JsonObject)result).add("triggerType", new JsonPrimitive("CronJob"));
+                        }
+                    }
+                })
                 .registerPostProcessor(com.squidex.api.types.ManualRuleTriggerDto.class, new PostProcessor<com.squidex.api.types.ManualRuleTriggerDto>() {
                     @Override
                     public void postDeserialize(com.squidex.api.types.ManualRuleTriggerDto result, JsonElement src, Gson gson) {
@@ -572,6 +1214,7 @@ public class JSON {
                         classByDiscriminatorValue.put("AssetChanged", com.squidex.api.types.AssetChangedRuleTriggerDto.class);
                         classByDiscriminatorValue.put("Comment", com.squidex.api.types.CommentRuleTriggerDto.class);
                         classByDiscriminatorValue.put("ContentChanged", com.squidex.api.types.ContentChangedRuleTriggerDto.class);
+                        classByDiscriminatorValue.put("CronJob", com.squidex.api.types.CronJobRuleTriggerDto.class);
                         classByDiscriminatorValue.put("Manual", com.squidex.api.types.ManualRuleTriggerDto.class);
                         classByDiscriminatorValue.put("SchemaChanged", com.squidex.api.types.SchemaChangedRuleTriggerDto.class);
                         classByDiscriminatorValue.put("Usage", com.squidex.api.types.UsageRuleTriggerDto.class);
@@ -614,17 +1257,24 @@ public class JSON {
         gsonBuilder.registerTypeAdapter(OffsetDateTime.class, offsetDateTimeTypeAdapter);
         gsonBuilder.registerTypeAdapter(LocalDate.class, localDateTypeAdapter);
         gsonBuilder.registerTypeAdapter(byte[].class, byteArrayAdapter);
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AddAppPartitionDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AddFieldDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AddLanguageDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AddRoleDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AddWorkflowDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AlgoliaFlowStepDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AlgoliaRuleActionDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AllContentsByPostDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AnnotateAssetDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AppDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AppLanguageDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AppLanguagesDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AppPartitionDimensionDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AppPartitionDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AppPartitionValueDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AppPartitionsDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AppSettingsDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AppsDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.ArrayFieldPropertiesDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AssetChangedRuleTriggerDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AssetDto.CustomTypeAdapterFactory());
@@ -638,7 +1288,9 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AuthSchemeDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AuthSchemeResponseDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AuthSchemeValueDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AzureQueueFlowStepDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AzureQueueRuleActionDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.AzureServiceBusFlowStepDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.BackupJobDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.BackupJobsDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.BooleanFieldPropertiesDto.CustomTypeAdapterFactory());
@@ -647,13 +1299,14 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.BulkUpdateAssetsJobDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.BulkUpdateContentsDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.BulkUpdateContentsJobDto.CustomTypeAdapterFactory());
-        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.CallsUsageDtoDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.CallsUsageDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.CallsUsagePerDateDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.ChangeCategoryDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.ChangePlanDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.ChangeStatusDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.ClientDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.ClientsDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.CommentFlowStepDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.CommentRuleActionDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.CommentRuleTriggerDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.ComponentFieldPropertiesDto.CustomTypeAdapterFactory());
@@ -669,28 +1322,64 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.CreateAppDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.CreateAssetFolderDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.CreateClientDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.CreateContentFlowStepDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.CreateContentRuleActionDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.CreateIndexDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.CreateRuleDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.CreateSchemaDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.CreateTeamDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.CreateUserDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.CronJobRuleTriggerDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.CurrentStorageDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.DateTimeFieldPropertiesDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.DelayFlowStepDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.DiscourseFlowStepDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.DiscourseRuleActionDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.DynamicCreateRuleDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.DynamicFlowDefinitionDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.DynamicFlowExecutionStateDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.DynamicFlowStepDefinitionDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.DynamicRuleDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.DynamicRulesDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.DynamicUpdateRuleDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.EditorDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.ElasticSearchFlowStepDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.ElasticSearchRuleActionDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.EmailFlowStepDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.EmailRuleActionDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.EnrichedAssetEventDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.EnrichedCommentEventDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.EnrichedContentEventDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.EnrichedCronJobEventDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.EnrichedManualEventDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.EnrichedSchemaEventDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.EnrichedUsageExceededEventDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.ErrorDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.EventConsumerDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.EventConsumersDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.ExportContentsDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.FastlyFlowStepDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.FastlyRuleActionDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.FeatureDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.FeaturesDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.FieldDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.FieldRuleDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.FlowDefinitionDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.FlowExecutionStateDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.FlowExecutionStepAttemptDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.FlowExecutionStepLogEntryDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.FlowExecutionStepStateDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.FlowStepDefinitionDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.GenerateSchemaDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.GenerateSchemaResponseDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.GeolocationFieldPropertiesDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.HistoryEventDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.IfFlowBranch.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.IfFlowStepDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.ImportContentsDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.IndexDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.IndexFieldDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.IndexesDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.JobDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.JobLogMessageDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.JobsDto.CustomTypeAdapterFactory());
@@ -698,17 +1387,22 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.LanguageDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.LogDownloadDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.ManualRuleTriggerDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.MediumFlowStepDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.MediumRuleActionDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.MigrateContentsDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.MoveAssetDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.MoveAssetFolderDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.NestedFieldDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.NotificationFlowStepDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.NotificationRuleActionDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.NumberFieldPropertiesDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.OpenSearchFlowStepDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.OpenSearchRuleActionDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.PatternDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.PlanChangedDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.PlanDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.PlansDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.PrerenderFlowStepDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.PrerenderRuleActionDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.QueryDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.QueryJsonDto.CustomTypeAdapterFactory());
@@ -738,11 +1432,17 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.SchemaPropertiesDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.SchemaScriptsDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.SchemasDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.ScriptFlowStepDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.ScriptLogDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.ScriptLogEntryDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.ScriptLogsDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.ScriptRuleActionDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.SearchResultDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.SignalRFlowStepDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.SignalRRuleActionDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.SimulatedRuleEventDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.SimulatedRuleEventsDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.SlackFlowStepDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.SlackRuleActionDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.SortNode.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.StatusInfoDto.CustomTypeAdapterFactory());
@@ -757,10 +1457,14 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.TransferToTeamDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.TranslateDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.TranslationDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.TriggerRuleDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.TweetFlowStepDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.TweetRuleActionDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.TypesenseFlowStepDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.TypesenseRuleActionDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.UIFieldPropertiesDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.UpdateAppDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.UpdateAppPartitionDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.UpdateAppSettingsDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.UpdateAssetScriptsDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.UpdateClientDto.CustomTypeAdapterFactory());
@@ -779,8 +1483,10 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.UpsertSchemaNestedFieldDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.UsageRuleTriggerDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.UserDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.UserInfoFieldPropertiesDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.UserProperty.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.UsersDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.WebhookFlowStepDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.WebhookRuleActionDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.WorkflowDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.squidex.api.types.WorkflowStepDto.CustomTypeAdapterFactory());

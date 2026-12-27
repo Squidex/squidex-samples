@@ -46,6 +46,12 @@ export interface BulkUpdateContentsJobDto {
      */
     data?: { [key: string]: { [key: string]: any; }; };
     /**
+     * 
+     * @type {{ [key: string]: { [key: string]: any; }; }}
+     * @memberof BulkUpdateContentsJobDto
+     */
+    newData?: { [key: string]: { [key: string]: any; }; };
+    /**
      * The new status when the type is set to 'ChangeStatus' or 'Upsert'.
      * @type {string}
      * @memberof BulkUpdateContentsJobDto
@@ -126,6 +132,7 @@ export function BulkUpdateContentsJobDtoFromJSONTyped(json: any, _ignoreDiscrimi
         'query': json['query'] == null ? undefined : QueryJsonDtoFromJSON(json['query']),
         'id': json['id'] == null ? undefined : json['id'],
         'data': json['data'] == null ? undefined : json['data'],
+        'newData': json['newData'] == null ? undefined : json['newData'],
         'status': json['status'] == null ? undefined : json['status'],
         'dueTime': json['dueTime'] == null ? undefined : (new Date(json['dueTime'])),
         'type': json['type'] == null ? undefined : BulkUpdateContentTypeFromJSON(json['type']),
@@ -147,6 +154,7 @@ export function BulkUpdateContentsJobDtoToJSON(value?: BulkUpdateContentsJobDto 
         'query': QueryJsonDtoToJSON(value['query']),
         'id': value['id'],
         'data': value['data'],
+        'newData': value['newData'],
         'status': value['status'],
         'dueTime': value['dueTime'] == null ? undefined : ((value['dueTime'] as any).toISOString()),
         'type': BulkUpdateContentTypeToJSON(value['type']),

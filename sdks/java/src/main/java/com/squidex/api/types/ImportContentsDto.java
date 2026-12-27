@@ -51,7 +51,7 @@ import com.squidex.api.core.JSON;
 /**
  * ImportContentsDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class ImportContentsDto {
   public static final String SERIALIZED_NAME_DATAS = "datas";
   @SerializedName(SERIALIZED_NAME_DATAS)

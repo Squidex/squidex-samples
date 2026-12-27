@@ -19,6 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.squidex.api.types.FlowDefinitionDto;
 import com.squidex.api.types.ResourceLink;
 import com.squidex.api.types.RuleActionDto;
 import com.squidex.api.types.RuleTriggerDto;
@@ -55,7 +56,7 @@ import com.squidex.api.core.JSON;
 /**
  * RuleDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class RuleDto {
   public static final String SERIALIZED_NAME_LINKS = "_links";
   @SerializedName(SERIALIZED_NAME_LINKS)
@@ -87,7 +88,11 @@ public class RuleDto {
   public static final String SERIALIZED_NAME_TRIGGER = "trigger";
   @SerializedName(SERIALIZED_NAME_TRIGGER)
   private RuleTriggerDto trigger;
+  public static final String SERIALIZED_NAME_FLOW = "flow";
+  @SerializedName(SERIALIZED_NAME_FLOW)
+  private FlowDefinitionDto flow;
   public static final String SERIALIZED_NAME_ACTION = "action";
+  @Deprecated
   @SerializedName(SERIALIZED_NAME_ACTION)
   private RuleActionDto action;
   public static final String SERIALIZED_NAME_NUM_SUCCEEDED = "numSucceeded";
@@ -280,6 +285,24 @@ public class RuleDto {
   public void setTrigger(RuleTriggerDto trigger) {
     this.trigger = trigger;
   }
+  public RuleDto flow(FlowDefinitionDto flow) {
+    this.flow = flow;
+    return this;
+  }
+
+  /**
+   * Get flow
+   * @return flow
+   */
+  @javax.annotation.Nonnull
+  public FlowDefinitionDto getFlow() {
+    return flow;
+  }
+
+  public void setFlow(FlowDefinitionDto flow) {
+    this.flow = flow;
+  }
+  @Deprecated
   public RuleDto action(RuleActionDto action) {
     this.action = action;
     return this;
@@ -288,12 +311,15 @@ public class RuleDto {
   /**
    * Get action
    * @return action
+   * @deprecated
    */
+  @Deprecated
   @javax.annotation.Nonnull
   public RuleActionDto getAction() {
     return action;
   }
 
+  @Deprecated
   public void setAction(RuleActionDto action) {
     this.action = action;
   }
@@ -373,6 +399,7 @@ public class RuleDto {
         Objects.equals(this.isEnabled, ruleDto.isEnabled) &&
         Objects.equals(this.name, ruleDto.name) &&
         Objects.equals(this.trigger, ruleDto.trigger) &&
+        Objects.equals(this.flow, ruleDto.flow) &&
         Objects.equals(this.action, ruleDto.action) &&
         Objects.equals(this.numSucceeded, ruleDto.numSucceeded) &&
         Objects.equals(this.numFailed, ruleDto.numFailed) &&
@@ -385,7 +412,7 @@ public class RuleDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, createdBy, lastModifiedBy, created, lastModified, version, isEnabled, name, trigger, action, numSucceeded, numFailed, lastExecuted);
+    return Objects.hash(links, id, createdBy, lastModifiedBy, created, lastModified, version, isEnabled, name, trigger, flow, action, numSucceeded, numFailed, lastExecuted);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -409,6 +436,7 @@ public class RuleDto {
     sb.append("    isEnabled: ").append(toIndentedString(isEnabled)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    trigger: ").append(toIndentedString(trigger)).append("\n");
+    sb.append("    flow: ").append(toIndentedString(flow)).append("\n");
     sb.append("    action: ").append(toIndentedString(action)).append("\n");
     sb.append("    numSucceeded: ").append(toIndentedString(numSucceeded)).append("\n");
     sb.append("    numFailed: ").append(toIndentedString(numFailed)).append("\n");
@@ -445,6 +473,7 @@ public class RuleDto {
     openapiFields.add("isEnabled");
     openapiFields.add("name");
     openapiFields.add("trigger");
+    openapiFields.add("flow");
     openapiFields.add("action");
     openapiFields.add("numSucceeded");
     openapiFields.add("numFailed");
@@ -461,6 +490,7 @@ public class RuleDto {
     openapiRequiredFields.add("version");
     openapiRequiredFields.add("isEnabled");
     openapiRequiredFields.add("trigger");
+    openapiRequiredFields.add("flow");
     openapiRequiredFields.add("action");
     openapiRequiredFields.add("numSucceeded");
     openapiRequiredFields.add("numFailed");
@@ -508,6 +538,8 @@ public class RuleDto {
       }
       // validate the required field `trigger`
       RuleTriggerDto.validateJsonElement(jsonObj.get("trigger"));
+      // validate the required field `flow`
+      FlowDefinitionDto.validateJsonElement(jsonObj.get("flow"));
       // validate the required field `action`
       RuleActionDto.validateJsonElement(jsonObj.get("action"));
   }

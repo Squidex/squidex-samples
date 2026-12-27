@@ -51,7 +51,7 @@ import com.squidex.api.core.JSON;
 /**
  * SchemaPropertiesDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class SchemaPropertiesDto {
   public static final String SERIALIZED_NAME_LABEL = "label";
   @SerializedName(SERIALIZED_NAME_LABEL)
@@ -77,6 +77,9 @@ public class SchemaPropertiesDto {
   public static final String SERIALIZED_NAME_VALIDATE_ON_PUBLISH = "validateOnPublish";
   @SerializedName(SERIALIZED_NAME_VALIDATE_ON_PUBLISH)
   private Boolean validateOnPublish;
+  public static final String SERIALIZED_NAME_SEARCH_FIELDS = "searchFields";
+  @SerializedName(SERIALIZED_NAME_SEARCH_FIELDS)
+  private List<String> searchFields;
   public static final String SERIALIZED_NAME_TAGS = "tags";
   @SerializedName(SERIALIZED_NAME_TAGS)
   private List<String> tags;
@@ -218,6 +221,31 @@ public class SchemaPropertiesDto {
   public void setValidateOnPublish(Boolean validateOnPublish) {
     this.validateOnPublish = validateOnPublish;
   }
+  public SchemaPropertiesDto searchFields(List<String> searchFields) {
+    this.searchFields = searchFields;
+    return this;
+  }
+
+  public SchemaPropertiesDto addSearchFieldsItem(String searchFieldsItem) {
+    if (this.searchFields == null) {
+      this.searchFields = new ArrayList<>();
+    }
+    this.searchFields.add(searchFieldsItem);
+    return this;
+  }
+
+  /**
+   * The fields for automation processes.
+   * @return searchFields
+   */
+  @javax.annotation.Nullable
+  public List<String> getSearchFields() {
+    return searchFields;
+  }
+
+  public void setSearchFields(List<String> searchFields) {
+    this.searchFields = searchFields;
+  }
   public SchemaPropertiesDto tags(List<String> tags) {
     this.tags = tags;
     return this;
@@ -262,6 +290,7 @@ public class SchemaPropertiesDto {
         Objects.equals(this.contentsEditorUrl, schemaPropertiesDto.contentsEditorUrl) &&
         Objects.equals(this.contentsListUrl, schemaPropertiesDto.contentsListUrl) &&
         Objects.equals(this.validateOnPublish, schemaPropertiesDto.validateOnPublish) &&
+        Objects.equals(this.searchFields, schemaPropertiesDto.searchFields) &&
         Objects.equals(this.tags, schemaPropertiesDto.tags);
   }
 
@@ -271,7 +300,7 @@ public class SchemaPropertiesDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(label, hints, contentsSidebarUrl, contentSidebarUrl, contentEditorUrl, contentsEditorUrl, contentsListUrl, validateOnPublish, tags);
+    return Objects.hash(label, hints, contentsSidebarUrl, contentSidebarUrl, contentEditorUrl, contentsEditorUrl, contentsListUrl, validateOnPublish, searchFields, tags);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -293,6 +322,7 @@ public class SchemaPropertiesDto {
     sb.append("    contentsEditorUrl: ").append(toIndentedString(contentsEditorUrl)).append("\n");
     sb.append("    contentsListUrl: ").append(toIndentedString(contentsListUrl)).append("\n");
     sb.append("    validateOnPublish: ").append(toIndentedString(validateOnPublish)).append("\n");
+    sb.append("    searchFields: ").append(toIndentedString(searchFields)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -324,6 +354,7 @@ public class SchemaPropertiesDto {
     openapiFields.add("contentsEditorUrl");
     openapiFields.add("contentsListUrl");
     openapiFields.add("validateOnPublish");
+    openapiFields.add("searchFields");
     openapiFields.add("tags");
 
     // a set of required properties/fields (JSON key names)
@@ -379,6 +410,10 @@ public class SchemaPropertiesDto {
       }
       if ((jsonObj.get("contentsListUrl") != null && !jsonObj.get("contentsListUrl").isJsonNull()) && !jsonObj.get("contentsListUrl").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `contentsListUrl` to be a primitive type in the JSON string but got `%s`", jsonObj.get("contentsListUrl").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("searchFields") != null && !jsonObj.get("searchFields").isJsonNull() && !jsonObj.get("searchFields").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `searchFields` to be an array in the JSON string but got `%s`", jsonObj.get("searchFields").toString()));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("tags") != null && !jsonObj.get("tags").isJsonNull() && !jsonObj.get("tags").isJsonArray()) {

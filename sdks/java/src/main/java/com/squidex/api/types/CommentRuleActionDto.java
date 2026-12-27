@@ -49,8 +49,10 @@ import com.squidex.api.core.JSON;
 
 /**
  * CommentRuleActionDto
+ * @deprecated
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@Deprecated
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class CommentRuleActionDto extends RuleActionDto {
   public static final String SERIALIZED_NAME_TEXT = "text";
   @SerializedName(SERIALIZED_NAME_TEXT)
@@ -66,7 +68,7 @@ public class CommentRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The comment text.
+   * Get text
    * @return text
    */
   @javax.annotation.Nonnull
@@ -83,7 +85,7 @@ public class CommentRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * An optional client name.
+   * Get client
    * @return client
    */
   @javax.annotation.Nullable

@@ -794,7 +794,7 @@ public class BackupsApi {
     public APIbackupsGetBackupsRequest getBackups() {
         return new APIbackupsGetBackupsRequest();
     }
-    private okhttp3.Call postBackupCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call postBackupCall(String reference, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -819,6 +819,10 @@ public class BackupsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (reference != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("reference", reference));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -839,27 +843,38 @@ public class BackupsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call postBackupValidateBeforeCall(final ApiCallback _callback) throws ApiException {
-        return postBackupCall(_callback);
+    private okhttp3.Call postBackupValidateBeforeCall(String reference, final ApiCallback _callback) throws ApiException {
+        return postBackupCall(reference, _callback);
 
     }
 
 
-    private ApiResponse<Void> postBackupWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = postBackupValidateBeforeCall(null);
+    private ApiResponse<Void> postBackupWithHttpInfo(String reference) throws ApiException {
+        okhttp3.Call localVarCall = postBackupValidateBeforeCall(reference, null);
         return localVarApiClient.execute(localVarCall);
     }
 
-    private okhttp3.Call postBackupAsync(final ApiCallback<Void> _callback) throws ApiException {
+    private okhttp3.Call postBackupAsync(String reference, final ApiCallback<Void> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = postBackupValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = postBackupValidateBeforeCall(reference, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
 
     public class APIbackupsPostBackupRequest {
+        private String reference;
 
         private APIbackupsPostBackupRequest() {
+        }
+
+        /**
+         * Set reference
+         * @param reference An optional reference to find the job. (optional)
+         * @return APIbackupsPostBackupRequest
+         */
+        public APIbackupsPostBackupRequest reference(String reference) {
+            this.reference = reference;
+            return this;
         }
 
         /**
@@ -877,7 +892,7 @@ public class BackupsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return postBackupCall(_callback);
+            return postBackupCall(reference, _callback);
         }
 
         /**
@@ -893,7 +908,7 @@ public class BackupsApi {
          </table>
          */
         public void execute() throws ApiException {
-            postBackupWithHttpInfo();
+            postBackupWithHttpInfo(reference);
         }
 
         /**
@@ -910,7 +925,7 @@ public class BackupsApi {
          </table>
          */
         public ApiResponse<Void> executeWithHttpInfo() throws ApiException {
-            return postBackupWithHttpInfo();
+            return postBackupWithHttpInfo(reference);
         }
 
         /**
@@ -928,7 +943,7 @@ public class BackupsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<Void> _callback) throws ApiException {
-            return postBackupAsync(_callback);
+            return postBackupAsync(reference, _callback);
         }
     }
 
@@ -1096,7 +1111,7 @@ public class BackupsApi {
     public APIrestoreGetRestoreJobRequest getRestoreJob() {
         return new APIrestoreGetRestoreJobRequest();
     }
-    private okhttp3.Call postRestoreJobCall(RestoreRequestDto restoreRequestDto, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call postRestoreJobCall(RestoreRequestDto restoreRequestDto, String reference, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1121,6 +1136,10 @@ public class BackupsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (reference != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("reference", reference));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1142,34 +1161,45 @@ public class BackupsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call postRestoreJobValidateBeforeCall(RestoreRequestDto restoreRequestDto, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call postRestoreJobValidateBeforeCall(RestoreRequestDto restoreRequestDto, String reference, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'restoreRequestDto' is set
         if (restoreRequestDto == null) {
             throw new ApiException("Missing the required parameter 'restoreRequestDto' when calling (Async)");
         }
 
-        return postRestoreJobCall(restoreRequestDto, _callback);
+        return postRestoreJobCall(restoreRequestDto, reference, _callback);
 
     }
 
 
-    private ApiResponse<Void> postRestoreJobWithHttpInfo(RestoreRequestDto restoreRequestDto) throws ApiException {
-        okhttp3.Call localVarCall = postRestoreJobValidateBeforeCall(restoreRequestDto, null);
+    private ApiResponse<Void> postRestoreJobWithHttpInfo(RestoreRequestDto restoreRequestDto, String reference) throws ApiException {
+        okhttp3.Call localVarCall = postRestoreJobValidateBeforeCall(restoreRequestDto, reference, null);
         return localVarApiClient.execute(localVarCall);
     }
 
-    private okhttp3.Call postRestoreJobAsync(RestoreRequestDto restoreRequestDto, final ApiCallback<Void> _callback) throws ApiException {
+    private okhttp3.Call postRestoreJobAsync(RestoreRequestDto restoreRequestDto, String reference, final ApiCallback<Void> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = postRestoreJobValidateBeforeCall(restoreRequestDto, _callback);
+        okhttp3.Call localVarCall = postRestoreJobValidateBeforeCall(restoreRequestDto, reference, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
 
     public class APIrestorePostRestoreJobRequest {
         private final RestoreRequestDto restoreRequestDto;
+        private String reference;
 
         private APIrestorePostRestoreJobRequest(RestoreRequestDto restoreRequestDto) {
             this.restoreRequestDto = restoreRequestDto;
+        }
+
+        /**
+         * Set reference
+         * @param reference An optional reference to find the job. (optional)
+         * @return APIrestorePostRestoreJobRequest
+         */
+        public APIrestorePostRestoreJobRequest reference(String reference) {
+            this.reference = reference;
+            return this;
         }
 
         /**
@@ -1186,7 +1216,7 @@ public class BackupsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return postRestoreJobCall(restoreRequestDto, _callback);
+            return postRestoreJobCall(restoreRequestDto, reference, _callback);
         }
 
         /**
@@ -1201,7 +1231,7 @@ public class BackupsApi {
          </table>
          */
         public void execute() throws ApiException {
-            postRestoreJobWithHttpInfo(restoreRequestDto);
+            postRestoreJobWithHttpInfo(restoreRequestDto, reference);
         }
 
         /**
@@ -1217,7 +1247,7 @@ public class BackupsApi {
          </table>
          */
         public ApiResponse<Void> executeWithHttpInfo() throws ApiException {
-            return postRestoreJobWithHttpInfo(restoreRequestDto);
+            return postRestoreJobWithHttpInfo(restoreRequestDto, reference);
         }
 
         /**
@@ -1234,7 +1264,7 @@ public class BackupsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<Void> _callback) throws ApiException {
-            return postRestoreJobAsync(restoreRequestDto, _callback);
+            return postRestoreJobAsync(restoreRequestDto, reference, _callback);
         }
     }
 

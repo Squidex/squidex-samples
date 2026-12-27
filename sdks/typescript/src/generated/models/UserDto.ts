@@ -48,13 +48,13 @@ export interface UserDto {
      */
     displayName: string;
     /**
-     * Determines if the user is locked.
+     * Determines if the user is locked. Only available for user managers and the user itself.
      * @type {boolean}
      * @memberof UserDto
      */
     isLocked: boolean;
     /**
-     * Additional permissions for the user.
+     * Additional permissions for the user. Only available for user managers and the user itself.
      * @type {Array<string>}
      * @memberof UserDto
      */

@@ -32,6 +32,14 @@ export interface JobsDeleteJobRequestRaw {
     id: string;
 }
 
+export interface JobsPostTextIndexRebuildRequest {
+    reference?: string | null;
+}
+
+export interface JobsPostTextIndexRebuildRequestRaw {
+    reference?: string | null;
+}
+
 /**
  * JobsApi - interface
  * 
@@ -83,6 +91,21 @@ export interface JobsApiInterface {
      * Get all jobs.
      */
     getJobs(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<JobsDto>;
+
+    /**
+     * 
+     * @summary Rebuild the full text index.
+     * @param {string} [reference] An optional reference to find the job.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof JobsApiInterface
+     */
+    postTextIndexRebuildRaw(requestParameters?: JobsPostTextIndexRebuildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
+
+    /**
+     * Rebuild the full text index.
+     */
+    postTextIndexRebuild(requestParameters?: JobsPostTextIndexRebuildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
 
 }
 
@@ -190,6 +213,37 @@ export class JobsApi extends runtime.BaseAPI implements JobsApiInterface {
     async getJobs(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<JobsDto> {
         const response = await this.getJobsRaw(initOverrides);
         return await response.value();
+    }
+
+    /**
+     * Rebuild the full text index.
+     */
+    async postTextIndexRebuildRaw(requestParameters: JobsPostTextIndexRebuildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const _reference = requestParameters?.['reference'];
+
+        const queryParameters: any = {};
+
+        if (_reference != null) {
+            queryParameters['reference'] = _reference;
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/api/apps/$app$/jobs/text-index`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Rebuild the full text index.
+     */
+    async postTextIndexRebuild(requestParameters: JobsPostTextIndexRebuildRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.postTextIndexRebuildRaw(requestParameters, initOverrides);
     }
 
 }

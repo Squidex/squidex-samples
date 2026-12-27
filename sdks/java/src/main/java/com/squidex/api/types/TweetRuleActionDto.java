@@ -48,8 +48,10 @@ import com.squidex.api.core.JSON;
 
 /**
  * TweetRuleActionDto
+ * @deprecated
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@Deprecated
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class TweetRuleActionDto extends RuleActionDto {
   public static final String SERIALIZED_NAME_ACCESS_TOKEN = "accessToken";
   @SerializedName(SERIALIZED_NAME_ACCESS_TOKEN)
@@ -68,7 +70,7 @@ public class TweetRuleActionDto extends RuleActionDto {
   }
 
   /**
-   *  The generated access token.
+   * Get accessToken
    * @return accessToken
    */
   @javax.annotation.Nonnull
@@ -85,7 +87,7 @@ public class TweetRuleActionDto extends RuleActionDto {
   }
 
   /**
-   *  The generated access secret.
+   * Get accessSecret
    * @return accessSecret
    */
   @javax.annotation.Nonnull
@@ -102,7 +104,7 @@ public class TweetRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The text that is sent as tweet to twitter.
+   * Get text
    * @return text
    */
   @javax.annotation.Nonnull

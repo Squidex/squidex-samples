@@ -50,8 +50,10 @@ import com.squidex.api.core.JSON;
 
 /**
  * ElasticSearchRuleActionDto
+ * @deprecated
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@Deprecated
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class ElasticSearchRuleActionDto extends RuleActionDto {
   public static final String SERIALIZED_NAME_HOST = "host";
   @SerializedName(SERIALIZED_NAME_HOST)
@@ -79,7 +81,7 @@ public class ElasticSearchRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The url to the instance or cluster.
+   * Get host
    * @return host
    */
   @javax.annotation.Nonnull
@@ -96,7 +98,7 @@ public class ElasticSearchRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The name of the index.
+   * Get indexName
    * @return indexName
    */
   @javax.annotation.Nonnull
@@ -113,7 +115,7 @@ public class ElasticSearchRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The optional username.
+   * Get username
    * @return username
    */
   @javax.annotation.Nullable
@@ -130,7 +132,7 @@ public class ElasticSearchRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The optional password.
+   * Get password
    * @return password
    */
   @javax.annotation.Nullable
@@ -147,7 +149,7 @@ public class ElasticSearchRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The optional custom document.
+   * Get document
    * @return document
    */
   @javax.annotation.Nullable
@@ -164,7 +166,7 @@ public class ElasticSearchRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The condition when to delete the document.
+   * Get delete
    * @return delete
    */
   @javax.annotation.Nullable

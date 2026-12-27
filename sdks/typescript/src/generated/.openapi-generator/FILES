@@ -12,6 +12,7 @@ apis/PingApi.ts
 apis/PlansApi.ts
 apis/RulesApi.ts
 apis/SchemasApi.ts
+apis/ScriptLogsApi.ts
 apis/SearchApi.ts
 apis/StatisticsApi.ts
 apis/TeamsApi.ts
@@ -21,6 +22,7 @@ apis/UserManagementApi.ts
 apis/UsersApi.ts
 apis/index.ts
 index.ts
+models/AddAppPartitionDto.ts
 models/AddFieldDto.ts
 models/AddLanguageDto.ts
 models/AddRoleDto.ts
@@ -32,7 +34,12 @@ models/AnnotateAssetDto.ts
 models/AppDto.ts
 models/AppLanguageDto.ts
 models/AppLanguagesDto.ts
+models/AppPartitionDimensionDto.ts
+models/AppPartitionDto.ts
+models/AppPartitionValueDto.ts
+models/AppPartitionsDto.ts
 models/AppSettingsDto.ts
+models/AppsDto.ts
 models/ArrayCalculatedDefaultValue.ts
 models/ArrayFieldPropertiesDto.ts
 models/AssetChangedRuleTriggerDto.ts
@@ -52,6 +59,7 @@ models/AuthSchemeResponseDto.ts
 models/AuthSchemeValueDto.ts
 models/AzureQueueFlowStepDto.ts
 models/AzureQueueRuleActionDto.ts
+models/AzureServiceBusFlowStepDto.ts
 models/BackupJobDto.ts
 models/BackupJobsDto.ts
 models/BooleanFieldEditor.ts
@@ -129,6 +137,8 @@ models/EnrichedUserEventBaseEventDto.ts
 models/ErrorDto.ts
 models/EventConsumerDto.ts
 models/EventConsumersDto.ts
+models/ExportContentsDto.ts
+models/ExportFormat.ts
 models/FastlyFlowStepDto.ts
 models/FastlyRuleActionDto.ts
 models/FeatureDto.ts
@@ -137,6 +147,7 @@ models/FieldDto.ts
 models/FieldPropertiesDto.ts
 models/FieldRuleAction.ts
 models/FieldRuleDto.ts
+models/FieldSearchMode.ts
 models/FlowDefinitionDto.ts
 models/FlowExecutionStateDto.ts
 models/FlowExecutionStatus.ts
@@ -167,6 +178,7 @@ models/LogDownloadDto.ts
 models/ManualRuleTriggerDto.ts
 models/MediumFlowStepDto.ts
 models/MediumRuleActionDto.ts
+models/MigrateContentsDto.ts
 models/MoveAssetDto.ts
 models/MoveAssetFolderDto.ts
 models/NestedFieldDto.ts
@@ -217,6 +229,9 @@ models/SchemaScriptsDto.ts
 models/SchemaType.ts
 models/SchemasDto.ts
 models/ScriptFlowStepDto.ts
+models/ScriptLogDto.ts
+models/ScriptLogEntryDto.ts
+models/ScriptLogsDto.ts
 models/ScriptRuleActionDto.ts
 models/SearchResultDto.ts
 models/SearchResultType.ts
@@ -254,6 +269,7 @@ models/TypesenseRuleActionDto.ts
 models/UIFieldEditor.ts
 models/UIFieldPropertiesDto.ts
 models/UpdateAppDto.ts
+models/UpdateAppPartitionDto.ts
 models/UpdateAppSettingsDto.ts
 models/UpdateAssetScriptsDto.ts
 models/UpdateClientDto.ts

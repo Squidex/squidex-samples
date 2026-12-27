@@ -16,6 +16,8 @@ import {
     FetchAPI,
     HistoryApi,
     HistoryApiInterface,
+    JobsApi,
+    JobsApiInterface,
     LanguagesApi,
     LanguagesApiInterface,
     Middleware,
@@ -30,6 +32,8 @@ import {
     RulesApiInterface,
     SchemasApi,
     SchemasApiInterface,
+    ScriptLogsApi,
+    ScriptLogsApiInterface,
     SearchApi,
     SearchApiInterface,
     StatisticsApi,
@@ -108,12 +112,14 @@ export class SquidexClients {
     private diagnosticsApi?: DiagnosticsApi;
     private eventConsumersApi?: EventConsumersApi;
     private historyApi?: HistoryApi;
+    private jobsApi?: JobsApi;
     private languagesApi?: LanguagesApi;
     private newsApi?: NewsApi;
     private pingApi?: PingApi;
     private plansApi?: PlansApi;
     private rulesApi?: RulesApi;
     private schemasApi?: SchemasApi;
+    private scriptLogsApi?: ScriptLogsApi;
     private searchApi?: SearchApi;
     private statisticsApi?: StatisticsApi;
     private teamsApi?: TeamsApi;
@@ -150,6 +156,10 @@ export class SquidexClients {
         return (this.historyApi ??= new HistoryApi(this.configuration));
     }
 
+    public get jobs(): JobsApiInterface {
+        return (this.jobsApi ??= new JobsApi(this.configuration));
+    }
+
     public get languages(): LanguagesApiInterface {
         return (this.languagesApi ??= new LanguagesApi(this.configuration));
     }
@@ -172,6 +182,10 @@ export class SquidexClients {
 
     public get schemas(): SchemasApiInterface {
         return (this.schemasApi ??= new SchemasApi(this.configuration));
+    }
+
+    public get scriptLogs(): ScriptLogsApiInterface {
+        return (this.scriptLogsApi ??= new ScriptLogsApi(this.configuration));
     }
 
     public get search(): SearchApiInterface {

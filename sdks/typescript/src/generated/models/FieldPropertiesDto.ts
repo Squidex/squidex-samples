@@ -10,6 +10,12 @@
  * Do not edit the class manually.
  */
 
+import type { FieldSearchMode } from './FieldSearchMode';
+import {
+    FieldSearchModeFromJSON,
+    FieldSearchModeToJSON,
+} from './FieldSearchMode';
+
 import { ArrayFieldPropertiesDto, ArrayFieldPropertiesDtoFromJSONTyped, ArrayFieldPropertiesDtoToJSON } from './ArrayFieldPropertiesDto';
 import { AssetsFieldPropertiesDto, AssetsFieldPropertiesDtoFromJSONTyped, AssetsFieldPropertiesDtoToJSON } from './AssetsFieldPropertiesDto';
 import { BooleanFieldPropertiesDto, BooleanFieldPropertiesDtoFromJSONTyped, BooleanFieldPropertiesDtoToJSON } from './BooleanFieldPropertiesDto';
@@ -87,11 +93,25 @@ export interface FieldPropertiesDto {
     tags?: Array<string> | null;
     /**
      * 
+     * @type {FieldSearchMode}
+     * @memberof FieldPropertiesDto
+     */
+    searchMode?: FieldSearchMode;
+    /**
+     * Optional paths to the values that are indexed for the full text search, e.g. 'items.label'.
+     * @type {Array<string>}
+     * @memberof FieldPropertiesDto
+     */
+    searchPaths?: Array<string> | null;
+    /**
+     * 
      * @type {string}
      * @memberof FieldPropertiesDto
      */
     fieldType: string;
 }
+
+
 export function isArrayFieldPropertiesDto(value: FieldPropertiesDto): value is ArrayFieldPropertiesDto {
     return value['fieldType'] === 'Array';
 }
@@ -230,6 +250,8 @@ export function FieldPropertiesDtoFromJSONTyped(json: any, _ignoreDiscriminator:
         'isCreateOnly': json['isCreateOnly'] == null ? undefined : json['isCreateOnly'],
         'editorUrl': json['editorUrl'] == null ? undefined : json['editorUrl'],
         'tags': json['tags'] == null ? undefined : json['tags'],
+        'searchMode': json['searchMode'] == null ? undefined : FieldSearchModeFromJSON(json['searchMode']),
+        'searchPaths': json['searchPaths'] == null ? undefined : json['searchPaths'],
         'fieldType': json['fieldType'],
     };
 }
@@ -296,6 +318,8 @@ export function FieldPropertiesDtoToJSON(value?: FieldPropertiesDto | null, _ign
         'isCreateOnly': value['isCreateOnly'],
         'editorUrl': value['editorUrl'],
         'tags': value['tags'],
+        'searchMode': FieldSearchModeToJSON(value['searchMode']),
+        'searchPaths': value['searchPaths'],
         'fieldType': value['fieldType'],
     };
 }

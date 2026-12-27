@@ -15,6 +15,8 @@ import {
     FieldPropertiesDtoFromJSONTyped,
     FieldPropertiesDtoToJSON,
 } from './FieldPropertiesDto';
+
+
 import type { AssetType } from './AssetType';
 import {
     AssetTypeFromJSON,

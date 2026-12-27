@@ -43,7 +43,9 @@ public enum BulkUpdateContentType {
   
   VALIDATE("Validate"),
   
-  ENRICH_DEFAULTS("EnrichDefaults");
+  ENRICH_DEFAULTS("EnrichDefaults"),
+  
+  MIGRATE("Migrate");
 
   private String value;
 

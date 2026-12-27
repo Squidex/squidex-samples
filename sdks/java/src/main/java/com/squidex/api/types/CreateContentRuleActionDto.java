@@ -22,6 +22,7 @@ import com.google.gson.stream.JsonWriter;
 import com.squidex.api.types.RuleActionDto;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -48,8 +49,10 @@ import com.squidex.api.core.JSON;
 
 /**
  * CreateContentRuleActionDto
+ * @deprecated
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@Deprecated
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class CreateContentRuleActionDto extends RuleActionDto {
   public static final String SERIALIZED_NAME_DATA = "data";
   @SerializedName(SERIALIZED_NAME_DATA)
@@ -71,7 +74,7 @@ public class CreateContentRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The content data.
+   * Get data
    * @return data
    */
   @javax.annotation.Nonnull
@@ -88,7 +91,7 @@ public class CreateContentRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The name of the schema.
+   * Get schema
    * @return schema
    */
   @javax.annotation.Nonnull
@@ -105,10 +108,10 @@ public class CreateContentRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * An optional client name.
+   * Get client
    * @return client
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getClient() {
     return client;
   }
@@ -122,7 +125,7 @@ public class CreateContentRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * Publish the content.
+   * Get publish
    * @return publish
    */
   @javax.annotation.Nonnull
@@ -151,9 +154,20 @@ public class CreateContentRuleActionDto extends RuleActionDto {
         super.equals(o);
   }
 
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+  }
+
   @Override
   public int hashCode() {
     return Objects.hash(data, schema, client, publish, super.hashCode());
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -197,7 +211,6 @@ public class CreateContentRuleActionDto extends RuleActionDto {
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("data");
     openapiRequiredFields.add("schema");
-    openapiRequiredFields.add("client");
     openapiRequiredFields.add("publish");
     openapiRequiredFields.add("actionType");
   }

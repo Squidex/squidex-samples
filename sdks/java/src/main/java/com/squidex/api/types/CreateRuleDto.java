@@ -19,10 +19,12 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.squidex.api.types.FlowDefinitionDto;
 import com.squidex.api.types.RuleActionDto;
 import com.squidex.api.types.RuleTriggerDto;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -50,15 +52,42 @@ import com.squidex.api.core.JSON;
 /**
  * CreateRuleDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class CreateRuleDto {
+  public static final String SERIALIZED_NAME_NAME = "name";
+  @SerializedName(SERIALIZED_NAME_NAME)
+  private String name;
   public static final String SERIALIZED_NAME_TRIGGER = "trigger";
   @SerializedName(SERIALIZED_NAME_TRIGGER)
   private RuleTriggerDto trigger;
   public static final String SERIALIZED_NAME_ACTION = "action";
+  @Deprecated
   @SerializedName(SERIALIZED_NAME_ACTION)
   private RuleActionDto action;
+  public static final String SERIALIZED_NAME_FLOW = "flow";
+  @SerializedName(SERIALIZED_NAME_FLOW)
+  private FlowDefinitionDto flow;
+  public static final String SERIALIZED_NAME_IS_ENABLED = "isEnabled";
+  @SerializedName(SERIALIZED_NAME_IS_ENABLED)
+  private Boolean isEnabled;
   public CreateRuleDto() {
+  }
+  public CreateRuleDto name(String name) {
+    this.name = name;
+    return this;
+  }
+
+  /**
+   * Optional rule name.
+   * @return name
+   */
+  @javax.annotation.Nullable
+  public String getName() {
+    return name;
+  }
+
+  public void setName(String name) {
+    this.name = name;
   }
   public CreateRuleDto trigger(RuleTriggerDto trigger) {
     this.trigger = trigger;
@@ -77,6 +106,7 @@ public class CreateRuleDto {
   public void setTrigger(RuleTriggerDto trigger) {
     this.trigger = trigger;
   }
+  @Deprecated
   public CreateRuleDto action(RuleActionDto action) {
     this.action = action;
     return this;
@@ -85,14 +115,51 @@ public class CreateRuleDto {
   /**
    * Get action
    * @return action
+   * @deprecated
    */
-  @javax.annotation.Nonnull
+  @Deprecated
+  @javax.annotation.Nullable
   public RuleActionDto getAction() {
     return action;
   }
 
+  @Deprecated
   public void setAction(RuleActionDto action) {
     this.action = action;
+  }
+  public CreateRuleDto flow(FlowDefinitionDto flow) {
+    this.flow = flow;
+    return this;
+  }
+
+  /**
+   * Get flow
+   * @return flow
+   */
+  @javax.annotation.Nonnull
+  public FlowDefinitionDto getFlow() {
+    return flow;
+  }
+
+  public void setFlow(FlowDefinitionDto flow) {
+    this.flow = flow;
+  }
+  public CreateRuleDto isEnabled(Boolean isEnabled) {
+    this.isEnabled = isEnabled;
+    return this;
+  }
+
+  /**
+   * Enable or disable the rule.
+   * @return isEnabled
+   */
+  @javax.annotation.Nullable
+  public Boolean getIsEnabled() {
+    return isEnabled;
+  }
+
+  public void setIsEnabled(Boolean isEnabled) {
+    this.isEnabled = isEnabled;
   }
 
 
@@ -105,21 +172,38 @@ public class CreateRuleDto {
       return false;
     }
     CreateRuleDto createRuleDto = (CreateRuleDto) o;
-    return Objects.equals(this.trigger, createRuleDto.trigger) &&
-        Objects.equals(this.action, createRuleDto.action);
+    return Objects.equals(this.name, createRuleDto.name) &&
+        Objects.equals(this.trigger, createRuleDto.trigger) &&
+        Objects.equals(this.action, createRuleDto.action) &&
+        Objects.equals(this.flow, createRuleDto.flow) &&
+        Objects.equals(this.isEnabled, createRuleDto.isEnabled);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(trigger, action);
+    return Objects.hash(name, trigger, action, flow, isEnabled);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateRuleDto {\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    trigger: ").append(toIndentedString(trigger)).append("\n");
     sb.append("    action: ").append(toIndentedString(action)).append("\n");
+    sb.append("    flow: ").append(toIndentedString(flow)).append("\n");
+    sb.append("    isEnabled: ").append(toIndentedString(isEnabled)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -142,13 +226,16 @@ public class CreateRuleDto {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
+    openapiFields.add("name");
     openapiFields.add("trigger");
     openapiFields.add("action");
+    openapiFields.add("flow");
+    openapiFields.add("isEnabled");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("trigger");
-    openapiRequiredFields.add("action");
+    openapiRequiredFields.add("flow");
   }
 
   /**
@@ -179,10 +266,17 @@ public class CreateRuleDto {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+      }
       // validate the required field `trigger`
       RuleTriggerDto.validateJsonElement(jsonObj.get("trigger"));
-      // validate the required field `action`
-      RuleActionDto.validateJsonElement(jsonObj.get("action"));
+      // validate the optional field `action`
+      if (jsonObj.get("action") != null && !jsonObj.get("action").isJsonNull()) {
+        RuleActionDto.validateJsonElement(jsonObj.get("action"));
+      }
+      // validate the required field `flow`
+      FlowDefinitionDto.validateJsonElement(jsonObj.get("flow"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

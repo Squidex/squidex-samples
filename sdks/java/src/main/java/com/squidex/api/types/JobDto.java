@@ -57,7 +57,7 @@ import com.squidex.api.core.JSON;
 /**
  * JobDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class JobDto {
   public static final String SERIALIZED_NAME_LINKS = "_links";
   @SerializedName(SERIALIZED_NAME_LINKS)
@@ -77,6 +77,9 @@ public class JobDto {
   public static final String SERIALIZED_NAME_TASK_NAME = "taskName";
   @SerializedName(SERIALIZED_NAME_TASK_NAME)
   private String taskName;
+  public static final String SERIALIZED_NAME_REFERENCE = "reference";
+  @SerializedName(SERIALIZED_NAME_REFERENCE)
+  private String reference;
   public static final String SERIALIZED_NAME_DESCRIPTION = "description";
   @SerializedName(SERIALIZED_NAME_DESCRIPTION)
   private String description;
@@ -201,6 +204,23 @@ public class JobDto {
   public void setTaskName(String taskName) {
     this.taskName = taskName;
   }
+  public JobDto reference(String reference) {
+    this.reference = reference;
+    return this;
+  }
+
+  /**
+   * The optional reference that has been passed in when the job has been started.
+   * @return reference
+   */
+  @javax.annotation.Nullable
+  public String getReference() {
+    return reference;
+  }
+
+  public void setReference(String reference) {
+    this.reference = reference;
+  }
   public JobDto description(String description) {
     this.description = description;
     return this;
@@ -302,6 +322,7 @@ public class JobDto {
         Objects.equals(this.stopped, jobDto.stopped) &&
         Objects.equals(this.status, jobDto.status) &&
         Objects.equals(this.taskName, jobDto.taskName) &&
+        Objects.equals(this.reference, jobDto.reference) &&
         Objects.equals(this.description, jobDto.description) &&
         Objects.equals(this.taskArguments, jobDto.taskArguments) &&
         Objects.equals(this.log, jobDto.log) &&
@@ -314,7 +335,7 @@ public class JobDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, started, stopped, status, taskName, description, taskArguments, log, canDownload);
+    return Objects.hash(links, id, started, stopped, status, taskName, reference, description, taskArguments, log, canDownload);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -334,6 +355,7 @@ public class JobDto {
     sb.append("    stopped: ").append(toIndentedString(stopped)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    taskName: ").append(toIndentedString(taskName)).append("\n");
+    sb.append("    reference: ").append(toIndentedString(reference)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    taskArguments: ").append(toIndentedString(taskArguments)).append("\n");
     sb.append("    log: ").append(toIndentedString(log)).append("\n");
@@ -366,6 +388,7 @@ public class JobDto {
     openapiFields.add("stopped");
     openapiFields.add("status");
     openapiFields.add("taskName");
+    openapiFields.add("reference");
     openapiFields.add("description");
     openapiFields.add("taskArguments");
     openapiFields.add("log");
@@ -419,6 +442,9 @@ public class JobDto {
       JobStatus.validateJsonElement(jsonObj.get("status"));
       if (!jsonObj.get("taskName").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `taskName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("taskName").toString()));
+      }
+      if ((jsonObj.get("reference") != null && !jsonObj.get("reference").isJsonNull()) && !jsonObj.get("reference").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `reference` to be a primitive type in the JSON string but got `%s`", jsonObj.get("reference").toString()));
       }
       if (!jsonObj.get("description").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `description` to be a primitive type in the JSON string but got `%s`", jsonObj.get("description").toString()));

@@ -65,6 +65,10 @@ export interface TeamsPostTeamRequestRaw {
     createTeamDto: CreateTeamDto;
 }
 
+export interface TeamsPostTeamAuthVerifyRequestRaw {
+    team: string;
+}
+
 export interface TeamsPutTeamRequestRaw {
     team: string;
     updateTeamDto: UpdateTeamDto;
@@ -219,6 +223,21 @@ export interface TeamsApiInterface {
      * Create a new team.
      */
     postTeam(createTeamDto: CreateTeamDto, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TeamDto>;
+
+    /**
+     * 
+     * @summary Verify the ownership of the team auth domain with a DNS TXT record.
+     * @param {string} team The ID of the team.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof TeamsApiInterface
+     */
+    postTeamAuthVerifyRaw(team: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AuthSchemeResponseDto>>;
+
+    /**
+     * Verify the ownership of the team auth domain with a DNS TXT record.
+     */
+    postTeamAuthVerify(team: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AuthSchemeResponseDto>;
 
     /**
      * 
@@ -588,6 +607,41 @@ export class TeamsApi extends runtime.BaseAPI implements TeamsApiInterface {
      */
     async postTeam(createTeamDto: CreateTeamDto, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TeamDto> {
         const response = await this.postTeamRaw(createTeamDto, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Verify the ownership of the team auth domain with a DNS TXT record.
+     */
+    async postTeamAuthVerifyRaw(team: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AuthSchemeResponseDto>> {
+        const _team = team;
+
+        if (_team == null) {
+            throw new runtime.RequiredError(
+                'team',
+                'Required parameter "team" was null or undefined when calling ().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/api/teams/{team}/auth/verify`.replace(`{${"team"}}`, encodeURIComponent(String(_team))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AuthSchemeResponseDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * Verify the ownership of the team auth domain with a DNS TXT record.
+     */
+    async postTeamAuthVerify(team: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AuthSchemeResponseDto> {
+        const response = await this.postTeamAuthVerifyRaw(team, initOverrides);
         return await response.value();
     }
 

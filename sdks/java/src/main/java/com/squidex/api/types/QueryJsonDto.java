@@ -52,7 +52,7 @@ import com.squidex.api.core.JSON;
 /**
  * QueryJsonDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class QueryJsonDto {
   public static final String SERIALIZED_NAME_FILTER = "filter";
   @SerializedName(SERIALIZED_NAME_FILTER)
@@ -60,6 +60,9 @@ public class QueryJsonDto {
   public static final String SERIALIZED_NAME_FULL_TEXT = "fullText";
   @SerializedName(SERIALIZED_NAME_FULL_TEXT)
   private String fullText;
+  public static final String SERIALIZED_NAME_COLLATION = "collation";
+  @SerializedName(SERIALIZED_NAME_COLLATION)
+  private String collation;
   public static final String SERIALIZED_NAME_SKIP = "skip";
   @SerializedName(SERIALIZED_NAME_SKIP)
   private Long skip;
@@ -110,6 +113,23 @@ public class QueryJsonDto {
 
   public void setFullText(String fullText) {
     this.fullText = fullText;
+  }
+  public QueryJsonDto collation(String collation) {
+    this.collation = collation;
+    return this;
+  }
+
+  /**
+   * Get collation
+   * @return collation
+   */
+  @javax.annotation.Nullable
+  public String getCollation() {
+    return collation;
+  }
+
+  public void setCollation(String collation) {
+    this.collation = collation;
   }
   public QueryJsonDto skip(Long skip) {
     this.skip = skip;
@@ -217,6 +237,7 @@ public class QueryJsonDto {
     QueryJsonDto queryJsonDto = (QueryJsonDto) o;
     return Objects.equals(this.filter, queryJsonDto.filter) &&
         Objects.equals(this.fullText, queryJsonDto.fullText) &&
+        Objects.equals(this.collation, queryJsonDto.collation) &&
         Objects.equals(this.skip, queryJsonDto.skip) &&
         Objects.equals(this.take, queryJsonDto.take) &&
         Objects.equals(this.random, queryJsonDto.random) &&
@@ -230,7 +251,7 @@ public class QueryJsonDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(filter, fullText, skip, take, random, top, sort);
+    return Objects.hash(filter, fullText, collation, skip, take, random, top, sort);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -246,6 +267,7 @@ public class QueryJsonDto {
     sb.append("class QueryJsonDto {\n");
     sb.append("    filter: ").append(toIndentedString(filter)).append("\n");
     sb.append("    fullText: ").append(toIndentedString(fullText)).append("\n");
+    sb.append("    collation: ").append(toIndentedString(collation)).append("\n");
     sb.append("    skip: ").append(toIndentedString(skip)).append("\n");
     sb.append("    take: ").append(toIndentedString(take)).append("\n");
     sb.append("    random: ").append(toIndentedString(random)).append("\n");
@@ -275,6 +297,7 @@ public class QueryJsonDto {
     openapiFields = new HashSet<String>();
     openapiFields.add("filter");
     openapiFields.add("fullText");
+    openapiFields.add("collation");
     openapiFields.add("skip");
     openapiFields.add("take");
     openapiFields.add("random");
@@ -319,6 +342,9 @@ public class QueryJsonDto {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("fullText") != null && !jsonObj.get("fullText").isJsonNull()) && !jsonObj.get("fullText").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `fullText` to be a primitive type in the JSON string but got `%s`", jsonObj.get("fullText").toString()));
+      }
+      if ((jsonObj.get("collation") != null && !jsonObj.get("collation").isJsonNull()) && !jsonObj.get("collation").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `collation` to be a primitive type in the JSON string but got `%s`", jsonObj.get("collation").toString()));
       }
       if (jsonObj.get("sort") != null && !jsonObj.get("sort").isJsonNull()) {
         JsonArray jsonArraysort = jsonObj.getAsJsonArray("sort");

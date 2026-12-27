@@ -42,8 +42,21 @@ export interface BackupsDeleteBackupRequestRaw {
     id: string;
 }
 
+export interface BackupsPostBackupRequest {
+    reference?: string | null;
+}
+
+export interface BackupsPostBackupRequestRaw {
+    reference?: string | null;
+}
+
+export interface RestorePostRestoreJobRequest {
+    reference?: string | null;
+}
+
 export interface RestorePostRestoreJobRequestRaw {
     restoreRequestDto: RestoreRequestDto;
+    reference?: string | null;
 }
 
 /**
@@ -125,16 +138,17 @@ export interface BackupsApiInterface {
     /**
      * 
      * @summary Start a new backup.
+     * @param {string} [reference] An optional reference to find the job.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof BackupsApiInterface
      */
-    postBackupRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
+    postBackupRaw(requestParameters?: BackupsPostBackupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
 
     /**
      * Start a new backup.
      */
-    postBackup(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
+    postBackup(requestParameters?: BackupsPostBackupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
 
     /**
      * 
@@ -154,16 +168,17 @@ export interface BackupsApiInterface {
      * 
      * @summary Restore a backup.
      * @param {RestoreRequestDto} restoreRequestDto The backup to restore.
+     * @param {string} [reference] An optional reference to find the job.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof BackupsApiInterface
      */
-    postRestoreJobRaw(restoreRequestDto: RestoreRequestDto, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
+    postRestoreJobRaw(restoreRequestDto: RestoreRequestDto, requestParameters?: RestorePostRestoreJobRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
 
     /**
      * Restore a backup.
      */
-    postRestoreJob(restoreRequestDto: RestoreRequestDto, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
+    postRestoreJob(restoreRequestDto: RestoreRequestDto, requestParameters?: RestorePostRestoreJobRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
 
 }
 
@@ -324,9 +339,14 @@ export class BackupsApi extends runtime.BaseAPI implements BackupsApiInterface {
     /**
      * Start a new backup.
      */
-    async postBackupRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+    async postBackupRaw(requestParameters: BackupsPostBackupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const _reference = requestParameters?.['reference'];
 
         const queryParameters: any = {};
+
+        if (_reference != null) {
+            queryParameters['reference'] = _reference;
+        }
 
         const headerParameters: runtime.HTTPHeaders = {};
 
@@ -343,8 +363,8 @@ export class BackupsApi extends runtime.BaseAPI implements BackupsApiInterface {
     /**
      * Start a new backup.
      */
-    async postBackup(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
-        await this.postBackupRaw(initOverrides);
+    async postBackup(requestParameters: BackupsPostBackupRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.postBackupRaw(requestParameters, initOverrides);
     }
 
     /**
@@ -377,8 +397,9 @@ export class BackupsApi extends runtime.BaseAPI implements BackupsApiInterface {
     /**
      * Restore a backup.
      */
-    async postRestoreJobRaw(restoreRequestDto: RestoreRequestDto, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+    async postRestoreJobRaw(restoreRequestDto: RestoreRequestDto, requestParameters: RestorePostRestoreJobRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         const _restoreRequestDto = restoreRequestDto;
+        const _reference = requestParameters?.['reference'];
 
         if (_restoreRequestDto == null) {
             throw new runtime.RequiredError(
@@ -388,6 +409,10 @@ export class BackupsApi extends runtime.BaseAPI implements BackupsApiInterface {
         }
 
         const queryParameters: any = {};
+
+        if (_reference != null) {
+            queryParameters['reference'] = _reference;
+        }
 
         const headerParameters: runtime.HTTPHeaders = {};
 
@@ -407,8 +432,8 @@ export class BackupsApi extends runtime.BaseAPI implements BackupsApiInterface {
     /**
      * Restore a backup.
      */
-    async postRestoreJob(restoreRequestDto: RestoreRequestDto, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
-        await this.postRestoreJobRaw(restoreRequestDto, initOverrides);
+    async postRestoreJob(restoreRequestDto: RestoreRequestDto, requestParameters: RestorePostRestoreJobRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.postRestoreJobRaw(restoreRequestDto, requestParameters, initOverrides);
     }
 
 }

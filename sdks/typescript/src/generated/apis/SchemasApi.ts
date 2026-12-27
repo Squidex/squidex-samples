@@ -19,9 +19,11 @@ import type {
   ConfigureUIFieldsDto,
   CreateIndexDto,
   CreateSchemaDto,
+  ExportContentsDto,
   GenerateSchemaDto,
   GenerateSchemaResponseDto,
   IndexesDto,
+  MigrateContentsDto,
   ReorderFieldsDto,
   SchemaDto,
   SchemaScriptsDto,
@@ -37,9 +39,11 @@ import {
     ConfigureUIFieldsDtoToJSON,
     CreateIndexDtoToJSON,
     CreateSchemaDtoToJSON,
+    ExportContentsDtoToJSON,
     GenerateSchemaDtoToJSON,
     GenerateSchemaResponseDtoFromJSON,
     IndexesDtoFromJSON,
+    MigrateContentsDtoToJSON,
     ReorderFieldsDtoToJSON,
     SchemaDtoFromJSON,
     SchemaScriptsDtoToJSON,
@@ -48,6 +52,26 @@ import {
     UpdateFieldDtoToJSON,
     UpdateSchemaDtoToJSON,
 } from '../models/index';
+
+export interface SchemaContentsPostContentExportRequest {
+    reference?: string | null;
+}
+
+export interface SchemaContentsPostContentExportRequestRaw {
+    schema: string;
+    exportContentsDto: ExportContentsDto;
+    reference?: string | null;
+}
+
+export interface SchemaContentsPostContentMigrationRequest {
+    reference?: string | null;
+}
+
+export interface SchemaContentsPostContentMigrationRequestRaw {
+    schema: string;
+    migrateContentsDto: MigrateContentsDto;
+    reference?: string | null;
+}
 
 export interface SchemaFieldsDeleteFieldRequestRaw {
     schema: string;
@@ -155,18 +179,28 @@ export interface SchemaFieldsShowNestedFieldRequestRaw {
     id: number;
 }
 
+export interface SchemaIndexesDeleteIndexRequest {
+    reference?: string | null;
+}
+
 export interface SchemaIndexesDeleteIndexRequestRaw {
     schema: string;
     name: string;
+    reference?: string | null;
 }
 
 export interface SchemaIndexesGetIndexesRequestRaw {
     schema: string;
 }
 
+export interface SchemaIndexesPostIndexRequest {
+    reference?: string | null;
+}
+
 export interface SchemaIndexesPostIndexRequestRaw {
     schema: string;
     createIndexDto: CreateIndexDto;
+    reference?: string | null;
 }
 
 export interface SchemasDeleteSchemaRequest {
@@ -235,6 +269,42 @@ export interface SchemasUnpublishSchemaRequestRaw {
  * @interface SchemasApiInterface
  */
 export interface SchemasApiInterface {
+    /**
+     * Starts a job that writes the contents to a CSV or JSON file. The file can be downloaded from the job when it is completed.
+     * @summary Export the contents of the schema.
+     * @param {string} schema The name of the schema.
+     * @param {ExportContentsDto} exportContentsDto The request object that defines the format and which contents to export.
+     * @param {string} [reference] An optional reference to find the job.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SchemasApiInterface
+     */
+    postContentExportRaw(schema: string, exportContentsDto: ExportContentsDto, requestParameters?: SchemaContentsPostContentExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
+
+    /**
+     * Starts a job that writes the contents to a CSV or JSON file. The file can be downloaded from the job when it is completed.
+     * Export the contents of the schema.
+     */
+    postContentExport(schema: string, exportContentsDto: ExportContentsDto, requestParameters?: SchemaContentsPostContentExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
+
+    /**
+     * Schema changes are not applied to the stored contents. This endpoint starts a job that rewrites all contents of the schema so that the stored data matches the current schema. The draft and the published version of a content are migrated independently.
+     * @summary Migrate the contents to the current schema.
+     * @param {string} schema The name of the schema.
+     * @param {MigrateContentsDto} migrateContentsDto The request object that defines which versions to migrate.
+     * @param {string} [reference] An optional reference to find the job.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SchemasApiInterface
+     */
+    postContentMigrationRaw(schema: string, migrateContentsDto: MigrateContentsDto, requestParameters?: SchemaContentsPostContentMigrationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
+
+    /**
+     * Schema changes are not applied to the stored contents. This endpoint starts a job that rewrites all contents of the schema so that the stored data matches the current schema. The draft and the published version of a content are migrated independently.
+     * Migrate the contents to the current schema.
+     */
+    postContentMigration(schema: string, migrateContentsDto: MigrateContentsDto, requestParameters?: SchemaContentsPostContentMigrationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
+
     /**
      * 
      * @summary Delete a schema field.
@@ -565,16 +635,17 @@ export interface SchemasApiInterface {
      * @summary Create a schema indexes.
      * @param {string} schema The name of the schema.
      * @param {string} name The name of the index.
+     * @param {string} [reference] An optional reference to find the job.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SchemasApiInterface
      */
-    deleteIndexRaw(schema: string, name: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
+    deleteIndexRaw(schema: string, name: string, requestParameters?: SchemaIndexesDeleteIndexRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
 
     /**
      * Create a schema indexes.
      */
-    deleteIndex(schema: string, name: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
+    deleteIndex(schema: string, name: string, requestParameters?: SchemaIndexesDeleteIndexRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
 
     /**
      * 
@@ -596,16 +667,17 @@ export interface SchemasApiInterface {
      * @summary Create a schema indexes.
      * @param {string} schema The name of the schema.
      * @param {CreateIndexDto} createIndexDto The request object that represents an index.
+     * @param {string} [reference] An optional reference to find the job.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SchemasApiInterface
      */
-    postIndexRaw(schema: string, createIndexDto: CreateIndexDto, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
+    postIndexRaw(schema: string, createIndexDto: CreateIndexDto, requestParameters?: SchemaIndexesPostIndexRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
 
     /**
      * Create a schema indexes.
      */
-    postIndex(schema: string, createIndexDto: CreateIndexDto, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
+    postIndex(schema: string, createIndexDto: CreateIndexDto, requestParameters?: SchemaIndexesPostIndexRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
 
     /**
      * 
@@ -814,6 +886,110 @@ export interface SchemasApiInterface {
  * 
  */
 export class SchemasApi extends runtime.BaseAPI implements SchemasApiInterface {
+
+    /**
+     * Starts a job that writes the contents to a CSV or JSON file. The file can be downloaded from the job when it is completed.
+     * Export the contents of the schema.
+     */
+    async postContentExportRaw(schema: string, exportContentsDto: ExportContentsDto, requestParameters: SchemaContentsPostContentExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const _schema = schema;
+        const _exportContentsDto = exportContentsDto;
+        const _reference = requestParameters?.['reference'];
+
+        if (_schema == null) {
+            throw new runtime.RequiredError(
+                'schema',
+                'Required parameter "schema" was null or undefined when calling ().'
+            );
+        }
+
+        if (_exportContentsDto == null) {
+            throw new runtime.RequiredError(
+                'exportContentsDto',
+                'Required parameter "exportContentsDto" was null or undefined when calling ().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (_reference != null) {
+            queryParameters['reference'] = _reference;
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        const response = await this.request({
+            path: `/api/apps/$app$/schemas/{schema}/contents/export`.replace(`{${"schema"}}`, encodeURIComponent(String(_schema))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ExportContentsDtoToJSON(_exportContentsDto),
+        }, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Starts a job that writes the contents to a CSV or JSON file. The file can be downloaded from the job when it is completed.
+     * Export the contents of the schema.
+     */
+    async postContentExport(schema: string, exportContentsDto: ExportContentsDto, requestParameters: SchemaContentsPostContentExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.postContentExportRaw(schema, exportContentsDto, requestParameters, initOverrides);
+    }
+
+    /**
+     * Schema changes are not applied to the stored contents. This endpoint starts a job that rewrites all contents of the schema so that the stored data matches the current schema. The draft and the published version of a content are migrated independently.
+     * Migrate the contents to the current schema.
+     */
+    async postContentMigrationRaw(schema: string, migrateContentsDto: MigrateContentsDto, requestParameters: SchemaContentsPostContentMigrationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const _schema = schema;
+        const _migrateContentsDto = migrateContentsDto;
+        const _reference = requestParameters?.['reference'];
+
+        if (_schema == null) {
+            throw new runtime.RequiredError(
+                'schema',
+                'Required parameter "schema" was null or undefined when calling ().'
+            );
+        }
+
+        if (_migrateContentsDto == null) {
+            throw new runtime.RequiredError(
+                'migrateContentsDto',
+                'Required parameter "migrateContentsDto" was null or undefined when calling ().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (_reference != null) {
+            queryParameters['reference'] = _reference;
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        const response = await this.request({
+            path: `/api/apps/$app$/schemas/{schema}/contents/migrate`.replace(`{${"schema"}}`, encodeURIComponent(String(_schema))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: MigrateContentsDtoToJSON(_migrateContentsDto),
+        }, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Schema changes are not applied to the stored contents. This endpoint starts a job that rewrites all contents of the schema so that the stored data matches the current schema. The draft and the published version of a content are migrated independently.
+     * Migrate the contents to the current schema.
+     */
+    async postContentMigration(schema: string, migrateContentsDto: MigrateContentsDto, requestParameters: SchemaContentsPostContentMigrationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.postContentMigrationRaw(schema, migrateContentsDto, requestParameters, initOverrides);
+    }
 
     /**
      * Delete a schema field.
@@ -1764,9 +1940,10 @@ export class SchemasApi extends runtime.BaseAPI implements SchemasApiInterface {
     /**
      * Create a schema indexes.
      */
-    async deleteIndexRaw(schema: string, name: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+    async deleteIndexRaw(schema: string, name: string, requestParameters: SchemaIndexesDeleteIndexRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         const _schema = schema;
         const _name = name;
+        const _reference = requestParameters?.['reference'];
 
         if (_schema == null) {
             throw new runtime.RequiredError(
@@ -1784,6 +1961,10 @@ export class SchemasApi extends runtime.BaseAPI implements SchemasApiInterface {
 
         const queryParameters: any = {};
 
+        if (_reference != null) {
+            queryParameters['reference'] = _reference;
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
 
         const response = await this.request({
@@ -1799,8 +1980,8 @@ export class SchemasApi extends runtime.BaseAPI implements SchemasApiInterface {
     /**
      * Create a schema indexes.
      */
-    async deleteIndex(schema: string, name: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
-        await this.deleteIndexRaw(schema, name, initOverrides);
+    async deleteIndex(schema: string, name: string, requestParameters: SchemaIndexesDeleteIndexRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.deleteIndexRaw(schema, name, requestParameters, initOverrides);
     }
 
     /**
@@ -1841,9 +2022,10 @@ export class SchemasApi extends runtime.BaseAPI implements SchemasApiInterface {
     /**
      * Create a schema indexes.
      */
-    async postIndexRaw(schema: string, createIndexDto: CreateIndexDto, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+    async postIndexRaw(schema: string, createIndexDto: CreateIndexDto, requestParameters: SchemaIndexesPostIndexRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         const _schema = schema;
         const _createIndexDto = createIndexDto;
+        const _reference = requestParameters?.['reference'];
 
         if (_schema == null) {
             throw new runtime.RequiredError(
@@ -1860,6 +2042,10 @@ export class SchemasApi extends runtime.BaseAPI implements SchemasApiInterface {
         }
 
         const queryParameters: any = {};
+
+        if (_reference != null) {
+            queryParameters['reference'] = _reference;
+        }
 
         const headerParameters: runtime.HTTPHeaders = {};
 
@@ -1879,8 +2065,8 @@ export class SchemasApi extends runtime.BaseAPI implements SchemasApiInterface {
     /**
      * Create a schema indexes.
      */
-    async postIndex(schema: string, createIndexDto: CreateIndexDto, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
-        await this.postIndexRaw(schema, createIndexDto, initOverrides);
+    async postIndex(schema: string, createIndexDto: CreateIndexDto, requestParameters: SchemaIndexesPostIndexRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.postIndexRaw(schema, createIndexDto, requestParameters, initOverrides);
     }
 
     /**

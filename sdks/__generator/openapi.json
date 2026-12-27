@@ -1,5 +1,5 @@
 {
-  "x-generator": "NSwag v14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))",
+  "x-generator": "NSwag v14.8.0.0 (NJsonSchema v11.6.2.0 (Newtonsoft.Json v13.0.0.0))",
   "openapi": "3.0.0",
   "info": {
     "title": "Squidex API",
@@ -1426,6 +1426,63 @@
         "x-method-name": "putTeamAuth"
       }
     },
+    "/api/teams/{team}/auth/verify": {
+      "post": {
+        "tags": [
+          "Teams"
+        ],
+        "summary": "Verify the ownership of the team auth domain with a DNS TXT record.",
+        "operationId": "Teams_PostTeamAuthVerify",
+        "parameters": [
+          {
+            "name": "team",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the team.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Domain verified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSchemeResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "DNS record not found or domain used by another team.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Team not found."
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "x-method-name": "postTeamAuthVerify"
+      }
+    },
     "/api/apps/$app$/usages/log": {
       "get": {
         "tags": [
@@ -1853,6 +1910,224 @@
           }
         },
         "x-method-name": "getSearchResults"
+      }
+    },
+    "/api/apps/$app$/script-logs": {
+      "get": {
+        "tags": [
+          "ScriptLogs"
+        ],
+        "summary": "Get the script logs.",
+        "description": "Returns the console output of content and asset scripts, newest first. Only the latest logs are stored.",
+        "operationId": "ScriptLogs_GetScriptLogs",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "description": "The optional name or name prefix of the script, for example 'contents/my-schema'.",
+            "schema": {
+              "type": "string",
+              "nullable": true
+            },
+            "x-position": 2
+          },
+          {
+            "name": "skip",
+            "in": "query",
+            "description": "The number of logs to skip.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            },
+            "x-position": 3
+          },
+          {
+            "name": "take",
+            "in": "query",
+            "description": "The number of logs to return.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            },
+            "x-position": 4
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Script logs returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScriptLogsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App not found."
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "x-method-name": "getScriptLogs"
+      }
+    },
+    "/api/apps/$app$/schemas/{schema}/contents/migrate": {
+      "post": {
+        "tags": [
+          "Schemas"
+        ],
+        "summary": "Migrate the contents to the current schema.",
+        "description": "Schema changes are not applied to the stored contents. This endpoint starts a job that rewrites all\ncontents of the schema so that the stored data matches the current schema. The draft and the published\nversion of a content are migrated independently.",
+        "operationId": "SchemaContents_PostContentMigration",
+        "parameters": [
+          {
+            "name": "schema",
+            "in": "path",
+            "required": true,
+            "description": "The name of the schema.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 2
+          },
+          {
+            "name": "reference",
+            "in": "query",
+            "description": "An optional reference to find the job.",
+            "schema": {
+              "type": "string",
+              "nullable": true
+            },
+            "x-position": 4
+          }
+        ],
+        "requestBody": {
+          "x-name": "request",
+          "description": "The request object that defines which versions to migrate.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MigrateContentsDto"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 3
+        },
+        "responses": {
+          "204": {
+            "description": "Content migration added to job queue."
+          },
+          "404": {
+            "description": "Schema or app not found."
+          },
+          "400": {
+            "description": "Validation error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "x-method-name": "postContentMigration"
+      }
+    },
+    "/api/apps/$app$/schemas/{schema}/contents/export": {
+      "post": {
+        "tags": [
+          "Schemas"
+        ],
+        "summary": "Export the contents of the schema.",
+        "description": "Starts a job that writes the contents to a CSV or JSON file. The file can be downloaded from the job when it is completed.",
+        "operationId": "SchemaContents_PostContentExport",
+        "parameters": [
+          {
+            "name": "schema",
+            "in": "path",
+            "required": true,
+            "description": "The name of the schema.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 2
+          },
+          {
+            "name": "reference",
+            "in": "query",
+            "description": "An optional reference to find the job.",
+            "schema": {
+              "type": "string",
+              "nullable": true
+            },
+            "x-position": 4
+          }
+        ],
+        "requestBody": {
+          "x-name": "request",
+          "description": "The request object that defines the format and which contents to export.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportContentsDto"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 3
+        },
+        "responses": {
+          "204": {
+            "description": "Content export added to job queue."
+          },
+          "400": {
+            "description": "Field definition is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Schema or app not found."
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "x-method-name": "postContentExport"
       }
     },
     "/api/apps/$app$/schemas/{schema}/fields": {
@@ -3370,6 +3645,16 @@
               "type": "string"
             },
             "x-position": 2
+          },
+          {
+            "name": "reference",
+            "in": "query",
+            "description": "An optional reference to find the job.",
+            "schema": {
+              "type": "string",
+              "nullable": true
+            },
+            "x-position": 4
           }
         ],
         "requestBody": {
@@ -3443,6 +3728,16 @@
               "type": "string"
             },
             "x-position": 3
+          },
+          {
+            "name": "reference",
+            "in": "query",
+            "description": "An optional reference to find the job.",
+            "schema": {
+              "type": "string",
+              "nullable": true
+            },
+            "x-position": 4
           }
         ],
         "responses": {
@@ -4763,6 +5058,16 @@
               "default": false
             },
             "x-position": 3
+          },
+          {
+            "name": "reference",
+            "in": "query",
+            "description": "An optional reference to find the job.",
+            "schema": {
+              "type": "string",
+              "nullable": true
+            },
+            "x-position": 4
           }
         ],
         "responses": {
@@ -4815,6 +5120,9 @@
         "responses": {
           "204": {
             "description": "Rule events cancelled."
+          },
+          "404": {
+            "description": "Rule or app not found."
           },
           "400": {
             "description": "Validation error.",
@@ -5801,6 +6109,56 @@
         "x-method-name": "getJobs"
       }
     },
+    "/api/apps/$app$/jobs/text-index": {
+      "post": {
+        "tags": [
+          "Jobs"
+        ],
+        "summary": "Rebuild the full text index.",
+        "operationId": "Jobs_PostTextIndexRebuild",
+        "parameters": [
+          {
+            "name": "reference",
+            "in": "query",
+            "description": "An optional reference to find the job.",
+            "schema": {
+              "type": "string",
+              "nullable": true
+            },
+            "x-position": 2
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Rebuild started."
+          },
+          "400": {
+            "description": "Another job is already running.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App not found."
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "x-method-name": "postTextIndexRebuild"
+      }
+    },
     "/api/apps/$app$/jobs/{id}": {
       "delete": {
         "tags": [
@@ -6368,13 +6726,23 @@
             "x-header-name": "X-Languages"
           },
           {
+            "name": "partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 12,
+            "x-header-name": "X-Partitions"
+          },
+          {
             "name": "noSlowTotal",
             "in": "header",
             "description": "Do not return the total amount, if it would be slow.",
             "schema": {
               "type": "boolean"
             },
-            "x-position": 12,
+            "x-position": 13,
             "x-header-name": "X-NoSlowTotal"
           },
           {
@@ -6384,7 +6752,7 @@
             "schema": {
               "type": "boolean"
             },
-            "x-position": 13,
+            "x-position": 14,
             "x-header-name": "X-NoTotal"
           },
           {
@@ -6394,7 +6762,7 @@
             "schema": {
               "type": "boolean"
             },
-            "x-position": 14,
+            "x-position": 15,
             "x-header-name": "X-Unpublished"
           }
         ],
@@ -6491,6 +6859,16 @@
             },
             "x-position": 7,
             "x-header-name": "X-Languages"
+          },
+          {
+            "name": "partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 8,
+            "x-header-name": "X-Partitions"
           }
         ],
         "requestBody": {
@@ -6594,13 +6972,23 @@
             "x-header-name": "X-Languages"
           },
           {
+            "name": "partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 6,
+            "x-header-name": "X-Partitions"
+          },
+          {
             "name": "noSlowTotal",
             "in": "header",
             "description": "Do not return the total amount, if it would be slow.",
             "schema": {
               "type": "boolean"
             },
-            "x-position": 6,
+            "x-position": 7,
             "x-header-name": "X-NoSlowTotal"
           },
           {
@@ -6610,7 +6998,7 @@
             "schema": {
               "type": "boolean"
             },
-            "x-position": 7,
+            "x-position": 8,
             "x-header-name": "X-NoTotal"
           },
           {
@@ -6620,7 +7008,7 @@
             "schema": {
               "type": "boolean"
             },
-            "x-position": 8,
+            "x-position": 9,
             "x-header-name": "X-Unpublished"
           }
         ],
@@ -6746,13 +7134,23 @@
             "x-header-name": "X-Languages"
           },
           {
+            "name": "partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 7,
+            "x-header-name": "X-Partitions"
+          },
+          {
             "name": "unpublished",
             "in": "header",
             "description": "Return unpublished content items.",
             "schema": {
               "type": "boolean"
             },
-            "x-position": 7,
+            "x-position": 8,
             "x-header-name": "X-Unpublished"
           }
         ],
@@ -6867,6 +7265,16 @@
             },
             "x-position": 9,
             "x-header-name": "X-Languages"
+          },
+          {
+            "name": "partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 10,
+            "x-header-name": "X-Partitions"
           }
         ],
         "requestBody": {
@@ -6975,6 +7383,16 @@
             },
             "x-position": 6,
             "x-header-name": "X-Languages"
+          },
+          {
+            "name": "partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 7,
+            "x-header-name": "X-Partitions"
           }
         ],
         "requestBody": {
@@ -7074,6 +7492,16 @@
             },
             "x-position": 5,
             "x-header-name": "X-Languages"
+          },
+          {
+            "name": "partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 6,
+            "x-header-name": "X-Partitions"
           }
         ],
         "requestBody": {
@@ -7335,13 +7763,23 @@
             "x-header-name": "X-Languages"
           },
           {
+            "name": "partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 7,
+            "x-header-name": "X-Partitions"
+          },
+          {
             "name": "unpublished",
             "in": "header",
             "description": "Return unpublished content items.",
             "schema": {
               "type": "boolean"
             },
-            "x-position": 7,
+            "x-position": 8,
             "x-header-name": "X-Unpublished"
           },
           {
@@ -7351,7 +7789,7 @@
             "schema": {
               "type": "boolean"
             },
-            "x-position": 8,
+            "x-position": 9,
             "x-header-name": "X-NoSlowTotal"
           },
           {
@@ -7361,7 +7799,7 @@
             "schema": {
               "type": "boolean"
             },
-            "x-position": 9,
+            "x-position": 10,
             "x-header-name": "X-NoTotal"
           }
         ],
@@ -7463,13 +7901,23 @@
             "x-header-name": "X-Languages"
           },
           {
+            "name": "partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 7,
+            "x-header-name": "X-Partitions"
+          },
+          {
             "name": "unpublished",
             "in": "header",
             "description": "Return unpublished content items.",
             "schema": {
               "type": "boolean"
             },
-            "x-position": 7,
+            "x-position": 8,
             "x-header-name": "X-Unpublished"
           },
           {
@@ -7479,7 +7927,7 @@
             "schema": {
               "type": "boolean"
             },
-            "x-position": 8,
+            "x-position": 9,
             "x-header-name": "X-NoSlowTotal"
           },
           {
@@ -7489,7 +7937,7 @@
             "schema": {
               "type": "boolean"
             },
-            "x-position": 9,
+            "x-position": 10,
             "x-header-name": "X-NoTotal"
           }
         ],
@@ -7580,6 +8028,16 @@
             },
             "x-position": 5,
             "x-header-name": "X-Languages"
+          },
+          {
+            "name": "partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 6,
+            "x-header-name": "X-Partitions"
           }
         ],
         "responses": {
@@ -7818,6 +8276,16 @@
             },
             "x-position": 5,
             "x-header-name": "X-Languages"
+          },
+          {
+            "name": "partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 6,
+            "x-header-name": "X-Partitions"
           }
         ],
         "responses": {
@@ -7906,6 +8374,16 @@
             },
             "x-position": 5,
             "x-header-name": "X-Languages"
+          },
+          {
+            "name": "partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 6,
+            "x-header-name": "X-Partitions"
           }
         ],
         "requestBody": {
@@ -8005,6 +8483,16 @@
             },
             "x-position": 4,
             "x-header-name": "X-Languages"
+          },
+          {
+            "name": "partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 5,
+            "x-header-name": "X-Partitions"
           }
         ],
         "responses": {
@@ -8093,6 +8581,16 @@
             },
             "x-position": 4,
             "x-header-name": "X-Languages"
+          },
+          {
+            "name": "partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 5,
+            "x-header-name": "X-Partitions"
           }
         ],
         "responses": {
@@ -8179,6 +8677,16 @@
             },
             "x-position": 4,
             "x-header-name": "X-Languages"
+          },
+          {
+            "name": "partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 5,
+            "x-header-name": "X-Partitions"
           }
         ],
         "responses": {
@@ -8599,13 +9107,23 @@
             "x-header-name": "X-Languages"
           },
           {
+            "name": "partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 10,
+            "x-header-name": "X-Partitions"
+          },
+          {
             "name": "noSlowTotal",
             "in": "header",
             "description": "Do not return the total amount, if it would be slow.",
             "schema": {
               "type": "boolean"
             },
-            "x-position": 10,
+            "x-position": 11,
             "x-header-name": "X-NoSlowTotal"
           },
           {
@@ -8615,7 +9133,7 @@
             "schema": {
               "type": "boolean"
             },
-            "x-position": 11,
+            "x-position": 12,
             "x-header-name": "X-NoTotal"
           },
           {
@@ -8625,7 +9143,7 @@
             "schema": {
               "type": "boolean"
             },
-            "x-position": 12,
+            "x-position": 13,
             "x-header-name": "X-Unpublished"
           }
         ],
@@ -8695,13 +9213,23 @@
             "x-header-name": "X-Languages"
           },
           {
+            "name": "partitions",
+            "in": "header",
+            "description": "The values of the dimensions to resolve custom partitions (comma-separated), e.g. market=ch,product=pro.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 5,
+            "x-header-name": "X-Partitions"
+          },
+          {
             "name": "noSlowTotal",
             "in": "header",
             "description": "Do not return the total amount, if it would be slow.",
             "schema": {
               "type": "boolean"
             },
-            "x-position": 5,
+            "x-position": 6,
             "x-header-name": "X-NoSlowTotal"
           },
           {
@@ -8711,7 +9239,7 @@
             "schema": {
               "type": "boolean"
             },
-            "x-position": 6,
+            "x-position": 7,
             "x-header-name": "X-NoTotal"
           },
           {
@@ -8721,7 +9249,7 @@
             "schema": {
               "type": "boolean"
             },
-            "x-position": 7,
+            "x-position": 8,
             "x-header-name": "X-Unpublished"
           }
         ],
@@ -9056,6 +9584,18 @@
         ],
         "summary": "Start a new backup.",
         "operationId": "Backups_PostBackup",
+        "parameters": [
+          {
+            "name": "reference",
+            "in": "query",
+            "description": "An optional reference to find the job.",
+            "schema": {
+              "type": "string",
+              "nullable": true
+            },
+            "x-position": 2
+          }
+        ],
         "responses": {
           "204": {
             "description": "Backup started."
@@ -9131,6 +9671,18 @@
         ],
         "summary": "Restore a backup.",
         "operationId": "Restore_PostRestoreJob",
+        "parameters": [
+          {
+            "name": "reference",
+            "in": "query",
+            "description": "An optional reference to find the job.",
+            "schema": {
+              "type": "string",
+              "nullable": true
+            },
+            "x-position": 2
+          }
+        ],
         "requestBody": {
           "x-name": "request",
           "description": "The backup to restore.",
@@ -11172,6 +11724,64 @@
         "x-method-name": "deleteClient"
       }
     },
+    "/api/apps/$app$/clients/{id}/secret": {
+      "put": {
+        "tags": [
+          "Apps"
+        ],
+        "summary": "Regenerates the secret of an app client.",
+        "description": "The client ID stays the same, but applications that use the old secret cannot request new access tokens anymore.",
+        "operationId": "AppClients_PutClientSecret",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the client that must be updated.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 2
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Client secret regenerated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Client or app not found."
+          },
+          "400": {
+            "description": "Validation error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "x-method-name": "putClientSecret"
+      }
+    },
     "/api/apps/$app$/contributors": {
       "get": {
         "tags": [
@@ -11724,6 +12334,222 @@
         "x-method-name": "deleteLanguage"
       }
     },
+    "/api/apps/$app$/partitions": {
+      "get": {
+        "tags": [
+          "Apps"
+        ],
+        "summary": "Get the custom partitions of the app.",
+        "operationId": "AppPartitions_GetPartitions",
+        "responses": {
+          "200": {
+            "description": "Partitions returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppPartitionsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App not found."
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "x-method-name": "getPartitions"
+      },
+      "post": {
+        "tags": [
+          "Apps"
+        ],
+        "summary": "Add a custom partition to the app.",
+        "operationId": "AppPartitions_PostPartition",
+        "requestBody": {
+          "x-name": "request",
+          "description": "The partition to add.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddAppPartitionDto"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 2
+        },
+        "responses": {
+          "200": {
+            "description": "Partition created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppPartitionsDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Partition request not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App not found."
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "x-method-name": "postPartition"
+      }
+    },
+    "/api/apps/$app$/partitions/{partition}": {
+      "put": {
+        "tags": [
+          "Apps"
+        ],
+        "summary": "Update a custom partition of the app.",
+        "operationId": "AppPartitions_PutPartition",
+        "parameters": [
+          {
+            "name": "partition",
+            "in": "path",
+            "required": true,
+            "description": "The key of the partition.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 2
+          }
+        ],
+        "requestBody": {
+          "x-name": "request",
+          "description": "The partition to update.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAppPartitionDto"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 3
+        },
+        "responses": {
+          "200": {
+            "description": "Partition updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppPartitionsDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Partition request not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Partition or app not found."
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "x-method-name": "putPartition"
+      },
+      "delete": {
+        "tags": [
+          "Apps"
+        ],
+        "summary": "Delete a custom partition from the app.",
+        "operationId": "AppPartitions_DeletePartition",
+        "parameters": [
+          {
+            "name": "partition",
+            "in": "path",
+            "required": true,
+            "description": "The key of the partition.",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 2
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Partition deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppPartitionsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Partition or app not found."
+          },
+          "400": {
+            "description": "Validation error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "x-method-name": "deletePartition"
+      }
+    },
     "/api/apps/$app$/roles": {
       "get": {
         "tags": [
@@ -12081,6 +12907,73 @@
           }
         },
         "x-method-name": "postApp"
+      }
+    },
+    "/api/v2/apps": {
+      "get": {
+        "tags": [
+          "Apps"
+        ],
+        "summary": "Get your apps.",
+        "description": "You can only retrieve the list of apps when you are authenticated as a user (OpenID implicit flow).\nYou will retrieve all apps, where you are assigned as a contributor.\nAdministrators retrieve all apps, paged and filtered by the query.",
+        "operationId": "Apps_GetAppsV2",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "description": "Optional query to search by app name. Only used for administrators.",
+            "schema": {
+              "type": "string",
+              "nullable": true
+            },
+            "x-position": 1
+          },
+          {
+            "name": "skip",
+            "in": "query",
+            "description": "The number of apps to skip. Only used for administrators.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            },
+            "x-position": 2
+          },
+          {
+            "name": "take",
+            "in": "query",
+            "description": "The number of apps to return. Only used for administrators.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            },
+            "x-position": 3
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Apps returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppsDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Operation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "x-method-name": "getAppsV2"
       }
     },
     "/api/teams/{team}/apps": {
@@ -12769,11 +13662,11 @@
               },
               "isLocked": {
                 "type": "boolean",
-                "description": "Determines if the user is locked."
+                "description": "Determines if the user is locked. Only available for user managers and the user itself."
               },
               "permissions": {
                 "type": "array",
-                "description": "Additional permissions for the user.",
+                "description": "Additional permissions for the user. Only available for user managers and the user itself.",
                 "items": {
                   "type": "string"
                 }
@@ -13262,11 +14155,28 @@
           {
             "type": "object",
             "additionalProperties": false,
+            "required": [
+              "isVerified"
+            ],
             "properties": {
               "scheme": {
                 "description": "The auth scheme if configured.",
                 "nullable": true,
                 "$ref": "#/components/schemas/AuthSchemeDto"
+              },
+              "isVerified": {
+                "type": "boolean",
+                "description": "True, if the ownership of the domain has been verified."
+              },
+              "verificationRecordName": {
+                "type": "string",
+                "description": "The name of the DNS TXT record to verify the ownership of the domain.",
+                "nullable": true
+              },
+              "verificationRecordValue": {
+                "type": "string",
+                "description": "The value of the DNS TXT record to verify the ownership of the domain.",
+                "nullable": true
               }
             }
           }
@@ -13532,6 +14442,133 @@
           "Schema"
         ]
       },
+      "ScriptLogsDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "The script logs, newest first.",
+            "items": {
+              "$ref": "#/components/schemas/ScriptLogDto"
+            }
+          }
+        }
+      },
+      "ScriptLogDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "timestamp",
+          "entries",
+          "totalEntries"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the log."
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the script, for example 'contents/my-schema/create' or 'assets/annotate'."
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "The time when the script has been executed.",
+            "format": "date-time"
+          },
+          "entries": {
+            "type": "array",
+            "description": "The log entries.",
+            "items": {
+              "$ref": "#/components/schemas/ScriptLogEntryDto"
+            }
+          },
+          "totalEntries": {
+            "type": "integer",
+            "description": "The total number of entries the script has logged. Can be greater than the number of stored entries, because only the first entries are kept.",
+            "format": "int32"
+          }
+        }
+      },
+      "ScriptLogEntryDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "timestamp",
+          "level",
+          "message"
+        ],
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "description": "The time when the entry has been logged.",
+            "format": "date-time"
+          },
+          "level": {
+            "type": "string",
+            "description": "The log level, for example 'log', 'info', 'warn' or 'error'."
+          },
+          "message": {
+            "type": "string",
+            "description": "The logged message."
+          }
+        }
+      },
+      "MigrateContentsDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "migrateDraft": {
+            "type": "boolean",
+            "description": "True, to migrate the draft versions. Default: true.",
+            "nullable": true
+          },
+          "migratePublished": {
+            "type": "boolean",
+            "description": "True, to migrate the published versions. Default: true.",
+            "nullable": true
+          }
+        }
+      },
+      "ExportContentsDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "description": "The format of the exported file. Default: Csv.",
+            "nullable": true,
+            "$ref": "#/components/schemas/ExportFormat"
+          },
+          "fields": {
+            "type": "string",
+            "description": "The optional comma separated list of fields in the format 'name=path', for example 'id,Title=data.title.en'.",
+            "nullable": true
+          },
+          "unpublished": {
+            "type": "boolean",
+            "description": "True, to export the unpublished versions. Default: false.",
+            "nullable": true
+          }
+        }
+      },
+      "ExportFormat": {
+        "type": "string",
+        "description": "",
+        "x-enumNames": [
+          "Csv",
+          "Json"
+        ],
+        "enum": [
+          "Csv",
+          "Json"
+        ]
+      },
       "SchemaDto": {
         "allOf": [
           {
@@ -13774,6 +14811,11 @@
             "type": "string",
             "description": "The script that is executed when change a content status.",
             "nullable": true
+          },
+          "index": {
+            "type": "string",
+            "description": "The script that is executed when a content is indexed for the full text search.",
+            "nullable": true
           }
         }
       },
@@ -13955,10 +14997,36 @@
               "type": "string"
             }
           },
+          "searchMode": {
+            "description": "Defines how the field is used for the full text search.",
+            "$ref": "#/components/schemas/FieldSearchMode"
+          },
+          "searchPaths": {
+            "type": "array",
+            "description": "Optional paths to the values that are indexed for the full text search, e.g. 'items.label'.",
+            "nullable": true,
+            "items": {
+              "type": "string"
+            }
+          },
           "fieldType": {
             "type": "string"
           }
         }
+      },
+      "FieldSearchMode": {
+        "type": "string",
+        "description": "",
+        "x-enumNames": [
+          "Default",
+          "Title",
+          "Exclude"
+        ],
+        "enum": [
+          "Default",
+          "Title",
+          "Exclude"
+        ]
       },
       "ArrayFieldPropertiesDto": {
         "allOf": [
@@ -15994,6 +17062,7 @@
           "mapping": {
             "Algolia": "#/components/schemas/AlgoliaFlowStepDto",
             "AzureQueue": "#/components/schemas/AzureQueueFlowStepDto",
+            "AzureServiceBus": "#/components/schemas/AzureServiceBusFlowStepDto",
             "Comment": "#/components/schemas/CommentFlowStepDto",
             "CreateContent": "#/components/schemas/CreateContentFlowStepDto",
             "Delay": "#/components/schemas/DelayFlowStepDto",
@@ -16108,6 +17177,59 @@
           }
         ]
       },
+      "AzureServiceBusFlowStepDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/FlowStepDto"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "connectionString",
+              "queueOrTopic"
+            ],
+            "properties": {
+              "connectionString": {
+                "title": "Connection",
+                "type": "string",
+                "description": "The connection string to the service bus namespace.",
+                "minLength": 1
+              },
+              "queueOrTopic": {
+                "title": "Queue or Topic",
+                "type": "string",
+                "description": "The name of the queue or topic.",
+                "minLength": 1
+              },
+              "payload": {
+                "title": "Payload (Optional)",
+                "type": "string",
+                "description": "Leave it empty to use the full event as body.",
+                "nullable": true
+              },
+              "subject": {
+                "title": "Subject (Optional)",
+                "type": "string",
+                "description": "The subject of the message, commonly used for filtering in subscriptions.",
+                "nullable": true
+              },
+              "sessionId": {
+                "title": "Session ID (Optional)",
+                "type": "string",
+                "description": "The session ID, required for session enabled queues and subscriptions.",
+                "nullable": true
+              },
+              "messageId": {
+                "title": "Message ID (Optional)",
+                "type": "string",
+                "description": "The message ID, used for duplicate detection.",
+                "nullable": true
+              }
+            }
+          }
+        ]
+      },
       "CommentFlowStepDto": {
         "allOf": [
           {
@@ -16147,7 +17269,8 @@
             "required": [
               "data",
               "schema",
-              "publish"
+              "publish",
+              "patch"
             ],
             "properties": {
               "data": {
@@ -16172,6 +17295,17 @@
                 "title": "Publish",
                 "type": "boolean",
                 "description": "Publish the content."
+              },
+              "id": {
+                "title": "ID (Optional)",
+                "type": "string",
+                "description": "The ID of the content. If set, the content is created when it does not exist and updated otherwise.",
+                "nullable": true
+              },
+              "patch": {
+                "title": "Patch",
+                "type": "boolean",
+                "description": "Only update the fields from the data when the content already exists. Requires an ID."
               }
             }
           }
@@ -18354,6 +19488,11 @@
                 "type": "string",
                 "description": "The name of the task."
               },
+              "reference": {
+                "type": "string",
+                "description": "The optional reference that has been passed in when the job has been started.",
+                "nullable": true
+              },
               "description": {
                 "type": "string",
                 "description": "The description of the job."
@@ -18892,7 +20031,12 @@
             "nullable": true
           },
           "data": {
-            "description": "The data of the content when type is set to 'Upsert', 'Create', 'Update' or 'Patch.",
+            "description": "The data of the content when type is set to 'Upsert', 'Create', 'Update', 'Patch' or 'Migrate'.",
+            "nullable": true,
+            "$ref": "#/components/schemas/ContentData"
+          },
+          "newData": {
+            "description": "The data of the new version (draft) when the type is set to 'Migrate'.",
             "nullable": true,
             "$ref": "#/components/schemas/ContentData"
           },
@@ -19013,7 +20157,8 @@
           "Patch",
           "Update",
           "Validate",
-          "EnrichDefaults"
+          "EnrichDefaults",
+          "Migrate"
         ],
         "enum": [
           "Upsert",
@@ -19023,7 +20168,8 @@
           "Patch",
           "Update",
           "Validate",
-          "EnrichDefaults"
+          "EnrichDefaults",
+          "Migrate"
         ]
       },
       "ChangeStatusDto": {
@@ -19925,7 +21071,7 @@
               },
               "secret": {
                 "type": "string",
-                "description": "The client secret."
+                "description": "The client secret. Empty, if the client has more permissions than the current user."
               },
               "name": {
                 "type": "string",
@@ -20102,6 +21248,165 @@
             "nullable": true,
             "items": {
               "type": "string"
+            }
+          }
+        }
+      },
+      "AppPartitionsDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Resource"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "items"
+            ],
+            "properties": {
+              "items": {
+                "type": "array",
+                "description": "The custom partitions.",
+                "items": {
+                  "$ref": "#/components/schemas/AppPartitionDto"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "AppPartitionDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Resource"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "dimensions"
+            ],
+            "properties": {
+              "key": {
+                "type": "string",
+                "description": "The key of the partition, which is used as partitioning of the fields.",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "description": "The optional display name of the partition.",
+                "nullable": true
+              },
+              "dimensions": {
+                "type": "array",
+                "description": "The dimensions, ordered by priority. At most one dimension is the language.",
+                "items": {
+                  "$ref": "#/components/schemas/AppPartitionDimensionDto"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "AppPartitionDimensionDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "isLanguage"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The key of the dimension, which is used in the content data.",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "description": "The optional display name of the dimension.",
+            "nullable": true
+          },
+          "isLanguage": {
+            "type": "boolean",
+            "description": "True, if the dimension is the language. Its values are the languages of the app."
+          },
+          "values": {
+            "type": "array",
+            "description": "The allowed values of the dimension. Not used for the language dimension.",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/AppPartitionValueDto"
+            }
+          }
+        }
+      },
+      "AppPartitionValueDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "isMaster"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The key of the value, which is used in the content data.",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "description": "The optional display name of the value.",
+            "nullable": true
+          },
+          "fallback": {
+            "type": "array",
+            "description": "The keys of other values of the same dimension, which are used when the value has no content.",
+            "nullable": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "isMaster": {
+            "type": "boolean",
+            "description": "Indicates whether the value is the master value, which is used after the fallbacks of the other values."
+          }
+        }
+      },
+      "AddAppPartitionDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The key of the partition, which is used as partitioning of the fields. Cannot be changed later.",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "description": "The optional display name of the partition.",
+            "nullable": true
+          }
+        }
+      },
+      "UpdateAppPartitionDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The optional display name of the partition.",
+            "nullable": true
+          },
+          "dimensions": {
+            "type": "array",
+            "description": "The dimensions, ordered by priority. At most one dimension can be the language.",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/AppPartitionDimensionDto"
             }
           }
         }
@@ -20306,6 +21611,40 @@
                 "additionalProperties": {
                   "description": "Any"
                 }
+              }
+            }
+          }
+        ]
+      },
+      "AppsDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Resource"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "total",
+              "items",
+              "containsAllApps"
+            ],
+            "properties": {
+              "total": {
+                "type": "integer",
+                "description": "The total number of apps.",
+                "format": "int64"
+              },
+              "items": {
+                "type": "array",
+                "description": "The apps.",
+                "items": {
+                  "$ref": "#/components/schemas/AppDto"
+                }
+              },
+              "containsAllApps": {
+                "type": "boolean",
+                "description": "True, if all apps are returned and not only the apps where the user is assigned to."
               }
             }
           }

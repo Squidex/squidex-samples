@@ -88,11 +88,13 @@ export interface RulesPutRuleRequestRaw {
 
 export interface RulesPutRuleRunRequest {
     fromSnapshots?: boolean;
+    reference?: string | null;
 }
 
 export interface RulesPutRuleRunRequestRaw {
     id: string;
     fromSnapshots?: boolean;
+    reference?: string | null;
 }
 
 export interface RulesSimulateGETRequestRaw {
@@ -351,6 +353,7 @@ export interface RulesApiInterface {
      * @summary Run a rule.
      * @param {string} id The ID of the rule to run.
      * @param {boolean} [fromSnapshots] Runs the rule from snapeshots if possible.
+     * @param {string} [reference] An optional reference to find the job.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof RulesApiInterface
@@ -955,6 +958,7 @@ export class RulesApi extends runtime.BaseAPI implements RulesApiInterface {
     async putRuleRunRaw(id: string, requestParameters: RulesPutRuleRunRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         const _id = id;
         const _fromSnapshots = requestParameters?.['fromSnapshots'];
+        const _reference = requestParameters?.['reference'];
 
         if (_id == null) {
             throw new runtime.RequiredError(
@@ -967,6 +971,10 @@ export class RulesApi extends runtime.BaseAPI implements RulesApiInterface {
 
         if (_fromSnapshots != null) {
             queryParameters['fromSnapshots'] = _fromSnapshots;
+        }
+
+        if (_reference != null) {
+            queryParameters['reference'] = _reference;
         }
 
         const headerParameters: runtime.HTTPHeaders = {};

@@ -50,8 +50,10 @@ import com.squidex.api.core.JSON;
 
 /**
  * DiscourseRuleActionDto
+ * @deprecated
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@Deprecated
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class DiscourseRuleActionDto extends RuleActionDto {
   public static final String SERIALIZED_NAME_URL = "url";
   @SerializedName(SERIALIZED_NAME_URL)
@@ -82,7 +84,7 @@ public class DiscourseRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The url to the discourse server.
+   * Get url
    * @return url
    */
   @javax.annotation.Nonnull
@@ -99,7 +101,7 @@ public class DiscourseRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The api key to authenticate to your discourse server.
+   * Get apiKey
    * @return apiKey
    */
   @javax.annotation.Nonnull
@@ -116,7 +118,7 @@ public class DiscourseRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The api username to authenticate to your discourse server.
+   * Get apiUsername
    * @return apiUsername
    */
   @javax.annotation.Nonnull
@@ -133,7 +135,7 @@ public class DiscourseRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The text as markdown.
+   * Get text
    * @return text
    */
   @javax.annotation.Nonnull
@@ -150,7 +152,7 @@ public class DiscourseRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The optional title when creating new topics.
+   * Get title
    * @return title
    */
   @javax.annotation.Nullable
@@ -167,7 +169,7 @@ public class DiscourseRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The optional topic id.
+   * Get topic
    * @return topic
    */
   @javax.annotation.Nullable
@@ -184,7 +186,7 @@ public class DiscourseRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The optional category id.
+   * Get category
    * @return category
    */
   @javax.annotation.Nullable

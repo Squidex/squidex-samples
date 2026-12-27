@@ -53,7 +53,7 @@ import com.squidex.api.core.JSON;
 /**
  * UserDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class UserDto {
   public static final String SERIALIZED_NAME_LINKS = "_links";
   @SerializedName(SERIALIZED_NAME_LINKS)
@@ -157,7 +157,7 @@ public class UserDto {
   }
 
   /**
-   * Determines if the user is locked.
+   * Determines if the user is locked. Only available for user managers and the user itself.
    * @return isLocked
    */
   @javax.annotation.Nonnull
@@ -182,7 +182,7 @@ public class UserDto {
   }
 
   /**
-   * Additional permissions for the user.
+   * Additional permissions for the user. Only available for user managers and the user itself.
    * @return permissions
    */
   @javax.annotation.Nonnull

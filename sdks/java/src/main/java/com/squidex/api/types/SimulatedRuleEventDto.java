@@ -19,6 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.squidex.api.types.FlowExecutionStateDto;
 import com.squidex.api.types.SkipReason;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -52,7 +53,7 @@ import com.squidex.api.core.JSON;
 /**
  * SimulatedRuleEventDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class SimulatedRuleEventDto {
   public static final String SERIALIZED_NAME_EVENT_ID = "eventId";
   @SerializedName(SERIALIZED_NAME_EVENT_ID)
@@ -69,15 +70,9 @@ public class SimulatedRuleEventDto {
   public static final String SERIALIZED_NAME_ENRICHED_EVENT = "enrichedEvent";
   @SerializedName(SERIALIZED_NAME_ENRICHED_EVENT)
   private Object enrichedEvent = null;
-  public static final String SERIALIZED_NAME_ACTION_NAME = "actionName";
-  @SerializedName(SERIALIZED_NAME_ACTION_NAME)
-  private String actionName;
-  public static final String SERIALIZED_NAME_ACTION_DATA = "actionData";
-  @SerializedName(SERIALIZED_NAME_ACTION_DATA)
-  private String actionData;
-  public static final String SERIALIZED_NAME_ERROR = "error";
-  @SerializedName(SERIALIZED_NAME_ERROR)
-  private String error;
+  public static final String SERIALIZED_NAME_FLOW_STATE = "flowState";
+  @SerializedName(SERIALIZED_NAME_FLOW_STATE)
+  private FlowExecutionStateDto flowState;
   public static final String SERIALIZED_NAME_SKIP_REASONS = "skipReasons";
   @SerializedName(SERIALIZED_NAME_SKIP_REASONS)
   private List<SkipReason> skipReasons = new ArrayList<>();
@@ -168,56 +163,22 @@ public class SimulatedRuleEventDto {
   public void setEnrichedEvent(Object enrichedEvent) {
     this.enrichedEvent = enrichedEvent;
   }
-  public SimulatedRuleEventDto actionName(String actionName) {
-    this.actionName = actionName;
+  public SimulatedRuleEventDto flowState(FlowExecutionStateDto flowState) {
+    this.flowState = flowState;
     return this;
   }
 
   /**
-   * The data for the action.
-   * @return actionName
+   * Get flowState
+   * @return flowState
    */
   @javax.annotation.Nullable
-  public String getActionName() {
-    return actionName;
+  public FlowExecutionStateDto getFlowState() {
+    return flowState;
   }
 
-  public void setActionName(String actionName) {
-    this.actionName = actionName;
-  }
-  public SimulatedRuleEventDto actionData(String actionData) {
-    this.actionData = actionData;
-    return this;
-  }
-
-  /**
-   * The name of the action.
-   * @return actionData
-   */
-  @javax.annotation.Nullable
-  public String getActionData() {
-    return actionData;
-  }
-
-  public void setActionData(String actionData) {
-    this.actionData = actionData;
-  }
-  public SimulatedRuleEventDto error(String error) {
-    this.error = error;
-    return this;
-  }
-
-  /**
-   * The name of the event.
-   * @return error
-   */
-  @javax.annotation.Nullable
-  public String getError() {
-    return error;
-  }
-
-  public void setError(String error) {
-    this.error = error;
+  public void setFlowState(FlowExecutionStateDto flowState) {
+    this.flowState = flowState;
   }
   public SimulatedRuleEventDto skipReasons(List<SkipReason> skipReasons) {
     this.skipReasons = skipReasons;
@@ -260,9 +221,7 @@ public class SimulatedRuleEventDto {
         Objects.equals(this.eventName, simulatedRuleEventDto.eventName) &&
         Objects.equals(this.event, simulatedRuleEventDto.event) &&
         Objects.equals(this.enrichedEvent, simulatedRuleEventDto.enrichedEvent) &&
-        Objects.equals(this.actionName, simulatedRuleEventDto.actionName) &&
-        Objects.equals(this.actionData, simulatedRuleEventDto.actionData) &&
-        Objects.equals(this.error, simulatedRuleEventDto.error) &&
+        Objects.equals(this.flowState, simulatedRuleEventDto.flowState) &&
         Objects.equals(this.skipReasons, simulatedRuleEventDto.skipReasons);
   }
 
@@ -272,7 +231,7 @@ public class SimulatedRuleEventDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(eventId, uniqueId, eventName, event, enrichedEvent, actionName, actionData, error, skipReasons);
+    return Objects.hash(eventId, uniqueId, eventName, event, enrichedEvent, flowState, skipReasons);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -291,9 +250,7 @@ public class SimulatedRuleEventDto {
     sb.append("    eventName: ").append(toIndentedString(eventName)).append("\n");
     sb.append("    event: ").append(toIndentedString(event)).append("\n");
     sb.append("    enrichedEvent: ").append(toIndentedString(enrichedEvent)).append("\n");
-    sb.append("    actionName: ").append(toIndentedString(actionName)).append("\n");
-    sb.append("    actionData: ").append(toIndentedString(actionData)).append("\n");
-    sb.append("    error: ").append(toIndentedString(error)).append("\n");
+    sb.append("    flowState: ").append(toIndentedString(flowState)).append("\n");
     sb.append("    skipReasons: ").append(toIndentedString(skipReasons)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -322,9 +279,7 @@ public class SimulatedRuleEventDto {
     openapiFields.add("eventName");
     openapiFields.add("event");
     openapiFields.add("enrichedEvent");
-    openapiFields.add("actionName");
-    openapiFields.add("actionData");
-    openapiFields.add("error");
+    openapiFields.add("flowState");
     openapiFields.add("skipReasons");
 
     // a set of required properties/fields (JSON key names)
@@ -373,14 +328,9 @@ public class SimulatedRuleEventDto {
       if (!jsonObj.get("eventName").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `eventName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("eventName").toString()));
       }
-      if ((jsonObj.get("actionName") != null && !jsonObj.get("actionName").isJsonNull()) && !jsonObj.get("actionName").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `actionName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("actionName").toString()));
-      }
-      if ((jsonObj.get("actionData") != null && !jsonObj.get("actionData").isJsonNull()) && !jsonObj.get("actionData").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `actionData` to be a primitive type in the JSON string but got `%s`", jsonObj.get("actionData").toString()));
-      }
-      if ((jsonObj.get("error") != null && !jsonObj.get("error").isJsonNull()) && !jsonObj.get("error").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `error` to be a primitive type in the JSON string but got `%s`", jsonObj.get("error").toString()));
+      // validate the optional field `flowState`
+      if (jsonObj.get("flowState") != null && !jsonObj.get("flowState").isJsonNull()) {
+        FlowExecutionStateDto.validateJsonElement(jsonObj.get("flowState"));
       }
       // ensure the required json array is present
       if (jsonObj.get("skipReasons") == null) {

@@ -29,11 +29,14 @@ import java.io.IOException;
 
 import com.squidex.api.types.CreateRuleDto;
 import com.squidex.api.types.ErrorDto;
+import com.squidex.api.types.FlowStepDto;
 import com.squidex.api.types.RuleDto;
 import com.squidex.api.types.RuleElementDto;
 import com.squidex.api.types.RuleEventsDto;
+import com.squidex.api.types.RuleTriggerDto;
 import com.squidex.api.types.RulesDto;
 import com.squidex.api.types.SimulatedRuleEventsDto;
+import com.squidex.api.types.TriggerRuleDto;
 import com.squidex.api.types.UpdateRuleDto;
 
 import java.lang.reflect.Type;
@@ -641,6 +644,7 @@ public class RulesApi {
          <table summary="Response Details" border="1">
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
             <tr><td> 204 </td><td> Rule events cancelled. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Rule or app not found. </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
             <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
          </table>
@@ -656,6 +660,7 @@ public class RulesApi {
          <table summary="Response Details" border="1">
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
             <tr><td> 204 </td><td> Rule events cancelled. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Rule or app not found. </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
             <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
          </table>
@@ -672,6 +677,7 @@ public class RulesApi {
          <table summary="Response Details" border="1">
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
             <tr><td> 204 </td><td> Rule events cancelled. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Rule or app not found. </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
             <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
          </table>
@@ -689,6 +695,7 @@ public class RulesApi {
          <table summary="Response Details" border="1">
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
             <tr><td> 204 </td><td> Rule events cancelled. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Rule or app not found. </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
             <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
          </table>
@@ -707,6 +714,7 @@ public class RulesApi {
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 204 </td><td> Rule events cancelled. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Rule or app not found. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
      </table>
@@ -1196,154 +1204,6 @@ public class RulesApi {
      */
     public APIrulesEnableRuleRequest enableRule(String id) {
         return new APIrulesEnableRuleRequest(id);
-    }
-    private okhttp3.Call getActionsCall(final ApiCallback _callback) throws ApiException {
-        String basePath = null;
-        // Operation Servers
-        String[] localBasePaths = new String[] {  };
-
-        // Determine Base Path to Use
-        if (localCustomBaseUrl != null){
-            basePath = localCustomBaseUrl;
-        } else if ( localBasePaths.length > 0 ) {
-            basePath = localBasePaths[localHostIndex];
-        } else {
-            basePath = null;
-        }
-
-        Object localVarPostBody = null;
-
-        // create path and map variables
-        String localVarPath = "/api/rules/actions";
-
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
-        Map<String, String> localVarCookieParams = new HashMap<String, String>();
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
-
-        final String[] localVarAccepts = {
-            "application/json"
-        };
-        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) {
-            localVarHeaderParams.put("Accept", localVarAccept);
-        }
-
-        final String[] localVarContentTypes = {
-        };
-        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
-        if (localVarContentType != null) {
-            localVarHeaderParams.put("Content-Type", localVarContentType);
-        }
-
-        String[] localVarAuthNames = new String[] {  };
-        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
-    }
-
-    @SuppressWarnings("rawtypes")
-    private okhttp3.Call getActionsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
-        return getActionsCall(_callback);
-
-    }
-
-
-    private ApiResponse<Map<String, RuleElementDto>> getActionsWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = getActionsValidateBeforeCall(null);
-        Type localVarReturnType = new TypeToken<Map<String, RuleElementDto>>(){}.getType();
-        return localVarApiClient.execute(localVarCall, localVarReturnType);
-    }
-
-    private okhttp3.Call getActionsAsync(final ApiCallback<Map<String, RuleElementDto>> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = getActionsValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<Map<String, RuleElementDto>>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
-    }
-
-    public class APIrulesGetActionsRequest {
-
-        private APIrulesGetActionsRequest() {
-        }
-
-        /**
-         * Build call for getActions
-         * @param _callback ApiCallback API callback
-         * @return Call to execute
-         * @throws ApiException If fail to serialize the request body object
-         * @http.response.details
-         <table summary="Response Details" border="1">
-            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> Rule actions returned. </td><td>  -  </td></tr>
-            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
-         </table>
-         */
-        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return getActionsCall(_callback);
-        }
-
-        /**
-         * Execute getActions request
-         * @return Map&lt;String, RuleElementDto&gt;
-         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-         * @http.response.details
-         <table summary="Response Details" border="1">
-            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> Rule actions returned. </td><td>  -  </td></tr>
-            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
-         </table>
-         */
-        public Map<String, RuleElementDto> execute() throws ApiException {
-            ApiResponse<Map<String, RuleElementDto>> localVarResp = getActionsWithHttpInfo();
-            return localVarResp.getData();
-        }
-
-        /**
-         * Execute getActions request with HTTP info returned
-         * @return ApiResponse&lt;Map&lt;String, RuleElementDto&gt;&gt;
-         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-         * @http.response.details
-         <table summary="Response Details" border="1">
-            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> Rule actions returned. </td><td>  -  </td></tr>
-            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
-         </table>
-         */
-        public ApiResponse<Map<String, RuleElementDto>> executeWithHttpInfo() throws ApiException {
-            return getActionsWithHttpInfo();
-        }
-
-        /**
-         * Execute getActions request (asynchronously)
-         * @param _callback The callback to be executed when the API call finishes
-         * @return The request call
-         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-         * @http.response.details
-         <table summary="Response Details" border="1">
-            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> Rule actions returned. </td><td>  -  </td></tr>
-            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
-         </table>
-         */
-        public okhttp3.Call executeAsync(final ApiCallback<Map<String, RuleElementDto>> _callback) throws ApiException {
-            return getActionsAsync(_callback);
-        }
-    }
-
-    /**
-     * Get supported rule actions.
-     * 
-     * @return APIrulesGetActionsRequest
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Rule actions returned. </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
-     </table>
-     */
-    public APIrulesGetActionsRequest getActions() {
-        return new APIrulesGetActionsRequest();
     }
     private okhttp3.Call getEventSchemaCall(String type, final ApiCallback _callback) throws ApiException {
         String basePath = null;
@@ -2006,6 +1866,154 @@ public class RulesApi {
     public APIrulesGetRulesRequest getRules() {
         return new APIrulesGetRulesRequest();
     }
+    private okhttp3.Call getStepsCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/rules/steps";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getStepsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return getStepsCall(_callback);
+
+    }
+
+
+    private ApiResponse<Map<String, RuleElementDto>> getStepsWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getStepsValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<Map<String, RuleElementDto>>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getStepsAsync(final ApiCallback<Map<String, RuleElementDto>> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getStepsValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<Map<String, RuleElementDto>>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIrulesGetStepsRequest {
+
+        private APIrulesGetStepsRequest() {
+        }
+
+        /**
+         * Build call for getSteps
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Rule actions returned. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getStepsCall(_callback);
+        }
+
+        /**
+         * Execute getSteps request
+         * @return Map&lt;String, RuleElementDto&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Rule actions returned. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public Map<String, RuleElementDto> execute() throws ApiException {
+            ApiResponse<Map<String, RuleElementDto>> localVarResp = getStepsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getSteps request with HTTP info returned
+         * @return ApiResponse&lt;Map&lt;String, RuleElementDto&gt;&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Rule actions returned. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<Map<String, RuleElementDto>> executeWithHttpInfo() throws ApiException {
+            return getStepsWithHttpInfo();
+        }
+
+        /**
+         * Execute getSteps request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Rule actions returned. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<Map<String, RuleElementDto>> _callback) throws ApiException {
+            return getStepsAsync(_callback);
+        }
+    }
+
+    /**
+     * Get supported rule steps.
+     * 
+     * @return APIrulesGetStepsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Rule actions returned. </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIrulesGetStepsRequest getSteps() {
+        return new APIrulesGetStepsRequest();
+    }
     private okhttp3.Call postRuleCall(CreateRuleDto createRuleDto, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
@@ -2512,7 +2520,7 @@ public class RulesApi {
     public APIrulesPutRuleRequest putRule(String id, UpdateRuleDto updateRuleDto) {
         return new APIrulesPutRuleRequest(id, updateRuleDto);
     }
-    private okhttp3.Call putRuleRunCall(String id, Boolean fromSnapshots, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call putRuleRunCall(String id, Boolean fromSnapshots, String reference, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2542,6 +2550,10 @@ public class RulesApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("fromSnapshots", fromSnapshots));
         }
 
+        if (reference != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("reference", reference));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -2562,25 +2574,25 @@ public class RulesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call putRuleRunValidateBeforeCall(String id, Boolean fromSnapshots, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call putRuleRunValidateBeforeCall(String id, Boolean fromSnapshots, String reference, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling (Async)");
         }
 
-        return putRuleRunCall(id, fromSnapshots, _callback);
+        return putRuleRunCall(id, fromSnapshots, reference, _callback);
 
     }
 
 
-    private ApiResponse<Void> putRuleRunWithHttpInfo(String id, Boolean fromSnapshots) throws ApiException {
-        okhttp3.Call localVarCall = putRuleRunValidateBeforeCall(id, fromSnapshots, null);
+    private ApiResponse<Void> putRuleRunWithHttpInfo(String id, Boolean fromSnapshots, String reference) throws ApiException {
+        okhttp3.Call localVarCall = putRuleRunValidateBeforeCall(id, fromSnapshots, reference, null);
         return localVarApiClient.execute(localVarCall);
     }
 
-    private okhttp3.Call putRuleRunAsync(String id, Boolean fromSnapshots, final ApiCallback<Void> _callback) throws ApiException {
+    private okhttp3.Call putRuleRunAsync(String id, Boolean fromSnapshots, String reference, final ApiCallback<Void> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = putRuleRunValidateBeforeCall(id, fromSnapshots, _callback);
+        okhttp3.Call localVarCall = putRuleRunValidateBeforeCall(id, fromSnapshots, reference, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
@@ -2588,6 +2600,7 @@ public class RulesApi {
     public class APIrulesPutRuleRunRequest {
         private final String id;
         private Boolean fromSnapshots;
+        private String reference;
 
         private APIrulesPutRuleRunRequest(String id) {
             this.id = id;
@@ -2600,6 +2613,16 @@ public class RulesApi {
          */
         public APIrulesPutRuleRunRequest fromSnapshots(Boolean fromSnapshots) {
             this.fromSnapshots = fromSnapshots;
+            return this;
+        }
+
+        /**
+         * Set reference
+         * @param reference An optional reference to find the job. (optional)
+         * @return APIrulesPutRuleRunRequest
+         */
+        public APIrulesPutRuleRunRequest reference(String reference) {
+            this.reference = reference;
             return this;
         }
 
@@ -2617,7 +2640,7 @@ public class RulesApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return putRuleRunCall(id, fromSnapshots, _callback);
+            return putRuleRunCall(id, fromSnapshots, reference, _callback);
         }
 
         /**
@@ -2632,7 +2655,7 @@ public class RulesApi {
          </table>
          */
         public void execute() throws ApiException {
-            putRuleRunWithHttpInfo(id, fromSnapshots);
+            putRuleRunWithHttpInfo(id, fromSnapshots, reference);
         }
 
         /**
@@ -2648,7 +2671,7 @@ public class RulesApi {
          </table>
          */
         public ApiResponse<Void> executeWithHttpInfo() throws ApiException {
-            return putRuleRunWithHttpInfo(id, fromSnapshots);
+            return putRuleRunWithHttpInfo(id, fromSnapshots, reference);
         }
 
         /**
@@ -2665,7 +2688,7 @@ public class RulesApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<Void> _callback) throws ApiException {
-            return putRuleRunAsync(id, fromSnapshots, _callback);
+            return putRuleRunAsync(id, fromSnapshots, reference, _callback);
         }
     }
 
@@ -3014,7 +3037,7 @@ public class RulesApi {
     public APIrulesSimulatePOSTRequest simulatePOST(CreateRuleDto createRuleDto) {
         return new APIrulesSimulatePOSTRequest(createRuleDto);
     }
-    private okhttp3.Call triggerRuleCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call triggerRuleCall(String id, TriggerRuleDto triggerRuleDto, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -3028,7 +3051,7 @@ public class RulesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = triggerRuleDto;
 
         // create path and map variables
         String localVarPath = "/api/apps/$app$/rules/{id}/trigger"
@@ -3049,6 +3072,7 @@ public class RulesApi {
         }
 
         final String[] localVarContentTypes = {
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -3060,34 +3084,41 @@ public class RulesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call triggerRuleValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call triggerRuleValidateBeforeCall(String id, TriggerRuleDto triggerRuleDto, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling (Async)");
         }
 
-        return triggerRuleCall(id, _callback);
+        // verify the required parameter 'triggerRuleDto' is set
+        if (triggerRuleDto == null) {
+            throw new ApiException("Missing the required parameter 'triggerRuleDto' when calling (Async)");
+        }
+
+        return triggerRuleCall(id, triggerRuleDto, _callback);
 
     }
 
 
-    private ApiResponse<Void> triggerRuleWithHttpInfo(String id) throws ApiException {
-        okhttp3.Call localVarCall = triggerRuleValidateBeforeCall(id, null);
+    private ApiResponse<Void> triggerRuleWithHttpInfo(String id, TriggerRuleDto triggerRuleDto) throws ApiException {
+        okhttp3.Call localVarCall = triggerRuleValidateBeforeCall(id, triggerRuleDto, null);
         return localVarApiClient.execute(localVarCall);
     }
 
-    private okhttp3.Call triggerRuleAsync(String id, final ApiCallback<Void> _callback) throws ApiException {
+    private okhttp3.Call triggerRuleAsync(String id, TriggerRuleDto triggerRuleDto, final ApiCallback<Void> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = triggerRuleValidateBeforeCall(id, _callback);
+        okhttp3.Call localVarCall = triggerRuleValidateBeforeCall(id, triggerRuleDto, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
 
     public class APIrulesTriggerRuleRequest {
         private final String id;
+        private final TriggerRuleDto triggerRuleDto;
 
-        private APIrulesTriggerRuleRequest(String id) {
+        private APIrulesTriggerRuleRequest(String id, TriggerRuleDto triggerRuleDto) {
             this.id = id;
+            this.triggerRuleDto = triggerRuleDto;
         }
 
         /**
@@ -3105,7 +3136,7 @@ public class RulesApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return triggerRuleCall(id, _callback);
+            return triggerRuleCall(id, triggerRuleDto, _callback);
         }
 
         /**
@@ -3121,7 +3152,7 @@ public class RulesApi {
          </table>
          */
         public void execute() throws ApiException {
-            triggerRuleWithHttpInfo(id);
+            triggerRuleWithHttpInfo(id, triggerRuleDto);
         }
 
         /**
@@ -3138,7 +3169,7 @@ public class RulesApi {
          </table>
          */
         public ApiResponse<Void> executeWithHttpInfo() throws ApiException {
-            return triggerRuleWithHttpInfo(id);
+            return triggerRuleWithHttpInfo(id, triggerRuleDto);
         }
 
         /**
@@ -3156,7 +3187,7 @@ public class RulesApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<Void> _callback) throws ApiException {
-            return triggerRuleAsync(id, _callback);
+            return triggerRuleAsync(id, triggerRuleDto, _callback);
         }
     }
 
@@ -3164,6 +3195,7 @@ public class RulesApi {
      * Trigger a rule.
      * 
      * @param id The ID of the rule to disable. (required)
+     * @param triggerRuleDto The arguments for the rule flow. (required)
      * @return APIrulesTriggerRuleRequest
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -3174,7 +3206,333 @@ public class RulesApi {
         <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
      </table>
      */
-    public APIrulesTriggerRuleRequest triggerRule(String id) {
-        return new APIrulesTriggerRuleRequest(id);
+    public APIrulesTriggerRuleRequest triggerRule(String id, TriggerRuleDto triggerRuleDto) {
+        return new APIrulesTriggerRuleRequest(id, triggerRuleDto);
+    }
+    private okhttp3.Call validateStepCall(FlowStepDto flowStepDto, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = flowStepDto;
+
+        // create path and map variables
+        String localVarPath = "/api/apps/$app$/rules/validate/step";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call validateStepValidateBeforeCall(FlowStepDto flowStepDto, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'flowStepDto' is set
+        if (flowStepDto == null) {
+            throw new ApiException("Missing the required parameter 'flowStepDto' when calling (Async)");
+        }
+
+        return validateStepCall(flowStepDto, _callback);
+
+    }
+
+
+    private ApiResponse<Void> validateStepWithHttpInfo(FlowStepDto flowStepDto) throws ApiException {
+        okhttp3.Call localVarCall = validateStepValidateBeforeCall(flowStepDto, null);
+        return localVarApiClient.execute(localVarCall);
+    }
+
+    private okhttp3.Call validateStepAsync(FlowStepDto flowStepDto, final ApiCallback<Void> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = validateStepValidateBeforeCall(flowStepDto, _callback);
+        localVarApiClient.executeAsync(localVarCall, _callback);
+        return localVarCall;
+    }
+
+    public class APIrulesValidateStepRequest {
+        private final FlowStepDto flowStepDto;
+
+        private APIrulesValidateStepRequest(FlowStepDto flowStepDto) {
+            this.flowStepDto = flowStepDto;
+        }
+
+        /**
+         * Build call for validateStep
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> Rule step validated. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Rule step not valid. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Rule or app not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return validateStepCall(flowStepDto, _callback);
+        }
+
+        /**
+         * Execute validateStep request
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> Rule step validated. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Rule step not valid. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Rule or app not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public void execute() throws ApiException {
+            validateStepWithHttpInfo(flowStepDto);
+        }
+
+        /**
+         * Execute validateStep request with HTTP info returned
+         * @return ApiResponse&lt;Void&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> Rule step validated. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Rule step not valid. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Rule or app not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<Void> executeWithHttpInfo() throws ApiException {
+            return validateStepWithHttpInfo(flowStepDto);
+        }
+
+        /**
+         * Execute validateStep request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> Rule step validated. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Rule step not valid. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Rule or app not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<Void> _callback) throws ApiException {
+            return validateStepAsync(flowStepDto, _callback);
+        }
+    }
+
+    /**
+     * Validates a rule step.
+     * 
+     * @param flowStepDto The rule step that needs to be validate. (required)
+     * @return APIrulesValidateStepRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 204 </td><td> Rule step validated. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Rule step not valid. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Rule or app not found. </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIrulesValidateStepRequest validateStep(FlowStepDto flowStepDto) {
+        return new APIrulesValidateStepRequest(flowStepDto);
+    }
+    private okhttp3.Call validateTriggerCall(RuleTriggerDto ruleTriggerDto, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ruleTriggerDto;
+
+        // create path and map variables
+        String localVarPath = "/api/apps/$app$/rules/validate/trigger";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call validateTriggerValidateBeforeCall(RuleTriggerDto ruleTriggerDto, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ruleTriggerDto' is set
+        if (ruleTriggerDto == null) {
+            throw new ApiException("Missing the required parameter 'ruleTriggerDto' when calling (Async)");
+        }
+
+        return validateTriggerCall(ruleTriggerDto, _callback);
+
+    }
+
+
+    private ApiResponse<Void> validateTriggerWithHttpInfo(RuleTriggerDto ruleTriggerDto) throws ApiException {
+        okhttp3.Call localVarCall = validateTriggerValidateBeforeCall(ruleTriggerDto, null);
+        return localVarApiClient.execute(localVarCall);
+    }
+
+    private okhttp3.Call validateTriggerAsync(RuleTriggerDto ruleTriggerDto, final ApiCallback<Void> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = validateTriggerValidateBeforeCall(ruleTriggerDto, _callback);
+        localVarApiClient.executeAsync(localVarCall, _callback);
+        return localVarCall;
+    }
+
+    public class APIrulesValidateTriggerRequest {
+        private final RuleTriggerDto ruleTriggerDto;
+
+        private APIrulesValidateTriggerRequest(RuleTriggerDto ruleTriggerDto) {
+            this.ruleTriggerDto = ruleTriggerDto;
+        }
+
+        /**
+         * Build call for validateTrigger
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> Rule trigger validated. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Rule trigger not valid. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Rule or app not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return validateTriggerCall(ruleTriggerDto, _callback);
+        }
+
+        /**
+         * Execute validateTrigger request
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> Rule trigger validated. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Rule trigger not valid. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Rule or app not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public void execute() throws ApiException {
+            validateTriggerWithHttpInfo(ruleTriggerDto);
+        }
+
+        /**
+         * Execute validateTrigger request with HTTP info returned
+         * @return ApiResponse&lt;Void&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> Rule trigger validated. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Rule trigger not valid. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Rule or app not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<Void> executeWithHttpInfo() throws ApiException {
+            return validateTriggerWithHttpInfo(ruleTriggerDto);
+        }
+
+        /**
+         * Execute validateTrigger request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> Rule trigger validated. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Rule trigger not valid. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Rule or app not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<Void> _callback) throws ApiException {
+            return validateTriggerAsync(ruleTriggerDto, _callback);
+        }
+    }
+
+    /**
+     * Validates a rule trigger.
+     * 
+     * @param ruleTriggerDto The rule trigger that needs to be validate. (required)
+     * @return APIrulesValidateTriggerRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 204 </td><td> Rule trigger validated. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Rule trigger not valid. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Rule or app not found. </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIrulesValidateTriggerRequest validateTrigger(RuleTriggerDto ruleTriggerDto) {
+        return new APIrulesValidateTriggerRequest(ruleTriggerDto);
     }
 }

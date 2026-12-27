@@ -23,7 +23,8 @@ export const BulkUpdateContentType = {
     Patch: 'Patch',
     Update: 'Update',
     Validate: 'Validate',
-    EnrichDefaults: 'EnrichDefaults'
+    EnrichDefaults: 'EnrichDefaults',
+    Migrate: 'Migrate'
 } as const;
 export type BulkUpdateContentType = typeof BulkUpdateContentType[keyof typeof BulkUpdateContentType];
 

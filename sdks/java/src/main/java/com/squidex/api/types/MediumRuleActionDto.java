@@ -49,8 +49,10 @@ import com.squidex.api.core.JSON;
 
 /**
  * MediumRuleActionDto
+ * @deprecated
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@Deprecated
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class MediumRuleActionDto extends RuleActionDto {
   public static final String SERIALIZED_NAME_ACCESS_TOKEN = "accessToken";
   @SerializedName(SERIALIZED_NAME_ACCESS_TOKEN)
@@ -81,7 +83,7 @@ public class MediumRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The self issued access token.
+   * Get accessToken
    * @return accessToken
    */
   @javax.annotation.Nonnull
@@ -98,7 +100,7 @@ public class MediumRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The title, used for the url.
+   * Get title
    * @return title
    */
   @javax.annotation.Nonnull
@@ -115,7 +117,7 @@ public class MediumRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The content, either html or markdown.
+   * Get content
    * @return content
    */
   @javax.annotation.Nonnull
@@ -132,7 +134,7 @@ public class MediumRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The original home of this content, if it was originally published elsewhere.
+   * Get canonicalUrl
    * @return canonicalUrl
    */
   @javax.annotation.Nullable
@@ -149,7 +151,7 @@ public class MediumRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The optional comma separated list of tags.
+   * Get tags
    * @return tags
    */
   @javax.annotation.Nullable
@@ -166,7 +168,7 @@ public class MediumRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * Optional publication id.
+   * Get publicationId
    * @return publicationId
    */
   @javax.annotation.Nullable
@@ -183,7 +185,7 @@ public class MediumRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * Indicates whether the content is markdown or html.
+   * Get isHtml
    * @return isHtml
    */
   @javax.annotation.Nonnull

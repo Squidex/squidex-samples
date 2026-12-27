@@ -70,6 +70,12 @@ export interface JobDto {
      */
     taskName: string;
     /**
+     * The optional reference that has been passed in when the job has been started.
+     * @type {string}
+     * @memberof JobDto
+     */
+    reference?: string | null;
+    /**
      * The description of the job.
      * @type {string}
      * @memberof JobDto
@@ -132,6 +138,7 @@ export function JobDtoFromJSONTyped(json: any, _ignoreDiscriminator: boolean): J
         'stopped': json['stopped'] == null ? undefined : (new Date(json['stopped'])),
         'status': JobStatusFromJSON(json['status']),
         'taskName': json['taskName'],
+        'reference': json['reference'] == null ? undefined : json['reference'],
         'description': json['description'],
         'taskArguments': json['taskArguments'],
         'log': ((json['log'] as Array<any>).map(JobLogMessageDtoFromJSON)),
@@ -151,6 +158,7 @@ export function JobDtoToJSON(value?: JobDto | null, _ignoreDiscriminator = false
         'stopped': value['stopped'] == null ? undefined : ((value['stopped'] as any).toISOString()),
         'status': JobStatusToJSON(value['status']),
         'taskName': value['taskName'],
+        'reference': value['reference'],
         'description': value['description'],
         'taskArguments': value['taskArguments'],
         'log': ((value['log'] as Array<any>).map(x => JobLogMessageDtoToJSON(x))),

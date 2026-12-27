@@ -19,15 +19,12 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.squidex.api.types.FlowExecutionStateDto;
 import com.squidex.api.types.ResourceLink;
-import com.squidex.api.types.RuleJobResult;
-import com.squidex.api.types.RuleResult;
 import java.io.IOException;
-import java.time.OffsetDateTime;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
-import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -55,7 +52,7 @@ import com.squidex.api.core.JSON;
 /**
  * RuleEventDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class RuleEventDto {
   public static final String SERIALIZED_NAME_LINKS = "_links";
   @SerializedName(SERIALIZED_NAME_LINKS)
@@ -63,30 +60,9 @@ public class RuleEventDto {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
   private String id;
-  public static final String SERIALIZED_NAME_CREATED = "created";
-  @SerializedName(SERIALIZED_NAME_CREATED)
-  private OffsetDateTime created;
-  public static final String SERIALIZED_NAME_DESCRIPTION = "description";
-  @SerializedName(SERIALIZED_NAME_DESCRIPTION)
-  private String description;
-  public static final String SERIALIZED_NAME_EVENT_NAME = "eventName";
-  @SerializedName(SERIALIZED_NAME_EVENT_NAME)
-  private String eventName;
-  public static final String SERIALIZED_NAME_LAST_DUMP = "lastDump";
-  @SerializedName(SERIALIZED_NAME_LAST_DUMP)
-  private String lastDump;
-  public static final String SERIALIZED_NAME_NUM_CALLS = "numCalls";
-  @SerializedName(SERIALIZED_NAME_NUM_CALLS)
-  private Integer numCalls;
-  public static final String SERIALIZED_NAME_NEXT_ATTEMPT = "nextAttempt";
-  @SerializedName(SERIALIZED_NAME_NEXT_ATTEMPT)
-  private OffsetDateTime nextAttempt;
-  public static final String SERIALIZED_NAME_RESULT = "result";
-  @SerializedName(SERIALIZED_NAME_RESULT)
-  private RuleResult result;
-  public static final String SERIALIZED_NAME_JOB_RESULT = "jobResult";
-  @SerializedName(SERIALIZED_NAME_JOB_RESULT)
-  private RuleJobResult jobResult;
+  public static final String SERIALIZED_NAME_FLOW_STATE = "flowState";
+  @SerializedName(SERIALIZED_NAME_FLOW_STATE)
+  private FlowExecutionStateDto flowState;
   public RuleEventDto() {
   }
   public RuleEventDto links(Map<String, ResourceLink> links) {
@@ -131,141 +107,22 @@ public class RuleEventDto {
   public void setId(String id) {
     this.id = id;
   }
-  public RuleEventDto created(OffsetDateTime created) {
-    this.created = created;
+  public RuleEventDto flowState(FlowExecutionStateDto flowState) {
+    this.flowState = flowState;
     return this;
   }
 
   /**
-   * The time when the event has been created.
-   * @return created
+   * Get flowState
+   * @return flowState
    */
   @javax.annotation.Nonnull
-  public OffsetDateTime getCreated() {
-    return created;
+  public FlowExecutionStateDto getFlowState() {
+    return flowState;
   }
 
-  public void setCreated(OffsetDateTime created) {
-    this.created = created;
-  }
-  public RuleEventDto description(String description) {
-    this.description = description;
-    return this;
-  }
-
-  /**
-   * The description.
-   * @return description
-   */
-  @javax.annotation.Nonnull
-  public String getDescription() {
-    return description;
-  }
-
-  public void setDescription(String description) {
-    this.description = description;
-  }
-  public RuleEventDto eventName(String eventName) {
-    this.eventName = eventName;
-    return this;
-  }
-
-  /**
-   * The name of the event.
-   * @return eventName
-   */
-  @javax.annotation.Nonnull
-  public String getEventName() {
-    return eventName;
-  }
-
-  public void setEventName(String eventName) {
-    this.eventName = eventName;
-  }
-  public RuleEventDto lastDump(String lastDump) {
-    this.lastDump = lastDump;
-    return this;
-  }
-
-  /**
-   * The last dump.
-   * @return lastDump
-   */
-  @javax.annotation.Nullable
-  public String getLastDump() {
-    return lastDump;
-  }
-
-  public void setLastDump(String lastDump) {
-    this.lastDump = lastDump;
-  }
-  public RuleEventDto numCalls(Integer numCalls) {
-    this.numCalls = numCalls;
-    return this;
-  }
-
-  /**
-   * The number of calls.
-   * @return numCalls
-   */
-  @javax.annotation.Nonnull
-  public Integer getNumCalls() {
-    return numCalls;
-  }
-
-  public void setNumCalls(Integer numCalls) {
-    this.numCalls = numCalls;
-  }
-  public RuleEventDto nextAttempt(OffsetDateTime nextAttempt) {
-    this.nextAttempt = nextAttempt;
-    return this;
-  }
-
-  /**
-   * The next attempt.
-   * @return nextAttempt
-   */
-  @javax.annotation.Nullable
-  public OffsetDateTime getNextAttempt() {
-    return nextAttempt;
-  }
-
-  public void setNextAttempt(OffsetDateTime nextAttempt) {
-    this.nextAttempt = nextAttempt;
-  }
-  public RuleEventDto result(RuleResult result) {
-    this.result = result;
-    return this;
-  }
-
-  /**
-   * Get result
-   * @return result
-   */
-  @javax.annotation.Nonnull
-  public RuleResult getResult() {
-    return result;
-  }
-
-  public void setResult(RuleResult result) {
-    this.result = result;
-  }
-  public RuleEventDto jobResult(RuleJobResult jobResult) {
-    this.jobResult = jobResult;
-    return this;
-  }
-
-  /**
-   * Get jobResult
-   * @return jobResult
-   */
-  @javax.annotation.Nonnull
-  public RuleJobResult getJobResult() {
-    return jobResult;
-  }
-
-  public void setJobResult(RuleJobResult jobResult) {
-    this.jobResult = jobResult;
+  public void setFlowState(FlowExecutionStateDto flowState) {
+    this.flowState = flowState;
   }
 
 
@@ -280,30 +137,12 @@ public class RuleEventDto {
     RuleEventDto ruleEventDto = (RuleEventDto) o;
     return Objects.equals(this.links, ruleEventDto.links) &&
         Objects.equals(this.id, ruleEventDto.id) &&
-        Objects.equals(this.created, ruleEventDto.created) &&
-        Objects.equals(this.description, ruleEventDto.description) &&
-        Objects.equals(this.eventName, ruleEventDto.eventName) &&
-        Objects.equals(this.lastDump, ruleEventDto.lastDump) &&
-        Objects.equals(this.numCalls, ruleEventDto.numCalls) &&
-        Objects.equals(this.nextAttempt, ruleEventDto.nextAttempt) &&
-        Objects.equals(this.result, ruleEventDto.result) &&
-        Objects.equals(this.jobResult, ruleEventDto.jobResult);
-  }
-
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+        Objects.equals(this.flowState, ruleEventDto.flowState);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, id, created, description, eventName, lastDump, numCalls, nextAttempt, result, jobResult);
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
+    return Objects.hash(links, id, flowState);
   }
 
   @Override
@@ -312,14 +151,7 @@ public class RuleEventDto {
     sb.append("class RuleEventDto {\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
-    sb.append("    created: ").append(toIndentedString(created)).append("\n");
-    sb.append("    description: ").append(toIndentedString(description)).append("\n");
-    sb.append("    eventName: ").append(toIndentedString(eventName)).append("\n");
-    sb.append("    lastDump: ").append(toIndentedString(lastDump)).append("\n");
-    sb.append("    numCalls: ").append(toIndentedString(numCalls)).append("\n");
-    sb.append("    nextAttempt: ").append(toIndentedString(nextAttempt)).append("\n");
-    sb.append("    result: ").append(toIndentedString(result)).append("\n");
-    sb.append("    jobResult: ").append(toIndentedString(jobResult)).append("\n");
+    sb.append("    flowState: ").append(toIndentedString(flowState)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -344,25 +176,13 @@ public class RuleEventDto {
     openapiFields = new HashSet<String>();
     openapiFields.add("_links");
     openapiFields.add("id");
-    openapiFields.add("created");
-    openapiFields.add("description");
-    openapiFields.add("eventName");
-    openapiFields.add("lastDump");
-    openapiFields.add("numCalls");
-    openapiFields.add("nextAttempt");
-    openapiFields.add("result");
-    openapiFields.add("jobResult");
+    openapiFields.add("flowState");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("_links");
     openapiRequiredFields.add("id");
-    openapiRequiredFields.add("created");
-    openapiRequiredFields.add("description");
-    openapiRequiredFields.add("eventName");
-    openapiRequiredFields.add("numCalls");
-    openapiRequiredFields.add("result");
-    openapiRequiredFields.add("jobResult");
+    openapiRequiredFields.add("flowState");
   }
 
   /**
@@ -396,19 +216,8 @@ public class RuleEventDto {
       if (!jsonObj.get("id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
       }
-      if (!jsonObj.get("description").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `description` to be a primitive type in the JSON string but got `%s`", jsonObj.get("description").toString()));
-      }
-      if (!jsonObj.get("eventName").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `eventName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("eventName").toString()));
-      }
-      if ((jsonObj.get("lastDump") != null && !jsonObj.get("lastDump").isJsonNull()) && !jsonObj.get("lastDump").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `lastDump` to be a primitive type in the JSON string but got `%s`", jsonObj.get("lastDump").toString()));
-      }
-      // validate the required field `result`
-      RuleResult.validateJsonElement(jsonObj.get("result"));
-      // validate the required field `jobResult`
-      RuleJobResult.validateJsonElement(jsonObj.get("jobResult"));
+      // validate the required field `flowState`
+      FlowExecutionStateDto.validateJsonElement(jsonObj.get("flowState"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

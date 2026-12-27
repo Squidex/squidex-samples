@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -51,7 +52,7 @@ import com.squidex.api.core.JSON;
 /**
  * TemplateDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class TemplateDto {
   public static final String SERIALIZED_NAME_LINKS = "_links";
   @SerializedName(SERIALIZED_NAME_LINKS)
@@ -65,9 +66,15 @@ public class TemplateDto {
   public static final String SERIALIZED_NAME_DESCRIPTION = "description";
   @SerializedName(SERIALIZED_NAME_DESCRIPTION)
   private String description;
+  public static final String SERIALIZED_NAME_DETAILS = "details";
+  @SerializedName(SERIALIZED_NAME_DETAILS)
+  private String details;
   public static final String SERIALIZED_NAME_IS_STARTER = "isStarter";
   @SerializedName(SERIALIZED_NAME_IS_STARTER)
   private Boolean isStarter;
+  public static final String SERIALIZED_NAME_LOGO = "logo";
+  @SerializedName(SERIALIZED_NAME_LOGO)
+  private String logo;
   public TemplateDto() {
   }
   public TemplateDto links(Map<String, ResourceLink> links) {
@@ -146,6 +153,23 @@ public class TemplateDto {
   public void setDescription(String description) {
     this.description = description;
   }
+  public TemplateDto details(String details) {
+    this.details = details;
+    return this;
+  }
+
+  /**
+   * The details of the template.
+   * @return details
+   */
+  @javax.annotation.Nonnull
+  public String getDetails() {
+    return details;
+  }
+
+  public void setDetails(String details) {
+    this.details = details;
+  }
   public TemplateDto isStarter(Boolean isStarter) {
     this.isStarter = isStarter;
     return this;
@@ -163,6 +187,23 @@ public class TemplateDto {
   public void setIsStarter(Boolean isStarter) {
     this.isStarter = isStarter;
   }
+  public TemplateDto logo(String logo) {
+    this.logo = logo;
+    return this;
+  }
+
+  /**
+   * The optional logo.
+   * @return logo
+   */
+  @javax.annotation.Nullable
+  public String getLogo() {
+    return logo;
+  }
+
+  public void setLogo(String logo) {
+    this.logo = logo;
+  }
 
 
   @Override
@@ -178,12 +219,25 @@ public class TemplateDto {
         Objects.equals(this.name, templateDto.name) &&
         Objects.equals(this.title, templateDto.title) &&
         Objects.equals(this.description, templateDto.description) &&
-        Objects.equals(this.isStarter, templateDto.isStarter);
+        Objects.equals(this.details, templateDto.details) &&
+        Objects.equals(this.isStarter, templateDto.isStarter) &&
+        Objects.equals(this.logo, templateDto.logo);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, name, title, description, isStarter);
+    return Objects.hash(links, name, title, description, details, isStarter, logo);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -194,7 +248,9 @@ public class TemplateDto {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    details: ").append(toIndentedString(details)).append("\n");
     sb.append("    isStarter: ").append(toIndentedString(isStarter)).append("\n");
+    sb.append("    logo: ").append(toIndentedString(logo)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -221,7 +277,9 @@ public class TemplateDto {
     openapiFields.add("name");
     openapiFields.add("title");
     openapiFields.add("description");
+    openapiFields.add("details");
     openapiFields.add("isStarter");
+    openapiFields.add("logo");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -229,6 +287,7 @@ public class TemplateDto {
     openapiRequiredFields.add("name");
     openapiRequiredFields.add("title");
     openapiRequiredFields.add("description");
+    openapiRequiredFields.add("details");
     openapiRequiredFields.add("isStarter");
   }
 
@@ -268,6 +327,12 @@ public class TemplateDto {
       }
       if (!jsonObj.get("description").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `description` to be a primitive type in the JSON string but got `%s`", jsonObj.get("description").toString()));
+      }
+      if (!jsonObj.get("details").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `details` to be a primitive type in the JSON string but got `%s`", jsonObj.get("details").toString()));
+      }
+      if ((jsonObj.get("logo") != null && !jsonObj.get("logo").isJsonNull()) && !jsonObj.get("logo").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `logo` to be a primitive type in the JSON string but got `%s`", jsonObj.get("logo").toString()));
       }
   }
 

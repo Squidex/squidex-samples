@@ -52,7 +52,7 @@ import com.squidex.api.core.JSON;
 /**
  * ClientDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class ClientDto {
   public static final String SERIALIZED_NAME_LINKS = "_links";
   @SerializedName(SERIALIZED_NAME_LINKS)
@@ -128,7 +128,7 @@ public class ClientDto {
   }
 
   /**
-   * The client secret.
+   * The client secret. Empty, if the client has more permissions than the current user.
    * @return secret
    */
   @javax.annotation.Nonnull

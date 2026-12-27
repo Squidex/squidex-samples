@@ -48,8 +48,10 @@ import com.squidex.api.core.JSON;
 
 /**
  * ScriptRuleActionDto
+ * @deprecated
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@Deprecated
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class ScriptRuleActionDto extends RuleActionDto {
   public static final String SERIALIZED_NAME_SCRIPT = "script";
   @SerializedName(SERIALIZED_NAME_SCRIPT)
@@ -62,7 +64,7 @@ public class ScriptRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The script to render.
+   * Get script
    * @return script
    */
   @javax.annotation.Nonnull

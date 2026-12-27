@@ -48,8 +48,10 @@ import com.squidex.api.core.JSON;
 
 /**
  * EmailRuleActionDto
+ * @deprecated
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@Deprecated
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class EmailRuleActionDto extends RuleActionDto {
   public static final String SERIALIZED_NAME_SERVER_HOST = "serverHost";
   @SerializedName(SERIALIZED_NAME_SERVER_HOST)
@@ -57,12 +59,6 @@ public class EmailRuleActionDto extends RuleActionDto {
   public static final String SERIALIZED_NAME_SERVER_PORT = "serverPort";
   @SerializedName(SERIALIZED_NAME_SERVER_PORT)
   private Integer serverPort;
-  public static final String SERIALIZED_NAME_SERVER_USERNAME = "serverUsername";
-  @SerializedName(SERIALIZED_NAME_SERVER_USERNAME)
-  private String serverUsername;
-  public static final String SERIALIZED_NAME_SERVER_PASSWORD = "serverPassword";
-  @SerializedName(SERIALIZED_NAME_SERVER_PASSWORD)
-  private String serverPassword;
   public static final String SERIALIZED_NAME_MESSAGE_FROM = "messageFrom";
   @SerializedName(SERIALIZED_NAME_MESSAGE_FROM)
   private String messageFrom;
@@ -75,6 +71,12 @@ public class EmailRuleActionDto extends RuleActionDto {
   public static final String SERIALIZED_NAME_MESSAGE_BODY = "messageBody";
   @SerializedName(SERIALIZED_NAME_MESSAGE_BODY)
   private String messageBody;
+  public static final String SERIALIZED_NAME_SERVER_USERNAME = "serverUsername";
+  @SerializedName(SERIALIZED_NAME_SERVER_USERNAME)
+  private String serverUsername;
+  public static final String SERIALIZED_NAME_SERVER_PASSWORD = "serverPassword";
+  @SerializedName(SERIALIZED_NAME_SERVER_PASSWORD)
+  private String serverPassword;
   public EmailRuleActionDto() {
   }
   public EmailRuleActionDto serverHost(String serverHost) {
@@ -83,7 +85,7 @@ public class EmailRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The IP address or host to the SMTP server.
+   * Get serverHost
    * @return serverHost
    */
   @javax.annotation.Nonnull
@@ -100,7 +102,7 @@ public class EmailRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The port to the SMTP server.
+   * Get serverPort
    * @return serverPort
    */
   @javax.annotation.Nonnull
@@ -111,47 +113,13 @@ public class EmailRuleActionDto extends RuleActionDto {
   public void setServerPort(Integer serverPort) {
     this.serverPort = serverPort;
   }
-  public EmailRuleActionDto serverUsername(String serverUsername) {
-    this.serverUsername = serverUsername;
-    return this;
-  }
-
-  /**
-   * The username for the SMTP server.
-   * @return serverUsername
-   */
-  @javax.annotation.Nonnull
-  public String getServerUsername() {
-    return serverUsername;
-  }
-
-  public void setServerUsername(String serverUsername) {
-    this.serverUsername = serverUsername;
-  }
-  public EmailRuleActionDto serverPassword(String serverPassword) {
-    this.serverPassword = serverPassword;
-    return this;
-  }
-
-  /**
-   * The password for the SMTP server.
-   * @return serverPassword
-   */
-  @javax.annotation.Nonnull
-  public String getServerPassword() {
-    return serverPassword;
-  }
-
-  public void setServerPassword(String serverPassword) {
-    this.serverPassword = serverPassword;
-  }
   public EmailRuleActionDto messageFrom(String messageFrom) {
     this.messageFrom = messageFrom;
     return this;
   }
 
   /**
-   * The email sending address.
+   * Get messageFrom
    * @return messageFrom
    */
   @javax.annotation.Nonnull
@@ -168,7 +136,7 @@ public class EmailRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The email message will be sent to.
+   * Get messageTo
    * @return messageTo
    */
   @javax.annotation.Nonnull
@@ -185,7 +153,7 @@ public class EmailRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The subject line for this email message.
+   * Get messageSubject
    * @return messageSubject
    */
   @javax.annotation.Nonnull
@@ -202,7 +170,7 @@ public class EmailRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The message body.
+   * Get messageBody
    * @return messageBody
    */
   @javax.annotation.Nonnull
@@ -212,6 +180,40 @@ public class EmailRuleActionDto extends RuleActionDto {
 
   public void setMessageBody(String messageBody) {
     this.messageBody = messageBody;
+  }
+  public EmailRuleActionDto serverUsername(String serverUsername) {
+    this.serverUsername = serverUsername;
+    return this;
+  }
+
+  /**
+   * Get serverUsername
+   * @return serverUsername
+   */
+  @javax.annotation.Nonnull
+  public String getServerUsername() {
+    return serverUsername;
+  }
+
+  public void setServerUsername(String serverUsername) {
+    this.serverUsername = serverUsername;
+  }
+  public EmailRuleActionDto serverPassword(String serverPassword) {
+    this.serverPassword = serverPassword;
+    return this;
+  }
+
+  /**
+   * Get serverPassword
+   * @return serverPassword
+   */
+  @javax.annotation.Nonnull
+  public String getServerPassword() {
+    return serverPassword;
+  }
+
+  public void setServerPassword(String serverPassword) {
+    this.serverPassword = serverPassword;
   }
 
 
@@ -226,18 +228,18 @@ public class EmailRuleActionDto extends RuleActionDto {
     EmailRuleActionDto emailRuleActionDto = (EmailRuleActionDto) o;
     return Objects.equals(this.serverHost, emailRuleActionDto.serverHost) &&
         Objects.equals(this.serverPort, emailRuleActionDto.serverPort) &&
-        Objects.equals(this.serverUsername, emailRuleActionDto.serverUsername) &&
-        Objects.equals(this.serverPassword, emailRuleActionDto.serverPassword) &&
         Objects.equals(this.messageFrom, emailRuleActionDto.messageFrom) &&
         Objects.equals(this.messageTo, emailRuleActionDto.messageTo) &&
         Objects.equals(this.messageSubject, emailRuleActionDto.messageSubject) &&
         Objects.equals(this.messageBody, emailRuleActionDto.messageBody) &&
+        Objects.equals(this.serverUsername, emailRuleActionDto.serverUsername) &&
+        Objects.equals(this.serverPassword, emailRuleActionDto.serverPassword) &&
         super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(serverHost, serverPort, serverUsername, serverPassword, messageFrom, messageTo, messageSubject, messageBody, super.hashCode());
+    return Objects.hash(serverHost, serverPort, messageFrom, messageTo, messageSubject, messageBody, serverUsername, serverPassword, super.hashCode());
   }
 
   @Override
@@ -247,12 +249,12 @@ public class EmailRuleActionDto extends RuleActionDto {
     sb.append("    ").append(toIndentedString(super.toString())).append("\n");
     sb.append("    serverHost: ").append(toIndentedString(serverHost)).append("\n");
     sb.append("    serverPort: ").append(toIndentedString(serverPort)).append("\n");
-    sb.append("    serverUsername: ").append(toIndentedString(serverUsername)).append("\n");
-    sb.append("    serverPassword: ").append(toIndentedString(serverPassword)).append("\n");
     sb.append("    messageFrom: ").append(toIndentedString(messageFrom)).append("\n");
     sb.append("    messageTo: ").append(toIndentedString(messageTo)).append("\n");
     sb.append("    messageSubject: ").append(toIndentedString(messageSubject)).append("\n");
     sb.append("    messageBody: ").append(toIndentedString(messageBody)).append("\n");
+    sb.append("    serverUsername: ").append(toIndentedString(serverUsername)).append("\n");
+    sb.append("    serverPassword: ").append(toIndentedString(serverPassword)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -278,23 +280,23 @@ public class EmailRuleActionDto extends RuleActionDto {
     openapiFields.add("actionType");
     openapiFields.add("serverHost");
     openapiFields.add("serverPort");
-    openapiFields.add("serverUsername");
-    openapiFields.add("serverPassword");
     openapiFields.add("messageFrom");
     openapiFields.add("messageTo");
     openapiFields.add("messageSubject");
     openapiFields.add("messageBody");
+    openapiFields.add("serverUsername");
+    openapiFields.add("serverPassword");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("serverHost");
     openapiRequiredFields.add("serverPort");
-    openapiRequiredFields.add("serverUsername");
-    openapiRequiredFields.add("serverPassword");
     openapiRequiredFields.add("messageFrom");
     openapiRequiredFields.add("messageTo");
     openapiRequiredFields.add("messageSubject");
     openapiRequiredFields.add("messageBody");
+    openapiRequiredFields.add("serverUsername");
+    openapiRequiredFields.add("serverPassword");
     openapiRequiredFields.add("actionType");
   }
 

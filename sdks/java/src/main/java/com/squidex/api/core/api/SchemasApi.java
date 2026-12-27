@@ -31,8 +31,14 @@ import com.squidex.api.types.AddFieldDto;
 import com.squidex.api.types.ChangeCategoryDto;
 import com.squidex.api.types.ConfigureFieldRulesDto;
 import com.squidex.api.types.ConfigureUIFieldsDto;
+import com.squidex.api.types.CreateIndexDto;
 import com.squidex.api.types.CreateSchemaDto;
 import com.squidex.api.types.ErrorDto;
+import com.squidex.api.types.ExportContentsDto;
+import com.squidex.api.types.GenerateSchemaDto;
+import com.squidex.api.types.GenerateSchemaResponseDto;
+import com.squidex.api.types.IndexesDto;
+import com.squidex.api.types.MigrateContentsDto;
 import com.squidex.api.types.ReorderFieldsDto;
 import com.squidex.api.types.SchemaDto;
 import com.squidex.api.types.SchemaScriptsDto;
@@ -86,6 +92,380 @@ public class SchemasApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    private okhttp3.Call postContentExportCall(String schema, ExportContentsDto exportContentsDto, String reference, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = exportContentsDto;
+
+        // create path and map variables
+        String localVarPath = "/api/apps/$app$/schemas/{schema}/contents/export"
+            .replace("{" + "schema" + "}", localVarApiClient.escapeString(schema.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (reference != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("reference", reference));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call postContentExportValidateBeforeCall(String schema, ExportContentsDto exportContentsDto, String reference, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'schema' is set
+        if (schema == null) {
+            throw new ApiException("Missing the required parameter 'schema' when calling (Async)");
+        }
+
+        // verify the required parameter 'exportContentsDto' is set
+        if (exportContentsDto == null) {
+            throw new ApiException("Missing the required parameter 'exportContentsDto' when calling (Async)");
+        }
+
+        return postContentExportCall(schema, exportContentsDto, reference, _callback);
+
+    }
+
+
+    private ApiResponse<Void> postContentExportWithHttpInfo(String schema, ExportContentsDto exportContentsDto, String reference) throws ApiException {
+        okhttp3.Call localVarCall = postContentExportValidateBeforeCall(schema, exportContentsDto, reference, null);
+        return localVarApiClient.execute(localVarCall);
+    }
+
+    private okhttp3.Call postContentExportAsync(String schema, ExportContentsDto exportContentsDto, String reference, final ApiCallback<Void> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = postContentExportValidateBeforeCall(schema, exportContentsDto, reference, _callback);
+        localVarApiClient.executeAsync(localVarCall, _callback);
+        return localVarCall;
+    }
+
+    public class APIschemaContentsPostContentExportRequest {
+        private final String schema;
+        private final ExportContentsDto exportContentsDto;
+        private String reference;
+
+        private APIschemaContentsPostContentExportRequest(String schema, ExportContentsDto exportContentsDto) {
+            this.schema = schema;
+            this.exportContentsDto = exportContentsDto;
+        }
+
+        /**
+         * Set reference
+         * @param reference An optional reference to find the job. (optional)
+         * @return APIschemaContentsPostContentExportRequest
+         */
+        public APIschemaContentsPostContentExportRequest reference(String reference) {
+            this.reference = reference;
+            return this;
+        }
+
+        /**
+         * Build call for postContentExport
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> Content export added to job queue. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Field definition is not valid. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return postContentExportCall(schema, exportContentsDto, reference, _callback);
+        }
+
+        /**
+         * Execute postContentExport request
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> Content export added to job queue. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Field definition is not valid. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public void execute() throws ApiException {
+            postContentExportWithHttpInfo(schema, exportContentsDto, reference);
+        }
+
+        /**
+         * Execute postContentExport request with HTTP info returned
+         * @return ApiResponse&lt;Void&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> Content export added to job queue. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Field definition is not valid. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<Void> executeWithHttpInfo() throws ApiException {
+            return postContentExportWithHttpInfo(schema, exportContentsDto, reference);
+        }
+
+        /**
+         * Execute postContentExport request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> Content export added to job queue. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Field definition is not valid. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<Void> _callback) throws ApiException {
+            return postContentExportAsync(schema, exportContentsDto, reference, _callback);
+        }
+    }
+
+    /**
+     * Export the contents of the schema.
+     * Starts a job that writes the contents to a CSV or JSON file. The file can be downloaded from the job when it is completed.
+     * @param schema The name of the schema. (required)
+     * @param exportContentsDto The request object that defines the format and which contents to export. (required)
+     * @return APIschemaContentsPostContentExportRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 204 </td><td> Content export added to job queue. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Field definition is not valid. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIschemaContentsPostContentExportRequest postContentExport(String schema, ExportContentsDto exportContentsDto) {
+        return new APIschemaContentsPostContentExportRequest(schema, exportContentsDto);
+    }
+    private okhttp3.Call postContentMigrationCall(String schema, MigrateContentsDto migrateContentsDto, String reference, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = migrateContentsDto;
+
+        // create path and map variables
+        String localVarPath = "/api/apps/$app$/schemas/{schema}/contents/migrate"
+            .replace("{" + "schema" + "}", localVarApiClient.escapeString(schema.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (reference != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("reference", reference));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call postContentMigrationValidateBeforeCall(String schema, MigrateContentsDto migrateContentsDto, String reference, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'schema' is set
+        if (schema == null) {
+            throw new ApiException("Missing the required parameter 'schema' when calling (Async)");
+        }
+
+        // verify the required parameter 'migrateContentsDto' is set
+        if (migrateContentsDto == null) {
+            throw new ApiException("Missing the required parameter 'migrateContentsDto' when calling (Async)");
+        }
+
+        return postContentMigrationCall(schema, migrateContentsDto, reference, _callback);
+
+    }
+
+
+    private ApiResponse<Void> postContentMigrationWithHttpInfo(String schema, MigrateContentsDto migrateContentsDto, String reference) throws ApiException {
+        okhttp3.Call localVarCall = postContentMigrationValidateBeforeCall(schema, migrateContentsDto, reference, null);
+        return localVarApiClient.execute(localVarCall);
+    }
+
+    private okhttp3.Call postContentMigrationAsync(String schema, MigrateContentsDto migrateContentsDto, String reference, final ApiCallback<Void> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = postContentMigrationValidateBeforeCall(schema, migrateContentsDto, reference, _callback);
+        localVarApiClient.executeAsync(localVarCall, _callback);
+        return localVarCall;
+    }
+
+    public class APIschemaContentsPostContentMigrationRequest {
+        private final String schema;
+        private final MigrateContentsDto migrateContentsDto;
+        private String reference;
+
+        private APIschemaContentsPostContentMigrationRequest(String schema, MigrateContentsDto migrateContentsDto) {
+            this.schema = schema;
+            this.migrateContentsDto = migrateContentsDto;
+        }
+
+        /**
+         * Set reference
+         * @param reference An optional reference to find the job. (optional)
+         * @return APIschemaContentsPostContentMigrationRequest
+         */
+        public APIschemaContentsPostContentMigrationRequest reference(String reference) {
+            this.reference = reference;
+            return this;
+        }
+
+        /**
+         * Build call for postContentMigration
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> Content migration added to job queue. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return postContentMigrationCall(schema, migrateContentsDto, reference, _callback);
+        }
+
+        /**
+         * Execute postContentMigration request
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> Content migration added to job queue. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public void execute() throws ApiException {
+            postContentMigrationWithHttpInfo(schema, migrateContentsDto, reference);
+        }
+
+        /**
+         * Execute postContentMigration request with HTTP info returned
+         * @return ApiResponse&lt;Void&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> Content migration added to job queue. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<Void> executeWithHttpInfo() throws ApiException {
+            return postContentMigrationWithHttpInfo(schema, migrateContentsDto, reference);
+        }
+
+        /**
+         * Execute postContentMigration request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> Content migration added to job queue. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<Void> _callback) throws ApiException {
+            return postContentMigrationAsync(schema, migrateContentsDto, reference, _callback);
+        }
+    }
+
+    /**
+     * Migrate the contents to the current schema.
+     * Schema changes are not applied to the stored contents. This endpoint starts a job that rewrites all contents of the schema so that the stored data matches the current schema. The draft and the published version of a content are migrated independently.
+     * @param schema The name of the schema. (required)
+     * @param migrateContentsDto The request object that defines which versions to migrate. (required)
+     * @return APIschemaContentsPostContentMigrationRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 204 </td><td> Content migration added to job queue. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIschemaContentsPostContentMigrationRequest postContentMigration(String schema, MigrateContentsDto migrateContentsDto) {
+        return new APIschemaContentsPostContentMigrationRequest(schema, migrateContentsDto);
+    }
     private okhttp3.Call deleteFieldCall(String schema, Long id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
@@ -3539,7 +3919,543 @@ public class SchemasApi {
     public APIschemaFieldsShowNestedFieldRequest showNestedField(String schema, Long parentId, Long id) {
         return new APIschemaFieldsShowNestedFieldRequest(schema, parentId, id);
     }
-    private okhttp3.Call deleteSchemaCall(String schema, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call deleteIndexCall(String schema, String name, String reference, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/apps/$app$/schemas/{schema}/indexes/{name}"
+            .replace("{" + "schema" + "}", localVarApiClient.escapeString(schema.toString()))
+            .replace("{" + "name" + "}", localVarApiClient.escapeString(name.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (reference != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("reference", reference));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteIndexValidateBeforeCall(String schema, String name, String reference, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'schema' is set
+        if (schema == null) {
+            throw new ApiException("Missing the required parameter 'schema' when calling (Async)");
+        }
+
+        // verify the required parameter 'name' is set
+        if (name == null) {
+            throw new ApiException("Missing the required parameter 'name' when calling (Async)");
+        }
+
+        return deleteIndexCall(schema, name, reference, _callback);
+
+    }
+
+
+    private ApiResponse<Void> deleteIndexWithHttpInfo(String schema, String name, String reference) throws ApiException {
+        okhttp3.Call localVarCall = deleteIndexValidateBeforeCall(schema, name, reference, null);
+        return localVarApiClient.execute(localVarCall);
+    }
+
+    private okhttp3.Call deleteIndexAsync(String schema, String name, String reference, final ApiCallback<Void> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deleteIndexValidateBeforeCall(schema, name, reference, _callback);
+        localVarApiClient.executeAsync(localVarCall, _callback);
+        return localVarCall;
+    }
+
+    public class APIschemaIndexesDeleteIndexRequest {
+        private final String schema;
+        private final String name;
+        private String reference;
+
+        private APIschemaIndexesDeleteIndexRequest(String schema, String name) {
+            this.schema = schema;
+            this.name = name;
+        }
+
+        /**
+         * Set reference
+         * @param reference An optional reference to find the job. (optional)
+         * @return APIschemaIndexesDeleteIndexRequest
+         */
+        public APIschemaIndexesDeleteIndexRequest reference(String reference) {
+            this.reference = reference;
+            return this;
+        }
+
+        /**
+         * Build call for deleteIndex
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> Schema index deletion added to job queue. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteIndexCall(schema, name, reference, _callback);
+        }
+
+        /**
+         * Execute deleteIndex request
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> Schema index deletion added to job queue. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public void execute() throws ApiException {
+            deleteIndexWithHttpInfo(schema, name, reference);
+        }
+
+        /**
+         * Execute deleteIndex request with HTTP info returned
+         * @return ApiResponse&lt;Void&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> Schema index deletion added to job queue. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<Void> executeWithHttpInfo() throws ApiException {
+            return deleteIndexWithHttpInfo(schema, name, reference);
+        }
+
+        /**
+         * Execute deleteIndex request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> Schema index deletion added to job queue. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<Void> _callback) throws ApiException {
+            return deleteIndexAsync(schema, name, reference, _callback);
+        }
+    }
+
+    /**
+     * Create a schema indexes.
+     * 
+     * @param schema The name of the schema. (required)
+     * @param name The name of the index. (required)
+     * @return APIschemaIndexesDeleteIndexRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 204 </td><td> Schema index deletion added to job queue. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIschemaIndexesDeleteIndexRequest deleteIndex(String schema, String name) {
+        return new APIschemaIndexesDeleteIndexRequest(schema, name);
+    }
+    private okhttp3.Call getIndexesCall(String schema, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/apps/$app$/schemas/{schema}/indexes"
+            .replace("{" + "schema" + "}", localVarApiClient.escapeString(schema.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getIndexesValidateBeforeCall(String schema, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'schema' is set
+        if (schema == null) {
+            throw new ApiException("Missing the required parameter 'schema' when calling (Async)");
+        }
+
+        return getIndexesCall(schema, _callback);
+
+    }
+
+
+    private ApiResponse<IndexesDto> getIndexesWithHttpInfo(String schema) throws ApiException {
+        okhttp3.Call localVarCall = getIndexesValidateBeforeCall(schema, null);
+        Type localVarReturnType = new TypeToken<IndexesDto>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getIndexesAsync(String schema, final ApiCallback<IndexesDto> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getIndexesValidateBeforeCall(schema, _callback);
+        Type localVarReturnType = new TypeToken<IndexesDto>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIschemaIndexesGetIndexesRequest {
+        private final String schema;
+
+        private APIschemaIndexesGetIndexesRequest(String schema) {
+            this.schema = schema;
+        }
+
+        /**
+         * Build call for getIndexes
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Schema indexes returned. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getIndexesCall(schema, _callback);
+        }
+
+        /**
+         * Execute getIndexes request
+         * @return IndexesDto
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Schema indexes returned. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public IndexesDto execute() throws ApiException {
+            ApiResponse<IndexesDto> localVarResp = getIndexesWithHttpInfo(schema);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getIndexes request with HTTP info returned
+         * @return ApiResponse&lt;IndexesDto&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Schema indexes returned. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<IndexesDto> executeWithHttpInfo() throws ApiException {
+            return getIndexesWithHttpInfo(schema);
+        }
+
+        /**
+         * Execute getIndexes request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Schema indexes returned. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<IndexesDto> _callback) throws ApiException {
+            return getIndexesAsync(schema, _callback);
+        }
+    }
+
+    /**
+     * Gets the schema indexes.
+     * 
+     * @param schema The name of the schema. (required)
+     * @return APIschemaIndexesGetIndexesRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Schema indexes returned. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIschemaIndexesGetIndexesRequest getIndexes(String schema) {
+        return new APIschemaIndexesGetIndexesRequest(schema);
+    }
+    private okhttp3.Call postIndexCall(String schema, CreateIndexDto createIndexDto, String reference, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createIndexDto;
+
+        // create path and map variables
+        String localVarPath = "/api/apps/$app$/schemas/{schema}/indexes"
+            .replace("{" + "schema" + "}", localVarApiClient.escapeString(schema.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (reference != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("reference", reference));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call postIndexValidateBeforeCall(String schema, CreateIndexDto createIndexDto, String reference, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'schema' is set
+        if (schema == null) {
+            throw new ApiException("Missing the required parameter 'schema' when calling (Async)");
+        }
+
+        // verify the required parameter 'createIndexDto' is set
+        if (createIndexDto == null) {
+            throw new ApiException("Missing the required parameter 'createIndexDto' when calling (Async)");
+        }
+
+        return postIndexCall(schema, createIndexDto, reference, _callback);
+
+    }
+
+
+    private ApiResponse<Void> postIndexWithHttpInfo(String schema, CreateIndexDto createIndexDto, String reference) throws ApiException {
+        okhttp3.Call localVarCall = postIndexValidateBeforeCall(schema, createIndexDto, reference, null);
+        return localVarApiClient.execute(localVarCall);
+    }
+
+    private okhttp3.Call postIndexAsync(String schema, CreateIndexDto createIndexDto, String reference, final ApiCallback<Void> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = postIndexValidateBeforeCall(schema, createIndexDto, reference, _callback);
+        localVarApiClient.executeAsync(localVarCall, _callback);
+        return localVarCall;
+    }
+
+    public class APIschemaIndexesPostIndexRequest {
+        private final String schema;
+        private final CreateIndexDto createIndexDto;
+        private String reference;
+
+        private APIschemaIndexesPostIndexRequest(String schema, CreateIndexDto createIndexDto) {
+            this.schema = schema;
+            this.createIndexDto = createIndexDto;
+        }
+
+        /**
+         * Set reference
+         * @param reference An optional reference to find the job. (optional)
+         * @return APIschemaIndexesPostIndexRequest
+         */
+        public APIschemaIndexesPostIndexRequest reference(String reference) {
+            this.reference = reference;
+            return this;
+        }
+
+        /**
+         * Build call for postIndex
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td>  </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return postIndexCall(schema, createIndexDto, reference, _callback);
+        }
+
+        /**
+         * Execute postIndex request
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td>  </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public void execute() throws ApiException {
+            postIndexWithHttpInfo(schema, createIndexDto, reference);
+        }
+
+        /**
+         * Execute postIndex request with HTTP info returned
+         * @return ApiResponse&lt;Void&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td>  </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<Void> executeWithHttpInfo() throws ApiException {
+            return postIndexWithHttpInfo(schema, createIndexDto, reference);
+        }
+
+        /**
+         * Execute postIndex request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td>  </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<Void> _callback) throws ApiException {
+            return postIndexAsync(schema, createIndexDto, reference, _callback);
+        }
+    }
+
+    /**
+     * Create a schema indexes.
+     * 
+     * @param schema The name of the schema. (required)
+     * @param createIndexDto The request object that represents an index. (required)
+     * @return APIschemaIndexesPostIndexRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 204 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Schema or app not found. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIschemaIndexesPostIndexRequest postIndex(String schema, CreateIndexDto createIndexDto) {
+        return new APIschemaIndexesPostIndexRequest(schema, createIndexDto);
+    }
+    private okhttp3.Call deleteSchemaCall(String schema, Boolean permanent, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -3565,6 +4481,10 @@ public class SchemasApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (permanent != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("permanent", permanent));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -3585,34 +4505,45 @@ public class SchemasApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call deleteSchemaValidateBeforeCall(String schema, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call deleteSchemaValidateBeforeCall(String schema, Boolean permanent, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'schema' is set
         if (schema == null) {
             throw new ApiException("Missing the required parameter 'schema' when calling (Async)");
         }
 
-        return deleteSchemaCall(schema, _callback);
+        return deleteSchemaCall(schema, permanent, _callback);
 
     }
 
 
-    private ApiResponse<Void> deleteSchemaWithHttpInfo(String schema) throws ApiException {
-        okhttp3.Call localVarCall = deleteSchemaValidateBeforeCall(schema, null);
+    private ApiResponse<Void> deleteSchemaWithHttpInfo(String schema, Boolean permanent) throws ApiException {
+        okhttp3.Call localVarCall = deleteSchemaValidateBeforeCall(schema, permanent, null);
         return localVarApiClient.execute(localVarCall);
     }
 
-    private okhttp3.Call deleteSchemaAsync(String schema, final ApiCallback<Void> _callback) throws ApiException {
+    private okhttp3.Call deleteSchemaAsync(String schema, Boolean permanent, final ApiCallback<Void> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = deleteSchemaValidateBeforeCall(schema, _callback);
+        okhttp3.Call localVarCall = deleteSchemaValidateBeforeCall(schema, permanent, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
 
     public class APIschemasDeleteSchemaRequest {
         private final String schema;
+        private Boolean permanent;
 
         private APIschemasDeleteSchemaRequest(String schema) {
             this.schema = schema;
+        }
+
+        /**
+         * Set permanent
+         * @param permanent True to delete the schema and the contents permanently. (optional)
+         * @return APIschemasDeleteSchemaRequest
+         */
+        public APIschemasDeleteSchemaRequest permanent(Boolean permanent) {
+            this.permanent = permanent;
+            return this;
         }
 
         /**
@@ -3630,7 +4561,7 @@ public class SchemasApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return deleteSchemaCall(schema, _callback);
+            return deleteSchemaCall(schema, permanent, _callback);
         }
 
         /**
@@ -3646,7 +4577,7 @@ public class SchemasApi {
          </table>
          */
         public void execute() throws ApiException {
-            deleteSchemaWithHttpInfo(schema);
+            deleteSchemaWithHttpInfo(schema, permanent);
         }
 
         /**
@@ -3663,7 +4594,7 @@ public class SchemasApi {
          </table>
          */
         public ApiResponse<Void> executeWithHttpInfo() throws ApiException {
-            return deleteSchemaWithHttpInfo(schema);
+            return deleteSchemaWithHttpInfo(schema, permanent);
         }
 
         /**
@@ -3681,7 +4612,7 @@ public class SchemasApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<Void> _callback) throws ApiException {
-            return deleteSchemaAsync(schema, _callback);
+            return deleteSchemaAsync(schema, permanent, _callback);
         }
     }
 
@@ -4183,6 +5114,173 @@ public class SchemasApi {
      */
     public APIschemasPostSchemaRequest postSchema(CreateSchemaDto createSchemaDto) {
         return new APIschemasPostSchemaRequest(createSchemaDto);
+    }
+    private okhttp3.Call postSchemaGenerateCall(GenerateSchemaDto generateSchemaDto, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generateSchemaDto;
+
+        // create path and map variables
+        String localVarPath = "/api/apps/$app$/schemas/generate";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call postSchemaGenerateValidateBeforeCall(GenerateSchemaDto generateSchemaDto, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generateSchemaDto' is set
+        if (generateSchemaDto == null) {
+            throw new ApiException("Missing the required parameter 'generateSchemaDto' when calling (Async)");
+        }
+
+        return postSchemaGenerateCall(generateSchemaDto, _callback);
+
+    }
+
+
+    private ApiResponse<GenerateSchemaResponseDto> postSchemaGenerateWithHttpInfo(GenerateSchemaDto generateSchemaDto) throws ApiException {
+        okhttp3.Call localVarCall = postSchemaGenerateValidateBeforeCall(generateSchemaDto, null);
+        Type localVarReturnType = new TypeToken<GenerateSchemaResponseDto>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call postSchemaGenerateAsync(GenerateSchemaDto generateSchemaDto, final ApiCallback<GenerateSchemaResponseDto> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = postSchemaGenerateValidateBeforeCall(generateSchemaDto, _callback);
+        Type localVarReturnType = new TypeToken<GenerateSchemaResponseDto>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIschemasPostSchemaGenerateRequest {
+        private final GenerateSchemaDto generateSchemaDto;
+
+        private APIschemasPostSchemaGenerateRequest(GenerateSchemaDto generateSchemaDto) {
+            this.generateSchemaDto = generateSchemaDto;
+        }
+
+        /**
+         * Build call for postSchemaGenerate
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> Schema created. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Schema request not valid. </td><td>  -  </td></tr>
+            <tr><td> 409 </td><td> Schema name already in use. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return postSchemaGenerateCall(generateSchemaDto, _callback);
+        }
+
+        /**
+         * Execute postSchemaGenerate request
+         * @return GenerateSchemaResponseDto
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> Schema created. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Schema request not valid. </td><td>  -  </td></tr>
+            <tr><td> 409 </td><td> Schema name already in use. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public GenerateSchemaResponseDto execute() throws ApiException {
+            ApiResponse<GenerateSchemaResponseDto> localVarResp = postSchemaGenerateWithHttpInfo(generateSchemaDto);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute postSchemaGenerate request with HTTP info returned
+         * @return ApiResponse&lt;GenerateSchemaResponseDto&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> Schema created. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Schema request not valid. </td><td>  -  </td></tr>
+            <tr><td> 409 </td><td> Schema name already in use. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<GenerateSchemaResponseDto> executeWithHttpInfo() throws ApiException {
+            return postSchemaGenerateWithHttpInfo(generateSchemaDto);
+        }
+
+        /**
+         * Execute postSchemaGenerate request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> Schema created. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Schema request not valid. </td><td>  -  </td></tr>
+            <tr><td> 409 </td><td> Schema name already in use. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<GenerateSchemaResponseDto> _callback) throws ApiException {
+            return postSchemaGenerateAsync(generateSchemaDto, _callback);
+        }
+    }
+
+    /**
+     * Generate a new schema.
+     * 
+     * @param generateSchemaDto The schema object that needs to be added to the app. (required)
+     * @return APIschemasPostSchemaGenerateRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> Schema created. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Schema request not valid. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Schema name already in use. </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIschemasPostSchemaGenerateRequest postSchemaGenerate(GenerateSchemaDto generateSchemaDto) {
+        return new APIschemasPostSchemaGenerateRequest(generateSchemaDto);
     }
     private okhttp3.Call publishSchemaCall(String schema, final ApiCallback _callback) throws ApiException {
         String basePath = null;

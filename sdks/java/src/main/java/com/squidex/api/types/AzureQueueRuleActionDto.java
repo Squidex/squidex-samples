@@ -49,8 +49,10 @@ import com.squidex.api.core.JSON;
 
 /**
  * AzureQueueRuleActionDto
+ * @deprecated
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@Deprecated
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class AzureQueueRuleActionDto extends RuleActionDto {
   public static final String SERIALIZED_NAME_CONNECTION_STRING = "connectionString";
   @SerializedName(SERIALIZED_NAME_CONNECTION_STRING)
@@ -69,7 +71,7 @@ public class AzureQueueRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The connection string to the storage account.
+   * Get connectionString
    * @return connectionString
    */
   @javax.annotation.Nonnull
@@ -86,7 +88,7 @@ public class AzureQueueRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The name of the queue.
+   * Get queue
    * @return queue
    */
   @javax.annotation.Nonnull
@@ -103,7 +105,7 @@ public class AzureQueueRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * Leave it empty to use the full event as body.
+   * Get payload
    * @return payload
    */
   @javax.annotation.Nullable

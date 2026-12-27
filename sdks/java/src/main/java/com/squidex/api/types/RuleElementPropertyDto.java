@@ -19,7 +19,6 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import com.squidex.api.types.RuleFieldEditor;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -52,11 +51,11 @@ import com.squidex.api.core.JSON;
 /**
  * RuleElementPropertyDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class RuleElementPropertyDto {
   public static final String SERIALIZED_NAME_EDITOR = "editor";
   @SerializedName(SERIALIZED_NAME_EDITOR)
-  private RuleFieldEditor editor;
+  private String editor;
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
   private String name;
@@ -77,21 +76,21 @@ public class RuleElementPropertyDto {
   private Boolean isRequired;
   public RuleElementPropertyDto() {
   }
-  public RuleElementPropertyDto editor(RuleFieldEditor editor) {
+  public RuleElementPropertyDto editor(String editor) {
     this.editor = editor;
     return this;
   }
 
   /**
-   * Get editor
+   * The html editor.
    * @return editor
    */
   @javax.annotation.Nonnull
-  public RuleFieldEditor getEditor() {
+  public String getEditor() {
     return editor;
   }
 
-  public void setEditor(RuleFieldEditor editor) {
+  public void setEditor(String editor) {
     this.editor = editor;
   }
   public RuleElementPropertyDto name(String name) {
@@ -318,8 +317,9 @@ public class RuleElementPropertyDto {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // validate the required field `editor`
-      RuleFieldEditor.validateJsonElement(jsonObj.get("editor"));
+      if (!jsonObj.get("editor").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `editor` to be a primitive type in the JSON string but got `%s`", jsonObj.get("editor").toString()));
+      }
       if (!jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }

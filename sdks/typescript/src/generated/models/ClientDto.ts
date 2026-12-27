@@ -36,7 +36,7 @@ export interface ClientDto {
      */
     id: string;
     /**
-     * The client secret.
+     * The client secret. Empty, if the client has more permissions than the current user.
      * @type {string}
      * @memberof ClientDto
      */

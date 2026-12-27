@@ -25,6 +25,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -52,7 +53,7 @@ import com.squidex.api.core.JSON;
 /**
  * AuthSchemeResponseDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class AuthSchemeResponseDto {
   public static final String SERIALIZED_NAME_LINKS = "_links";
   @SerializedName(SERIALIZED_NAME_LINKS)
@@ -60,6 +61,15 @@ public class AuthSchemeResponseDto {
   public static final String SERIALIZED_NAME_SCHEME = "scheme";
   @SerializedName(SERIALIZED_NAME_SCHEME)
   private AuthSchemeDto scheme;
+  public static final String SERIALIZED_NAME_IS_VERIFIED = "isVerified";
+  @SerializedName(SERIALIZED_NAME_IS_VERIFIED)
+  private Boolean isVerified;
+  public static final String SERIALIZED_NAME_VERIFICATION_RECORD_NAME = "verificationRecordName";
+  @SerializedName(SERIALIZED_NAME_VERIFICATION_RECORD_NAME)
+  private String verificationRecordName;
+  public static final String SERIALIZED_NAME_VERIFICATION_RECORD_VALUE = "verificationRecordValue";
+  @SerializedName(SERIALIZED_NAME_VERIFICATION_RECORD_VALUE)
+  private String verificationRecordValue;
   public AuthSchemeResponseDto() {
   }
   public AuthSchemeResponseDto links(Map<String, ResourceLink> links) {
@@ -104,6 +114,57 @@ public class AuthSchemeResponseDto {
   public void setScheme(AuthSchemeDto scheme) {
     this.scheme = scheme;
   }
+  public AuthSchemeResponseDto isVerified(Boolean isVerified) {
+    this.isVerified = isVerified;
+    return this;
+  }
+
+  /**
+   * True, if the ownership of the domain has been verified.
+   * @return isVerified
+   */
+  @javax.annotation.Nonnull
+  public Boolean getIsVerified() {
+    return isVerified;
+  }
+
+  public void setIsVerified(Boolean isVerified) {
+    this.isVerified = isVerified;
+  }
+  public AuthSchemeResponseDto verificationRecordName(String verificationRecordName) {
+    this.verificationRecordName = verificationRecordName;
+    return this;
+  }
+
+  /**
+   * The name of the DNS TXT record to verify the ownership of the domain.
+   * @return verificationRecordName
+   */
+  @javax.annotation.Nullable
+  public String getVerificationRecordName() {
+    return verificationRecordName;
+  }
+
+  public void setVerificationRecordName(String verificationRecordName) {
+    this.verificationRecordName = verificationRecordName;
+  }
+  public AuthSchemeResponseDto verificationRecordValue(String verificationRecordValue) {
+    this.verificationRecordValue = verificationRecordValue;
+    return this;
+  }
+
+  /**
+   * The value of the DNS TXT record to verify the ownership of the domain.
+   * @return verificationRecordValue
+   */
+  @javax.annotation.Nullable
+  public String getVerificationRecordValue() {
+    return verificationRecordValue;
+  }
+
+  public void setVerificationRecordValue(String verificationRecordValue) {
+    this.verificationRecordValue = verificationRecordValue;
+  }
 
 
   @Override
@@ -116,12 +177,26 @@ public class AuthSchemeResponseDto {
     }
     AuthSchemeResponseDto authSchemeResponseDto = (AuthSchemeResponseDto) o;
     return Objects.equals(this.links, authSchemeResponseDto.links) &&
-        Objects.equals(this.scheme, authSchemeResponseDto.scheme);
+        Objects.equals(this.scheme, authSchemeResponseDto.scheme) &&
+        Objects.equals(this.isVerified, authSchemeResponseDto.isVerified) &&
+        Objects.equals(this.verificationRecordName, authSchemeResponseDto.verificationRecordName) &&
+        Objects.equals(this.verificationRecordValue, authSchemeResponseDto.verificationRecordValue);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(links, scheme);
+    return Objects.hash(links, scheme, isVerified, verificationRecordName, verificationRecordValue);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -130,6 +205,9 @@ public class AuthSchemeResponseDto {
     sb.append("class AuthSchemeResponseDto {\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("    scheme: ").append(toIndentedString(scheme)).append("\n");
+    sb.append("    isVerified: ").append(toIndentedString(isVerified)).append("\n");
+    sb.append("    verificationRecordName: ").append(toIndentedString(verificationRecordName)).append("\n");
+    sb.append("    verificationRecordValue: ").append(toIndentedString(verificationRecordValue)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -154,10 +232,14 @@ public class AuthSchemeResponseDto {
     openapiFields = new HashSet<String>();
     openapiFields.add("_links");
     openapiFields.add("scheme");
+    openapiFields.add("isVerified");
+    openapiFields.add("verificationRecordName");
+    openapiFields.add("verificationRecordValue");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("_links");
+    openapiRequiredFields.add("isVerified");
   }
 
   /**
@@ -191,6 +273,12 @@ public class AuthSchemeResponseDto {
       // validate the optional field `scheme`
       if (jsonObj.get("scheme") != null && !jsonObj.get("scheme").isJsonNull()) {
         AuthSchemeDto.validateJsonElement(jsonObj.get("scheme"));
+      }
+      if ((jsonObj.get("verificationRecordName") != null && !jsonObj.get("verificationRecordName").isJsonNull()) && !jsonObj.get("verificationRecordName").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `verificationRecordName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("verificationRecordName").toString()));
+      }
+      if ((jsonObj.get("verificationRecordValue") != null && !jsonObj.get("verificationRecordValue").isJsonNull()) && !jsonObj.get("verificationRecordValue").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `verificationRecordValue` to be a primitive type in the JSON string but got `%s`", jsonObj.get("verificationRecordValue").toString()));
       }
   }
 

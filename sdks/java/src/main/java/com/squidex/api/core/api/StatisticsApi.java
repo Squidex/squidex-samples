@@ -27,7 +27,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
-import com.squidex.api.types.CallsUsageDtoDto;
+import com.squidex.api.types.CallsUsageDto;
 import com.squidex.api.types.CurrentStorageDto;
 import com.squidex.api.types.ErrorDto;
 import java.time.LocalDate;
@@ -961,16 +961,16 @@ public class StatisticsApi {
     }
 
 
-    private ApiResponse<CallsUsageDtoDto> getUsagesWithHttpInfo(LocalDate fromDate, LocalDate toDate) throws ApiException {
+    private ApiResponse<CallsUsageDto> getUsagesWithHttpInfo(LocalDate fromDate, LocalDate toDate) throws ApiException {
         okhttp3.Call localVarCall = getUsagesValidateBeforeCall(fromDate, toDate, null);
-        Type localVarReturnType = new TypeToken<CallsUsageDtoDto>(){}.getType();
+        Type localVarReturnType = new TypeToken<CallsUsageDto>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call getUsagesAsync(LocalDate fromDate, LocalDate toDate, final ApiCallback<CallsUsageDtoDto> _callback) throws ApiException {
+    private okhttp3.Call getUsagesAsync(LocalDate fromDate, LocalDate toDate, final ApiCallback<CallsUsageDto> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getUsagesValidateBeforeCall(fromDate, toDate, _callback);
-        Type localVarReturnType = new TypeToken<CallsUsageDtoDto>(){}.getType();
+        Type localVarReturnType = new TypeToken<CallsUsageDto>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -1003,7 +1003,7 @@ public class StatisticsApi {
 
         /**
          * Execute getUsages request
-         * @return CallsUsageDtoDto
+         * @return CallsUsageDto
          * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
          * @http.response.details
          <table summary="Response Details" border="1">
@@ -1013,14 +1013,14 @@ public class StatisticsApi {
             <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
          </table>
          */
-        public CallsUsageDtoDto execute() throws ApiException {
-            ApiResponse<CallsUsageDtoDto> localVarResp = getUsagesWithHttpInfo(fromDate, toDate);
+        public CallsUsageDto execute() throws ApiException {
+            ApiResponse<CallsUsageDto> localVarResp = getUsagesWithHttpInfo(fromDate, toDate);
             return localVarResp.getData();
         }
 
         /**
          * Execute getUsages request with HTTP info returned
-         * @return ApiResponse&lt;CallsUsageDtoDto&gt;
+         * @return ApiResponse&lt;CallsUsageDto&gt;
          * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
          * @http.response.details
          <table summary="Response Details" border="1">
@@ -1030,7 +1030,7 @@ public class StatisticsApi {
             <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
          </table>
          */
-        public ApiResponse<CallsUsageDtoDto> executeWithHttpInfo() throws ApiException {
+        public ApiResponse<CallsUsageDto> executeWithHttpInfo() throws ApiException {
             return getUsagesWithHttpInfo(fromDate, toDate);
         }
 
@@ -1047,7 +1047,7 @@ public class StatisticsApi {
             <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
          </table>
          */
-        public okhttp3.Call executeAsync(final ApiCallback<CallsUsageDtoDto> _callback) throws ApiException {
+        public okhttp3.Call executeAsync(final ApiCallback<CallsUsageDto> _callback) throws ApiException {
             return getUsagesAsync(fromDate, toDate, _callback);
         }
     }
@@ -1138,16 +1138,16 @@ public class StatisticsApi {
     }
 
 
-    private ApiResponse<CallsUsageDtoDto> getUsagesForTeamWithHttpInfo(String team, LocalDate fromDate, LocalDate toDate) throws ApiException {
+    private ApiResponse<CallsUsageDto> getUsagesForTeamWithHttpInfo(String team, LocalDate fromDate, LocalDate toDate) throws ApiException {
         okhttp3.Call localVarCall = getUsagesForTeamValidateBeforeCall(team, fromDate, toDate, null);
-        Type localVarReturnType = new TypeToken<CallsUsageDtoDto>(){}.getType();
+        Type localVarReturnType = new TypeToken<CallsUsageDto>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call getUsagesForTeamAsync(String team, LocalDate fromDate, LocalDate toDate, final ApiCallback<CallsUsageDtoDto> _callback) throws ApiException {
+    private okhttp3.Call getUsagesForTeamAsync(String team, LocalDate fromDate, LocalDate toDate, final ApiCallback<CallsUsageDto> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getUsagesForTeamValidateBeforeCall(team, fromDate, toDate, _callback);
-        Type localVarReturnType = new TypeToken<CallsUsageDtoDto>(){}.getType();
+        Type localVarReturnType = new TypeToken<CallsUsageDto>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -1182,7 +1182,7 @@ public class StatisticsApi {
 
         /**
          * Execute getUsagesForTeam request
-         * @return CallsUsageDtoDto
+         * @return CallsUsageDto
          * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
          * @http.response.details
          <table summary="Response Details" border="1">
@@ -1192,14 +1192,14 @@ public class StatisticsApi {
             <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
          </table>
          */
-        public CallsUsageDtoDto execute() throws ApiException {
-            ApiResponse<CallsUsageDtoDto> localVarResp = getUsagesForTeamWithHttpInfo(team, fromDate, toDate);
+        public CallsUsageDto execute() throws ApiException {
+            ApiResponse<CallsUsageDto> localVarResp = getUsagesForTeamWithHttpInfo(team, fromDate, toDate);
             return localVarResp.getData();
         }
 
         /**
          * Execute getUsagesForTeam request with HTTP info returned
-         * @return ApiResponse&lt;CallsUsageDtoDto&gt;
+         * @return ApiResponse&lt;CallsUsageDto&gt;
          * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
          * @http.response.details
          <table summary="Response Details" border="1">
@@ -1209,7 +1209,7 @@ public class StatisticsApi {
             <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
          </table>
          */
-        public ApiResponse<CallsUsageDtoDto> executeWithHttpInfo() throws ApiException {
+        public ApiResponse<CallsUsageDto> executeWithHttpInfo() throws ApiException {
             return getUsagesForTeamWithHttpInfo(team, fromDate, toDate);
         }
 
@@ -1226,7 +1226,7 @@ public class StatisticsApi {
             <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
          </table>
          */
-        public okhttp3.Call executeAsync(final ApiCallback<CallsUsageDtoDto> _callback) throws ApiException {
+        public okhttp3.Call executeAsync(final ApiCallback<CallsUsageDto> _callback) throws ApiException {
             return getUsagesForTeamAsync(team, fromDate, toDate, _callback);
         }
     }

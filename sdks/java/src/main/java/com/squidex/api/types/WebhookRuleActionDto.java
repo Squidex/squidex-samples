@@ -51,8 +51,10 @@ import com.squidex.api.core.JSON;
 
 /**
  * WebhookRuleActionDto
+ * @deprecated
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@Deprecated
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class WebhookRuleActionDto extends RuleActionDto {
   public static final String SERIALIZED_NAME_URL = "url";
   @SerializedName(SERIALIZED_NAME_URL)
@@ -80,7 +82,7 @@ public class WebhookRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The url to the webhook.
+   * Get url
    * @return url
    */
   @javax.annotation.Nonnull
@@ -114,7 +116,7 @@ public class WebhookRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * Leave it empty to use the full event as body.
+   * Get payload
    * @return payload
    */
   @javax.annotation.Nullable
@@ -131,7 +133,7 @@ public class WebhookRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The mime type of the payload.
+   * Get payloadType
    * @return payloadType
    */
   @javax.annotation.Nullable
@@ -148,7 +150,7 @@ public class WebhookRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The message headers in the format &#39;[Key]&#x3D;[Value]&#39;, one entry per line.
+   * Get headers
    * @return headers
    */
   @javax.annotation.Nullable
@@ -165,7 +167,7 @@ public class WebhookRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The shared secret that is used to calculate the payload signature.
+   * Get sharedSecret
    * @return sharedSecret
    */
   @javax.annotation.Nullable

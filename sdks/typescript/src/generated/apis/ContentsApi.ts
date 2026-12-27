@@ -41,6 +41,7 @@ export interface ContentsBulkUpdateContentsRequestRaw {
 export interface ContentsCreateDraftRequest {
     unpublished?: boolean;
     languages?: string;
+    partitions?: string;
 }
 
 export interface ContentsCreateDraftRequestRaw {
@@ -48,6 +49,7 @@ export interface ContentsCreateDraftRequestRaw {
     id: string;
     unpublished?: boolean;
     languages?: string;
+    partitions?: string;
 }
 
 export interface ContentsDeleteContentRequest {
@@ -65,6 +67,7 @@ export interface ContentsDeleteContentRequestRaw {
 export interface ContentsDeleteContentStatusRequest {
     unpublished?: boolean;
     languages?: string;
+    partitions?: string;
 }
 
 export interface ContentsDeleteContentStatusRequestRaw {
@@ -72,11 +75,13 @@ export interface ContentsDeleteContentStatusRequestRaw {
     id: string;
     unpublished?: boolean;
     languages?: string;
+    partitions?: string;
 }
 
 export interface ContentsDeleteVersionRequest {
     unpublished?: boolean;
     languages?: string;
+    partitions?: string;
 }
 
 export interface ContentsDeleteVersionRequestRaw {
@@ -84,6 +89,7 @@ export interface ContentsDeleteVersionRequestRaw {
     id: string;
     unpublished?: boolean;
     languages?: string;
+    partitions?: string;
 }
 
 export interface ContentsGetContentRequest {
@@ -91,6 +97,7 @@ export interface ContentsGetContentRequest {
     fields?: string;
     flatten?: boolean;
     languages?: string;
+    partitions?: string;
     unpublished?: boolean;
 }
 
@@ -101,6 +108,7 @@ export interface ContentsGetContentRequestRaw {
     fields?: string;
     flatten?: boolean;
     languages?: string;
+    partitions?: string;
     unpublished?: boolean;
 }
 
@@ -112,6 +120,7 @@ export interface ContentsGetContentValidityRequestRaw {
 export interface ContentsGetContentVersionRequest {
     unpublished?: boolean;
     languages?: string;
+    partitions?: string;
 }
 
 export interface ContentsGetContentVersionRequestRaw {
@@ -120,6 +129,7 @@ export interface ContentsGetContentVersionRequestRaw {
     version: number;
     unpublished?: boolean;
     languages?: string;
+    partitions?: string;
 }
 
 export interface ContentsGetContentsRequest {
@@ -133,6 +143,7 @@ export interface ContentsGetContentsRequest {
     fields?: string;
     flatten?: boolean;
     languages?: string;
+    partitions?: string;
     noSlowTotal?: boolean;
     noTotal?: boolean;
     unpublished?: boolean;
@@ -150,6 +161,7 @@ export interface ContentsGetContentsRequestRaw {
     fields?: string;
     flatten?: boolean;
     languages?: string;
+    partitions?: string;
     noSlowTotal?: boolean;
     noTotal?: boolean;
     unpublished?: boolean;
@@ -159,6 +171,7 @@ export interface ContentsGetContentsPostRequest {
     fields?: string;
     flatten?: boolean;
     languages?: string;
+    partitions?: string;
     noSlowTotal?: boolean;
     noTotal?: boolean;
     unpublished?: boolean;
@@ -170,6 +183,7 @@ export interface ContentsGetContentsPostRequestRaw {
     fields?: string;
     flatten?: boolean;
     languages?: string;
+    partitions?: string;
     noSlowTotal?: boolean;
     noTotal?: boolean;
     unpublished?: boolean;
@@ -180,6 +194,7 @@ export interface ContentsGetReferencesRequest {
     fields?: string;
     flatten?: boolean;
     languages?: string;
+    partitions?: string;
     unpublished?: boolean;
     noSlowTotal?: boolean;
     noTotal?: boolean;
@@ -192,6 +207,7 @@ export interface ContentsGetReferencesRequestRaw {
     fields?: string;
     flatten?: boolean;
     languages?: string;
+    partitions?: string;
     unpublished?: boolean;
     noSlowTotal?: boolean;
     noTotal?: boolean;
@@ -202,6 +218,7 @@ export interface ContentsGetReferencingRequest {
     fields?: string;
     flatten?: boolean;
     languages?: string;
+    partitions?: string;
     unpublished?: boolean;
     noSlowTotal?: boolean;
     noTotal?: boolean;
@@ -214,6 +231,7 @@ export interface ContentsGetReferencingRequestRaw {
     fields?: string;
     flatten?: boolean;
     languages?: string;
+    partitions?: string;
     unpublished?: boolean;
     noSlowTotal?: boolean;
     noTotal?: boolean;
@@ -222,6 +240,7 @@ export interface ContentsGetReferencingRequestRaw {
 export interface ContentsPatchContentRequest {
     unpublished?: boolean;
     languages?: string;
+    partitions?: string;
 }
 
 export interface ContentsPatchContentRequestRaw {
@@ -230,6 +249,7 @@ export interface ContentsPatchContentRequestRaw {
     requestBody: { [key: string]: { [key: string]: any; }; };
     unpublished?: boolean;
     languages?: string;
+    partitions?: string;
 }
 
 export interface ContentsPostContentRequest {
@@ -238,6 +258,7 @@ export interface ContentsPostContentRequest {
     publish?: boolean;
     unpublished?: boolean;
     languages?: string;
+    partitions?: string;
 }
 
 export interface ContentsPostContentRequestRaw {
@@ -248,6 +269,7 @@ export interface ContentsPostContentRequestRaw {
     publish?: boolean;
     unpublished?: boolean;
     languages?: string;
+    partitions?: string;
 }
 
 export interface ContentsPostContentsRequestRaw {
@@ -262,6 +284,7 @@ export interface ContentsPostUpsertContentRequest {
     publish?: boolean;
     unpublished?: boolean;
     languages?: string;
+    partitions?: string;
 }
 
 export interface ContentsPostUpsertContentRequestRaw {
@@ -274,12 +297,14 @@ export interface ContentsPostUpsertContentRequestRaw {
     publish?: boolean;
     unpublished?: boolean;
     languages?: string;
+    partitions?: string;
 }
 
 export interface ContentsPutContentRequest {
     enrichDefaults?: boolean;
     unpublished?: boolean;
     languages?: string;
+    partitions?: string;
 }
 
 export interface ContentsPutContentRequestRaw {
@@ -289,12 +314,14 @@ export interface ContentsPutContentRequestRaw {
     enrichDefaults?: boolean;
     unpublished?: boolean;
     languages?: string;
+    partitions?: string;
 }
 
 export interface ContentsPutContentDefaultsRequest {
     enrichRequiredFields?: boolean;
     unpublished?: boolean;
     languages?: string;
+    partitions?: string;
 }
 
 export interface ContentsPutContentDefaultsRequestRaw {
@@ -303,11 +330,13 @@ export interface ContentsPutContentDefaultsRequestRaw {
     enrichRequiredFields?: boolean;
     unpublished?: boolean;
     languages?: string;
+    partitions?: string;
 }
 
 export interface ContentsPutContentStatusRequest {
     unpublished?: boolean;
     languages?: string;
+    partitions?: string;
 }
 
 export interface ContentsPutContentStatusRequestRaw {
@@ -316,6 +345,7 @@ export interface ContentsPutContentStatusRequestRaw {
     changeStatusDto: ChangeStatusDto;
     unpublished?: boolean;
     languages?: string;
+    partitions?: string;
 }
 
 export interface ContentsSharedBulkUpdateAllContentsRequest {
@@ -337,6 +367,7 @@ export interface ContentsSharedGetAllContentsRequest {
     fields?: string;
     flatten?: boolean;
     languages?: string;
+    partitions?: string;
     noSlowTotal?: boolean;
     noTotal?: boolean;
     unpublished?: boolean;
@@ -352,6 +383,7 @@ export interface ContentsSharedGetAllContentsRequestRaw {
     fields?: string;
     flatten?: boolean;
     languages?: string;
+    partitions?: string;
     noSlowTotal?: boolean;
     noTotal?: boolean;
     unpublished?: boolean;
@@ -361,6 +393,7 @@ export interface ContentsSharedGetAllContentsPostRequest {
     fields?: string;
     flatten?: boolean;
     languages?: string;
+    partitions?: string;
     noSlowTotal?: boolean;
     noTotal?: boolean;
     unpublished?: boolean;
@@ -371,6 +404,7 @@ export interface ContentsSharedGetAllContentsPostRequestRaw {
     fields?: string;
     flatten?: boolean;
     languages?: string;
+    partitions?: string;
     noSlowTotal?: boolean;
     noTotal?: boolean;
     unpublished?: boolean;
@@ -455,6 +489,7 @@ export interface ContentsApiInterface {
      * @param {string} id The ID of the content item to create the draft for.
      * @param {boolean} [unpublished] Return unpublished content items.
      * @param {string} [languages] The list of languages to resolve (comma-separated).
+     * @param {string} [partitions] The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ContentsApiInterface
@@ -493,6 +528,7 @@ export interface ContentsApiInterface {
      * @param {string} id The ID of the content item to cancel.
      * @param {boolean} [unpublished] Return unpublished content items.
      * @param {string} [languages] The list of languages to resolve (comma-separated).
+     * @param {string} [partitions] The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ContentsApiInterface
@@ -512,6 +548,7 @@ export interface ContentsApiInterface {
      * @param {string} id The ID of the content item to delete the draft from.
      * @param {boolean} [unpublished] Return unpublished content items.
      * @param {string} [languages] The list of languages to resolve (comma-separated).
+     * @param {string} [partitions] The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ContentsApiInterface
@@ -533,6 +570,7 @@ export interface ContentsApiInterface {
      * @param {string} [fields] The list of content fields (comma-separated).
      * @param {boolean} [flatten] Provide the data as flat object.
      * @param {string} [languages] The list of languages to resolve (comma-separated).
+     * @param {string} [partitions] The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro.
      * @param {boolean} [unpublished] Return unpublished content items.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -571,6 +609,7 @@ export interface ContentsApiInterface {
      * @param {number} version The version fo the content to fetch.
      * @param {boolean} [unpublished] Return unpublished content items.
      * @param {string} [languages] The list of languages to resolve (comma-separated).
+     * @param {string} [partitions] The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro.
      * @param {*} [options] Override http request option.
      * @deprecated
      * @throws {RequiredError}
@@ -599,6 +638,7 @@ export interface ContentsApiInterface {
      * @param {string} [fields] The list of content fields (comma-separated).
      * @param {boolean} [flatten] Provide the data as flat object.
      * @param {string} [languages] The list of languages to resolve (comma-separated).
+     * @param {string} [partitions] The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro.
      * @param {boolean} [noSlowTotal] Do not return the total amount, if it would be slow.
      * @param {boolean} [noTotal] Do not return the total amount.
      * @param {boolean} [unpublished] Return unpublished content items.
@@ -622,6 +662,7 @@ export interface ContentsApiInterface {
      * @param {string} [fields] The list of content fields (comma-separated).
      * @param {boolean} [flatten] Provide the data as flat object.
      * @param {string} [languages] The list of languages to resolve (comma-separated).
+     * @param {string} [partitions] The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro.
      * @param {boolean} [noSlowTotal] Do not return the total amount, if it would be slow.
      * @param {boolean} [noTotal] Do not return the total amount.
      * @param {boolean} [unpublished] Return unpublished content items.
@@ -646,6 +687,7 @@ export interface ContentsApiInterface {
      * @param {string} [fields] The list of content fields (comma-separated).
      * @param {boolean} [flatten] Provide the data as flat object.
      * @param {string} [languages] The list of languages to resolve (comma-separated).
+     * @param {string} [partitions] The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro.
      * @param {boolean} [unpublished] Return unpublished content items.
      * @param {boolean} [noSlowTotal] Do not return the total amount, if it would be slow.
      * @param {boolean} [noTotal] Do not return the total amount.
@@ -670,6 +712,7 @@ export interface ContentsApiInterface {
      * @param {string} [fields] The list of content fields (comma-separated).
      * @param {boolean} [flatten] Provide the data as flat object.
      * @param {string} [languages] The list of languages to resolve (comma-separated).
+     * @param {string} [partitions] The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro.
      * @param {boolean} [unpublished] Return unpublished content items.
      * @param {boolean} [noSlowTotal] Do not return the total amount, if it would be slow.
      * @param {boolean} [noTotal] Do not return the total amount.
@@ -693,6 +736,7 @@ export interface ContentsApiInterface {
      * @param {{ [key: string]: { [key: string]: any; }; }} requestBody The patch for the content item.
      * @param {boolean} [unpublished] Return unpublished content items.
      * @param {string} [languages] The list of languages to resolve (comma-separated).
+     * @param {string} [partitions] The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ContentsApiInterface
@@ -715,6 +759,7 @@ export interface ContentsApiInterface {
      * @param {boolean} [publish] True to automatically publish the content.
      * @param {boolean} [unpublished] Return unpublished content items.
      * @param {string} [languages] The list of languages to resolve (comma-separated).
+     * @param {string} [partitions] The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ContentsApiInterface
@@ -758,6 +803,7 @@ export interface ContentsApiInterface {
      * @param {boolean} [publish] True to automatically publish the content.
      * @param {boolean} [unpublished] Return unpublished content items.
      * @param {string} [languages] The list of languages to resolve (comma-separated).
+     * @param {string} [partitions] The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ContentsApiInterface
@@ -779,6 +825,7 @@ export interface ContentsApiInterface {
      * @param {boolean} [enrichDefaults] Enrich the content with defaults.
      * @param {boolean} [unpublished] Return unpublished content items.
      * @param {string} [languages] The list of languages to resolve (comma-separated).
+     * @param {string} [partitions] The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ContentsApiInterface
@@ -799,6 +846,7 @@ export interface ContentsApiInterface {
      * @param {boolean} [enrichRequiredFields] True, to also enrich required fields. Default: false.
      * @param {boolean} [unpublished] Return unpublished content items.
      * @param {string} [languages] The list of languages to resolve (comma-separated).
+     * @param {string} [partitions] The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ContentsApiInterface
@@ -819,6 +867,7 @@ export interface ContentsApiInterface {
      * @param {ChangeStatusDto} changeStatusDto The status request.
      * @param {boolean} [unpublished] Return unpublished content items.
      * @param {string} [languages] The list of languages to resolve (comma-separated).
+     * @param {string} [partitions] The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ContentsApiInterface
@@ -860,6 +909,7 @@ export interface ContentsApiInterface {
      * @param {string} [fields] The list of content fields (comma-separated).
      * @param {boolean} [flatten] Provide the data as flat object.
      * @param {string} [languages] The list of languages to resolve (comma-separated).
+     * @param {string} [partitions] The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro.
      * @param {boolean} [noSlowTotal] Do not return the total amount, if it would be slow.
      * @param {boolean} [noTotal] Do not return the total amount.
      * @param {boolean} [unpublished] Return unpublished content items.
@@ -882,6 +932,7 @@ export interface ContentsApiInterface {
      * @param {string} [fields] The list of content fields (comma-separated).
      * @param {boolean} [flatten] Provide the data as flat object.
      * @param {string} [languages] The list of languages to resolve (comma-separated).
+     * @param {string} [partitions] The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro.
      * @param {boolean} [noSlowTotal] Do not return the total amount, if it would be slow.
      * @param {boolean} [noTotal] Do not return the total amount.
      * @param {boolean} [unpublished] Return unpublished content items.
@@ -1033,6 +1084,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
         const _id = id;
         const _unpublished = requestParameters?.['unpublished'];
         const _languages = requestParameters?.['languages'];
+        const _partitions = requestParameters?.['partitions'];
 
         if (_schema == null) {
             throw new runtime.RequiredError(
@@ -1058,6 +1110,10 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         if (_languages != null) {
             headerParameters['X-Languages'] = String(_languages);
+        }
+
+        if (_partitions != null) {
+            headerParameters['X-Partitions'] = String(_partitions);
         }
 
         const response = await this.request({
@@ -1142,6 +1198,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
         const _id = id;
         const _unpublished = requestParameters?.['unpublished'];
         const _languages = requestParameters?.['languages'];
+        const _partitions = requestParameters?.['partitions'];
 
         if (_schema == null) {
             throw new runtime.RequiredError(
@@ -1167,6 +1224,10 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         if (_languages != null) {
             headerParameters['X-Languages'] = String(_languages);
+        }
+
+        if (_partitions != null) {
+            headerParameters['X-Partitions'] = String(_partitions);
         }
 
         const response = await this.request({
@@ -1197,6 +1258,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
         const _id = id;
         const _unpublished = requestParameters?.['unpublished'];
         const _languages = requestParameters?.['languages'];
+        const _partitions = requestParameters?.['partitions'];
 
         if (_schema == null) {
             throw new runtime.RequiredError(
@@ -1222,6 +1284,10 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         if (_languages != null) {
             headerParameters['X-Languages'] = String(_languages);
+        }
+
+        if (_partitions != null) {
+            headerParameters['X-Partitions'] = String(_partitions);
         }
 
         const response = await this.request({
@@ -1254,6 +1320,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
         const _fields = requestParameters?.['fields'];
         const _flatten = requestParameters?.['flatten'];
         const _languages = requestParameters?.['languages'];
+        const _partitions = requestParameters?.['partitions'];
         const _unpublished = requestParameters?.['unpublished'];
 
         if (_schema == null) {
@@ -1288,6 +1355,10 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         if (_languages != null) {
             headerParameters['X-Languages'] = String(_languages);
+        }
+
+        if (_partitions != null) {
+            headerParameters['X-Partitions'] = String(_partitions);
         }
 
         if (_unpublished != null) {
@@ -1368,6 +1439,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
         const _version = version;
         const _unpublished = requestParameters?.['unpublished'];
         const _languages = requestParameters?.['languages'];
+        const _partitions = requestParameters?.['partitions'];
 
         if (_schema == null) {
             throw new runtime.RequiredError(
@@ -1400,6 +1472,10 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         if (_languages != null) {
             headerParameters['X-Languages'] = String(_languages);
+        }
+
+        if (_partitions != null) {
+            headerParameters['X-Partitions'] = String(_partitions);
         }
 
         const response = await this.request({
@@ -1438,6 +1514,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
         const _fields = requestParameters?.['fields'];
         const _flatten = requestParameters?.['flatten'];
         const _languages = requestParameters?.['languages'];
+        const _partitions = requestParameters?.['partitions'];
         const _noSlowTotal = requestParameters?.['noSlowTotal'];
         const _noTotal = requestParameters?.['noTotal'];
         const _unpublished = requestParameters?.['unpublished'];
@@ -1493,6 +1570,10 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
             headerParameters['X-Languages'] = String(_languages);
         }
 
+        if (_partitions != null) {
+            headerParameters['X-Partitions'] = String(_partitions);
+        }
+
         if (_noSlowTotal != null) {
             headerParameters['X-NoSlowTotal'] = String(_noSlowTotal);
         }
@@ -1534,6 +1615,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
         const _fields = requestParameters?.['fields'];
         const _flatten = requestParameters?.['flatten'];
         const _languages = requestParameters?.['languages'];
+        const _partitions = requestParameters?.['partitions'];
         const _noSlowTotal = requestParameters?.['noSlowTotal'];
         const _noTotal = requestParameters?.['noTotal'];
         const _unpublished = requestParameters?.['unpublished'];
@@ -1568,6 +1650,10 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         if (_languages != null) {
             headerParameters['X-Languages'] = String(_languages);
+        }
+
+        if (_partitions != null) {
+            headerParameters['X-Partitions'] = String(_partitions);
         }
 
         if (_noSlowTotal != null) {
@@ -1613,6 +1699,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
         const _fields = requestParameters?.['fields'];
         const _flatten = requestParameters?.['flatten'];
         const _languages = requestParameters?.['languages'];
+        const _partitions = requestParameters?.['partitions'];
         const _unpublished = requestParameters?.['unpublished'];
         const _noSlowTotal = requestParameters?.['noSlowTotal'];
         const _noTotal = requestParameters?.['noTotal'];
@@ -1649,6 +1736,10 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         if (_languages != null) {
             headerParameters['X-Languages'] = String(_languages);
+        }
+
+        if (_partitions != null) {
+            headerParameters['X-Partitions'] = String(_partitions);
         }
 
         if (_unpublished != null) {
@@ -1693,6 +1784,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
         const _fields = requestParameters?.['fields'];
         const _flatten = requestParameters?.['flatten'];
         const _languages = requestParameters?.['languages'];
+        const _partitions = requestParameters?.['partitions'];
         const _unpublished = requestParameters?.['unpublished'];
         const _noSlowTotal = requestParameters?.['noSlowTotal'];
         const _noTotal = requestParameters?.['noTotal'];
@@ -1729,6 +1821,10 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         if (_languages != null) {
             headerParameters['X-Languages'] = String(_languages);
+        }
+
+        if (_partitions != null) {
+            headerParameters['X-Partitions'] = String(_partitions);
         }
 
         if (_unpublished != null) {
@@ -1772,6 +1868,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
         const _requestBody = requestBody;
         const _unpublished = requestParameters?.['unpublished'];
         const _languages = requestParameters?.['languages'];
+        const _partitions = requestParameters?.['partitions'];
 
         if (_schema == null) {
             throw new runtime.RequiredError(
@@ -1808,6 +1905,10 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
             headerParameters['X-Languages'] = String(_languages);
         }
 
+        if (_partitions != null) {
+            headerParameters['X-Partitions'] = String(_partitions);
+        }
+
         const response = await this.request({
             path: `/api/content/$app$/{schema}/{id}`.replace(`{${"schema"}}`, encodeURIComponent(String(_schema))).replace(`{${"id"}}`, encodeURIComponent(String(_id))),
             method: 'PATCH',
@@ -1840,6 +1941,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
         const _publish = requestParameters?.['publish'];
         const _unpublished = requestParameters?.['unpublished'];
         const _languages = requestParameters?.['languages'];
+        const _partitions = requestParameters?.['partitions'];
 
         if (_schema == null) {
             throw new runtime.RequiredError(
@@ -1879,6 +1981,10 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         if (_languages != null) {
             headerParameters['X-Languages'] = String(_languages);
+        }
+
+        if (_partitions != null) {
+            headerParameters['X-Partitions'] = String(_partitions);
         }
 
         const response = await this.request({
@@ -1965,6 +2071,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
         const _publish = requestParameters?.['publish'];
         const _unpublished = requestParameters?.['unpublished'];
         const _languages = requestParameters?.['languages'];
+        const _partitions = requestParameters?.['partitions'];
 
         if (_schema == null) {
             throw new runtime.RequiredError(
@@ -2017,6 +2124,10 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
             headerParameters['X-Languages'] = String(_languages);
         }
 
+        if (_partitions != null) {
+            headerParameters['X-Partitions'] = String(_partitions);
+        }
+
         const response = await this.request({
             path: `/api/content/$app$/{schema}/{id}`.replace(`{${"schema"}}`, encodeURIComponent(String(_schema))).replace(`{${"id"}}`, encodeURIComponent(String(_id))),
             method: 'POST',
@@ -2048,6 +2159,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
         const _enrichDefaults = requestParameters?.['enrichDefaults'];
         const _unpublished = requestParameters?.['unpublished'];
         const _languages = requestParameters?.['languages'];
+        const _partitions = requestParameters?.['partitions'];
 
         if (_schema == null) {
             throw new runtime.RequiredError(
@@ -2088,6 +2200,10 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
             headerParameters['X-Languages'] = String(_languages);
         }
 
+        if (_partitions != null) {
+            headerParameters['X-Partitions'] = String(_partitions);
+        }
+
         const response = await this.request({
             path: `/api/content/$app$/{schema}/{id}`.replace(`{${"schema"}}`, encodeURIComponent(String(_schema))).replace(`{${"id"}}`, encodeURIComponent(String(_id))),
             method: 'PUT',
@@ -2118,6 +2234,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
         const _enrichRequiredFields = requestParameters?.['enrichRequiredFields'];
         const _unpublished = requestParameters?.['unpublished'];
         const _languages = requestParameters?.['languages'];
+        const _partitions = requestParameters?.['partitions'];
 
         if (_schema == null) {
             throw new runtime.RequiredError(
@@ -2149,6 +2266,10 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
             headerParameters['X-Languages'] = String(_languages);
         }
 
+        if (_partitions != null) {
+            headerParameters['X-Partitions'] = String(_partitions);
+        }
+
         const response = await this.request({
             path: `/api/content/$app$/{schema}/{id}/defaults`.replace(`{${"schema"}}`, encodeURIComponent(String(_schema))).replace(`{${"id"}}`, encodeURIComponent(String(_id))),
             method: 'PUT',
@@ -2178,6 +2299,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
         const _changeStatusDto = changeStatusDto;
         const _unpublished = requestParameters?.['unpublished'];
         const _languages = requestParameters?.['languages'];
+        const _partitions = requestParameters?.['partitions'];
 
         if (_schema == null) {
             throw new runtime.RequiredError(
@@ -2212,6 +2334,10 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         if (_languages != null) {
             headerParameters['X-Languages'] = String(_languages);
+        }
+
+        if (_partitions != null) {
+            headerParameters['X-Partitions'] = String(_partitions);
         }
 
         const response = await this.request({
@@ -2293,6 +2419,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
         const _fields = requestParameters?.['fields'];
         const _flatten = requestParameters?.['flatten'];
         const _languages = requestParameters?.['languages'];
+        const _partitions = requestParameters?.['partitions'];
         const _noSlowTotal = requestParameters?.['noSlowTotal'];
         const _noTotal = requestParameters?.['noTotal'];
         const _unpublished = requestParameters?.['unpublished'];
@@ -2337,6 +2464,10 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
             headerParameters['X-Languages'] = String(_languages);
         }
 
+        if (_partitions != null) {
+            headerParameters['X-Partitions'] = String(_partitions);
+        }
+
         if (_noSlowTotal != null) {
             headerParameters['X-NoSlowTotal'] = String(_noSlowTotal);
         }
@@ -2377,6 +2508,7 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
         const _fields = requestParameters?.['fields'];
         const _flatten = requestParameters?.['flatten'];
         const _languages = requestParameters?.['languages'];
+        const _partitions = requestParameters?.['partitions'];
         const _noSlowTotal = requestParameters?.['noSlowTotal'];
         const _noTotal = requestParameters?.['noTotal'];
         const _unpublished = requestParameters?.['unpublished'];
@@ -2404,6 +2536,10 @@ export class ContentsApi extends runtime.BaseAPI implements ContentsApiInterface
 
         if (_languages != null) {
             headerParameters['X-Languages'] = String(_languages);
+        }
+
+        if (_partitions != null) {
+            headerParameters['X-Partitions'] = String(_partitions);
         }
 
         if (_noSlowTotal != null) {

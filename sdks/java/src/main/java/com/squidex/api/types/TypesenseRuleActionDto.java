@@ -50,8 +50,10 @@ import com.squidex.api.core.JSON;
 
 /**
  * TypesenseRuleActionDto
+ * @deprecated
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@Deprecated
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class TypesenseRuleActionDto extends RuleActionDto {
   public static final String SERIALIZED_NAME_HOST = "host";
   @SerializedName(SERIALIZED_NAME_HOST)
@@ -76,7 +78,7 @@ public class TypesenseRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The url to the instance or cluster.
+   * Get host
    * @return host
    */
   @javax.annotation.Nonnull
@@ -93,7 +95,7 @@ public class TypesenseRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The name of the index.
+   * Get indexName
    * @return indexName
    */
   @javax.annotation.Nonnull
@@ -110,7 +112,7 @@ public class TypesenseRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The api key.
+   * Get apiKey
    * @return apiKey
    */
   @javax.annotation.Nonnull
@@ -127,7 +129,7 @@ public class TypesenseRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The optional custom document.
+   * Get document
    * @return document
    */
   @javax.annotation.Nullable
@@ -144,7 +146,7 @@ public class TypesenseRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The condition when to delete the document.
+   * Get delete
    * @return delete
    */
   @javax.annotation.Nullable

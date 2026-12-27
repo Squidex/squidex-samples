@@ -50,7 +50,7 @@ import com.squidex.api.core.JSON;
 /**
  * ReorderFieldsDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class ReorderFieldsDto {
   public static final String SERIALIZED_NAME_FIELD_IDS = "fieldIds";
   @SerializedName(SERIALIZED_NAME_FIELD_IDS)

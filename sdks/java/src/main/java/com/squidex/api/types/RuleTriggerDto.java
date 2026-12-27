@@ -48,7 +48,7 @@ import com.squidex.api.core.JSON;
 /**
  * RuleTriggerDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class RuleTriggerDto {
   public RuleTriggerDto() {
   }
@@ -127,6 +127,9 @@ public class RuleTriggerDto {
           break;
         case "ContentChanged":
           ContentChangedRuleTriggerDto.validateJsonElement(jsonElement);
+          break;
+        case "CronJob":
+          CronJobRuleTriggerDto.validateJsonElement(jsonElement);
           break;
         case "Manual":
           ManualRuleTriggerDto.validateJsonElement(jsonElement);

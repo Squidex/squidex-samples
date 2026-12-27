@@ -52,7 +52,7 @@ import com.squidex.api.core.JSON;
 /**
  * UpdateAppSettingsDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class UpdateAppSettingsDto {
   public static final String SERIALIZED_NAME_PATTERNS = "patterns";
   @SerializedName(SERIALIZED_NAME_PATTERNS)

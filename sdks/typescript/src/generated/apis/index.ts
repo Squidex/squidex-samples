@@ -14,6 +14,7 @@ export * from './PingApi';
 export * from './PlansApi';
 export * from './RulesApi';
 export * from './SchemasApi';
+export * from './ScriptLogsApi';
 export * from './SearchApi';
 export * from './StatisticsApi';
 export * from './TeamsApi';

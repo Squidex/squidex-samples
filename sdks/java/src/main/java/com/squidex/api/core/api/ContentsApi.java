@@ -261,7 +261,7 @@ public class ContentsApi {
     public APIcontentsBulkUpdateContentsRequest bulkUpdateContents(String schema, BulkUpdateContentsDto bulkUpdateContentsDto) {
         return new APIcontentsBulkUpdateContentsRequest(schema, bulkUpdateContentsDto);
     }
-    private okhttp3.Call createDraftCall(String schema, String id, Boolean unpublished, String languages, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createDraftCall(String schema, String id, Boolean unpublished, String languages, String partitions, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -296,6 +296,10 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Languages", localVarApiClient.parameterToString(languages));
         }
 
+        if (partitions != null) {
+            localVarHeaderParams.put("X-Partitions", localVarApiClient.parameterToString(partitions));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -316,7 +320,7 @@ public class ContentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createDraftValidateBeforeCall(String schema, String id, Boolean unpublished, String languages, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createDraftValidateBeforeCall(String schema, String id, Boolean unpublished, String languages, String partitions, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'schema' is set
         if (schema == null) {
             throw new ApiException("Missing the required parameter 'schema' when calling (Async)");
@@ -327,20 +331,20 @@ public class ContentsApi {
             throw new ApiException("Missing the required parameter 'id' when calling (Async)");
         }
 
-        return createDraftCall(schema, id, unpublished, languages, _callback);
+        return createDraftCall(schema, id, unpublished, languages, partitions, _callback);
 
     }
 
 
-    private ApiResponse<ContentDto> createDraftWithHttpInfo(String schema, String id, Boolean unpublished, String languages) throws ApiException {
-        okhttp3.Call localVarCall = createDraftValidateBeforeCall(schema, id, unpublished, languages, null);
+    private ApiResponse<ContentDto> createDraftWithHttpInfo(String schema, String id, Boolean unpublished, String languages, String partitions) throws ApiException {
+        okhttp3.Call localVarCall = createDraftValidateBeforeCall(schema, id, unpublished, languages, partitions, null);
         Type localVarReturnType = new TypeToken<ContentDto>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call createDraftAsync(String schema, String id, Boolean unpublished, String languages, final ApiCallback<ContentDto> _callback) throws ApiException {
+    private okhttp3.Call createDraftAsync(String schema, String id, Boolean unpublished, String languages, String partitions, final ApiCallback<ContentDto> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createDraftValidateBeforeCall(schema, id, unpublished, languages, _callback);
+        okhttp3.Call localVarCall = createDraftValidateBeforeCall(schema, id, unpublished, languages, partitions, _callback);
         Type localVarReturnType = new TypeToken<ContentDto>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -351,6 +355,7 @@ public class ContentsApi {
         private final String id;
         private Boolean unpublished;
         private String languages;
+        private String partitions;
 
         private APIcontentsCreateDraftRequest(String schema, String id) {
             this.schema = schema;
@@ -378,6 +383,16 @@ public class ContentsApi {
         }
 
         /**
+         * Set partitions
+         * @param partitions The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro. (optional)
+         * @return APIcontentsCreateDraftRequest
+         */
+        public APIcontentsCreateDraftRequest partitions(String partitions) {
+            this.partitions = partitions;
+            return this;
+        }
+
+        /**
          * Build call for createDraft
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -392,7 +407,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return createDraftCall(schema, id, unpublished, languages, _callback);
+            return createDraftCall(schema, id, unpublished, languages, partitions, _callback);
         }
 
         /**
@@ -409,7 +424,7 @@ public class ContentsApi {
          </table>
          */
         public ContentDto execute() throws ApiException {
-            ApiResponse<ContentDto> localVarResp = createDraftWithHttpInfo(schema, id, unpublished, languages);
+            ApiResponse<ContentDto> localVarResp = createDraftWithHttpInfo(schema, id, unpublished, languages, partitions);
             return localVarResp.getData();
         }
 
@@ -427,7 +442,7 @@ public class ContentsApi {
          </table>
          */
         public ApiResponse<ContentDto> executeWithHttpInfo() throws ApiException {
-            return createDraftWithHttpInfo(schema, id, unpublished, languages);
+            return createDraftWithHttpInfo(schema, id, unpublished, languages, partitions);
         }
 
         /**
@@ -445,7 +460,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<ContentDto> _callback) throws ApiException {
-            return createDraftAsync(schema, id, unpublished, languages, _callback);
+            return createDraftAsync(schema, id, unpublished, languages, partitions, _callback);
         }
     }
 
@@ -669,7 +684,7 @@ public class ContentsApi {
     public APIcontentsDeleteContentRequest deleteContent(String schema, String id) {
         return new APIcontentsDeleteContentRequest(schema, id);
     }
-    private okhttp3.Call deleteContentStatusCall(String schema, String id, Boolean unpublished, String languages, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call deleteContentStatusCall(String schema, String id, Boolean unpublished, String languages, String partitions, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -704,6 +719,10 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Languages", localVarApiClient.parameterToString(languages));
         }
 
+        if (partitions != null) {
+            localVarHeaderParams.put("X-Partitions", localVarApiClient.parameterToString(partitions));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -724,7 +743,7 @@ public class ContentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call deleteContentStatusValidateBeforeCall(String schema, String id, Boolean unpublished, String languages, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call deleteContentStatusValidateBeforeCall(String schema, String id, Boolean unpublished, String languages, String partitions, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'schema' is set
         if (schema == null) {
             throw new ApiException("Missing the required parameter 'schema' when calling (Async)");
@@ -735,20 +754,20 @@ public class ContentsApi {
             throw new ApiException("Missing the required parameter 'id' when calling (Async)");
         }
 
-        return deleteContentStatusCall(schema, id, unpublished, languages, _callback);
+        return deleteContentStatusCall(schema, id, unpublished, languages, partitions, _callback);
 
     }
 
 
-    private ApiResponse<ContentDto> deleteContentStatusWithHttpInfo(String schema, String id, Boolean unpublished, String languages) throws ApiException {
-        okhttp3.Call localVarCall = deleteContentStatusValidateBeforeCall(schema, id, unpublished, languages, null);
+    private ApiResponse<ContentDto> deleteContentStatusWithHttpInfo(String schema, String id, Boolean unpublished, String languages, String partitions) throws ApiException {
+        okhttp3.Call localVarCall = deleteContentStatusValidateBeforeCall(schema, id, unpublished, languages, partitions, null);
         Type localVarReturnType = new TypeToken<ContentDto>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call deleteContentStatusAsync(String schema, String id, Boolean unpublished, String languages, final ApiCallback<ContentDto> _callback) throws ApiException {
+    private okhttp3.Call deleteContentStatusAsync(String schema, String id, Boolean unpublished, String languages, String partitions, final ApiCallback<ContentDto> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = deleteContentStatusValidateBeforeCall(schema, id, unpublished, languages, _callback);
+        okhttp3.Call localVarCall = deleteContentStatusValidateBeforeCall(schema, id, unpublished, languages, partitions, _callback);
         Type localVarReturnType = new TypeToken<ContentDto>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -759,6 +778,7 @@ public class ContentsApi {
         private final String id;
         private Boolean unpublished;
         private String languages;
+        private String partitions;
 
         private APIcontentsDeleteContentStatusRequest(String schema, String id) {
             this.schema = schema;
@@ -786,6 +806,16 @@ public class ContentsApi {
         }
 
         /**
+         * Set partitions
+         * @param partitions The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro. (optional)
+         * @return APIcontentsDeleteContentStatusRequest
+         */
+        public APIcontentsDeleteContentStatusRequest partitions(String partitions) {
+            this.partitions = partitions;
+            return this;
+        }
+
+        /**
          * Build call for deleteContentStatus
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -800,7 +830,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return deleteContentStatusCall(schema, id, unpublished, languages, _callback);
+            return deleteContentStatusCall(schema, id, unpublished, languages, partitions, _callback);
         }
 
         /**
@@ -817,7 +847,7 @@ public class ContentsApi {
          </table>
          */
         public ContentDto execute() throws ApiException {
-            ApiResponse<ContentDto> localVarResp = deleteContentStatusWithHttpInfo(schema, id, unpublished, languages);
+            ApiResponse<ContentDto> localVarResp = deleteContentStatusWithHttpInfo(schema, id, unpublished, languages, partitions);
             return localVarResp.getData();
         }
 
@@ -835,7 +865,7 @@ public class ContentsApi {
          </table>
          */
         public ApiResponse<ContentDto> executeWithHttpInfo() throws ApiException {
-            return deleteContentStatusWithHttpInfo(schema, id, unpublished, languages);
+            return deleteContentStatusWithHttpInfo(schema, id, unpublished, languages, partitions);
         }
 
         /**
@@ -853,7 +883,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<ContentDto> _callback) throws ApiException {
-            return deleteContentStatusAsync(schema, id, unpublished, languages, _callback);
+            return deleteContentStatusAsync(schema, id, unpublished, languages, partitions, _callback);
         }
     }
 
@@ -875,7 +905,7 @@ public class ContentsApi {
     public APIcontentsDeleteContentStatusRequest deleteContentStatus(String schema, String id) {
         return new APIcontentsDeleteContentStatusRequest(schema, id);
     }
-    private okhttp3.Call deleteVersionCall(String schema, String id, Boolean unpublished, String languages, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call deleteVersionCall(String schema, String id, Boolean unpublished, String languages, String partitions, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -910,6 +940,10 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Languages", localVarApiClient.parameterToString(languages));
         }
 
+        if (partitions != null) {
+            localVarHeaderParams.put("X-Partitions", localVarApiClient.parameterToString(partitions));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -930,7 +964,7 @@ public class ContentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call deleteVersionValidateBeforeCall(String schema, String id, Boolean unpublished, String languages, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call deleteVersionValidateBeforeCall(String schema, String id, Boolean unpublished, String languages, String partitions, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'schema' is set
         if (schema == null) {
             throw new ApiException("Missing the required parameter 'schema' when calling (Async)");
@@ -941,20 +975,20 @@ public class ContentsApi {
             throw new ApiException("Missing the required parameter 'id' when calling (Async)");
         }
 
-        return deleteVersionCall(schema, id, unpublished, languages, _callback);
+        return deleteVersionCall(schema, id, unpublished, languages, partitions, _callback);
 
     }
 
 
-    private ApiResponse<ContentDto> deleteVersionWithHttpInfo(String schema, String id, Boolean unpublished, String languages) throws ApiException {
-        okhttp3.Call localVarCall = deleteVersionValidateBeforeCall(schema, id, unpublished, languages, null);
+    private ApiResponse<ContentDto> deleteVersionWithHttpInfo(String schema, String id, Boolean unpublished, String languages, String partitions) throws ApiException {
+        okhttp3.Call localVarCall = deleteVersionValidateBeforeCall(schema, id, unpublished, languages, partitions, null);
         Type localVarReturnType = new TypeToken<ContentDto>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call deleteVersionAsync(String schema, String id, Boolean unpublished, String languages, final ApiCallback<ContentDto> _callback) throws ApiException {
+    private okhttp3.Call deleteVersionAsync(String schema, String id, Boolean unpublished, String languages, String partitions, final ApiCallback<ContentDto> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = deleteVersionValidateBeforeCall(schema, id, unpublished, languages, _callback);
+        okhttp3.Call localVarCall = deleteVersionValidateBeforeCall(schema, id, unpublished, languages, partitions, _callback);
         Type localVarReturnType = new TypeToken<ContentDto>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -965,6 +999,7 @@ public class ContentsApi {
         private final String id;
         private Boolean unpublished;
         private String languages;
+        private String partitions;
 
         private APIcontentsDeleteVersionRequest(String schema, String id) {
             this.schema = schema;
@@ -992,6 +1027,16 @@ public class ContentsApi {
         }
 
         /**
+         * Set partitions
+         * @param partitions The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro. (optional)
+         * @return APIcontentsDeleteVersionRequest
+         */
+        public APIcontentsDeleteVersionRequest partitions(String partitions) {
+            this.partitions = partitions;
+            return this;
+        }
+
+        /**
          * Build call for deleteVersion
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -1006,7 +1051,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return deleteVersionCall(schema, id, unpublished, languages, _callback);
+            return deleteVersionCall(schema, id, unpublished, languages, partitions, _callback);
         }
 
         /**
@@ -1023,7 +1068,7 @@ public class ContentsApi {
          </table>
          */
         public ContentDto execute() throws ApiException {
-            ApiResponse<ContentDto> localVarResp = deleteVersionWithHttpInfo(schema, id, unpublished, languages);
+            ApiResponse<ContentDto> localVarResp = deleteVersionWithHttpInfo(schema, id, unpublished, languages, partitions);
             return localVarResp.getData();
         }
 
@@ -1041,7 +1086,7 @@ public class ContentsApi {
          </table>
          */
         public ApiResponse<ContentDto> executeWithHttpInfo() throws ApiException {
-            return deleteVersionWithHttpInfo(schema, id, unpublished, languages);
+            return deleteVersionWithHttpInfo(schema, id, unpublished, languages, partitions);
         }
 
         /**
@@ -1059,7 +1104,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<ContentDto> _callback) throws ApiException {
-            return deleteVersionAsync(schema, id, unpublished, languages, _callback);
+            return deleteVersionAsync(schema, id, unpublished, languages, partitions, _callback);
         }
     }
 
@@ -1081,7 +1126,7 @@ public class ContentsApi {
     public APIcontentsDeleteVersionRequest deleteVersion(String schema, String id) {
         return new APIcontentsDeleteVersionRequest(schema, id);
     }
-    private okhttp3.Call getContentCall(String schema, String id, Long version, String fields, Boolean flatten, String languages, Boolean unpublished, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getContentCall(String schema, String id, Long version, String fields, Boolean flatten, String languages, String partitions, Boolean unpublished, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1124,6 +1169,10 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Languages", localVarApiClient.parameterToString(languages));
         }
 
+        if (partitions != null) {
+            localVarHeaderParams.put("X-Partitions", localVarApiClient.parameterToString(partitions));
+        }
+
         if (unpublished != null) {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
@@ -1148,7 +1197,7 @@ public class ContentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getContentValidateBeforeCall(String schema, String id, Long version, String fields, Boolean flatten, String languages, Boolean unpublished, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getContentValidateBeforeCall(String schema, String id, Long version, String fields, Boolean flatten, String languages, String partitions, Boolean unpublished, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'schema' is set
         if (schema == null) {
             throw new ApiException("Missing the required parameter 'schema' when calling (Async)");
@@ -1159,20 +1208,20 @@ public class ContentsApi {
             throw new ApiException("Missing the required parameter 'id' when calling (Async)");
         }
 
-        return getContentCall(schema, id, version, fields, flatten, languages, unpublished, _callback);
+        return getContentCall(schema, id, version, fields, flatten, languages, partitions, unpublished, _callback);
 
     }
 
 
-    private ApiResponse<ContentDto> getContentWithHttpInfo(String schema, String id, Long version, String fields, Boolean flatten, String languages, Boolean unpublished) throws ApiException {
-        okhttp3.Call localVarCall = getContentValidateBeforeCall(schema, id, version, fields, flatten, languages, unpublished, null);
+    private ApiResponse<ContentDto> getContentWithHttpInfo(String schema, String id, Long version, String fields, Boolean flatten, String languages, String partitions, Boolean unpublished) throws ApiException {
+        okhttp3.Call localVarCall = getContentValidateBeforeCall(schema, id, version, fields, flatten, languages, partitions, unpublished, null);
         Type localVarReturnType = new TypeToken<ContentDto>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call getContentAsync(String schema, String id, Long version, String fields, Boolean flatten, String languages, Boolean unpublished, final ApiCallback<ContentDto> _callback) throws ApiException {
+    private okhttp3.Call getContentAsync(String schema, String id, Long version, String fields, Boolean flatten, String languages, String partitions, Boolean unpublished, final ApiCallback<ContentDto> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getContentValidateBeforeCall(schema, id, version, fields, flatten, languages, unpublished, _callback);
+        okhttp3.Call localVarCall = getContentValidateBeforeCall(schema, id, version, fields, flatten, languages, partitions, unpublished, _callback);
         Type localVarReturnType = new TypeToken<ContentDto>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1185,6 +1234,7 @@ public class ContentsApi {
         private String fields;
         private Boolean flatten;
         private String languages;
+        private String partitions;
         private Boolean unpublished;
 
         private APIcontentsGetContentRequest(String schema, String id) {
@@ -1233,6 +1283,16 @@ public class ContentsApi {
         }
 
         /**
+         * Set partitions
+         * @param partitions The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro. (optional)
+         * @return APIcontentsGetContentRequest
+         */
+        public APIcontentsGetContentRequest partitions(String partitions) {
+            this.partitions = partitions;
+            return this;
+        }
+
+        /**
          * Set unpublished
          * @param unpublished Return unpublished content items. (optional)
          * @return APIcontentsGetContentRequest
@@ -1256,7 +1316,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return getContentCall(schema, id, version, fields, flatten, languages, unpublished, _callback);
+            return getContentCall(schema, id, version, fields, flatten, languages, partitions, unpublished, _callback);
         }
 
         /**
@@ -1272,7 +1332,7 @@ public class ContentsApi {
          </table>
          */
         public ContentDto execute() throws ApiException {
-            ApiResponse<ContentDto> localVarResp = getContentWithHttpInfo(schema, id, version, fields, flatten, languages, unpublished);
+            ApiResponse<ContentDto> localVarResp = getContentWithHttpInfo(schema, id, version, fields, flatten, languages, partitions, unpublished);
             return localVarResp.getData();
         }
 
@@ -1289,7 +1349,7 @@ public class ContentsApi {
          </table>
          */
         public ApiResponse<ContentDto> executeWithHttpInfo() throws ApiException {
-            return getContentWithHttpInfo(schema, id, version, fields, flatten, languages, unpublished);
+            return getContentWithHttpInfo(schema, id, version, fields, flatten, languages, partitions, unpublished);
         }
 
         /**
@@ -1306,7 +1366,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<ContentDto> _callback) throws ApiException {
-            return getContentAsync(schema, id, version, fields, flatten, languages, unpublished, _callback);
+            return getContentAsync(schema, id, version, fields, flatten, languages, partitions, unpublished, _callback);
         }
     }
 
@@ -1499,7 +1559,7 @@ public class ContentsApi {
     public APIcontentsGetContentValidityRequest getContentValidity(String schema, String id) {
         return new APIcontentsGetContentValidityRequest(schema, id);
     }
-    private okhttp3.Call getContentVersionCall(String schema, String id, Integer version, Boolean unpublished, String languages, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getContentVersionCall(String schema, String id, Integer version, Boolean unpublished, String languages, String partitions, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1535,6 +1595,10 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Languages", localVarApiClient.parameterToString(languages));
         }
 
+        if (partitions != null) {
+            localVarHeaderParams.put("X-Partitions", localVarApiClient.parameterToString(partitions));
+        }
+
         final String[] localVarAccepts = {
             "application/octet-stream",
             "application/json"
@@ -1557,7 +1621,7 @@ public class ContentsApi {
 
     @Deprecated
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getContentVersionValidateBeforeCall(String schema, String id, Integer version, Boolean unpublished, String languages, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getContentVersionValidateBeforeCall(String schema, String id, Integer version, Boolean unpublished, String languages, String partitions, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'schema' is set
         if (schema == null) {
             throw new ApiException("Missing the required parameter 'schema' when calling (Async)");
@@ -1573,20 +1637,20 @@ public class ContentsApi {
             throw new ApiException("Missing the required parameter 'version' when calling (Async)");
         }
 
-        return getContentVersionCall(schema, id, version, unpublished, languages, _callback);
+        return getContentVersionCall(schema, id, version, unpublished, languages, partitions, _callback);
 
     }
 
 
-    private ApiResponse<File> getContentVersionWithHttpInfo(String schema, String id, Integer version, Boolean unpublished, String languages) throws ApiException {
-        okhttp3.Call localVarCall = getContentVersionValidateBeforeCall(schema, id, version, unpublished, languages, null);
+    private ApiResponse<File> getContentVersionWithHttpInfo(String schema, String id, Integer version, Boolean unpublished, String languages, String partitions) throws ApiException {
+        okhttp3.Call localVarCall = getContentVersionValidateBeforeCall(schema, id, version, unpublished, languages, partitions, null);
         Type localVarReturnType = new TypeToken<File>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call getContentVersionAsync(String schema, String id, Integer version, Boolean unpublished, String languages, final ApiCallback<File> _callback) throws ApiException {
+    private okhttp3.Call getContentVersionAsync(String schema, String id, Integer version, Boolean unpublished, String languages, String partitions, final ApiCallback<File> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getContentVersionValidateBeforeCall(schema, id, version, unpublished, languages, _callback);
+        okhttp3.Call localVarCall = getContentVersionValidateBeforeCall(schema, id, version, unpublished, languages, partitions, _callback);
         Type localVarReturnType = new TypeToken<File>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1598,6 +1662,7 @@ public class ContentsApi {
         private final Integer version;
         private Boolean unpublished;
         private String languages;
+        private String partitions;
 
         private APIcontentsGetContentVersionRequest(String schema, String id, Integer version) {
             this.schema = schema;
@@ -1626,6 +1691,16 @@ public class ContentsApi {
         }
 
         /**
+         * Set partitions
+         * @param partitions The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro. (optional)
+         * @return APIcontentsGetContentVersionRequest
+         */
+        public APIcontentsGetContentVersionRequest partitions(String partitions) {
+            this.partitions = partitions;
+            return this;
+        }
+
+        /**
          * Build call for getContentVersion
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -1641,7 +1716,7 @@ public class ContentsApi {
          */
         @Deprecated
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return getContentVersionCall(schema, id, version, unpublished, languages, _callback);
+            return getContentVersionCall(schema, id, version, unpublished, languages, partitions, _callback);
         }
 
         /**
@@ -1659,7 +1734,7 @@ public class ContentsApi {
          */
         @Deprecated
         public File execute() throws ApiException {
-            ApiResponse<File> localVarResp = getContentVersionWithHttpInfo(schema, id, version, unpublished, languages);
+            ApiResponse<File> localVarResp = getContentVersionWithHttpInfo(schema, id, version, unpublished, languages, partitions);
             return localVarResp.getData();
         }
 
@@ -1678,7 +1753,7 @@ public class ContentsApi {
          */
         @Deprecated
         public ApiResponse<File> executeWithHttpInfo() throws ApiException {
-            return getContentVersionWithHttpInfo(schema, id, version, unpublished, languages);
+            return getContentVersionWithHttpInfo(schema, id, version, unpublished, languages, partitions);
         }
 
         /**
@@ -1697,7 +1772,7 @@ public class ContentsApi {
          */
         @Deprecated
         public okhttp3.Call executeAsync(final ApiCallback<File> _callback) throws ApiException {
-            return getContentVersionAsync(schema, id, version, unpublished, languages, _callback);
+            return getContentVersionAsync(schema, id, version, unpublished, languages, partitions, _callback);
         }
     }
 
@@ -1721,7 +1796,7 @@ public class ContentsApi {
     public APIcontentsGetContentVersionRequest getContentVersion(String schema, String id, Integer version) {
         return new APIcontentsGetContentVersionRequest(schema, id, version);
     }
-    private okhttp3.Call getContentsCall(String schema, String ids, String q, String $search, BigDecimal $top, BigDecimal $skip, String $orderby, String $filter, String fields, Boolean flatten, String languages, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getContentsCall(String schema, String ids, String q, String $search, BigDecimal $top, BigDecimal $skip, String $orderby, String $filter, String fields, Boolean flatten, String languages, String partitions, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1787,6 +1862,10 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Languages", localVarApiClient.parameterToString(languages));
         }
 
+        if (partitions != null) {
+            localVarHeaderParams.put("X-Partitions", localVarApiClient.parameterToString(partitions));
+        }
+
         if (noSlowTotal != null) {
             localVarHeaderParams.put("X-NoSlowTotal", localVarApiClient.parameterToString(noSlowTotal));
         }
@@ -1819,26 +1898,26 @@ public class ContentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getContentsValidateBeforeCall(String schema, String ids, String q, String $search, BigDecimal $top, BigDecimal $skip, String $orderby, String $filter, String fields, Boolean flatten, String languages, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getContentsValidateBeforeCall(String schema, String ids, String q, String $search, BigDecimal $top, BigDecimal $skip, String $orderby, String $filter, String fields, Boolean flatten, String languages, String partitions, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'schema' is set
         if (schema == null) {
             throw new ApiException("Missing the required parameter 'schema' when calling (Async)");
         }
 
-        return getContentsCall(schema, ids, q, $search, $top, $skip, $orderby, $filter, fields, flatten, languages, noSlowTotal, noTotal, unpublished, _callback);
+        return getContentsCall(schema, ids, q, $search, $top, $skip, $orderby, $filter, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished, _callback);
 
     }
 
 
-    private ApiResponse<ContentsDto> getContentsWithHttpInfo(String schema, String ids, String q, String $search, BigDecimal $top, BigDecimal $skip, String $orderby, String $filter, String fields, Boolean flatten, String languages, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished) throws ApiException {
-        okhttp3.Call localVarCall = getContentsValidateBeforeCall(schema, ids, q, $search, $top, $skip, $orderby, $filter, fields, flatten, languages, noSlowTotal, noTotal, unpublished, null);
+    private ApiResponse<ContentsDto> getContentsWithHttpInfo(String schema, String ids, String q, String $search, BigDecimal $top, BigDecimal $skip, String $orderby, String $filter, String fields, Boolean flatten, String languages, String partitions, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished) throws ApiException {
+        okhttp3.Call localVarCall = getContentsValidateBeforeCall(schema, ids, q, $search, $top, $skip, $orderby, $filter, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished, null);
         Type localVarReturnType = new TypeToken<ContentsDto>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call getContentsAsync(String schema, String ids, String q, String $search, BigDecimal $top, BigDecimal $skip, String $orderby, String $filter, String fields, Boolean flatten, String languages, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished, final ApiCallback<ContentsDto> _callback) throws ApiException {
+    private okhttp3.Call getContentsAsync(String schema, String ids, String q, String $search, BigDecimal $top, BigDecimal $skip, String $orderby, String $filter, String fields, Boolean flatten, String languages, String partitions, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished, final ApiCallback<ContentsDto> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getContentsValidateBeforeCall(schema, ids, q, $search, $top, $skip, $orderby, $filter, fields, flatten, languages, noSlowTotal, noTotal, unpublished, _callback);
+        okhttp3.Call localVarCall = getContentsValidateBeforeCall(schema, ids, q, $search, $top, $skip, $orderby, $filter, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished, _callback);
         Type localVarReturnType = new TypeToken<ContentsDto>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1856,6 +1935,7 @@ public class ContentsApi {
         private String fields;
         private Boolean flatten;
         private String languages;
+        private String partitions;
         private Boolean noSlowTotal;
         private Boolean noTotal;
         private Boolean unpublished;
@@ -1965,6 +2045,16 @@ public class ContentsApi {
         }
 
         /**
+         * Set partitions
+         * @param partitions The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro. (optional)
+         * @return APIcontentsGetContentsRequest
+         */
+        public APIcontentsGetContentsRequest partitions(String partitions) {
+            this.partitions = partitions;
+            return this;
+        }
+
+        /**
          * Set noSlowTotal
          * @param noSlowTotal Do not return the total amount, if it would be slow. (optional)
          * @return APIcontentsGetContentsRequest
@@ -2008,7 +2098,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return getContentsCall(schema, ids, q, $search, $top, $skip, $orderby, $filter, fields, flatten, languages, noSlowTotal, noTotal, unpublished, _callback);
+            return getContentsCall(schema, ids, q, $search, $top, $skip, $orderby, $filter, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished, _callback);
         }
 
         /**
@@ -2024,7 +2114,7 @@ public class ContentsApi {
          </table>
          */
         public ContentsDto execute() throws ApiException {
-            ApiResponse<ContentsDto> localVarResp = getContentsWithHttpInfo(schema, ids, q, $search, $top, $skip, $orderby, $filter, fields, flatten, languages, noSlowTotal, noTotal, unpublished);
+            ApiResponse<ContentsDto> localVarResp = getContentsWithHttpInfo(schema, ids, q, $search, $top, $skip, $orderby, $filter, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished);
             return localVarResp.getData();
         }
 
@@ -2041,7 +2131,7 @@ public class ContentsApi {
          </table>
          */
         public ApiResponse<ContentsDto> executeWithHttpInfo() throws ApiException {
-            return getContentsWithHttpInfo(schema, ids, q, $search, $top, $skip, $orderby, $filter, fields, flatten, languages, noSlowTotal, noTotal, unpublished);
+            return getContentsWithHttpInfo(schema, ids, q, $search, $top, $skip, $orderby, $filter, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished);
         }
 
         /**
@@ -2058,7 +2148,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<ContentsDto> _callback) throws ApiException {
-            return getContentsAsync(schema, ids, q, $search, $top, $skip, $orderby, $filter, fields, flatten, languages, noSlowTotal, noTotal, unpublished, _callback);
+            return getContentsAsync(schema, ids, q, $search, $top, $skip, $orderby, $filter, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished, _callback);
         }
     }
 
@@ -2078,7 +2168,7 @@ public class ContentsApi {
     public APIcontentsGetContentsRequest getContents(String schema) {
         return new APIcontentsGetContentsRequest(schema);
     }
-    private okhttp3.Call getContentsPostCall(String schema, QueryDto queryDto, String fields, Boolean flatten, String languages, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getContentsPostCall(String schema, QueryDto queryDto, String fields, Boolean flatten, String languages, String partitions, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2116,6 +2206,10 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Languages", localVarApiClient.parameterToString(languages));
         }
 
+        if (partitions != null) {
+            localVarHeaderParams.put("X-Partitions", localVarApiClient.parameterToString(partitions));
+        }
+
         if (noSlowTotal != null) {
             localVarHeaderParams.put("X-NoSlowTotal", localVarApiClient.parameterToString(noSlowTotal));
         }
@@ -2149,7 +2243,7 @@ public class ContentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getContentsPostValidateBeforeCall(String schema, QueryDto queryDto, String fields, Boolean flatten, String languages, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getContentsPostValidateBeforeCall(String schema, QueryDto queryDto, String fields, Boolean flatten, String languages, String partitions, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'schema' is set
         if (schema == null) {
             throw new ApiException("Missing the required parameter 'schema' when calling (Async)");
@@ -2160,20 +2254,20 @@ public class ContentsApi {
             throw new ApiException("Missing the required parameter 'queryDto' when calling (Async)");
         }
 
-        return getContentsPostCall(schema, queryDto, fields, flatten, languages, noSlowTotal, noTotal, unpublished, _callback);
+        return getContentsPostCall(schema, queryDto, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished, _callback);
 
     }
 
 
-    private ApiResponse<ContentsDto> getContentsPostWithHttpInfo(String schema, QueryDto queryDto, String fields, Boolean flatten, String languages, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished) throws ApiException {
-        okhttp3.Call localVarCall = getContentsPostValidateBeforeCall(schema, queryDto, fields, flatten, languages, noSlowTotal, noTotal, unpublished, null);
+    private ApiResponse<ContentsDto> getContentsPostWithHttpInfo(String schema, QueryDto queryDto, String fields, Boolean flatten, String languages, String partitions, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished) throws ApiException {
+        okhttp3.Call localVarCall = getContentsPostValidateBeforeCall(schema, queryDto, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished, null);
         Type localVarReturnType = new TypeToken<ContentsDto>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call getContentsPostAsync(String schema, QueryDto queryDto, String fields, Boolean flatten, String languages, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished, final ApiCallback<ContentsDto> _callback) throws ApiException {
+    private okhttp3.Call getContentsPostAsync(String schema, QueryDto queryDto, String fields, Boolean flatten, String languages, String partitions, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished, final ApiCallback<ContentsDto> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getContentsPostValidateBeforeCall(schema, queryDto, fields, flatten, languages, noSlowTotal, noTotal, unpublished, _callback);
+        okhttp3.Call localVarCall = getContentsPostValidateBeforeCall(schema, queryDto, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished, _callback);
         Type localVarReturnType = new TypeToken<ContentsDto>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -2185,6 +2279,7 @@ public class ContentsApi {
         private String fields;
         private Boolean flatten;
         private String languages;
+        private String partitions;
         private Boolean noSlowTotal;
         private Boolean noTotal;
         private Boolean unpublished;
@@ -2221,6 +2316,16 @@ public class ContentsApi {
          */
         public APIcontentsGetContentsPostRequest languages(String languages) {
             this.languages = languages;
+            return this;
+        }
+
+        /**
+         * Set partitions
+         * @param partitions The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro. (optional)
+         * @return APIcontentsGetContentsPostRequest
+         */
+        public APIcontentsGetContentsPostRequest partitions(String partitions) {
+            this.partitions = partitions;
             return this;
         }
 
@@ -2269,7 +2374,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return getContentsPostCall(schema, queryDto, fields, flatten, languages, noSlowTotal, noTotal, unpublished, _callback);
+            return getContentsPostCall(schema, queryDto, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished, _callback);
         }
 
         /**
@@ -2286,7 +2391,7 @@ public class ContentsApi {
          </table>
          */
         public ContentsDto execute() throws ApiException {
-            ApiResponse<ContentsDto> localVarResp = getContentsPostWithHttpInfo(schema, queryDto, fields, flatten, languages, noSlowTotal, noTotal, unpublished);
+            ApiResponse<ContentsDto> localVarResp = getContentsPostWithHttpInfo(schema, queryDto, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished);
             return localVarResp.getData();
         }
 
@@ -2304,7 +2409,7 @@ public class ContentsApi {
          </table>
          */
         public ApiResponse<ContentsDto> executeWithHttpInfo() throws ApiException {
-            return getContentsPostWithHttpInfo(schema, queryDto, fields, flatten, languages, noSlowTotal, noTotal, unpublished);
+            return getContentsPostWithHttpInfo(schema, queryDto, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished);
         }
 
         /**
@@ -2322,7 +2427,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<ContentsDto> _callback) throws ApiException {
-            return getContentsPostAsync(schema, queryDto, fields, flatten, languages, noSlowTotal, noTotal, unpublished, _callback);
+            return getContentsPostAsync(schema, queryDto, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished, _callback);
         }
     }
 
@@ -2344,7 +2449,7 @@ public class ContentsApi {
     public APIcontentsGetContentsPostRequest getContentsPost(String schema, QueryDto queryDto) {
         return new APIcontentsGetContentsPostRequest(schema, queryDto);
     }
-    private okhttp3.Call getReferencesCall(String schema, String id, String q, String fields, Boolean flatten, String languages, Boolean unpublished, Boolean noSlowTotal, Boolean noTotal, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getReferencesCall(String schema, String id, String q, String fields, Boolean flatten, String languages, String partitions, Boolean unpublished, Boolean noSlowTotal, Boolean noTotal, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2387,6 +2492,10 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Languages", localVarApiClient.parameterToString(languages));
         }
 
+        if (partitions != null) {
+            localVarHeaderParams.put("X-Partitions", localVarApiClient.parameterToString(partitions));
+        }
+
         if (unpublished != null) {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
@@ -2419,7 +2528,7 @@ public class ContentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getReferencesValidateBeforeCall(String schema, String id, String q, String fields, Boolean flatten, String languages, Boolean unpublished, Boolean noSlowTotal, Boolean noTotal, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getReferencesValidateBeforeCall(String schema, String id, String q, String fields, Boolean flatten, String languages, String partitions, Boolean unpublished, Boolean noSlowTotal, Boolean noTotal, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'schema' is set
         if (schema == null) {
             throw new ApiException("Missing the required parameter 'schema' when calling (Async)");
@@ -2430,20 +2539,20 @@ public class ContentsApi {
             throw new ApiException("Missing the required parameter 'id' when calling (Async)");
         }
 
-        return getReferencesCall(schema, id, q, fields, flatten, languages, unpublished, noSlowTotal, noTotal, _callback);
+        return getReferencesCall(schema, id, q, fields, flatten, languages, partitions, unpublished, noSlowTotal, noTotal, _callback);
 
     }
 
 
-    private ApiResponse<ContentsDto> getReferencesWithHttpInfo(String schema, String id, String q, String fields, Boolean flatten, String languages, Boolean unpublished, Boolean noSlowTotal, Boolean noTotal) throws ApiException {
-        okhttp3.Call localVarCall = getReferencesValidateBeforeCall(schema, id, q, fields, flatten, languages, unpublished, noSlowTotal, noTotal, null);
+    private ApiResponse<ContentsDto> getReferencesWithHttpInfo(String schema, String id, String q, String fields, Boolean flatten, String languages, String partitions, Boolean unpublished, Boolean noSlowTotal, Boolean noTotal) throws ApiException {
+        okhttp3.Call localVarCall = getReferencesValidateBeforeCall(schema, id, q, fields, flatten, languages, partitions, unpublished, noSlowTotal, noTotal, null);
         Type localVarReturnType = new TypeToken<ContentsDto>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call getReferencesAsync(String schema, String id, String q, String fields, Boolean flatten, String languages, Boolean unpublished, Boolean noSlowTotal, Boolean noTotal, final ApiCallback<ContentsDto> _callback) throws ApiException {
+    private okhttp3.Call getReferencesAsync(String schema, String id, String q, String fields, Boolean flatten, String languages, String partitions, Boolean unpublished, Boolean noSlowTotal, Boolean noTotal, final ApiCallback<ContentsDto> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getReferencesValidateBeforeCall(schema, id, q, fields, flatten, languages, unpublished, noSlowTotal, noTotal, _callback);
+        okhttp3.Call localVarCall = getReferencesValidateBeforeCall(schema, id, q, fields, flatten, languages, partitions, unpublished, noSlowTotal, noTotal, _callback);
         Type localVarReturnType = new TypeToken<ContentsDto>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -2456,6 +2565,7 @@ public class ContentsApi {
         private String fields;
         private Boolean flatten;
         private String languages;
+        private String partitions;
         private Boolean unpublished;
         private Boolean noSlowTotal;
         private Boolean noTotal;
@@ -2506,6 +2616,16 @@ public class ContentsApi {
         }
 
         /**
+         * Set partitions
+         * @param partitions The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro. (optional)
+         * @return APIcontentsGetReferencesRequest
+         */
+        public APIcontentsGetReferencesRequest partitions(String partitions) {
+            this.partitions = partitions;
+            return this;
+        }
+
+        /**
          * Set unpublished
          * @param unpublished Return unpublished content items. (optional)
          * @return APIcontentsGetReferencesRequest
@@ -2549,7 +2669,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return getReferencesCall(schema, id, q, fields, flatten, languages, unpublished, noSlowTotal, noTotal, _callback);
+            return getReferencesCall(schema, id, q, fields, flatten, languages, partitions, unpublished, noSlowTotal, noTotal, _callback);
         }
 
         /**
@@ -2565,7 +2685,7 @@ public class ContentsApi {
          </table>
          */
         public ContentsDto execute() throws ApiException {
-            ApiResponse<ContentsDto> localVarResp = getReferencesWithHttpInfo(schema, id, q, fields, flatten, languages, unpublished, noSlowTotal, noTotal);
+            ApiResponse<ContentsDto> localVarResp = getReferencesWithHttpInfo(schema, id, q, fields, flatten, languages, partitions, unpublished, noSlowTotal, noTotal);
             return localVarResp.getData();
         }
 
@@ -2582,7 +2702,7 @@ public class ContentsApi {
          </table>
          */
         public ApiResponse<ContentsDto> executeWithHttpInfo() throws ApiException {
-            return getReferencesWithHttpInfo(schema, id, q, fields, flatten, languages, unpublished, noSlowTotal, noTotal);
+            return getReferencesWithHttpInfo(schema, id, q, fields, flatten, languages, partitions, unpublished, noSlowTotal, noTotal);
         }
 
         /**
@@ -2599,7 +2719,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<ContentsDto> _callback) throws ApiException {
-            return getReferencesAsync(schema, id, q, fields, flatten, languages, unpublished, noSlowTotal, noTotal, _callback);
+            return getReferencesAsync(schema, id, q, fields, flatten, languages, partitions, unpublished, noSlowTotal, noTotal, _callback);
         }
     }
 
@@ -2620,7 +2740,7 @@ public class ContentsApi {
     public APIcontentsGetReferencesRequest getReferences(String schema, String id) {
         return new APIcontentsGetReferencesRequest(schema, id);
     }
-    private okhttp3.Call getReferencingCall(String schema, String id, String q, String fields, Boolean flatten, String languages, Boolean unpublished, Boolean noSlowTotal, Boolean noTotal, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getReferencingCall(String schema, String id, String q, String fields, Boolean flatten, String languages, String partitions, Boolean unpublished, Boolean noSlowTotal, Boolean noTotal, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2663,6 +2783,10 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Languages", localVarApiClient.parameterToString(languages));
         }
 
+        if (partitions != null) {
+            localVarHeaderParams.put("X-Partitions", localVarApiClient.parameterToString(partitions));
+        }
+
         if (unpublished != null) {
             localVarHeaderParams.put("X-Unpublished", localVarApiClient.parameterToString(unpublished));
         }
@@ -2695,7 +2819,7 @@ public class ContentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getReferencingValidateBeforeCall(String schema, String id, String q, String fields, Boolean flatten, String languages, Boolean unpublished, Boolean noSlowTotal, Boolean noTotal, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getReferencingValidateBeforeCall(String schema, String id, String q, String fields, Boolean flatten, String languages, String partitions, Boolean unpublished, Boolean noSlowTotal, Boolean noTotal, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'schema' is set
         if (schema == null) {
             throw new ApiException("Missing the required parameter 'schema' when calling (Async)");
@@ -2706,20 +2830,20 @@ public class ContentsApi {
             throw new ApiException("Missing the required parameter 'id' when calling (Async)");
         }
 
-        return getReferencingCall(schema, id, q, fields, flatten, languages, unpublished, noSlowTotal, noTotal, _callback);
+        return getReferencingCall(schema, id, q, fields, flatten, languages, partitions, unpublished, noSlowTotal, noTotal, _callback);
 
     }
 
 
-    private ApiResponse<ContentsDto> getReferencingWithHttpInfo(String schema, String id, String q, String fields, Boolean flatten, String languages, Boolean unpublished, Boolean noSlowTotal, Boolean noTotal) throws ApiException {
-        okhttp3.Call localVarCall = getReferencingValidateBeforeCall(schema, id, q, fields, flatten, languages, unpublished, noSlowTotal, noTotal, null);
+    private ApiResponse<ContentsDto> getReferencingWithHttpInfo(String schema, String id, String q, String fields, Boolean flatten, String languages, String partitions, Boolean unpublished, Boolean noSlowTotal, Boolean noTotal) throws ApiException {
+        okhttp3.Call localVarCall = getReferencingValidateBeforeCall(schema, id, q, fields, flatten, languages, partitions, unpublished, noSlowTotal, noTotal, null);
         Type localVarReturnType = new TypeToken<ContentsDto>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call getReferencingAsync(String schema, String id, String q, String fields, Boolean flatten, String languages, Boolean unpublished, Boolean noSlowTotal, Boolean noTotal, final ApiCallback<ContentsDto> _callback) throws ApiException {
+    private okhttp3.Call getReferencingAsync(String schema, String id, String q, String fields, Boolean flatten, String languages, String partitions, Boolean unpublished, Boolean noSlowTotal, Boolean noTotal, final ApiCallback<ContentsDto> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getReferencingValidateBeforeCall(schema, id, q, fields, flatten, languages, unpublished, noSlowTotal, noTotal, _callback);
+        okhttp3.Call localVarCall = getReferencingValidateBeforeCall(schema, id, q, fields, flatten, languages, partitions, unpublished, noSlowTotal, noTotal, _callback);
         Type localVarReturnType = new TypeToken<ContentsDto>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -2732,6 +2856,7 @@ public class ContentsApi {
         private String fields;
         private Boolean flatten;
         private String languages;
+        private String partitions;
         private Boolean unpublished;
         private Boolean noSlowTotal;
         private Boolean noTotal;
@@ -2782,6 +2907,16 @@ public class ContentsApi {
         }
 
         /**
+         * Set partitions
+         * @param partitions The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro. (optional)
+         * @return APIcontentsGetReferencingRequest
+         */
+        public APIcontentsGetReferencingRequest partitions(String partitions) {
+            this.partitions = partitions;
+            return this;
+        }
+
+        /**
          * Set unpublished
          * @param unpublished Return unpublished content items. (optional)
          * @return APIcontentsGetReferencingRequest
@@ -2825,7 +2960,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return getReferencingCall(schema, id, q, fields, flatten, languages, unpublished, noSlowTotal, noTotal, _callback);
+            return getReferencingCall(schema, id, q, fields, flatten, languages, partitions, unpublished, noSlowTotal, noTotal, _callback);
         }
 
         /**
@@ -2841,7 +2976,7 @@ public class ContentsApi {
          </table>
          */
         public ContentsDto execute() throws ApiException {
-            ApiResponse<ContentsDto> localVarResp = getReferencingWithHttpInfo(schema, id, q, fields, flatten, languages, unpublished, noSlowTotal, noTotal);
+            ApiResponse<ContentsDto> localVarResp = getReferencingWithHttpInfo(schema, id, q, fields, flatten, languages, partitions, unpublished, noSlowTotal, noTotal);
             return localVarResp.getData();
         }
 
@@ -2858,7 +2993,7 @@ public class ContentsApi {
          </table>
          */
         public ApiResponse<ContentsDto> executeWithHttpInfo() throws ApiException {
-            return getReferencingWithHttpInfo(schema, id, q, fields, flatten, languages, unpublished, noSlowTotal, noTotal);
+            return getReferencingWithHttpInfo(schema, id, q, fields, flatten, languages, partitions, unpublished, noSlowTotal, noTotal);
         }
 
         /**
@@ -2875,7 +3010,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<ContentsDto> _callback) throws ApiException {
-            return getReferencingAsync(schema, id, q, fields, flatten, languages, unpublished, noSlowTotal, noTotal, _callback);
+            return getReferencingAsync(schema, id, q, fields, flatten, languages, partitions, unpublished, noSlowTotal, noTotal, _callback);
         }
     }
 
@@ -2896,7 +3031,7 @@ public class ContentsApi {
     public APIcontentsGetReferencingRequest getReferencing(String schema, String id) {
         return new APIcontentsGetReferencingRequest(schema, id);
     }
-    private okhttp3.Call patchContentCall(String schema, String id, Map<String, Map<String, Object>> requestBody, Boolean unpublished, String languages, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call patchContentCall(String schema, String id, Map<String, Map<String, Object>> requestBody, Boolean unpublished, String languages, String partitions, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2931,6 +3066,10 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Languages", localVarApiClient.parameterToString(languages));
         }
 
+        if (partitions != null) {
+            localVarHeaderParams.put("X-Partitions", localVarApiClient.parameterToString(partitions));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -2952,7 +3091,7 @@ public class ContentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call patchContentValidateBeforeCall(String schema, String id, Map<String, Map<String, Object>> requestBody, Boolean unpublished, String languages, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call patchContentValidateBeforeCall(String schema, String id, Map<String, Map<String, Object>> requestBody, Boolean unpublished, String languages, String partitions, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'schema' is set
         if (schema == null) {
             throw new ApiException("Missing the required parameter 'schema' when calling (Async)");
@@ -2968,20 +3107,20 @@ public class ContentsApi {
             throw new ApiException("Missing the required parameter 'requestBody' when calling (Async)");
         }
 
-        return patchContentCall(schema, id, requestBody, unpublished, languages, _callback);
+        return patchContentCall(schema, id, requestBody, unpublished, languages, partitions, _callback);
 
     }
 
 
-    private ApiResponse<ContentDto> patchContentWithHttpInfo(String schema, String id, Map<String, Map<String, Object>> requestBody, Boolean unpublished, String languages) throws ApiException {
-        okhttp3.Call localVarCall = patchContentValidateBeforeCall(schema, id, requestBody, unpublished, languages, null);
+    private ApiResponse<ContentDto> patchContentWithHttpInfo(String schema, String id, Map<String, Map<String, Object>> requestBody, Boolean unpublished, String languages, String partitions) throws ApiException {
+        okhttp3.Call localVarCall = patchContentValidateBeforeCall(schema, id, requestBody, unpublished, languages, partitions, null);
         Type localVarReturnType = new TypeToken<ContentDto>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call patchContentAsync(String schema, String id, Map<String, Map<String, Object>> requestBody, Boolean unpublished, String languages, final ApiCallback<ContentDto> _callback) throws ApiException {
+    private okhttp3.Call patchContentAsync(String schema, String id, Map<String, Map<String, Object>> requestBody, Boolean unpublished, String languages, String partitions, final ApiCallback<ContentDto> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = patchContentValidateBeforeCall(schema, id, requestBody, unpublished, languages, _callback);
+        okhttp3.Call localVarCall = patchContentValidateBeforeCall(schema, id, requestBody, unpublished, languages, partitions, _callback);
         Type localVarReturnType = new TypeToken<ContentDto>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -2993,6 +3132,7 @@ public class ContentsApi {
         private final Map<String, Map<String, Object>> requestBody;
         private Boolean unpublished;
         private String languages;
+        private String partitions;
 
         private APIcontentsPatchContentRequest(String schema, String id, Map<String, Map<String, Object>> requestBody) {
             this.schema = schema;
@@ -3021,6 +3161,16 @@ public class ContentsApi {
         }
 
         /**
+         * Set partitions
+         * @param partitions The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro. (optional)
+         * @return APIcontentsPatchContentRequest
+         */
+        public APIcontentsPatchContentRequest partitions(String partitions) {
+            this.partitions = partitions;
+            return this;
+        }
+
+        /**
          * Build call for patchContent
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -3035,7 +3185,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return patchContentCall(schema, id, requestBody, unpublished, languages, _callback);
+            return patchContentCall(schema, id, requestBody, unpublished, languages, partitions, _callback);
         }
 
         /**
@@ -3052,7 +3202,7 @@ public class ContentsApi {
          </table>
          */
         public ContentDto execute() throws ApiException {
-            ApiResponse<ContentDto> localVarResp = patchContentWithHttpInfo(schema, id, requestBody, unpublished, languages);
+            ApiResponse<ContentDto> localVarResp = patchContentWithHttpInfo(schema, id, requestBody, unpublished, languages, partitions);
             return localVarResp.getData();
         }
 
@@ -3070,7 +3220,7 @@ public class ContentsApi {
          </table>
          */
         public ApiResponse<ContentDto> executeWithHttpInfo() throws ApiException {
-            return patchContentWithHttpInfo(schema, id, requestBody, unpublished, languages);
+            return patchContentWithHttpInfo(schema, id, requestBody, unpublished, languages, partitions);
         }
 
         /**
@@ -3088,7 +3238,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<ContentDto> _callback) throws ApiException {
-            return patchContentAsync(schema, id, requestBody, unpublished, languages, _callback);
+            return patchContentAsync(schema, id, requestBody, unpublished, languages, partitions, _callback);
         }
     }
 
@@ -3111,7 +3261,7 @@ public class ContentsApi {
     public APIcontentsPatchContentRequest patchContent(String schema, String id, Map<String, Map<String, Object>> requestBody) {
         return new APIcontentsPatchContentRequest(schema, id, requestBody);
     }
-    private okhttp3.Call postContentCall(String schema, Map<String, Map<String, Object>> requestBody, String status, String id, Boolean publish, Boolean unpublished, String languages, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call postContentCall(String schema, Map<String, Map<String, Object>> requestBody, String status, String id, Boolean publish, Boolean unpublished, String languages, String partitions, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -3157,6 +3307,10 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Languages", localVarApiClient.parameterToString(languages));
         }
 
+        if (partitions != null) {
+            localVarHeaderParams.put("X-Partitions", localVarApiClient.parameterToString(partitions));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -3178,7 +3332,7 @@ public class ContentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call postContentValidateBeforeCall(String schema, Map<String, Map<String, Object>> requestBody, String status, String id, Boolean publish, Boolean unpublished, String languages, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call postContentValidateBeforeCall(String schema, Map<String, Map<String, Object>> requestBody, String status, String id, Boolean publish, Boolean unpublished, String languages, String partitions, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'schema' is set
         if (schema == null) {
             throw new ApiException("Missing the required parameter 'schema' when calling (Async)");
@@ -3189,20 +3343,20 @@ public class ContentsApi {
             throw new ApiException("Missing the required parameter 'requestBody' when calling (Async)");
         }
 
-        return postContentCall(schema, requestBody, status, id, publish, unpublished, languages, _callback);
+        return postContentCall(schema, requestBody, status, id, publish, unpublished, languages, partitions, _callback);
 
     }
 
 
-    private ApiResponse<ContentDto> postContentWithHttpInfo(String schema, Map<String, Map<String, Object>> requestBody, String status, String id, Boolean publish, Boolean unpublished, String languages) throws ApiException {
-        okhttp3.Call localVarCall = postContentValidateBeforeCall(schema, requestBody, status, id, publish, unpublished, languages, null);
+    private ApiResponse<ContentDto> postContentWithHttpInfo(String schema, Map<String, Map<String, Object>> requestBody, String status, String id, Boolean publish, Boolean unpublished, String languages, String partitions) throws ApiException {
+        okhttp3.Call localVarCall = postContentValidateBeforeCall(schema, requestBody, status, id, publish, unpublished, languages, partitions, null);
         Type localVarReturnType = new TypeToken<ContentDto>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call postContentAsync(String schema, Map<String, Map<String, Object>> requestBody, String status, String id, Boolean publish, Boolean unpublished, String languages, final ApiCallback<ContentDto> _callback) throws ApiException {
+    private okhttp3.Call postContentAsync(String schema, Map<String, Map<String, Object>> requestBody, String status, String id, Boolean publish, Boolean unpublished, String languages, String partitions, final ApiCallback<ContentDto> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = postContentValidateBeforeCall(schema, requestBody, status, id, publish, unpublished, languages, _callback);
+        okhttp3.Call localVarCall = postContentValidateBeforeCall(schema, requestBody, status, id, publish, unpublished, languages, partitions, _callback);
         Type localVarReturnType = new TypeToken<ContentDto>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -3216,6 +3370,7 @@ public class ContentsApi {
         private Boolean publish;
         private Boolean unpublished;
         private String languages;
+        private String partitions;
 
         private APIcontentsPostContentRequest(String schema, Map<String, Map<String, Object>> requestBody) {
             this.schema = schema;
@@ -3273,6 +3428,16 @@ public class ContentsApi {
         }
 
         /**
+         * Set partitions
+         * @param partitions The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro. (optional)
+         * @return APIcontentsPostContentRequest
+         */
+        public APIcontentsPostContentRequest partitions(String partitions) {
+            this.partitions = partitions;
+            return this;
+        }
+
+        /**
          * Build call for postContent
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -3287,7 +3452,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return postContentCall(schema, requestBody, status, id, publish, unpublished, languages, _callback);
+            return postContentCall(schema, requestBody, status, id, publish, unpublished, languages, partitions, _callback);
         }
 
         /**
@@ -3304,7 +3469,7 @@ public class ContentsApi {
          </table>
          */
         public ContentDto execute() throws ApiException {
-            ApiResponse<ContentDto> localVarResp = postContentWithHttpInfo(schema, requestBody, status, id, publish, unpublished, languages);
+            ApiResponse<ContentDto> localVarResp = postContentWithHttpInfo(schema, requestBody, status, id, publish, unpublished, languages, partitions);
             return localVarResp.getData();
         }
 
@@ -3322,7 +3487,7 @@ public class ContentsApi {
          </table>
          */
         public ApiResponse<ContentDto> executeWithHttpInfo() throws ApiException {
-            return postContentWithHttpInfo(schema, requestBody, status, id, publish, unpublished, languages);
+            return postContentWithHttpInfo(schema, requestBody, status, id, publish, unpublished, languages, partitions);
         }
 
         /**
@@ -3340,7 +3505,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<ContentDto> _callback) throws ApiException {
-            return postContentAsync(schema, requestBody, status, id, publish, unpublished, languages, _callback);
+            return postContentAsync(schema, requestBody, status, id, publish, unpublished, languages, partitions, _callback);
         }
     }
 
@@ -3549,7 +3714,7 @@ public class ContentsApi {
     public APIcontentsPostContentsRequest postContents(String schema, ImportContentsDto importContentsDto) {
         return new APIcontentsPostContentsRequest(schema, importContentsDto);
     }
-    private okhttp3.Call postUpsertContentCall(String schema, String id, Map<String, Map<String, Object>> requestBody, String status, Boolean patch, Boolean enrichDefaults, Boolean publish, Boolean unpublished, String languages, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call postUpsertContentCall(String schema, String id, Map<String, Map<String, Object>> requestBody, String status, Boolean patch, Boolean enrichDefaults, Boolean publish, Boolean unpublished, String languages, String partitions, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -3600,6 +3765,10 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Languages", localVarApiClient.parameterToString(languages));
         }
 
+        if (partitions != null) {
+            localVarHeaderParams.put("X-Partitions", localVarApiClient.parameterToString(partitions));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -3621,7 +3790,7 @@ public class ContentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call postUpsertContentValidateBeforeCall(String schema, String id, Map<String, Map<String, Object>> requestBody, String status, Boolean patch, Boolean enrichDefaults, Boolean publish, Boolean unpublished, String languages, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call postUpsertContentValidateBeforeCall(String schema, String id, Map<String, Map<String, Object>> requestBody, String status, Boolean patch, Boolean enrichDefaults, Boolean publish, Boolean unpublished, String languages, String partitions, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'schema' is set
         if (schema == null) {
             throw new ApiException("Missing the required parameter 'schema' when calling (Async)");
@@ -3637,20 +3806,20 @@ public class ContentsApi {
             throw new ApiException("Missing the required parameter 'requestBody' when calling (Async)");
         }
 
-        return postUpsertContentCall(schema, id, requestBody, status, patch, enrichDefaults, publish, unpublished, languages, _callback);
+        return postUpsertContentCall(schema, id, requestBody, status, patch, enrichDefaults, publish, unpublished, languages, partitions, _callback);
 
     }
 
 
-    private ApiResponse<ContentDto> postUpsertContentWithHttpInfo(String schema, String id, Map<String, Map<String, Object>> requestBody, String status, Boolean patch, Boolean enrichDefaults, Boolean publish, Boolean unpublished, String languages) throws ApiException {
-        okhttp3.Call localVarCall = postUpsertContentValidateBeforeCall(schema, id, requestBody, status, patch, enrichDefaults, publish, unpublished, languages, null);
+    private ApiResponse<ContentDto> postUpsertContentWithHttpInfo(String schema, String id, Map<String, Map<String, Object>> requestBody, String status, Boolean patch, Boolean enrichDefaults, Boolean publish, Boolean unpublished, String languages, String partitions) throws ApiException {
+        okhttp3.Call localVarCall = postUpsertContentValidateBeforeCall(schema, id, requestBody, status, patch, enrichDefaults, publish, unpublished, languages, partitions, null);
         Type localVarReturnType = new TypeToken<ContentDto>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call postUpsertContentAsync(String schema, String id, Map<String, Map<String, Object>> requestBody, String status, Boolean patch, Boolean enrichDefaults, Boolean publish, Boolean unpublished, String languages, final ApiCallback<ContentDto> _callback) throws ApiException {
+    private okhttp3.Call postUpsertContentAsync(String schema, String id, Map<String, Map<String, Object>> requestBody, String status, Boolean patch, Boolean enrichDefaults, Boolean publish, Boolean unpublished, String languages, String partitions, final ApiCallback<ContentDto> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = postUpsertContentValidateBeforeCall(schema, id, requestBody, status, patch, enrichDefaults, publish, unpublished, languages, _callback);
+        okhttp3.Call localVarCall = postUpsertContentValidateBeforeCall(schema, id, requestBody, status, patch, enrichDefaults, publish, unpublished, languages, partitions, _callback);
         Type localVarReturnType = new TypeToken<ContentDto>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -3666,6 +3835,7 @@ public class ContentsApi {
         private Boolean publish;
         private Boolean unpublished;
         private String languages;
+        private String partitions;
 
         private APIcontentsPostUpsertContentRequest(String schema, String id, Map<String, Map<String, Object>> requestBody) {
             this.schema = schema;
@@ -3734,6 +3904,16 @@ public class ContentsApi {
         }
 
         /**
+         * Set partitions
+         * @param partitions The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro. (optional)
+         * @return APIcontentsPostUpsertContentRequest
+         */
+        public APIcontentsPostUpsertContentRequest partitions(String partitions) {
+            this.partitions = partitions;
+            return this;
+        }
+
+        /**
          * Build call for postUpsertContent
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -3748,7 +3928,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return postUpsertContentCall(schema, id, requestBody, status, patch, enrichDefaults, publish, unpublished, languages, _callback);
+            return postUpsertContentCall(schema, id, requestBody, status, patch, enrichDefaults, publish, unpublished, languages, partitions, _callback);
         }
 
         /**
@@ -3765,7 +3945,7 @@ public class ContentsApi {
          </table>
          */
         public ContentDto execute() throws ApiException {
-            ApiResponse<ContentDto> localVarResp = postUpsertContentWithHttpInfo(schema, id, requestBody, status, patch, enrichDefaults, publish, unpublished, languages);
+            ApiResponse<ContentDto> localVarResp = postUpsertContentWithHttpInfo(schema, id, requestBody, status, patch, enrichDefaults, publish, unpublished, languages, partitions);
             return localVarResp.getData();
         }
 
@@ -3783,7 +3963,7 @@ public class ContentsApi {
          </table>
          */
         public ApiResponse<ContentDto> executeWithHttpInfo() throws ApiException {
-            return postUpsertContentWithHttpInfo(schema, id, requestBody, status, patch, enrichDefaults, publish, unpublished, languages);
+            return postUpsertContentWithHttpInfo(schema, id, requestBody, status, patch, enrichDefaults, publish, unpublished, languages, partitions);
         }
 
         /**
@@ -3801,7 +3981,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<ContentDto> _callback) throws ApiException {
-            return postUpsertContentAsync(schema, id, requestBody, status, patch, enrichDefaults, publish, unpublished, languages, _callback);
+            return postUpsertContentAsync(schema, id, requestBody, status, patch, enrichDefaults, publish, unpublished, languages, partitions, _callback);
         }
     }
 
@@ -3824,7 +4004,7 @@ public class ContentsApi {
     public APIcontentsPostUpsertContentRequest postUpsertContent(String schema, String id, Map<String, Map<String, Object>> requestBody) {
         return new APIcontentsPostUpsertContentRequest(schema, id, requestBody);
     }
-    private okhttp3.Call putContentCall(String schema, String id, Map<String, Map<String, Object>> requestBody, Boolean enrichDefaults, Boolean unpublished, String languages, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call putContentCall(String schema, String id, Map<String, Map<String, Object>> requestBody, Boolean enrichDefaults, Boolean unpublished, String languages, String partitions, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -3863,6 +4043,10 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Languages", localVarApiClient.parameterToString(languages));
         }
 
+        if (partitions != null) {
+            localVarHeaderParams.put("X-Partitions", localVarApiClient.parameterToString(partitions));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -3884,7 +4068,7 @@ public class ContentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call putContentValidateBeforeCall(String schema, String id, Map<String, Map<String, Object>> requestBody, Boolean enrichDefaults, Boolean unpublished, String languages, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call putContentValidateBeforeCall(String schema, String id, Map<String, Map<String, Object>> requestBody, Boolean enrichDefaults, Boolean unpublished, String languages, String partitions, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'schema' is set
         if (schema == null) {
             throw new ApiException("Missing the required parameter 'schema' when calling (Async)");
@@ -3900,20 +4084,20 @@ public class ContentsApi {
             throw new ApiException("Missing the required parameter 'requestBody' when calling (Async)");
         }
 
-        return putContentCall(schema, id, requestBody, enrichDefaults, unpublished, languages, _callback);
+        return putContentCall(schema, id, requestBody, enrichDefaults, unpublished, languages, partitions, _callback);
 
     }
 
 
-    private ApiResponse<ContentDto> putContentWithHttpInfo(String schema, String id, Map<String, Map<String, Object>> requestBody, Boolean enrichDefaults, Boolean unpublished, String languages) throws ApiException {
-        okhttp3.Call localVarCall = putContentValidateBeforeCall(schema, id, requestBody, enrichDefaults, unpublished, languages, null);
+    private ApiResponse<ContentDto> putContentWithHttpInfo(String schema, String id, Map<String, Map<String, Object>> requestBody, Boolean enrichDefaults, Boolean unpublished, String languages, String partitions) throws ApiException {
+        okhttp3.Call localVarCall = putContentValidateBeforeCall(schema, id, requestBody, enrichDefaults, unpublished, languages, partitions, null);
         Type localVarReturnType = new TypeToken<ContentDto>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call putContentAsync(String schema, String id, Map<String, Map<String, Object>> requestBody, Boolean enrichDefaults, Boolean unpublished, String languages, final ApiCallback<ContentDto> _callback) throws ApiException {
+    private okhttp3.Call putContentAsync(String schema, String id, Map<String, Map<String, Object>> requestBody, Boolean enrichDefaults, Boolean unpublished, String languages, String partitions, final ApiCallback<ContentDto> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = putContentValidateBeforeCall(schema, id, requestBody, enrichDefaults, unpublished, languages, _callback);
+        okhttp3.Call localVarCall = putContentValidateBeforeCall(schema, id, requestBody, enrichDefaults, unpublished, languages, partitions, _callback);
         Type localVarReturnType = new TypeToken<ContentDto>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -3926,6 +4110,7 @@ public class ContentsApi {
         private Boolean enrichDefaults;
         private Boolean unpublished;
         private String languages;
+        private String partitions;
 
         private APIcontentsPutContentRequest(String schema, String id, Map<String, Map<String, Object>> requestBody) {
             this.schema = schema;
@@ -3964,6 +4149,16 @@ public class ContentsApi {
         }
 
         /**
+         * Set partitions
+         * @param partitions The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro. (optional)
+         * @return APIcontentsPutContentRequest
+         */
+        public APIcontentsPutContentRequest partitions(String partitions) {
+            this.partitions = partitions;
+            return this;
+        }
+
+        /**
          * Build call for putContent
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -3978,7 +4173,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return putContentCall(schema, id, requestBody, enrichDefaults, unpublished, languages, _callback);
+            return putContentCall(schema, id, requestBody, enrichDefaults, unpublished, languages, partitions, _callback);
         }
 
         /**
@@ -3995,7 +4190,7 @@ public class ContentsApi {
          </table>
          */
         public ContentDto execute() throws ApiException {
-            ApiResponse<ContentDto> localVarResp = putContentWithHttpInfo(schema, id, requestBody, enrichDefaults, unpublished, languages);
+            ApiResponse<ContentDto> localVarResp = putContentWithHttpInfo(schema, id, requestBody, enrichDefaults, unpublished, languages, partitions);
             return localVarResp.getData();
         }
 
@@ -4013,7 +4208,7 @@ public class ContentsApi {
          </table>
          */
         public ApiResponse<ContentDto> executeWithHttpInfo() throws ApiException {
-            return putContentWithHttpInfo(schema, id, requestBody, enrichDefaults, unpublished, languages);
+            return putContentWithHttpInfo(schema, id, requestBody, enrichDefaults, unpublished, languages, partitions);
         }
 
         /**
@@ -4031,7 +4226,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<ContentDto> _callback) throws ApiException {
-            return putContentAsync(schema, id, requestBody, enrichDefaults, unpublished, languages, _callback);
+            return putContentAsync(schema, id, requestBody, enrichDefaults, unpublished, languages, partitions, _callback);
         }
     }
 
@@ -4054,7 +4249,7 @@ public class ContentsApi {
     public APIcontentsPutContentRequest putContent(String schema, String id, Map<String, Map<String, Object>> requestBody) {
         return new APIcontentsPutContentRequest(schema, id, requestBody);
     }
-    private okhttp3.Call putContentDefaultsCall(String schema, String id, Boolean enrichRequiredFields, Boolean unpublished, String languages, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call putContentDefaultsCall(String schema, String id, Boolean enrichRequiredFields, Boolean unpublished, String languages, String partitions, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -4093,6 +4288,10 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Languages", localVarApiClient.parameterToString(languages));
         }
 
+        if (partitions != null) {
+            localVarHeaderParams.put("X-Partitions", localVarApiClient.parameterToString(partitions));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -4113,7 +4312,7 @@ public class ContentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call putContentDefaultsValidateBeforeCall(String schema, String id, Boolean enrichRequiredFields, Boolean unpublished, String languages, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call putContentDefaultsValidateBeforeCall(String schema, String id, Boolean enrichRequiredFields, Boolean unpublished, String languages, String partitions, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'schema' is set
         if (schema == null) {
             throw new ApiException("Missing the required parameter 'schema' when calling (Async)");
@@ -4124,20 +4323,20 @@ public class ContentsApi {
             throw new ApiException("Missing the required parameter 'id' when calling (Async)");
         }
 
-        return putContentDefaultsCall(schema, id, enrichRequiredFields, unpublished, languages, _callback);
+        return putContentDefaultsCall(schema, id, enrichRequiredFields, unpublished, languages, partitions, _callback);
 
     }
 
 
-    private ApiResponse<ContentDto> putContentDefaultsWithHttpInfo(String schema, String id, Boolean enrichRequiredFields, Boolean unpublished, String languages) throws ApiException {
-        okhttp3.Call localVarCall = putContentDefaultsValidateBeforeCall(schema, id, enrichRequiredFields, unpublished, languages, null);
+    private ApiResponse<ContentDto> putContentDefaultsWithHttpInfo(String schema, String id, Boolean enrichRequiredFields, Boolean unpublished, String languages, String partitions) throws ApiException {
+        okhttp3.Call localVarCall = putContentDefaultsValidateBeforeCall(schema, id, enrichRequiredFields, unpublished, languages, partitions, null);
         Type localVarReturnType = new TypeToken<ContentDto>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call putContentDefaultsAsync(String schema, String id, Boolean enrichRequiredFields, Boolean unpublished, String languages, final ApiCallback<ContentDto> _callback) throws ApiException {
+    private okhttp3.Call putContentDefaultsAsync(String schema, String id, Boolean enrichRequiredFields, Boolean unpublished, String languages, String partitions, final ApiCallback<ContentDto> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = putContentDefaultsValidateBeforeCall(schema, id, enrichRequiredFields, unpublished, languages, _callback);
+        okhttp3.Call localVarCall = putContentDefaultsValidateBeforeCall(schema, id, enrichRequiredFields, unpublished, languages, partitions, _callback);
         Type localVarReturnType = new TypeToken<ContentDto>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -4149,6 +4348,7 @@ public class ContentsApi {
         private Boolean enrichRequiredFields;
         private Boolean unpublished;
         private String languages;
+        private String partitions;
 
         private APIcontentsPutContentDefaultsRequest(String schema, String id) {
             this.schema = schema;
@@ -4157,7 +4357,7 @@ public class ContentsApi {
 
         /**
          * Set enrichRequiredFields
-         * @param enrichRequiredFields True, to also enrich required fields. Default: false.              (optional)
+         * @param enrichRequiredFields True, to also enrich required fields. Default: false. (optional)
          * @return APIcontentsPutContentDefaultsRequest
          */
         public APIcontentsPutContentDefaultsRequest enrichRequiredFields(Boolean enrichRequiredFields) {
@@ -4186,6 +4386,16 @@ public class ContentsApi {
         }
 
         /**
+         * Set partitions
+         * @param partitions The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro. (optional)
+         * @return APIcontentsPutContentDefaultsRequest
+         */
+        public APIcontentsPutContentDefaultsRequest partitions(String partitions) {
+            this.partitions = partitions;
+            return this;
+        }
+
+        /**
          * Build call for putContentDefaults
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -4200,7 +4410,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return putContentDefaultsCall(schema, id, enrichRequiredFields, unpublished, languages, _callback);
+            return putContentDefaultsCall(schema, id, enrichRequiredFields, unpublished, languages, partitions, _callback);
         }
 
         /**
@@ -4217,7 +4427,7 @@ public class ContentsApi {
          </table>
          */
         public ContentDto execute() throws ApiException {
-            ApiResponse<ContentDto> localVarResp = putContentDefaultsWithHttpInfo(schema, id, enrichRequiredFields, unpublished, languages);
+            ApiResponse<ContentDto> localVarResp = putContentDefaultsWithHttpInfo(schema, id, enrichRequiredFields, unpublished, languages, partitions);
             return localVarResp.getData();
         }
 
@@ -4235,7 +4445,7 @@ public class ContentsApi {
          </table>
          */
         public ApiResponse<ContentDto> executeWithHttpInfo() throws ApiException {
-            return putContentDefaultsWithHttpInfo(schema, id, enrichRequiredFields, unpublished, languages);
+            return putContentDefaultsWithHttpInfo(schema, id, enrichRequiredFields, unpublished, languages, partitions);
         }
 
         /**
@@ -4253,7 +4463,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<ContentDto> _callback) throws ApiException {
-            return putContentDefaultsAsync(schema, id, enrichRequiredFields, unpublished, languages, _callback);
+            return putContentDefaultsAsync(schema, id, enrichRequiredFields, unpublished, languages, partitions, _callback);
         }
     }
 
@@ -4275,7 +4485,7 @@ public class ContentsApi {
     public APIcontentsPutContentDefaultsRequest putContentDefaults(String schema, String id) {
         return new APIcontentsPutContentDefaultsRequest(schema, id);
     }
-    private okhttp3.Call putContentStatusCall(String schema, String id, ChangeStatusDto changeStatusDto, Boolean unpublished, String languages, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call putContentStatusCall(String schema, String id, ChangeStatusDto changeStatusDto, Boolean unpublished, String languages, String partitions, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -4310,6 +4520,10 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Languages", localVarApiClient.parameterToString(languages));
         }
 
+        if (partitions != null) {
+            localVarHeaderParams.put("X-Partitions", localVarApiClient.parameterToString(partitions));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -4331,7 +4545,7 @@ public class ContentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call putContentStatusValidateBeforeCall(String schema, String id, ChangeStatusDto changeStatusDto, Boolean unpublished, String languages, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call putContentStatusValidateBeforeCall(String schema, String id, ChangeStatusDto changeStatusDto, Boolean unpublished, String languages, String partitions, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'schema' is set
         if (schema == null) {
             throw new ApiException("Missing the required parameter 'schema' when calling (Async)");
@@ -4347,20 +4561,20 @@ public class ContentsApi {
             throw new ApiException("Missing the required parameter 'changeStatusDto' when calling (Async)");
         }
 
-        return putContentStatusCall(schema, id, changeStatusDto, unpublished, languages, _callback);
+        return putContentStatusCall(schema, id, changeStatusDto, unpublished, languages, partitions, _callback);
 
     }
 
 
-    private ApiResponse<ContentDto> putContentStatusWithHttpInfo(String schema, String id, ChangeStatusDto changeStatusDto, Boolean unpublished, String languages) throws ApiException {
-        okhttp3.Call localVarCall = putContentStatusValidateBeforeCall(schema, id, changeStatusDto, unpublished, languages, null);
+    private ApiResponse<ContentDto> putContentStatusWithHttpInfo(String schema, String id, ChangeStatusDto changeStatusDto, Boolean unpublished, String languages, String partitions) throws ApiException {
+        okhttp3.Call localVarCall = putContentStatusValidateBeforeCall(schema, id, changeStatusDto, unpublished, languages, partitions, null);
         Type localVarReturnType = new TypeToken<ContentDto>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call putContentStatusAsync(String schema, String id, ChangeStatusDto changeStatusDto, Boolean unpublished, String languages, final ApiCallback<ContentDto> _callback) throws ApiException {
+    private okhttp3.Call putContentStatusAsync(String schema, String id, ChangeStatusDto changeStatusDto, Boolean unpublished, String languages, String partitions, final ApiCallback<ContentDto> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = putContentStatusValidateBeforeCall(schema, id, changeStatusDto, unpublished, languages, _callback);
+        okhttp3.Call localVarCall = putContentStatusValidateBeforeCall(schema, id, changeStatusDto, unpublished, languages, partitions, _callback);
         Type localVarReturnType = new TypeToken<ContentDto>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -4372,6 +4586,7 @@ public class ContentsApi {
         private final ChangeStatusDto changeStatusDto;
         private Boolean unpublished;
         private String languages;
+        private String partitions;
 
         private APIcontentsPutContentStatusRequest(String schema, String id, ChangeStatusDto changeStatusDto) {
             this.schema = schema;
@@ -4400,6 +4615,16 @@ public class ContentsApi {
         }
 
         /**
+         * Set partitions
+         * @param partitions The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro. (optional)
+         * @return APIcontentsPutContentStatusRequest
+         */
+        public APIcontentsPutContentStatusRequest partitions(String partitions) {
+            this.partitions = partitions;
+            return this;
+        }
+
+        /**
          * Build call for putContentStatus
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -4414,7 +4639,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return putContentStatusCall(schema, id, changeStatusDto, unpublished, languages, _callback);
+            return putContentStatusCall(schema, id, changeStatusDto, unpublished, languages, partitions, _callback);
         }
 
         /**
@@ -4431,7 +4656,7 @@ public class ContentsApi {
          </table>
          */
         public ContentDto execute() throws ApiException {
-            ApiResponse<ContentDto> localVarResp = putContentStatusWithHttpInfo(schema, id, changeStatusDto, unpublished, languages);
+            ApiResponse<ContentDto> localVarResp = putContentStatusWithHttpInfo(schema, id, changeStatusDto, unpublished, languages, partitions);
             return localVarResp.getData();
         }
 
@@ -4449,7 +4674,7 @@ public class ContentsApi {
          </table>
          */
         public ApiResponse<ContentDto> executeWithHttpInfo() throws ApiException {
-            return putContentStatusWithHttpInfo(schema, id, changeStatusDto, unpublished, languages);
+            return putContentStatusWithHttpInfo(schema, id, changeStatusDto, unpublished, languages, partitions);
         }
 
         /**
@@ -4467,7 +4692,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<ContentDto> _callback) throws ApiException {
-            return putContentStatusAsync(schema, id, changeStatusDto, unpublished, languages, _callback);
+            return putContentStatusAsync(schema, id, changeStatusDto, unpublished, languages, partitions, _callback);
         }
     }
 
@@ -4672,7 +4897,7 @@ public class ContentsApi {
     public APIcontentsSharedBulkUpdateAllContentsRequest bulkUpdateAllContents(BulkUpdateContentsDto bulkUpdateContentsDto) {
         return new APIcontentsSharedBulkUpdateAllContentsRequest(bulkUpdateContentsDto);
     }
-    private okhttp3.Call getAllContentsCall(String ids, OffsetDateTime scheduleFrom, OffsetDateTime scheduleTo, String referencing, String references, String q, String fields, Boolean flatten, String languages, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getAllContentsCall(String ids, OffsetDateTime scheduledFrom, OffsetDateTime scheduledTo, String referencing, String references, String q, String fields, Boolean flatten, String languages, String partitions, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -4701,12 +4926,12 @@ public class ContentsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("ids", ids));
         }
 
-        if (scheduleFrom != null) {
-            localVarQueryParams.addAll(localVarApiClient.parameterToPair("scheduleFrom", scheduleFrom));
+        if (scheduledFrom != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("scheduledFrom", scheduledFrom));
         }
 
-        if (scheduleTo != null) {
-            localVarQueryParams.addAll(localVarApiClient.parameterToPair("scheduleTo", scheduleTo));
+        if (scheduledTo != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("scheduledTo", scheduledTo));
         }
 
         if (referencing != null) {
@@ -4731,6 +4956,10 @@ public class ContentsApi {
 
         if (languages != null) {
             localVarHeaderParams.put("X-Languages", localVarApiClient.parameterToString(languages));
+        }
+
+        if (partitions != null) {
+            localVarHeaderParams.put("X-Partitions", localVarApiClient.parameterToString(partitions));
         }
 
         if (noSlowTotal != null) {
@@ -4765,21 +4994,21 @@ public class ContentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getAllContentsValidateBeforeCall(String ids, OffsetDateTime scheduleFrom, OffsetDateTime scheduleTo, String referencing, String references, String q, String fields, Boolean flatten, String languages, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished, final ApiCallback _callback) throws ApiException {
-        return getAllContentsCall(ids, scheduleFrom, scheduleTo, referencing, references, q, fields, flatten, languages, noSlowTotal, noTotal, unpublished, _callback);
+    private okhttp3.Call getAllContentsValidateBeforeCall(String ids, OffsetDateTime scheduledFrom, OffsetDateTime scheduledTo, String referencing, String references, String q, String fields, Boolean flatten, String languages, String partitions, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished, final ApiCallback _callback) throws ApiException {
+        return getAllContentsCall(ids, scheduledFrom, scheduledTo, referencing, references, q, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished, _callback);
 
     }
 
 
-    private ApiResponse<ContentsDto> getAllContentsWithHttpInfo(String ids, OffsetDateTime scheduleFrom, OffsetDateTime scheduleTo, String referencing, String references, String q, String fields, Boolean flatten, String languages, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished) throws ApiException {
-        okhttp3.Call localVarCall = getAllContentsValidateBeforeCall(ids, scheduleFrom, scheduleTo, referencing, references, q, fields, flatten, languages, noSlowTotal, noTotal, unpublished, null);
+    private ApiResponse<ContentsDto> getAllContentsWithHttpInfo(String ids, OffsetDateTime scheduledFrom, OffsetDateTime scheduledTo, String referencing, String references, String q, String fields, Boolean flatten, String languages, String partitions, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished) throws ApiException {
+        okhttp3.Call localVarCall = getAllContentsValidateBeforeCall(ids, scheduledFrom, scheduledTo, referencing, references, q, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished, null);
         Type localVarReturnType = new TypeToken<ContentsDto>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call getAllContentsAsync(String ids, OffsetDateTime scheduleFrom, OffsetDateTime scheduleTo, String referencing, String references, String q, String fields, Boolean flatten, String languages, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished, final ApiCallback<ContentsDto> _callback) throws ApiException {
+    private okhttp3.Call getAllContentsAsync(String ids, OffsetDateTime scheduledFrom, OffsetDateTime scheduledTo, String referencing, String references, String q, String fields, Boolean flatten, String languages, String partitions, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished, final ApiCallback<ContentsDto> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getAllContentsValidateBeforeCall(ids, scheduleFrom, scheduleTo, referencing, references, q, fields, flatten, languages, noSlowTotal, noTotal, unpublished, _callback);
+        okhttp3.Call localVarCall = getAllContentsValidateBeforeCall(ids, scheduledFrom, scheduledTo, referencing, references, q, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished, _callback);
         Type localVarReturnType = new TypeToken<ContentsDto>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -4787,14 +5016,15 @@ public class ContentsApi {
 
     public class APIcontentsSharedGetAllContentsRequest {
         private String ids;
-        private OffsetDateTime scheduleFrom;
-        private OffsetDateTime scheduleTo;
+        private OffsetDateTime scheduledFrom;
+        private OffsetDateTime scheduledTo;
         private String referencing;
         private String references;
         private String q;
         private String fields;
         private Boolean flatten;
         private String languages;
+        private String partitions;
         private Boolean noSlowTotal;
         private Boolean noTotal;
         private Boolean unpublished;
@@ -4813,22 +5043,22 @@ public class ContentsApi {
         }
 
         /**
-         * Set scheduleFrom
-         * @param scheduleFrom The start of the schedule. (optional)
+         * Set scheduledFrom
+         * @param scheduledFrom The start time of the scheduled content period (see scheduledTo). (optional)
          * @return APIcontentsSharedGetAllContentsRequest
          */
-        public APIcontentsSharedGetAllContentsRequest scheduleFrom(OffsetDateTime scheduleFrom) {
-            this.scheduleFrom = scheduleFrom;
+        public APIcontentsSharedGetAllContentsRequest scheduledFrom(OffsetDateTime scheduledFrom) {
+            this.scheduledFrom = scheduledFrom;
             return this;
         }
 
         /**
-         * Set scheduleTo
-         * @param scheduleTo The end of the schedule. (optional)
+         * Set scheduledTo
+         * @param scheduledTo The end time of the scheduled content period (see scheduledFrom). (optional)
          * @return APIcontentsSharedGetAllContentsRequest
          */
-        public APIcontentsSharedGetAllContentsRequest scheduleTo(OffsetDateTime scheduleTo) {
-            this.scheduleTo = scheduleTo;
+        public APIcontentsSharedGetAllContentsRequest scheduledTo(OffsetDateTime scheduledTo) {
+            this.scheduledTo = scheduledTo;
             return this;
         }
 
@@ -4893,6 +5123,16 @@ public class ContentsApi {
         }
 
         /**
+         * Set partitions
+         * @param partitions The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro. (optional)
+         * @return APIcontentsSharedGetAllContentsRequest
+         */
+        public APIcontentsSharedGetAllContentsRequest partitions(String partitions) {
+            this.partitions = partitions;
+            return this;
+        }
+
+        /**
          * Set noSlowTotal
          * @param noSlowTotal Do not return the total amount, if it would be slow. (optional)
          * @return APIcontentsSharedGetAllContentsRequest
@@ -4936,7 +5176,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return getAllContentsCall(ids, scheduleFrom, scheduleTo, referencing, references, q, fields, flatten, languages, noSlowTotal, noTotal, unpublished, _callback);
+            return getAllContentsCall(ids, scheduledFrom, scheduledTo, referencing, references, q, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished, _callback);
         }
 
         /**
@@ -4952,7 +5192,7 @@ public class ContentsApi {
          </table>
          */
         public ContentsDto execute() throws ApiException {
-            ApiResponse<ContentsDto> localVarResp = getAllContentsWithHttpInfo(ids, scheduleFrom, scheduleTo, referencing, references, q, fields, flatten, languages, noSlowTotal, noTotal, unpublished);
+            ApiResponse<ContentsDto> localVarResp = getAllContentsWithHttpInfo(ids, scheduledFrom, scheduledTo, referencing, references, q, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished);
             return localVarResp.getData();
         }
 
@@ -4969,7 +5209,7 @@ public class ContentsApi {
          </table>
          */
         public ApiResponse<ContentsDto> executeWithHttpInfo() throws ApiException {
-            return getAllContentsWithHttpInfo(ids, scheduleFrom, scheduleTo, referencing, references, q, fields, flatten, languages, noSlowTotal, noTotal, unpublished);
+            return getAllContentsWithHttpInfo(ids, scheduledFrom, scheduledTo, referencing, references, q, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished);
         }
 
         /**
@@ -4986,7 +5226,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<ContentsDto> _callback) throws ApiException {
-            return getAllContentsAsync(ids, scheduleFrom, scheduleTo, referencing, references, q, fields, flatten, languages, noSlowTotal, noTotal, unpublished, _callback);
+            return getAllContentsAsync(ids, scheduledFrom, scheduledTo, referencing, references, q, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished, _callback);
         }
     }
 
@@ -5005,7 +5245,7 @@ public class ContentsApi {
     public APIcontentsSharedGetAllContentsRequest getAllContents() {
         return new APIcontentsSharedGetAllContentsRequest();
     }
-    private okhttp3.Call getAllContentsPostCall(AllContentsByPostDto allContentsByPostDto, String fields, Boolean flatten, String languages, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getAllContentsPostCall(AllContentsByPostDto allContentsByPostDto, String fields, Boolean flatten, String languages, String partitions, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -5042,6 +5282,10 @@ public class ContentsApi {
             localVarHeaderParams.put("X-Languages", localVarApiClient.parameterToString(languages));
         }
 
+        if (partitions != null) {
+            localVarHeaderParams.put("X-Partitions", localVarApiClient.parameterToString(partitions));
+        }
+
         if (noSlowTotal != null) {
             localVarHeaderParams.put("X-NoSlowTotal", localVarApiClient.parameterToString(noSlowTotal));
         }
@@ -5075,26 +5319,26 @@ public class ContentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getAllContentsPostValidateBeforeCall(AllContentsByPostDto allContentsByPostDto, String fields, Boolean flatten, String languages, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getAllContentsPostValidateBeforeCall(AllContentsByPostDto allContentsByPostDto, String fields, Boolean flatten, String languages, String partitions, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'allContentsByPostDto' is set
         if (allContentsByPostDto == null) {
             throw new ApiException("Missing the required parameter 'allContentsByPostDto' when calling (Async)");
         }
 
-        return getAllContentsPostCall(allContentsByPostDto, fields, flatten, languages, noSlowTotal, noTotal, unpublished, _callback);
+        return getAllContentsPostCall(allContentsByPostDto, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished, _callback);
 
     }
 
 
-    private ApiResponse<ContentsDto> getAllContentsPostWithHttpInfo(AllContentsByPostDto allContentsByPostDto, String fields, Boolean flatten, String languages, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished) throws ApiException {
-        okhttp3.Call localVarCall = getAllContentsPostValidateBeforeCall(allContentsByPostDto, fields, flatten, languages, noSlowTotal, noTotal, unpublished, null);
+    private ApiResponse<ContentsDto> getAllContentsPostWithHttpInfo(AllContentsByPostDto allContentsByPostDto, String fields, Boolean flatten, String languages, String partitions, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished) throws ApiException {
+        okhttp3.Call localVarCall = getAllContentsPostValidateBeforeCall(allContentsByPostDto, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished, null);
         Type localVarReturnType = new TypeToken<ContentsDto>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call getAllContentsPostAsync(AllContentsByPostDto allContentsByPostDto, String fields, Boolean flatten, String languages, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished, final ApiCallback<ContentsDto> _callback) throws ApiException {
+    private okhttp3.Call getAllContentsPostAsync(AllContentsByPostDto allContentsByPostDto, String fields, Boolean flatten, String languages, String partitions, Boolean noSlowTotal, Boolean noTotal, Boolean unpublished, final ApiCallback<ContentsDto> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getAllContentsPostValidateBeforeCall(allContentsByPostDto, fields, flatten, languages, noSlowTotal, noTotal, unpublished, _callback);
+        okhttp3.Call localVarCall = getAllContentsPostValidateBeforeCall(allContentsByPostDto, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished, _callback);
         Type localVarReturnType = new TypeToken<ContentsDto>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -5105,6 +5349,7 @@ public class ContentsApi {
         private String fields;
         private Boolean flatten;
         private String languages;
+        private String partitions;
         private Boolean noSlowTotal;
         private Boolean noTotal;
         private Boolean unpublished;
@@ -5140,6 +5385,16 @@ public class ContentsApi {
          */
         public APIcontentsSharedGetAllContentsPostRequest languages(String languages) {
             this.languages = languages;
+            return this;
+        }
+
+        /**
+         * Set partitions
+         * @param partitions The values of the dimensions to resolve custom partitions (comma-separated), e.g. market&#x3D;ch,product&#x3D;pro. (optional)
+         * @return APIcontentsSharedGetAllContentsPostRequest
+         */
+        public APIcontentsSharedGetAllContentsPostRequest partitions(String partitions) {
+            this.partitions = partitions;
             return this;
         }
 
@@ -5188,7 +5443,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return getAllContentsPostCall(allContentsByPostDto, fields, flatten, languages, noSlowTotal, noTotal, unpublished, _callback);
+            return getAllContentsPostCall(allContentsByPostDto, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished, _callback);
         }
 
         /**
@@ -5205,7 +5460,7 @@ public class ContentsApi {
          </table>
          */
         public ContentsDto execute() throws ApiException {
-            ApiResponse<ContentsDto> localVarResp = getAllContentsPostWithHttpInfo(allContentsByPostDto, fields, flatten, languages, noSlowTotal, noTotal, unpublished);
+            ApiResponse<ContentsDto> localVarResp = getAllContentsPostWithHttpInfo(allContentsByPostDto, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished);
             return localVarResp.getData();
         }
 
@@ -5223,7 +5478,7 @@ public class ContentsApi {
          </table>
          */
         public ApiResponse<ContentsDto> executeWithHttpInfo() throws ApiException {
-            return getAllContentsPostWithHttpInfo(allContentsByPostDto, fields, flatten, languages, noSlowTotal, noTotal, unpublished);
+            return getAllContentsPostWithHttpInfo(allContentsByPostDto, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished);
         }
 
         /**
@@ -5241,7 +5496,7 @@ public class ContentsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<ContentsDto> _callback) throws ApiException {
-            return getAllContentsPostAsync(allContentsByPostDto, fields, flatten, languages, noSlowTotal, noTotal, unpublished, _callback);
+            return getAllContentsPostAsync(allContentsByPostDto, fields, flatten, languages, partitions, noSlowTotal, noTotal, unpublished, _callback);
         }
     }
 

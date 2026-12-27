@@ -570,4 +570,173 @@ public class JobsApi {
     public APIjobsGetJobsRequest getJobs() {
         return new APIjobsGetJobsRequest();
     }
+    private okhttp3.Call postTextIndexRebuildCall(String reference, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/apps/$app$/jobs/text-index";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (reference != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("reference", reference));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call postTextIndexRebuildValidateBeforeCall(String reference, final ApiCallback _callback) throws ApiException {
+        return postTextIndexRebuildCall(reference, _callback);
+
+    }
+
+
+    private ApiResponse<Void> postTextIndexRebuildWithHttpInfo(String reference) throws ApiException {
+        okhttp3.Call localVarCall = postTextIndexRebuildValidateBeforeCall(reference, null);
+        return localVarApiClient.execute(localVarCall);
+    }
+
+    private okhttp3.Call postTextIndexRebuildAsync(String reference, final ApiCallback<Void> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = postTextIndexRebuildValidateBeforeCall(reference, _callback);
+        localVarApiClient.executeAsync(localVarCall, _callback);
+        return localVarCall;
+    }
+
+    public class APIjobsPostTextIndexRebuildRequest {
+        private String reference;
+
+        private APIjobsPostTextIndexRebuildRequest() {
+        }
+
+        /**
+         * Set reference
+         * @param reference An optional reference to find the job. (optional)
+         * @return APIjobsPostTextIndexRebuildRequest
+         */
+        public APIjobsPostTextIndexRebuildRequest reference(String reference) {
+            this.reference = reference;
+            return this;
+        }
+
+        /**
+         * Build call for postTextIndexRebuild
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> Rebuild started. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Another job is already running. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> App not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return postTextIndexRebuildCall(reference, _callback);
+        }
+
+        /**
+         * Execute postTextIndexRebuild request
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> Rebuild started. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Another job is already running. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> App not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public void execute() throws ApiException {
+            postTextIndexRebuildWithHttpInfo(reference);
+        }
+
+        /**
+         * Execute postTextIndexRebuild request with HTTP info returned
+         * @return ApiResponse&lt;Void&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> Rebuild started. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Another job is already running. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> App not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<Void> executeWithHttpInfo() throws ApiException {
+            return postTextIndexRebuildWithHttpInfo(reference);
+        }
+
+        /**
+         * Execute postTextIndexRebuild request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 204 </td><td> Rebuild started. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Another job is already running. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> App not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<Void> _callback) throws ApiException {
+            return postTextIndexRebuildAsync(reference, _callback);
+        }
+    }
+
+    /**
+     * Rebuild the full text index.
+     * 
+     * @return APIjobsPostTextIndexRebuildRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 204 </td><td> Rebuild started. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Another job is already running. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> App not found. </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIjobsPostTextIndexRebuildRequest postTextIndexRebuild() {
+        return new APIjobsPostTextIndexRebuildRequest();
+    }
 }

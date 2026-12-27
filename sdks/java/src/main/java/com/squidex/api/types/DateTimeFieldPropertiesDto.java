@@ -22,6 +22,7 @@ import com.google.gson.stream.JsonWriter;
 import com.squidex.api.types.DateTimeCalculatedDefaultValue;
 import com.squidex.api.types.DateTimeFieldEditor;
 import com.squidex.api.types.FieldPropertiesDto;
+import com.squidex.api.types.FieldSearchMode;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -57,7 +58,7 @@ import com.squidex.api.core.JSON;
 /**
  * DateTimeFieldPropertiesDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class DateTimeFieldPropertiesDto extends FieldPropertiesDto {
   public static final String SERIALIZED_NAME_DEFAULT_VALUES = "defaultValues";
   @SerializedName(SERIALIZED_NAME_DEFAULT_VALUES)
@@ -286,8 +287,11 @@ public class DateTimeFieldPropertiesDto extends FieldPropertiesDto {
     openapiFields.add("isRequired");
     openapiFields.add("isRequiredOnPublish");
     openapiFields.add("isHalfWidth");
+    openapiFields.add("isCreateOnly");
     openapiFields.add("editorUrl");
     openapiFields.add("tags");
+    openapiFields.add("searchMode");
+    openapiFields.add("searchPaths");
     openapiFields.add("fieldType");
     openapiFields.add("defaultValues");
     openapiFields.add("defaultValue");

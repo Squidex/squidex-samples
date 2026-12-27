@@ -27,12 +27,15 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import com.squidex.api.types.AddAppPartitionDto;
 import com.squidex.api.types.AddLanguageDto;
 import com.squidex.api.types.AddRoleDto;
 import com.squidex.api.types.AddWorkflowDto;
 import com.squidex.api.types.AppDto;
 import com.squidex.api.types.AppLanguagesDto;
+import com.squidex.api.types.AppPartitionsDto;
 import com.squidex.api.types.AppSettingsDto;
+import com.squidex.api.types.AppsDto;
 import com.squidex.api.types.AssetScriptsDto;
 import com.squidex.api.types.AssignContributorDto;
 import com.squidex.api.types.ClientsDto;
@@ -44,6 +47,7 @@ import java.io.File;
 import com.squidex.api.types.RolesDto;
 import com.squidex.api.types.TransferToTeamDto;
 import com.squidex.api.types.UpdateAppDto;
+import com.squidex.api.types.UpdateAppPartitionDto;
 import com.squidex.api.types.UpdateAppSettingsDto;
 import com.squidex.api.types.UpdateAssetScriptsDto;
 import com.squidex.api.types.UpdateClientDto;
@@ -1079,6 +1083,173 @@ public class AppsApi {
      */
     public APIappClientsPutClientRequest putClient(String id, UpdateClientDto updateClientDto) {
         return new APIappClientsPutClientRequest(id, updateClientDto);
+    }
+    private okhttp3.Call putClientSecretCall(String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/apps/$app$/clients/{id}/secret"
+            .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call putClientSecretValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling (Async)");
+        }
+
+        return putClientSecretCall(id, _callback);
+
+    }
+
+
+    private ApiResponse<ClientsDto> putClientSecretWithHttpInfo(String id) throws ApiException {
+        okhttp3.Call localVarCall = putClientSecretValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<ClientsDto>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call putClientSecretAsync(String id, final ApiCallback<ClientsDto> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = putClientSecretValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<ClientsDto>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIappClientsPutClientSecretRequest {
+        private final String id;
+
+        private APIappClientsPutClientSecretRequest(String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for putClientSecret
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Client secret regenerated. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Client or app not found. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return putClientSecretCall(id, _callback);
+        }
+
+        /**
+         * Execute putClientSecret request
+         * @return ClientsDto
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Client secret regenerated. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Client or app not found. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public ClientsDto execute() throws ApiException {
+            ApiResponse<ClientsDto> localVarResp = putClientSecretWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute putClientSecret request with HTTP info returned
+         * @return ApiResponse&lt;ClientsDto&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Client secret regenerated. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Client or app not found. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ClientsDto> executeWithHttpInfo() throws ApiException {
+            return putClientSecretWithHttpInfo(id);
+        }
+
+        /**
+         * Execute putClientSecret request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Client secret regenerated. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Client or app not found. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ClientsDto> _callback) throws ApiException {
+            return putClientSecretAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Regenerates the secret of an app client.
+     * The client ID stays the same, but applications that use the old secret cannot request new access tokens anymore.
+     * @param id The ID of the client that must be updated. (required)
+     * @return APIappClientsPutClientSecretRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Client secret regenerated. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Client or app not found. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIappClientsPutClientSecretRequest putClientSecret(String id) {
+        return new APIappClientsPutClientSecretRequest(id);
     }
     private okhttp3.Call deleteContributorCall(String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
@@ -2541,6 +2712,669 @@ public class AppsApi {
      */
     public APIappLanguagesPutLanguageRequest putLanguage(String language, UpdateLanguageDto updateLanguageDto) {
         return new APIappLanguagesPutLanguageRequest(language, updateLanguageDto);
+    }
+    private okhttp3.Call deletePartitionCall(String partition, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/apps/$app$/partitions/{partition}"
+            .replace("{" + "partition" + "}", localVarApiClient.escapeString(partition.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deletePartitionValidateBeforeCall(String partition, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'partition' is set
+        if (partition == null) {
+            throw new ApiException("Missing the required parameter 'partition' when calling (Async)");
+        }
+
+        return deletePartitionCall(partition, _callback);
+
+    }
+
+
+    private ApiResponse<AppPartitionsDto> deletePartitionWithHttpInfo(String partition) throws ApiException {
+        okhttp3.Call localVarCall = deletePartitionValidateBeforeCall(partition, null);
+        Type localVarReturnType = new TypeToken<AppPartitionsDto>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call deletePartitionAsync(String partition, final ApiCallback<AppPartitionsDto> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deletePartitionValidateBeforeCall(partition, _callback);
+        Type localVarReturnType = new TypeToken<AppPartitionsDto>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIappPartitionsDeletePartitionRequest {
+        private final String partition;
+
+        private APIappPartitionsDeletePartitionRequest(String partition) {
+            this.partition = partition;
+        }
+
+        /**
+         * Build call for deletePartition
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Partition deleted. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Partition or app not found. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deletePartitionCall(partition, _callback);
+        }
+
+        /**
+         * Execute deletePartition request
+         * @return AppPartitionsDto
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Partition deleted. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Partition or app not found. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public AppPartitionsDto execute() throws ApiException {
+            ApiResponse<AppPartitionsDto> localVarResp = deletePartitionWithHttpInfo(partition);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deletePartition request with HTTP info returned
+         * @return ApiResponse&lt;AppPartitionsDto&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Partition deleted. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Partition or app not found. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<AppPartitionsDto> executeWithHttpInfo() throws ApiException {
+            return deletePartitionWithHttpInfo(partition);
+        }
+
+        /**
+         * Execute deletePartition request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Partition deleted. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Partition or app not found. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AppPartitionsDto> _callback) throws ApiException {
+            return deletePartitionAsync(partition, _callback);
+        }
+    }
+
+    /**
+     * Delete a custom partition from the app.
+     * 
+     * @param partition The key of the partition. (required)
+     * @return APIappPartitionsDeletePartitionRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Partition deleted. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Partition or app not found. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Validation error. </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIappPartitionsDeletePartitionRequest deletePartition(String partition) {
+        return new APIappPartitionsDeletePartitionRequest(partition);
+    }
+    private okhttp3.Call getPartitionsCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/apps/$app$/partitions";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getPartitionsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return getPartitionsCall(_callback);
+
+    }
+
+
+    private ApiResponse<AppPartitionsDto> getPartitionsWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getPartitionsValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<AppPartitionsDto>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getPartitionsAsync(final ApiCallback<AppPartitionsDto> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getPartitionsValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<AppPartitionsDto>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIappPartitionsGetPartitionsRequest {
+
+        private APIappPartitionsGetPartitionsRequest() {
+        }
+
+        /**
+         * Build call for getPartitions
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Partitions returned. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> App not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getPartitionsCall(_callback);
+        }
+
+        /**
+         * Execute getPartitions request
+         * @return AppPartitionsDto
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Partitions returned. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> App not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public AppPartitionsDto execute() throws ApiException {
+            ApiResponse<AppPartitionsDto> localVarResp = getPartitionsWithHttpInfo();
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getPartitions request with HTTP info returned
+         * @return ApiResponse&lt;AppPartitionsDto&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Partitions returned. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> App not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<AppPartitionsDto> executeWithHttpInfo() throws ApiException {
+            return getPartitionsWithHttpInfo();
+        }
+
+        /**
+         * Execute getPartitions request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Partitions returned. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> App not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AppPartitionsDto> _callback) throws ApiException {
+            return getPartitionsAsync(_callback);
+        }
+    }
+
+    /**
+     * Get the custom partitions of the app.
+     * 
+     * @return APIappPartitionsGetPartitionsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Partitions returned. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> App not found. </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIappPartitionsGetPartitionsRequest getPartitions() {
+        return new APIappPartitionsGetPartitionsRequest();
+    }
+    private okhttp3.Call postPartitionCall(AddAppPartitionDto addAppPartitionDto, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = addAppPartitionDto;
+
+        // create path and map variables
+        String localVarPath = "/api/apps/$app$/partitions";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call postPartitionValidateBeforeCall(AddAppPartitionDto addAppPartitionDto, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'addAppPartitionDto' is set
+        if (addAppPartitionDto == null) {
+            throw new ApiException("Missing the required parameter 'addAppPartitionDto' when calling (Async)");
+        }
+
+        return postPartitionCall(addAppPartitionDto, _callback);
+
+    }
+
+
+    private ApiResponse<AppPartitionsDto> postPartitionWithHttpInfo(AddAppPartitionDto addAppPartitionDto) throws ApiException {
+        okhttp3.Call localVarCall = postPartitionValidateBeforeCall(addAppPartitionDto, null);
+        Type localVarReturnType = new TypeToken<AppPartitionsDto>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call postPartitionAsync(AddAppPartitionDto addAppPartitionDto, final ApiCallback<AppPartitionsDto> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = postPartitionValidateBeforeCall(addAppPartitionDto, _callback);
+        Type localVarReturnType = new TypeToken<AppPartitionsDto>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIappPartitionsPostPartitionRequest {
+        private final AddAppPartitionDto addAppPartitionDto;
+
+        private APIappPartitionsPostPartitionRequest(AddAppPartitionDto addAppPartitionDto) {
+            this.addAppPartitionDto = addAppPartitionDto;
+        }
+
+        /**
+         * Build call for postPartition
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Partition created. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Partition request not valid. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> App not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return postPartitionCall(addAppPartitionDto, _callback);
+        }
+
+        /**
+         * Execute postPartition request
+         * @return AppPartitionsDto
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Partition created. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Partition request not valid. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> App not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public AppPartitionsDto execute() throws ApiException {
+            ApiResponse<AppPartitionsDto> localVarResp = postPartitionWithHttpInfo(addAppPartitionDto);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute postPartition request with HTTP info returned
+         * @return ApiResponse&lt;AppPartitionsDto&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Partition created. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Partition request not valid. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> App not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<AppPartitionsDto> executeWithHttpInfo() throws ApiException {
+            return postPartitionWithHttpInfo(addAppPartitionDto);
+        }
+
+        /**
+         * Execute postPartition request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Partition created. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Partition request not valid. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> App not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AppPartitionsDto> _callback) throws ApiException {
+            return postPartitionAsync(addAppPartitionDto, _callback);
+        }
+    }
+
+    /**
+     * Add a custom partition to the app.
+     * 
+     * @param addAppPartitionDto The partition to add. (required)
+     * @return APIappPartitionsPostPartitionRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Partition created. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Partition request not valid. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> App not found. </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIappPartitionsPostPartitionRequest postPartition(AddAppPartitionDto addAppPartitionDto) {
+        return new APIappPartitionsPostPartitionRequest(addAppPartitionDto);
+    }
+    private okhttp3.Call putPartitionCall(String partition, UpdateAppPartitionDto updateAppPartitionDto, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateAppPartitionDto;
+
+        // create path and map variables
+        String localVarPath = "/api/apps/$app$/partitions/{partition}"
+            .replace("{" + "partition" + "}", localVarApiClient.escapeString(partition.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call putPartitionValidateBeforeCall(String partition, UpdateAppPartitionDto updateAppPartitionDto, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'partition' is set
+        if (partition == null) {
+            throw new ApiException("Missing the required parameter 'partition' when calling (Async)");
+        }
+
+        // verify the required parameter 'updateAppPartitionDto' is set
+        if (updateAppPartitionDto == null) {
+            throw new ApiException("Missing the required parameter 'updateAppPartitionDto' when calling (Async)");
+        }
+
+        return putPartitionCall(partition, updateAppPartitionDto, _callback);
+
+    }
+
+
+    private ApiResponse<AppPartitionsDto> putPartitionWithHttpInfo(String partition, UpdateAppPartitionDto updateAppPartitionDto) throws ApiException {
+        okhttp3.Call localVarCall = putPartitionValidateBeforeCall(partition, updateAppPartitionDto, null);
+        Type localVarReturnType = new TypeToken<AppPartitionsDto>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call putPartitionAsync(String partition, UpdateAppPartitionDto updateAppPartitionDto, final ApiCallback<AppPartitionsDto> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = putPartitionValidateBeforeCall(partition, updateAppPartitionDto, _callback);
+        Type localVarReturnType = new TypeToken<AppPartitionsDto>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIappPartitionsPutPartitionRequest {
+        private final String partition;
+        private final UpdateAppPartitionDto updateAppPartitionDto;
+
+        private APIappPartitionsPutPartitionRequest(String partition, UpdateAppPartitionDto updateAppPartitionDto) {
+            this.partition = partition;
+            this.updateAppPartitionDto = updateAppPartitionDto;
+        }
+
+        /**
+         * Build call for putPartition
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Partition updated. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Partition request not valid. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Partition or app not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return putPartitionCall(partition, updateAppPartitionDto, _callback);
+        }
+
+        /**
+         * Execute putPartition request
+         * @return AppPartitionsDto
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Partition updated. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Partition request not valid. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Partition or app not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public AppPartitionsDto execute() throws ApiException {
+            ApiResponse<AppPartitionsDto> localVarResp = putPartitionWithHttpInfo(partition, updateAppPartitionDto);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute putPartition request with HTTP info returned
+         * @return ApiResponse&lt;AppPartitionsDto&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Partition updated. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Partition request not valid. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Partition or app not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<AppPartitionsDto> executeWithHttpInfo() throws ApiException {
+            return putPartitionWithHttpInfo(partition, updateAppPartitionDto);
+        }
+
+        /**
+         * Execute putPartition request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Partition updated. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> Partition request not valid. </td><td>  -  </td></tr>
+            <tr><td> 404 </td><td> Partition or app not found. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AppPartitionsDto> _callback) throws ApiException {
+            return putPartitionAsync(partition, updateAppPartitionDto, _callback);
+        }
+    }
+
+    /**
+     * Update a custom partition of the app.
+     * 
+     * @param partition The key of the partition. (required)
+     * @param updateAppPartitionDto The partition to update. (required)
+     * @return APIappPartitionsPutPartitionRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Partition updated. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Partition request not valid. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Partition or app not found. </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIappPartitionsPutPartitionRequest putPartition(String partition, UpdateAppPartitionDto updateAppPartitionDto) {
+        return new APIappPartitionsPutPartitionRequest(partition, updateAppPartitionDto);
     }
     private okhttp3.Call deleteRoleCall(String roleName, final ApiCallback _callback) throws ApiException {
         String basePath = null;
@@ -4341,7 +5175,7 @@ public class AppsApi {
     public APIappWorkflowsPutWorkflowRequest putWorkflow(String id, UpdateWorkflowDto updateWorkflowDto) {
         return new APIappWorkflowsPutWorkflowRequest(id, updateWorkflowDto);
     }
-    private okhttp3.Call deleteAppCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call deleteAppCall(Boolean permanent, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -4366,6 +5200,10 @@ public class AppsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (permanent != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("permanent", permanent));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -4386,27 +5224,38 @@ public class AppsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call deleteAppValidateBeforeCall(final ApiCallback _callback) throws ApiException {
-        return deleteAppCall(_callback);
+    private okhttp3.Call deleteAppValidateBeforeCall(Boolean permanent, final ApiCallback _callback) throws ApiException {
+        return deleteAppCall(permanent, _callback);
 
     }
 
 
-    private ApiResponse<Void> deleteAppWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = deleteAppValidateBeforeCall(null);
+    private ApiResponse<Void> deleteAppWithHttpInfo(Boolean permanent) throws ApiException {
+        okhttp3.Call localVarCall = deleteAppValidateBeforeCall(permanent, null);
         return localVarApiClient.execute(localVarCall);
     }
 
-    private okhttp3.Call deleteAppAsync(final ApiCallback<Void> _callback) throws ApiException {
+    private okhttp3.Call deleteAppAsync(Boolean permanent, final ApiCallback<Void> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = deleteAppValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = deleteAppValidateBeforeCall(permanent, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
 
     public class APIappsDeleteAppRequest {
+        private Boolean permanent;
 
         private APIappsDeleteAppRequest() {
+        }
+
+        /**
+         * Set permanent
+         * @param permanent True to delete the app permanently. (optional)
+         * @return APIappsDeleteAppRequest
+         */
+        public APIappsDeleteAppRequest permanent(Boolean permanent) {
+            this.permanent = permanent;
+            return this;
         }
 
         /**
@@ -4424,7 +5273,7 @@ public class AppsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return deleteAppCall(_callback);
+            return deleteAppCall(permanent, _callback);
         }
 
         /**
@@ -4440,7 +5289,7 @@ public class AppsApi {
          </table>
          */
         public void execute() throws ApiException {
-            deleteAppWithHttpInfo();
+            deleteAppWithHttpInfo(permanent);
         }
 
         /**
@@ -4457,7 +5306,7 @@ public class AppsApi {
          </table>
          */
         public ApiResponse<Void> executeWithHttpInfo() throws ApiException {
-            return deleteAppWithHttpInfo();
+            return deleteAppWithHttpInfo(permanent);
         }
 
         /**
@@ -4475,7 +5324,7 @@ public class AppsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<Void> _callback) throws ApiException {
-            return deleteAppAsync(_callback);
+            return deleteAppAsync(permanent, _callback);
         }
     }
 
@@ -4953,6 +5802,199 @@ public class AppsApi {
      */
     public APIappsGetAppsRequest getApps() {
         return new APIappsGetAppsRequest();
+    }
+    private okhttp3.Call getAppsV2Call(String query, Integer skip, Integer take, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/v2/apps";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (query != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("query", query));
+        }
+
+        if (skip != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("skip", skip));
+        }
+
+        if (take != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("take", take));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAppsV2ValidateBeforeCall(String query, Integer skip, Integer take, final ApiCallback _callback) throws ApiException {
+        return getAppsV2Call(query, skip, take, _callback);
+
+    }
+
+
+    private ApiResponse<AppsDto> getAppsV2WithHttpInfo(String query, Integer skip, Integer take) throws ApiException {
+        okhttp3.Call localVarCall = getAppsV2ValidateBeforeCall(query, skip, take, null);
+        Type localVarReturnType = new TypeToken<AppsDto>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getAppsV2Async(String query, Integer skip, Integer take, final ApiCallback<AppsDto> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getAppsV2ValidateBeforeCall(query, skip, take, _callback);
+        Type localVarReturnType = new TypeToken<AppsDto>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIappsGetAppsV2Request {
+        private String query;
+        private Integer skip;
+        private Integer take;
+
+        private APIappsGetAppsV2Request() {
+        }
+
+        /**
+         * Set query
+         * @param query Optional query to search by app name. Only used for administrators. (optional)
+         * @return APIappsGetAppsV2Request
+         */
+        public APIappsGetAppsV2Request query(String query) {
+            this.query = query;
+            return this;
+        }
+
+        /**
+         * Set skip
+         * @param skip The number of apps to skip. Only used for administrators. (optional, default to 0)
+         * @return APIappsGetAppsV2Request
+         */
+        public APIappsGetAppsV2Request skip(Integer skip) {
+            this.skip = skip;
+            return this;
+        }
+
+        /**
+         * Set take
+         * @param take The number of apps to return. Only used for administrators. (optional, default to 20)
+         * @return APIappsGetAppsV2Request
+         */
+        public APIappsGetAppsV2Request take(Integer take) {
+            this.take = take;
+            return this;
+        }
+
+        /**
+         * Build call for getAppsV2
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Apps returned. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getAppsV2Call(query, skip, take, _callback);
+        }
+
+        /**
+         * Execute getAppsV2 request
+         * @return AppsDto
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Apps returned. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public AppsDto execute() throws ApiException {
+            ApiResponse<AppsDto> localVarResp = getAppsV2WithHttpInfo(query, skip, take);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getAppsV2 request with HTTP info returned
+         * @return ApiResponse&lt;AppsDto&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Apps returned. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<AppsDto> executeWithHttpInfo() throws ApiException {
+            return getAppsV2WithHttpInfo(query, skip, take);
+        }
+
+        /**
+         * Execute getAppsV2 request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Apps returned. </td><td>  -  </td></tr>
+            <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AppsDto> _callback) throws ApiException {
+            return getAppsV2Async(query, skip, take, _callback);
+        }
+    }
+
+    /**
+     * Get your apps.
+     * You can only retrieve the list of apps when you are authenticated as a user (OpenID implicit flow). You will retrieve all apps, where you are assigned as a contributor. Administrators retrieve all apps, paged and filtered by the query.
+     * @return APIappsGetAppsV2Request
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Apps returned. </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Operation failed. </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIappsGetAppsV2Request getAppsV2() {
+        return new APIappsGetAppsV2Request();
     }
     private okhttp3.Call getTeamAppsCall(String team, final ApiCallback _callback) throws ApiException {
         String basePath = null;

@@ -54,7 +54,7 @@ import com.squidex.api.core.JSON;
 /**
  * BulkUpdateContentsJobDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class BulkUpdateContentsJobDto {
   public static final String SERIALIZED_NAME_QUERY = "query";
   @SerializedName(SERIALIZED_NAME_QUERY)
@@ -65,6 +65,9 @@ public class BulkUpdateContentsJobDto {
   public static final String SERIALIZED_NAME_DATA = "data";
   @SerializedName(SERIALIZED_NAME_DATA)
   private Map<String, Map<String, Object>> data = new HashMap<>();
+  public static final String SERIALIZED_NAME_NEW_DATA = "newData";
+  @SerializedName(SERIALIZED_NAME_NEW_DATA)
+  private Map<String, Map<String, Object>> newData = new HashMap<>();
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
   private String status;
@@ -152,6 +155,31 @@ public class BulkUpdateContentsJobDto {
 
   public void setData(Map<String, Map<String, Object>> data) {
     this.data = data;
+  }
+  public BulkUpdateContentsJobDto newData(Map<String, Map<String, Object>> newData) {
+    this.newData = newData;
+    return this;
+  }
+
+  public BulkUpdateContentsJobDto putNewDataItem(String key, Map<String, Object> newDataItem) {
+    if (this.newData == null) {
+      this.newData = new HashMap<>();
+    }
+    this.newData.put(key, newDataItem);
+    return this;
+  }
+
+  /**
+   * Get newData
+   * @return newData
+   */
+  @javax.annotation.Nullable
+  public Map<String, Map<String, Object>> getNewData() {
+    return newData;
+  }
+
+  public void setNewData(Map<String, Map<String, Object>> newData) {
+    this.newData = newData;
   }
   public BulkUpdateContentsJobDto status(String status) {
     this.status = status;
@@ -320,6 +348,7 @@ public class BulkUpdateContentsJobDto {
     return Objects.equals(this.query, bulkUpdateContentsJobDto.query) &&
         Objects.equals(this.id, bulkUpdateContentsJobDto.id) &&
         Objects.equals(this.data, bulkUpdateContentsJobDto.data) &&
+        Objects.equals(this.newData, bulkUpdateContentsJobDto.newData) &&
         Objects.equals(this.status, bulkUpdateContentsJobDto.status) &&
         Objects.equals(this.dueTime, bulkUpdateContentsJobDto.dueTime) &&
         Objects.equals(this.type, bulkUpdateContentsJobDto.type) &&
@@ -337,7 +366,7 @@ public class BulkUpdateContentsJobDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(query, id, data, status, dueTime, type, schema, patch, permanent, enrichDefaults, expectedCount, expectedVersion);
+    return Objects.hash(query, id, data, newData, status, dueTime, type, schema, patch, permanent, enrichDefaults, expectedCount, expectedVersion);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -354,6 +383,7 @@ public class BulkUpdateContentsJobDto {
     sb.append("    query: ").append(toIndentedString(query)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
+    sb.append("    newData: ").append(toIndentedString(newData)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    dueTime: ").append(toIndentedString(dueTime)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
@@ -388,6 +418,7 @@ public class BulkUpdateContentsJobDto {
     openapiFields.add("query");
     openapiFields.add("id");
     openapiFields.add("data");
+    openapiFields.add("newData");
     openapiFields.add("status");
     openapiFields.add("dueTime");
     openapiFields.add("type");

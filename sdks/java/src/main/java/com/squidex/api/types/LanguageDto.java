@@ -48,7 +48,7 @@ import com.squidex.api.core.JSON;
 /**
  * LanguageDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class LanguageDto {
   public static final String SERIALIZED_NAME_ISO2_CODE = "iso2Code";
   @SerializedName(SERIALIZED_NAME_ISO2_CODE)

@@ -16,6 +16,8 @@ import {
     FieldPropertiesDtoToJSON,
 } from './FieldPropertiesDto';
 
+
+
 /**
  * 
  * @export
@@ -29,6 +31,8 @@ export interface UserInfoFieldPropertiesDto extends FieldPropertiesDto {
      */
     defaultRole?: string | null;
 }
+
+
 
 /**
  * Check if a given object implements the UserInfoFieldPropertiesDto interface.

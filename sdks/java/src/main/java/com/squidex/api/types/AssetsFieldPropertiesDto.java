@@ -22,6 +22,7 @@ import com.google.gson.stream.JsonWriter;
 import com.squidex.api.types.AssetPreviewMode;
 import com.squidex.api.types.AssetType;
 import com.squidex.api.types.FieldPropertiesDto;
+import com.squidex.api.types.FieldSearchMode;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -56,7 +57,7 @@ import com.squidex.api.core.JSON;
 /**
  * AssetsFieldPropertiesDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class AssetsFieldPropertiesDto extends FieldPropertiesDto {
   public static final String SERIALIZED_NAME_PREVIEW_MODE = "previewMode";
   @SerializedName(SERIALIZED_NAME_PREVIEW_MODE)
@@ -619,8 +620,11 @@ public class AssetsFieldPropertiesDto extends FieldPropertiesDto {
     openapiFields.add("isRequired");
     openapiFields.add("isRequiredOnPublish");
     openapiFields.add("isHalfWidth");
+    openapiFields.add("isCreateOnly");
     openapiFields.add("editorUrl");
     openapiFields.add("tags");
+    openapiFields.add("searchMode");
+    openapiFields.add("searchPaths");
     openapiFields.add("fieldType");
     openapiFields.add("previewMode");
     openapiFields.add("defaultValues");

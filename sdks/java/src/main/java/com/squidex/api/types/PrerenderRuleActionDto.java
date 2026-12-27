@@ -48,8 +48,10 @@ import com.squidex.api.core.JSON;
 
 /**
  * PrerenderRuleActionDto
+ * @deprecated
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@Deprecated
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class PrerenderRuleActionDto extends RuleActionDto {
   public static final String SERIALIZED_NAME_TOKEN = "token";
   @SerializedName(SERIALIZED_NAME_TOKEN)
@@ -65,7 +67,7 @@ public class PrerenderRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The prerender token from your account.
+   * Get token
    * @return token
    */
   @javax.annotation.Nonnull
@@ -82,7 +84,7 @@ public class PrerenderRuleActionDto extends RuleActionDto {
   }
 
   /**
-   * The url to recache.
+   * Get url
    * @return url
    */
   @javax.annotation.Nonnull

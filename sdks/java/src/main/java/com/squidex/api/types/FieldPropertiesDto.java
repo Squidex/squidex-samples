@@ -19,6 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.squidex.api.types.FieldSearchMode;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -51,7 +52,7 @@ import com.squidex.api.core.JSON;
 /**
  * FieldPropertiesDto
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.9.0")
 public class FieldPropertiesDto {
   public static final String SERIALIZED_NAME_LABEL = "label";
   @SerializedName(SERIALIZED_NAME_LABEL)
@@ -71,12 +72,21 @@ public class FieldPropertiesDto {
   public static final String SERIALIZED_NAME_IS_HALF_WIDTH = "isHalfWidth";
   @SerializedName(SERIALIZED_NAME_IS_HALF_WIDTH)
   private Boolean isHalfWidth;
+  public static final String SERIALIZED_NAME_IS_CREATE_ONLY = "isCreateOnly";
+  @SerializedName(SERIALIZED_NAME_IS_CREATE_ONLY)
+  private Boolean isCreateOnly;
   public static final String SERIALIZED_NAME_EDITOR_URL = "editorUrl";
   @SerializedName(SERIALIZED_NAME_EDITOR_URL)
   private String editorUrl;
   public static final String SERIALIZED_NAME_TAGS = "tags";
   @SerializedName(SERIALIZED_NAME_TAGS)
   private List<String> tags;
+  public static final String SERIALIZED_NAME_SEARCH_MODE = "searchMode";
+  @SerializedName(SERIALIZED_NAME_SEARCH_MODE)
+  private FieldSearchMode searchMode;
+  public static final String SERIALIZED_NAME_SEARCH_PATHS = "searchPaths";
+  @SerializedName(SERIALIZED_NAME_SEARCH_PATHS)
+  private List<String> searchPaths;
   public FieldPropertiesDto() {
   }
   public FieldPropertiesDto label(String label) {
@@ -181,6 +191,23 @@ public class FieldPropertiesDto {
   public void setIsHalfWidth(Boolean isHalfWidth) {
     this.isHalfWidth = isHalfWidth;
   }
+  public FieldPropertiesDto isCreateOnly(Boolean isCreateOnly) {
+    this.isCreateOnly = isCreateOnly;
+    return this;
+  }
+
+  /**
+   * Indicates if the field can only be created and not modified.
+   * @return isCreateOnly
+   */
+  @javax.annotation.Nullable
+  public Boolean getIsCreateOnly() {
+    return isCreateOnly;
+  }
+
+  public void setIsCreateOnly(Boolean isCreateOnly) {
+    this.isCreateOnly = isCreateOnly;
+  }
   public FieldPropertiesDto editorUrl(String editorUrl) {
     this.editorUrl = editorUrl;
     return this;
@@ -223,6 +250,48 @@ public class FieldPropertiesDto {
   public void setTags(List<String> tags) {
     this.tags = tags;
   }
+  public FieldPropertiesDto searchMode(FieldSearchMode searchMode) {
+    this.searchMode = searchMode;
+    return this;
+  }
+
+  /**
+   * Get searchMode
+   * @return searchMode
+   */
+  @javax.annotation.Nullable
+  public FieldSearchMode getSearchMode() {
+    return searchMode;
+  }
+
+  public void setSearchMode(FieldSearchMode searchMode) {
+    this.searchMode = searchMode;
+  }
+  public FieldPropertiesDto searchPaths(List<String> searchPaths) {
+    this.searchPaths = searchPaths;
+    return this;
+  }
+
+  public FieldPropertiesDto addSearchPathsItem(String searchPathsItem) {
+    if (this.searchPaths == null) {
+      this.searchPaths = new ArrayList<>();
+    }
+    this.searchPaths.add(searchPathsItem);
+    return this;
+  }
+
+  /**
+   * Optional paths to the values that are indexed for the full text search, e.g. &#39;items.label&#39;.
+   * @return searchPaths
+   */
+  @javax.annotation.Nullable
+  public List<String> getSearchPaths() {
+    return searchPaths;
+  }
+
+  public void setSearchPaths(List<String> searchPaths) {
+    this.searchPaths = searchPaths;
+  }
 
 
   @Override
@@ -240,8 +309,11 @@ public class FieldPropertiesDto {
         Objects.equals(this.isRequired, fieldPropertiesDto.isRequired) &&
         Objects.equals(this.isRequiredOnPublish, fieldPropertiesDto.isRequiredOnPublish) &&
         Objects.equals(this.isHalfWidth, fieldPropertiesDto.isHalfWidth) &&
+        Objects.equals(this.isCreateOnly, fieldPropertiesDto.isCreateOnly) &&
         Objects.equals(this.editorUrl, fieldPropertiesDto.editorUrl) &&
         Objects.equals(this.tags, fieldPropertiesDto.tags) &&
+        Objects.equals(this.searchMode, fieldPropertiesDto.searchMode) &&
+        Objects.equals(this.searchPaths, fieldPropertiesDto.searchPaths) &&
         true;
   }
 
@@ -251,7 +323,7 @@ public class FieldPropertiesDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(label, hints, placeholder, isRequired, isRequiredOnPublish, isHalfWidth, editorUrl, tags, true);
+    return Objects.hash(label, hints, placeholder, isRequired, isRequiredOnPublish, isHalfWidth, isCreateOnly, editorUrl, tags, searchMode, searchPaths, true);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -271,8 +343,11 @@ public class FieldPropertiesDto {
     sb.append("    isRequired: ").append(toIndentedString(isRequired)).append("\n");
     sb.append("    isRequiredOnPublish: ").append(toIndentedString(isRequiredOnPublish)).append("\n");
     sb.append("    isHalfWidth: ").append(toIndentedString(isHalfWidth)).append("\n");
+    sb.append("    isCreateOnly: ").append(toIndentedString(isCreateOnly)).append("\n");
     sb.append("    editorUrl: ").append(toIndentedString(editorUrl)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+    sb.append("    searchMode: ").append(toIndentedString(searchMode)).append("\n");
+    sb.append("    searchPaths: ").append(toIndentedString(searchPaths)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -301,8 +376,11 @@ public class FieldPropertiesDto {
     openapiFields.add("isRequired");
     openapiFields.add("isRequiredOnPublish");
     openapiFields.add("isHalfWidth");
+    openapiFields.add("isCreateOnly");
     openapiFields.add("editorUrl");
     openapiFields.add("tags");
+    openapiFields.add("searchMode");
+    openapiFields.add("searchPaths");
     openapiFields.add("fieldType");
 
     // a set of required properties/fields (JSON key names)
@@ -366,6 +444,9 @@ public class FieldPropertiesDto {
           break;
         case "UI":
           UIFieldPropertiesDto.validateJsonElement(jsonElement);
+          break;
+        case "UserInfo":
+          UserInfoFieldPropertiesDto.validateJsonElement(jsonElement);
           break;
         default:
           throw new IllegalArgumentException(String.format("The value of the `fieldType` field `%s` does not match any key defined in the discriminator's mapping.", discriminatorValue));

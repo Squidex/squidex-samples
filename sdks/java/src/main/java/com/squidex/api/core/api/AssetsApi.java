@@ -46,6 +46,7 @@ import com.squidex.api.types.QueryDto;
 import com.squidex.api.types.RenameAssetFolderDto;
 import com.squidex.api.types.RenameTagDto;
 import com.squidex.api.types.ResizeMode;
+import com.squidex.api.types.WatermarkAnchor;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -92,7 +93,7 @@ public class AssetsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    private okhttp3.Call getAssetContentCall(String id, Long version, Long cache, Integer download, Integer width, Integer height, Integer quality, ResizeMode mode, String bg, Float focusX, Float focusY, Boolean nofocus, Boolean auto, Boolean force, Boolean deleted, ImageFormat format, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getAssetContentCall(String id, Long version, Long cache, Integer download, Integer width, Integer height, Integer quality, ResizeMode mode, String bg, Float focusX, Float focusY, Boolean nofocus, Boolean auto, Boolean force, Boolean deleted, ImageFormat format, String watermarkUrl, Float watermarkOpacity, WatermarkAnchor watermarkAnchor, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -178,6 +179,18 @@ public class AssetsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("format", format));
         }
 
+        if (watermarkUrl != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("watermarkUrl", watermarkUrl));
+        }
+
+        if (watermarkOpacity != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("watermarkOpacity", watermarkOpacity));
+        }
+
+        if (watermarkAnchor != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("watermarkAnchor", watermarkAnchor));
+        }
+
         final String[] localVarAccepts = {
             "application/octet-stream",
             "application/json"
@@ -200,26 +213,26 @@ public class AssetsApi {
 
     @Deprecated
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getAssetContentValidateBeforeCall(String id, Long version, Long cache, Integer download, Integer width, Integer height, Integer quality, ResizeMode mode, String bg, Float focusX, Float focusY, Boolean nofocus, Boolean auto, Boolean force, Boolean deleted, ImageFormat format, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getAssetContentValidateBeforeCall(String id, Long version, Long cache, Integer download, Integer width, Integer height, Integer quality, ResizeMode mode, String bg, Float focusX, Float focusY, Boolean nofocus, Boolean auto, Boolean force, Boolean deleted, ImageFormat format, String watermarkUrl, Float watermarkOpacity, WatermarkAnchor watermarkAnchor, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling (Async)");
         }
 
-        return getAssetContentCall(id, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format, _callback);
+        return getAssetContentCall(id, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format, watermarkUrl, watermarkOpacity, watermarkAnchor, _callback);
 
     }
 
 
-    private ApiResponse<File> getAssetContentWithHttpInfo(String id, Long version, Long cache, Integer download, Integer width, Integer height, Integer quality, ResizeMode mode, String bg, Float focusX, Float focusY, Boolean nofocus, Boolean auto, Boolean force, Boolean deleted, ImageFormat format) throws ApiException {
-        okhttp3.Call localVarCall = getAssetContentValidateBeforeCall(id, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format, null);
+    private ApiResponse<File> getAssetContentWithHttpInfo(String id, Long version, Long cache, Integer download, Integer width, Integer height, Integer quality, ResizeMode mode, String bg, Float focusX, Float focusY, Boolean nofocus, Boolean auto, Boolean force, Boolean deleted, ImageFormat format, String watermarkUrl, Float watermarkOpacity, WatermarkAnchor watermarkAnchor) throws ApiException {
+        okhttp3.Call localVarCall = getAssetContentValidateBeforeCall(id, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format, watermarkUrl, watermarkOpacity, watermarkAnchor, null);
         Type localVarReturnType = new TypeToken<File>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call getAssetContentAsync(String id, Long version, Long cache, Integer download, Integer width, Integer height, Integer quality, ResizeMode mode, String bg, Float focusX, Float focusY, Boolean nofocus, Boolean auto, Boolean force, Boolean deleted, ImageFormat format, final ApiCallback<File> _callback) throws ApiException {
+    private okhttp3.Call getAssetContentAsync(String id, Long version, Long cache, Integer download, Integer width, Integer height, Integer quality, ResizeMode mode, String bg, Float focusX, Float focusY, Boolean nofocus, Boolean auto, Boolean force, Boolean deleted, ImageFormat format, String watermarkUrl, Float watermarkOpacity, WatermarkAnchor watermarkAnchor, final ApiCallback<File> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getAssetContentValidateBeforeCall(id, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format, _callback);
+        okhttp3.Call localVarCall = getAssetContentValidateBeforeCall(id, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format, watermarkUrl, watermarkOpacity, watermarkAnchor, _callback);
         Type localVarReturnType = new TypeToken<File>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -242,6 +255,9 @@ public class AssetsApi {
         private Boolean force;
         private Boolean deleted;
         private ImageFormat format;
+        private String watermarkUrl;
+        private Float watermarkOpacity;
+        private WatermarkAnchor watermarkAnchor;
 
         private APIassetContentGetAssetContentRequest(String id) {
             this.id = id;
@@ -398,6 +414,36 @@ public class AssetsApi {
         }
 
         /**
+         * Set watermarkUrl
+         * @param watermarkUrl Adds the image with the given URL on to of your image. If the watermark cannot be loaded or found, the watermark is just ignored. (optional)
+         * @return APIassetContentGetAssetContentRequest
+         */
+        public APIassetContentGetAssetContentRequest watermarkUrl(String watermarkUrl) {
+            this.watermarkUrl = watermarkUrl;
+            return this;
+        }
+
+        /**
+         * Set watermarkOpacity
+         * @param watermarkOpacity The opacity of the watermark image. (optional)
+         * @return APIassetContentGetAssetContentRequest
+         */
+        public APIassetContentGetAssetContentRequest watermarkOpacity(Float watermarkOpacity) {
+            this.watermarkOpacity = watermarkOpacity;
+            return this;
+        }
+
+        /**
+         * Set watermarkAnchor
+         * @param watermarkAnchor The anchor where the watermark should be placed. (optional)
+         * @return APIassetContentGetAssetContentRequest
+         */
+        public APIassetContentGetAssetContentRequest watermarkAnchor(WatermarkAnchor watermarkAnchor) {
+            this.watermarkAnchor = watermarkAnchor;
+            return this;
+        }
+
+        /**
          * Build call for getAssetContent
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -413,7 +459,7 @@ public class AssetsApi {
          */
         @Deprecated
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return getAssetContentCall(id, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format, _callback);
+            return getAssetContentCall(id, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format, watermarkUrl, watermarkOpacity, watermarkAnchor, _callback);
         }
 
         /**
@@ -431,7 +477,7 @@ public class AssetsApi {
          */
         @Deprecated
         public File execute() throws ApiException {
-            ApiResponse<File> localVarResp = getAssetContentWithHttpInfo(id, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format);
+            ApiResponse<File> localVarResp = getAssetContentWithHttpInfo(id, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format, watermarkUrl, watermarkOpacity, watermarkAnchor);
             return localVarResp.getData();
         }
 
@@ -450,7 +496,7 @@ public class AssetsApi {
          */
         @Deprecated
         public ApiResponse<File> executeWithHttpInfo() throws ApiException {
-            return getAssetContentWithHttpInfo(id, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format);
+            return getAssetContentWithHttpInfo(id, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format, watermarkUrl, watermarkOpacity, watermarkAnchor);
         }
 
         /**
@@ -469,7 +515,7 @@ public class AssetsApi {
          */
         @Deprecated
         public okhttp3.Call executeAsync(final ApiCallback<File> _callback) throws ApiException {
-            return getAssetContentAsync(id, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format, _callback);
+            return getAssetContentAsync(id, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format, watermarkUrl, watermarkOpacity, watermarkAnchor, _callback);
         }
     }
 
@@ -491,7 +537,7 @@ public class AssetsApi {
     public APIassetContentGetAssetContentRequest getAssetContent(String id) {
         return new APIassetContentGetAssetContentRequest(id);
     }
-    private okhttp3.Call getAssetContentBySlugCall(String idOrSlug, Long version, Long cache, Integer download, Integer width, Integer height, Integer quality, ResizeMode mode, String bg, Float focusX, Float focusY, Boolean nofocus, Boolean auto, Boolean force, Boolean deleted, ImageFormat format, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getAssetContentBySlugCall(String idOrSlug, Long version, Long cache, Integer download, Integer width, Integer height, Integer quality, ResizeMode mode, String bg, Float focusX, Float focusY, Boolean nofocus, Boolean auto, Boolean force, Boolean deleted, ImageFormat format, String watermarkUrl, Float watermarkOpacity, WatermarkAnchor watermarkAnchor, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -577,6 +623,18 @@ public class AssetsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("format", format));
         }
 
+        if (watermarkUrl != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("watermarkUrl", watermarkUrl));
+        }
+
+        if (watermarkOpacity != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("watermarkOpacity", watermarkOpacity));
+        }
+
+        if (watermarkAnchor != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("watermarkAnchor", watermarkAnchor));
+        }
+
         final String[] localVarAccepts = {
             "application/octet-stream",
             "application/json"
@@ -598,26 +656,26 @@ public class AssetsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getAssetContentBySlugValidateBeforeCall(String idOrSlug, Long version, Long cache, Integer download, Integer width, Integer height, Integer quality, ResizeMode mode, String bg, Float focusX, Float focusY, Boolean nofocus, Boolean auto, Boolean force, Boolean deleted, ImageFormat format, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getAssetContentBySlugValidateBeforeCall(String idOrSlug, Long version, Long cache, Integer download, Integer width, Integer height, Integer quality, ResizeMode mode, String bg, Float focusX, Float focusY, Boolean nofocus, Boolean auto, Boolean force, Boolean deleted, ImageFormat format, String watermarkUrl, Float watermarkOpacity, WatermarkAnchor watermarkAnchor, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'idOrSlug' is set
         if (idOrSlug == null) {
             throw new ApiException("Missing the required parameter 'idOrSlug' when calling (Async)");
         }
 
-        return getAssetContentBySlugCall(idOrSlug, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format, _callback);
+        return getAssetContentBySlugCall(idOrSlug, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format, watermarkUrl, watermarkOpacity, watermarkAnchor, _callback);
 
     }
 
 
-    private ApiResponse<File> getAssetContentBySlugWithHttpInfo(String idOrSlug, Long version, Long cache, Integer download, Integer width, Integer height, Integer quality, ResizeMode mode, String bg, Float focusX, Float focusY, Boolean nofocus, Boolean auto, Boolean force, Boolean deleted, ImageFormat format) throws ApiException {
-        okhttp3.Call localVarCall = getAssetContentBySlugValidateBeforeCall(idOrSlug, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format, null);
+    private ApiResponse<File> getAssetContentBySlugWithHttpInfo(String idOrSlug, Long version, Long cache, Integer download, Integer width, Integer height, Integer quality, ResizeMode mode, String bg, Float focusX, Float focusY, Boolean nofocus, Boolean auto, Boolean force, Boolean deleted, ImageFormat format, String watermarkUrl, Float watermarkOpacity, WatermarkAnchor watermarkAnchor) throws ApiException {
+        okhttp3.Call localVarCall = getAssetContentBySlugValidateBeforeCall(idOrSlug, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format, watermarkUrl, watermarkOpacity, watermarkAnchor, null);
         Type localVarReturnType = new TypeToken<File>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call getAssetContentBySlugAsync(String idOrSlug, Long version, Long cache, Integer download, Integer width, Integer height, Integer quality, ResizeMode mode, String bg, Float focusX, Float focusY, Boolean nofocus, Boolean auto, Boolean force, Boolean deleted, ImageFormat format, final ApiCallback<File> _callback) throws ApiException {
+    private okhttp3.Call getAssetContentBySlugAsync(String idOrSlug, Long version, Long cache, Integer download, Integer width, Integer height, Integer quality, ResizeMode mode, String bg, Float focusX, Float focusY, Boolean nofocus, Boolean auto, Boolean force, Boolean deleted, ImageFormat format, String watermarkUrl, Float watermarkOpacity, WatermarkAnchor watermarkAnchor, final ApiCallback<File> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getAssetContentBySlugValidateBeforeCall(idOrSlug, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format, _callback);
+        okhttp3.Call localVarCall = getAssetContentBySlugValidateBeforeCall(idOrSlug, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format, watermarkUrl, watermarkOpacity, watermarkAnchor, _callback);
         Type localVarReturnType = new TypeToken<File>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -640,6 +698,9 @@ public class AssetsApi {
         private Boolean force;
         private Boolean deleted;
         private ImageFormat format;
+        private String watermarkUrl;
+        private Float watermarkOpacity;
+        private WatermarkAnchor watermarkAnchor;
 
         private APIassetContentGetAssetContentBySlugRequest(String idOrSlug) {
             this.idOrSlug = idOrSlug;
@@ -796,6 +857,36 @@ public class AssetsApi {
         }
 
         /**
+         * Set watermarkUrl
+         * @param watermarkUrl Adds the image with the given URL on to of your image. If the watermark cannot be loaded or found, the watermark is just ignored. (optional)
+         * @return APIassetContentGetAssetContentBySlugRequest
+         */
+        public APIassetContentGetAssetContentBySlugRequest watermarkUrl(String watermarkUrl) {
+            this.watermarkUrl = watermarkUrl;
+            return this;
+        }
+
+        /**
+         * Set watermarkOpacity
+         * @param watermarkOpacity The opacity of the watermark image. (optional)
+         * @return APIassetContentGetAssetContentBySlugRequest
+         */
+        public APIassetContentGetAssetContentBySlugRequest watermarkOpacity(Float watermarkOpacity) {
+            this.watermarkOpacity = watermarkOpacity;
+            return this;
+        }
+
+        /**
+         * Set watermarkAnchor
+         * @param watermarkAnchor The anchor where the watermark should be placed. (optional)
+         * @return APIassetContentGetAssetContentBySlugRequest
+         */
+        public APIassetContentGetAssetContentBySlugRequest watermarkAnchor(WatermarkAnchor watermarkAnchor) {
+            this.watermarkAnchor = watermarkAnchor;
+            return this;
+        }
+
+        /**
          * Build call for getAssetContentBySlug
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -809,7 +900,7 @@ public class AssetsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return getAssetContentBySlugCall(idOrSlug, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format, _callback);
+            return getAssetContentBySlugCall(idOrSlug, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format, watermarkUrl, watermarkOpacity, watermarkAnchor, _callback);
         }
 
         /**
@@ -825,7 +916,7 @@ public class AssetsApi {
          </table>
          */
         public File execute() throws ApiException {
-            ApiResponse<File> localVarResp = getAssetContentBySlugWithHttpInfo(idOrSlug, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format);
+            ApiResponse<File> localVarResp = getAssetContentBySlugWithHttpInfo(idOrSlug, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format, watermarkUrl, watermarkOpacity, watermarkAnchor);
             return localVarResp.getData();
         }
 
@@ -842,7 +933,7 @@ public class AssetsApi {
          </table>
          */
         public ApiResponse<File> executeWithHttpInfo() throws ApiException {
-            return getAssetContentBySlugWithHttpInfo(idOrSlug, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format);
+            return getAssetContentBySlugWithHttpInfo(idOrSlug, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format, watermarkUrl, watermarkOpacity, watermarkAnchor);
         }
 
         /**
@@ -859,7 +950,7 @@ public class AssetsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<File> _callback) throws ApiException {
-            return getAssetContentBySlugAsync(idOrSlug, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format, _callback);
+            return getAssetContentBySlugAsync(idOrSlug, version, cache, download, width, height, quality, mode, bg, focusX, focusY, nofocus, auto, force, deleted, format, watermarkUrl, watermarkOpacity, watermarkAnchor, _callback);
         }
     }
 

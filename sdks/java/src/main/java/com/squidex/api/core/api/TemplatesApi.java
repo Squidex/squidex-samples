@@ -238,7 +238,7 @@ public class TemplatesApi {
     public APItemplatesGetTemplateRequest getTemplate(String name) {
         return new APItemplatesGetTemplateRequest(name);
     }
-    private okhttp3.Call getTemplatesCall(final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getTemplatesCall(Boolean includeDetails, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -263,6 +263,10 @@ public class TemplatesApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (includeDetails != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("includeDetails", includeDetails));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -283,29 +287,40 @@ public class TemplatesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getTemplatesValidateBeforeCall(final ApiCallback _callback) throws ApiException {
-        return getTemplatesCall(_callback);
+    private okhttp3.Call getTemplatesValidateBeforeCall(Boolean includeDetails, final ApiCallback _callback) throws ApiException {
+        return getTemplatesCall(includeDetails, _callback);
 
     }
 
 
-    private ApiResponse<TemplatesDto> getTemplatesWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = getTemplatesValidateBeforeCall(null);
+    private ApiResponse<TemplatesDto> getTemplatesWithHttpInfo(Boolean includeDetails) throws ApiException {
+        okhttp3.Call localVarCall = getTemplatesValidateBeforeCall(includeDetails, null);
         Type localVarReturnType = new TypeToken<TemplatesDto>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call getTemplatesAsync(final ApiCallback<TemplatesDto> _callback) throws ApiException {
+    private okhttp3.Call getTemplatesAsync(Boolean includeDetails, final ApiCallback<TemplatesDto> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getTemplatesValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = getTemplatesValidateBeforeCall(includeDetails, _callback);
         Type localVarReturnType = new TypeToken<TemplatesDto>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
 
     public class APItemplatesGetTemplatesRequest {
+        private Boolean includeDetails;
 
         private APItemplatesGetTemplatesRequest() {
+        }
+
+        /**
+         * Set includeDetails
+         * @param includeDetails Also include the details. (optional)
+         * @return APItemplatesGetTemplatesRequest
+         */
+        public APItemplatesGetTemplatesRequest includeDetails(Boolean includeDetails) {
+            this.includeDetails = includeDetails;
+            return this;
         }
 
         /**
@@ -321,7 +336,7 @@ public class TemplatesApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return getTemplatesCall(_callback);
+            return getTemplatesCall(includeDetails, _callback);
         }
 
         /**
@@ -336,7 +351,7 @@ public class TemplatesApi {
          </table>
          */
         public TemplatesDto execute() throws ApiException {
-            ApiResponse<TemplatesDto> localVarResp = getTemplatesWithHttpInfo();
+            ApiResponse<TemplatesDto> localVarResp = getTemplatesWithHttpInfo(includeDetails);
             return localVarResp.getData();
         }
 
@@ -352,7 +367,7 @@ public class TemplatesApi {
          </table>
          */
         public ApiResponse<TemplatesDto> executeWithHttpInfo() throws ApiException {
-            return getTemplatesWithHttpInfo();
+            return getTemplatesWithHttpInfo(includeDetails);
         }
 
         /**
@@ -368,7 +383,7 @@ public class TemplatesApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<TemplatesDto> _callback) throws ApiException {
-            return getTemplatesAsync(_callback);
+            return getTemplatesAsync(includeDetails, _callback);
         }
     }
 
