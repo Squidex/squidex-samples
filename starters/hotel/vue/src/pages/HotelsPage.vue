@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, watchEffect } from 'vue';
+import { computed, ref, watchEffect } from 'vue';
 import { useRouter } from 'vue-router';
 import HotelGrid from '../components/HotelGrid.vue';
 import { getAmenities, getHotels } from '../lib/content';
@@ -27,12 +27,17 @@ const { content: hotels, error: hotelsError } = useContent(async () => {
 
 const error = computed(() => amenitiesError.value ?? hotelsError.value);
 
+// Own values for the fields, because they would be reset if the hotels are loaded while somebody is choosing.
+const selectedAmenity = ref('');
+const selectedPrice = ref<number | ''>('');
+
+watchEffect(() => (selectedAmenity.value = amenity.value?.slug ?? ''));
+watchEffect(() => (selectedPrice.value = maxPrice.value ?? ''));
+
 watchEffect(() => setMetadata(messages.value.title, messages.value.intro));
 
-function filter(event: Event) {
-    const form = new FormData(event.target as HTMLFormElement);
-
-    router.push({ query: { amenity: String(form.get('amenity')), maxPrice: String(form.get('maxPrice')) } });
+function filter() {
+    router.push({ query: { amenity: selectedAmenity.value, maxPrice: selectedPrice.value } });
 }
 </script>
 
@@ -43,7 +48,7 @@ function filter(event: Event) {
     <form class="my-10 flex flex-wrap items-end gap-4" @submit.prevent="filter">
         <label>
             <span class="mb-1 block">{{ messages.amenity }}</span>
-            <select name="amenity" :value="amenity?.slug ?? ''" class="select w-52 text-base">
+            <select v-model="selectedAmenity" name="amenity" class="select w-52 text-base">
                 <option value="">{{ messages.any }}</option>
                 <option v-for="{ id, name, slug } in amenities?.items" :key="id" :value="slug">{{ name }}</option>
             </select>
@@ -51,7 +56,7 @@ function filter(event: Event) {
 
         <label>
             <span class="mb-1 block">{{ messages.maxPrice }}</span>
-            <select name="maxPrice" :value="maxPrice ?? ''" class="select w-40 text-base">
+            <select v-model="selectedPrice" name="maxPrice" class="select w-40 text-base">
                 <option value="">{{ messages.any }}</option>
                 <option v-for="price in PRICES" :key="price" :value="price">{{ messages.upTo }} {{ formatPrice(price, locale) }}</option>
             </select>

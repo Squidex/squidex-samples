@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, watchEffect } from 'vue';
+import { computed, ref, watchEffect } from 'vue';
 import { useRouter } from 'vue-router';
 import PostList from '../components/PostList.vue';
 import { getPosts, POSTS_PER_PAGE } from '../lib/content';
@@ -20,6 +20,11 @@ const search = computed(() => query.search?.trim().substring(0, 100) ?? '');
 
 const { content: posts, error } = useContent(() => getPosts(locale, { category: category.value, page: page.value, search: search.value }));
 
+// Own value for the field, because it would be reset if the posts are loaded while somebody is typing.
+const searchText = ref('');
+
+watchEffect(() => (searchText.value = search.value));
+
 watchEffect(() => setMetadata(messages.value.title, messages.value.intro));
 
 function getLink(values: { category?: string; page?: number }) {
@@ -33,10 +38,8 @@ function getLink(values: { category?: string; page?: number }) {
     };
 }
 
-function find(event: Event) {
-    const form = new FormData(event.target as HTMLFormElement);
-
-    router.push({ query: { category: category.value, search: String(form.get('search')) } });
+function find() {
+    router.push({ query: { category: category.value, search: searchText.value } });
 }
 </script>
 
@@ -60,9 +63,9 @@ function find(event: Event) {
 
         <form role="search" class="join" @submit.prevent="find">
             <input
+                v-model="searchText"
                 type="search"
                 name="search"
-                :value="search"
                 :aria-label="messages.search"
                 :placeholder="messages.search"
                 class="input join-item w-56 text-base"
