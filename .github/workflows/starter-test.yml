@@ -1,0 +1,146 @@
+name: Test Starters
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'starters/hotel/**'
+      - '.github/workflows/starter-test.yml'
+  push:
+    branches: [ master ]
+    paths:
+      - 'starters/hotel/**'
+      - '.github/workflows/starter-test.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  hotel:
+    name: test hotel ${{ matrix.version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - { version: nextjs, type: node }
+        - { version: react, type: browser }
+        - { version: vue, type: browser }
+        - { version: angular, type: browser }
+        - { version: csharp-controller, type: docker }
+        - { version: csharp-pages, type: docker }
+        - { version: go, type: docker }
+        - { version: java, type: docker }
+        - { version: php, type: docker }
+        - { version: python, type: docker }
+
+    env:
+      APP: hotel
+      PREVIEW_SECRET: preview
+      REVALIDATE_SECRET: revalidate
+      SITE_URL: http://localhost:3000
+      SQUIDEX_URL: http://localhost:8080
+      VERSION: ${{ matrix.version }}
+
+    steps:
+    - uses: actions/checkout@v5
+
+    - uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: 10.0.x
+
+    - uses: actions/setup-node@v5
+      with:
+        node-version: 24
+
+    - name: start Squidex
+      run: |
+        docker compose -f sdks/__scripts/docker-compose.yml up -d
+        curl -sSf -o /dev/null --retry 60 --retry-delay 2 --retry-all-errors "$SQUIDEX_URL/healthz"
+
+    - name: create app from the template
+      env:
+        # Only used for the local Squidex, see docker-compose.yml.
+        ADMIN_SECRET: xeLd6jFxqbXJrfmNLlO2j1apagGGGSyZJhFnIuHp4I0=
+      run: |
+        token=$(curl -sSf "$SQUIDEX_URL/identity-server/connect/token" -d grant_type=client_credentials -d client_id=root --data-urlencode "client_secret=$ADMIN_SECRET" -d scope=squidex-api | jq -r .access_token)
+
+        api() {
+          curl -sSf -H "Authorization: Bearer $token" -H 'Content-Type: application/json' "$SQUIDEX_URL/api/$1" "${@:2}"
+        }
+
+        get_secret() {
+          api "apps/$APP/clients" | jq -er --arg id "$1" '.items[] | select(.id == $id) | .secret'
+        }
+
+        api apps -d "{\"name\":\"$APP\"}" > /dev/null
+
+        sq() {
+          dotnet run -c Release --project cli/Squidex.CLI -- "$@"
+        }
+
+        sq config add "$APP" "$APP:default" "$(get_secret default)" --url "$SQUIDEX_URL" --use
+        sq sync in 'https://github.com/Squidex/templates.git/?folder=sample-quiet-hours'
+
+        {
+          echo "SQUIDEX_APP_NAME=$APP"
+          echo "SQUIDEX_CLIENT_ID=$APP:website"
+          echo "SQUIDEX_CLIENT_SECRET=$(get_secret website)"
+        } >> "$GITHUB_ENV"
+
+    - name: start website with Node.js
+      if: matrix.type != 'docker'
+      working-directory: starters/hotel/${{ matrix.version }}
+      env:
+        VITE_SQUIDEX_URL: http://localhost:8080
+        VITE_SQUIDEX_APP_NAME: hotel
+      run: |
+        npm ci
+
+        if [ "$VERSION" = angular ]; then
+          sed -i "s|https://cloud.squidex.io|$SQUIDEX_URL|; s|squidexAppName: ''|squidexAppName: '$APP'|" src/environments/environment.ts
+          nohup npm run dev -- --configuration production > "$RUNNER_TEMP/website.log" 2>&1 &
+        else
+          npm run build
+          nohup npm start > "$RUNNER_TEMP/website.log" 2>&1 &
+        fi
+
+    - name: start website with Docker
+      if: matrix.type == 'docker'
+      run: |
+        docker build -t website "starters/hotel/$VERSION"
+
+        # The C# versions use other names for the settings.
+        docker run -d --name website --network host \
+          -e SQUIDEX_URL -e SQUIDEX_APP_NAME -e SQUIDEX_CLIENT_ID -e SQUIDEX_CLIENT_SECRET \
+          -e PREVIEW_SECRET -e REVALIDATE_SECRET -e SITE_URL \
+          -e ASPNETCORE_HTTP_PORTS=3000 \
+          -e Squidex__Url="$SQUIDEX_URL" \
+          -e Squidex__AppName="$SQUIDEX_APP_NAME" \
+          -e Squidex__ClientId="$SQUIDEX_CLIENT_ID" \
+          -e Squidex__ClientSecret="$SQUIDEX_CLIENT_SECRET" \
+          website
+
+    - name: test website
+      working-directory: starters/hotel/_tests
+      run: |
+        npm ci
+        npx playwright install --with-deps chromium
+        curl -sSf -o /dev/null --retry 60 --retry-delay 2 --retry-all-errors "$SITE_URL/en"
+        npm run ${{ matrix.type == 'browser' && 'test:browser' || 'test' }}
+
+    - name: show logs
+      if: failure()
+      run: |
+        cat "$RUNNER_TEMP/website.log" || docker logs --tail 100 website || true
+        docker compose -f sdks/__scripts/docker-compose.yml logs --tail 100
+
+    - name: upload traces
+      if: failure()
+      uses: actions/upload-artifact@v4
+      with:
+        name: traces-${{ matrix.version }}
+        path: starters/hotel/_tests/test-results
+        if-no-files-found: ignore
