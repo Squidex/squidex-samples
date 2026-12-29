@@ -6,6 +6,7 @@ import 'font-awesome/css/font-awesome.min.css';
 import SimpleMDE, { Options } from "easymde";
 import { getAllowedFiles } from "./file-utils";
 import { ApiHelper } from "./api-helper";
+import { sanitizeHtml } from "./sanitize";
 
 const editorSDK = new SquidexFormField();
 const editorElement = document.getElementById('editor');
@@ -13,7 +14,8 @@ const apiHelper = new ApiHelper(editorSDK);
 
 const options: Options = {
     previewRender: (text: string) => {
-        return marked(text, { pedantic: true, mangle: false, headerIds: false });
+        // The value can come from other users, so the raw HTML must not be executed in the editor, which has the access token.
+        return sanitizeHtml(marked(text, { pedantic: true, mangle: false, headerIds: false }));
     },
     autoDownloadFontAwesome: true,
     spellChecker: false,
