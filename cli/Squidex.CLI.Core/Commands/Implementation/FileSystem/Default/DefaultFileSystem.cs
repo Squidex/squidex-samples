@@ -65,7 +65,21 @@ public sealed class DefaultFileSystem(DirectoryInfo directory) : IFileSystem
 
     private string GetFullPath(FilePath path)
     {
-        return Path.Combine(directory.FullName, Path.Combine(path.Elements.ToArray()));
+        var fullPath = Path.GetFullPath(Path.Combine(directory.FullName, Path.Combine(path.Elements.ToArray())));
+
+        // Paths can come from the server or from sync folders and must not escape the root folder.
+        var relativePath = Path.GetRelativePath(directory.FullName, fullPath);
+        if (relativePath == ".." || Path.IsPathRooted(relativePath))
+        {
+            throw new InvalidOperationException($"Path '{path}' is outside of the folder.");
+        }
+
+        if (relativePath.StartsWith(".." + Path.DirectorySeparatorChar, StringComparison.Ordinal))
+        {
+            throw new InvalidOperationException($"Path '{path}' is outside of the folder.");
+        }
+
+        return fullPath;
     }
 
     public void Dispose()
