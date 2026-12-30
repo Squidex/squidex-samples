@@ -60,7 +60,20 @@ public sealed class ZipFileSystem(FileInfo fileInfo) : IFileSystem
 
     private static string GetRelativePath(FilePath path)
     {
-        return Path.Combine(path.Elements.ToArray());
+        var relativePath = Path.Combine(path.Elements.ToArray());
+
+        // Such entries would escape the target folder when the archive is extracted.
+        if (Path.IsPathRooted(relativePath))
+        {
+            throw new InvalidOperationException($"Path '{path}' is outside of the archive.");
+        }
+
+        if (relativePath.Split('/', '\\').Contains(".."))
+        {
+            throw new InvalidOperationException($"Path '{path}' is outside of the archive.");
+        }
+
+        return relativePath;
     }
 
     public void Dispose()
