@@ -72,7 +72,7 @@ public sealed class ExtendableRulesClient(SquidexOptions options) : SquidexClien
     {
         Guard.NotNullOrEmpty(id, nameof(id));
 
-        return RequestAsync(HttpMethod.Delete, BuildUrl($"{id}/"), null, null, ct);
+        return RequestAsync(HttpMethod.Delete, BuildUrl($"{Uri.EscapeDataString(id)}/"), null, null, ct);
     }
 
     private string BuildUrl(string? path = null)

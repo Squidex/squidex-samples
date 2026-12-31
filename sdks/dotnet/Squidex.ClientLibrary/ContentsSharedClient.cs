@@ -78,7 +78,8 @@ public sealed class ContentsSharedClient<TEntity, TData>(SquidexOptions options)
         Guard.NotNull(ids, nameof(ids));
         Guard.NotNullOrEmpty(ids, nameof(ids));
 
-        var q = $"?ids={string.Join(",", ids)}";
+        // Custom IDs can contain characters like '&' or '#' that would break the query.
+        var q = Query.Create().AppendMany("ids", ids).ToString();
 
         return RequestJsonAsync<ContentsResult<TEntity, TData>>(HttpMethod.Get, BuildUrl(q, true, context), null, context, ct);
     }
