@@ -51,6 +51,7 @@ import {
 } from "../generated";
 import { buildError } from "./errors";
 import { addHeader, getHeader } from "./headers";
+import { combineSignals } from "./signals";
 import { TokenAPI } from "./TokenAPI";
 import { InMemoryTokenStore, TokenStore } from "./TokenStore";
 
@@ -264,11 +265,17 @@ export class SquidexClients {
         this.tokenStore = this.clientOptions.tokenStore || new InMemoryTokenStore();
 
         const fetchCore = this.clientOptions.fetcher || fetch;
-        const fetchApi: FetchAPI = async (input, init) => {
-            init ||= {};
+        // Keep the signal of the caller, because the signal of the request is replaced before each attempt.
+        const fetchApi: FetchAPI = (input, init) => send(input, init || {}, init?.signal);
+
+        const send = async (
+            input: RequestInfo | URL,
+            init: RequestInit,
+            signal?: AbortSignal | null,
+        ): Promise<Response> => {
             let accessToken: string | undefined;
 
-            addOptions(init, clientOptions);
+            addOptions(init, clientOptions, signal);
 
             if (!getHeader(init, "X-AuthRequest")) {
                 accessToken = await this.getToken();
@@ -294,7 +301,7 @@ export class SquidexClients {
                 if (response && response.status === 401 && !getHeader(init, "X-Retry")) {
                     addHeader(init, "X-Retry", "1");
                     this.clearToken(accessToken);
-                    return await fetchApi(input, init);
+                    return await send(input, init, signal);
                 }
             } catch (error: unknown) {
                 throw await buildError(error);
@@ -350,9 +357,12 @@ export class SquidexClients {
     }
 }
 
-function addOptions(init: RequestInit, clientOptions: SquidexOptions) {
+function addOptions(init: RequestInit, clientOptions: SquidexOptions, signal?: AbortSignal | null) {
     if (clientOptions.timeout) {
-        init.signal = AbortSignal.timeout(clientOptions.timeout);
+        const timeout = AbortSignal.timeout(clientOptions.timeout);
+
+        // The caller must still be able to cancel the request.
+        init.signal = signal ? combineSignals([signal, timeout]) : timeout;
     }
 
     if (clientOptions.customHeaders) {
